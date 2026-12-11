@@ -1,0 +1,14 @@
+What each clip shows from which second (the same in captioned/, labeled/ and clean/).
+
+14-find-any-value  (13.9 s)  Add any value to live data
+    2.3 s  Live data: the search for any value the engine computer has
+    4.7 s  What the engine computer offers for VANOS
+    7.4 s  Added: it joins the live values
+    9.6 s  Values moving, the new one with them
+  clicks at: 1.0, 3.7, 7.2, 8.7 s
+
+15-over-time  (11.4 s)  Graphs over time, two drives compared
+    1.5 s  Over time: up to four values on one timeline
+    5.3 s  The cursor reads every line at that moment
+    6.9 s  A second drive laid over it, dashed
+  clicks at: 6.6 s
