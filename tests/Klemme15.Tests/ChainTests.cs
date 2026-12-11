@@ -86,6 +86,40 @@ public class ChainTests
     }
 
     [Fact]
+    public async Task ALeakOnBank2IsFoundToo()
+    {
+        // Issue #33: bank 1 healthy, bank 2 lean at idle (+15 %) and fine at 2,500 rpm (+4 %). Bank 1 alone said
+        // "no vacuum leak found".
+        var car = new Car(n => n < 25
+            ? new() { ["rpm"] = 750, ["coolant"] = 90, ["stft1"] = 1, ["ltft1"] = 1, ["stft2"] = 5, ["ltft2"] = 10, ["maf"] = 3.4 }
+            : new() { ["rpm"] = 2500, ["coolant"] = 90, ["stft1"] = 0, ["ltft1"] = 1, ["stft2"] = 2, ["ltft2"] = 2, ["maf"] = 12 });
+        var report = await ChainRunner.RunAsync(Chain("vacuum-leak-hunter"), car, new Answer("normal"), null, CancellationToken.None, speed: 1000, displacement: 3.0);
+        Assert.Equal("Points to a vacuum leak", report.Findings[0].Title);
+        Assert.Contains("Bank 2", report.Findings[0].Explanation);
+        Assert.Contains("+15.0 %", report.Findings[0].Explanation);
+        Assert.DoesNotContain(report.Findings, f => f.Title == "No vacuum leak found right now");
+    }
+
+    [Fact]
+    public async Task BothBanksMustBeHealthyForTheAllClear()
+    {
+        // Bank 2 lean everywhere (+16 % / +15 %) while bank 1 is fine.
+        var car = new Car(n => n < 25
+            ? new() { ["rpm"] = 750, ["coolant"] = 90, ["stft1"] = 1, ["ltft1"] = 1, ["stft2"] = 6, ["ltft2"] = 10, ["maf"] = 3.4 }
+            : new() { ["rpm"] = 2500, ["coolant"] = 90, ["stft1"] = 0, ["ltft1"] = 1, ["stft2"] = 5, ["ltft2"] = 10, ["maf"] = 12 });
+        var report = await ChainRunner.RunAsync(Chain("vacuum-leak-hunter"), car, new Answer("normal"), null, CancellationToken.None, speed: 1000, displacement: 3.0);
+        Assert.Contains(report.Findings, f => f.Title == "Lean everywhere: fuel delivery or air mass meter" && f.Explanation.Contains("Bank 2"));
+        Assert.DoesNotContain(report.Findings, f => f.Title == "No vacuum leak found right now");
+
+        // A four-cylinder with one bank still gets the all-clear.
+        var single = new Car(n => n < 25
+            ? new() { ["rpm"] = 750, ["coolant"] = 90, ["stft1"] = 1, ["ltft1"] = 2, ["maf"] = 2.2 }
+            : new() { ["rpm"] = 2500, ["coolant"] = 90, ["stft1"] = 0, ["ltft1"] = 2, ["maf"] = 8 });
+        var fine = await ChainRunner.RunAsync(Chain("vacuum-leak-hunter"), single, new Answer("skip"), null, CancellationToken.None, speed: 1000, displacement: 2.0);
+        Assert.Equal("No vacuum leak found right now", fine.Findings[0].Title);
+    }
+
+    [Fact]
     public async Task UnderReadingAirMassMeterIsFlagged()
     {
         var car = new Car(n => n < 25

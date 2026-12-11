@@ -18,6 +18,17 @@ namespace Klemme15.Tests;
 public class GuidedTestTests
 {
     [Fact]
+    public void A_big_leak_that_leaves_the_load_slightly_lean_is_still_a_leak()
+    {
+        // Issue #33: +20 % at idle and +11 % at 2,500 rpm came out as "slightly off".
+        var f = GuidedAnalysis.FuelTrims(new TrimSample(20, null), new TrimSample(11, null)).Single();
+        Assert.Equal(TestSeverity.Problem, f.Severity);
+        Assert.Contains("vacuum leak", f.Title);
+        // Still lean everywhere when the load stays well out.
+        Assert.Contains("not enough fuel", GuidedAnalysis.FuelTrims(new TrimSample(20, null), new TrimSample(13, null)).Single().Title);
+    }
+
+    [Fact]
     public void Lean_at_idle_only_points_at_a_vacuum_leak()
     {
         var f = GuidedAnalysis.FuelTrims(new TrimSample(15, null), new TrimSample(3, null)).Single();

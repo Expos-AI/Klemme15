@@ -70,7 +70,7 @@
     {
      "type": "compute",
      "id": "lean_idle",
-     "expr": "max(idle.stft1_ltft1, idle.stft2_ltft2) > 10 or idle.stft1_ltft1 > 10"
+     "expr": "max(idle.stft1_ltft1, idle.stft2_ltft2) > 10"
     },
     {
      "type": "ask",
@@ -107,10 +107,22 @@
      "text": "Lean at idle ({idle.stft1_ltft1:+0.0;-0.0} %), much better at 2,500 rpm ({high.stft1_ltft1:+0.0;-0.0} %), and the oil filler cap is sucked down. That's the classic sign of a failed crankcase vent valve (its diaphragm lets unmetered air in). On the N52 it's built into the valve cover; on others it's a separate valve."
     },
     {
+     "when": "lean_idle and high.stft2_ltft2 < idle.stft2_ltft2 - 6 and cap.suction == 1",
+     "severity": "problem",
+     "title": "Points to the crankcase vent valve",
+     "text": "Bank 2 (on a straight six, cylinders 4 to 6) is lean at idle ({idle.stft2_ltft2:+0.0;-0.0} %), much better at 2,500 rpm ({high.stft2_ltft2:+0.0;-0.0} %), and the oil filler cap is sucked down. That's the classic sign of a failed crankcase vent valve (its diaphragm lets unmetered air in). On the N52 it's built into the valve cover; on others it's a separate valve."
+    },
+    {
      "when": "lean_idle and high.stft1_ltft1 < idle.stft1_ltft1 - 6 and not (cap.suction == 1)",
      "severity": "problem",
      "title": "Points to a vacuum leak",
      "text": "Lean at idle ({idle.stft1_ltft1:+0.0;-0.0} %) but much better at 2,500 rpm ({high.stft1_ltft1:+0.0;-0.0} %): air is getting in after the air mass meter, which matters most at idle. Check, in order: crankcase vent valve and its hoses, the intake boot between air mass meter and throttle, the oil filler cap seal, DISA valve and intake manifold gaskets, the brake booster hose. A smoke test finds it fastest."
+    },
+    {
+     "when": "lean_idle and high.stft2_ltft2 < idle.stft2_ltft2 - 6 and not (cap.suction == 1)",
+     "severity": "problem",
+     "title": "Points to a vacuum leak",
+     "text": "Bank 2 (on a straight six, cylinders 4 to 6) is lean at idle ({idle.stft2_ltft2:+0.0;-0.0} %) but much better at 2,500 rpm ({high.stft2_ltft2:+0.0;-0.0} %): air is getting in after the air mass meter, which matters most at idle. Check, in order: crankcase vent valve and its hoses, the intake boot between air mass meter and throttle, the oil filler cap seal, DISA valve and intake manifold gaskets, the brake booster hose. A smoke test finds it fastest."
     },
     {
      "when": "displacement > 0 and idle.maf < 0.6 * displacement",
@@ -125,13 +137,25 @@
      "text": "Lean at idle ({idle.stft1_ltft1:+0.0;-0.0} %) and at 2,500 rpm ({high.stft1_ltft1:+0.0;-0.0} %). A leak alone would improve with rpm. Check fuel pressure (pump, filter, regulator; on direct injection also the high-pressure pump), then the air mass meter, then exhaust leaks before the oxygen sensors."
     },
     {
+     "when": "idle.stft2_ltft2 > 10 and high.stft2_ltft2 > 10",
+     "severity": "problem",
+     "title": "Lean everywhere: fuel delivery or air mass meter",
+     "text": "Bank 2 (cylinders 4 to 6 on a straight six) is lean at idle ({idle.stft2_ltft2:+0.0;-0.0} %) and at 2,500 rpm ({high.stft2_ltft2:+0.0;-0.0} %). A leak alone would improve with rpm. Check fuel pressure (pump, filter, regulator; on direct injection also the high-pressure pump), then the air mass meter, then exhaust leaks before the oxygen sensors."
+    },
+    {
      "when": "idle.stft1_ltft1 < -10 and high.stft1_ltft1 < -10",
      "severity": "problem",
      "title": "Rich everywhere, not lean",
      "text": "The engine is taking fuel away ({idle.stft1_ltft1:+0.0;-0.0} % at idle, {high.stft1_ltft1:+0.0;-0.0} % at 2,500 rpm), so this isn't a vacuum leak. Look at a leaking injector, the purge valve (Service > Test the purge valve) and fuel pressure."
     },
     {
-     "when": "abs(idle.stft1_ltft1) <= 8 and abs(high.stft1_ltft1) <= 8",
+     "when": "idle.stft2_ltft2 < -10 and high.stft2_ltft2 < -10",
+     "severity": "problem",
+     "title": "Rich everywhere, not lean",
+     "text": "Bank 2 (cylinders 4 to 6 on a straight six) is taking fuel away ({idle.stft2_ltft2:+0.0;-0.0} % at idle, {high.stft2_ltft2:+0.0;-0.0} % at 2,500 rpm), so this isn't a vacuum leak. Look at a leaking injector, the purge valve (Service > Test the purge valve) and fuel pressure."
+    },
+    {
+     "when": "abs(idle.stft1_ltft1) <= 8 and abs(high.stft1_ltft1) <= 8 and not (abs(idle.stft2_ltft2) > 8 or abs(high.stft2_ltft2) > 8)",
      "severity": "ok",
      "title": "No vacuum leak found right now",
      "text": "Fuel trims are healthy at idle ({idle.stft1_ltft1:+0.0;-0.0} %) and at 2,500 rpm ({high.stft1_ltft1:+0.0;-0.0} %). If a lean fault keeps coming back, the leak may only open up when cold or under load: run this again on a cold start."

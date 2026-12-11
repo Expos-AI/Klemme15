@@ -2,6 +2,11 @@
 
 Every Klemme15 release, newest first. The downloads are on the [Releases page](https://github.com/Expos-AI/Klemme15/releases).
 
+## 0.99.47
+
+- The vacuum leak hunter now checks both banks. A six-cylinder with a leak on bank 2 (cylinders 4 to 6) used to get "No vacuum leak found right now", because the verdicts only looked at bank 1. Each verdict now has a bank 2 version, and the all-clear needs every bank that was read to be healthy. Thanks to siriusdiekatze for finding this ([#33](https://github.com/Expos-AI/Klemme15/issues/33)).
+- The fuel trim test calls a big vacuum leak a leak. Lean at idle and much better at 2,500 rpm, but still a little lean there (+20 % and +11 %, say), came out as "slightly off". It now points to unmetered air, as it should.
+
 ## 0.99.46
 
 - The dark theme is back to dark blue with the light blue accent, by request. The squarer corners, the plain connection label, the Service page's thin note lines and the plain sentences from 0.99.45 stay. Light mode and Garage mode use the blue accent again too.

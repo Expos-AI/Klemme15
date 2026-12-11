@@ -60,7 +60,9 @@ public static class GuidedAnalysis
 
         if (ok(idle) && ok(load))
             return (TestSeverity.Ok, "mixture is healthy", "The engine computer barely has to correct the mixture.");
-        if (lean(idle) && load < idle - 6 && load <= TrimOk + 2)
+        // Lean at idle and clearly better under load is a leak, even when a big leak still leaves the load a little
+        // lean (+20 % at idle, +11 % at 2,500 rpm). Only lean at both counts as fuel delivery.
+        if (lean(idle) && load < idle - 6 && !lean(load))
             return (TestSeverity.Problem, "lean at idle, fine under load: unmetered air (vacuum leak)",
                 "Extra air that bypasses the air mass meter matters most at idle and gets diluted at higher rpm. Check, in this order: crankcase vent valve (oil filler cap sucks hard or whistles), intake boot between air mass meter and throttle, oil filler cap seal, DISA valve and intake manifold gaskets, brake booster hose, injector seals. A smoke test finds it fastest.");
         if (lean(idle) && lean(load))
