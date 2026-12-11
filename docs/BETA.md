@@ -23,7 +23,7 @@ Do as many as you can, in any order. Each is useful on its own.
 | 5 | **Guided tests** | Tests → fuel trim test, cylinder roughness, water pump health | Did each finish with a verdict that makes sense? |
 | 6 | **Battery drain finder** | Faults → Battery going flat? | Did it find your car's own clues? If you measured a drain, how did the hunt go? |
 | 7 | **Cable pulled on purpose** | During a long test, unplug the cable, wait 10 s, plug it back in and reconnect | Did Klemme15 say clearly what happened and what to do? During live data, did the note about the car going quiet appear? |
-| 8 | **ELM327 adapter** (D-CAN cars, EDIABAS mode) | Garage → tick EDIABAS mode and **The port is an ELM327 adapter** → quick test and live data | Which adapter? Did it connect, how long did the quick test take, and how many updates a second did live data get? |
+| 8 | **ELM327 adapter** (D-CAN cars) | Garage → **Connect to my car** → tick **It's an ELM327 adapter** → quick test and live data, with and without EDIABAS mode | Which adapter? Did it connect, how long did the quick test take, and how many updates a second did live data get? |
 
 Please **don't** run experimental service functions or coding on a car you depend on unless you know how to recover it with other tools.
 

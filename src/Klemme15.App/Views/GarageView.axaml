@@ -299,6 +299,8 @@
               <TextBox Text="{Binding NetworkAddress}" Watermark="Or a Wi-Fi cable: rfc2217://192.168.4.1:2217" MaxWidth="420" HorizontalAlignment="Left" />
               <TextBlock Classes="muted small" Text="{Binding NetworkHint}" TextWrapping="Wrap" />
             </StackPanel>
+            <CheckBox IsChecked="{Binding Elm327}" Content="It's an ELM327 adapter (Bluetooth or USB), not a K+DCAN cable"
+                      ToolTip.Tip="For D-CAN cars (the E90 family, and the E60 and E87 families from March 2007). Works without BMW files, and in EDIABAS mode. Pair a Bluetooth adapter in Windows first and pick its outgoing COM port. Slower than a cable, and new: please report how it goes." />
             <CheckBox IsChecked="{Binding TrustDsr}" Content="My cable reports ignition (stop me if the key is off)" />
             <CheckBox IsChecked="{Binding RecordSessions}" Content="Record my sessions, to play back later without the car"
                       ToolTip.Tip="Saves everything Klemme15 asks and the car answers to a .k15log file on this computer (the newest 20 are kept). It includes the VIN, so share a recording only with people you trust. Not in EDIABAS mode yet." />
@@ -308,8 +310,6 @@
               <TextBox Text="{Binding EdiabasPath}" Watermark="C:\EDIABAS\Ecu" MinWidth="320" />
               <Button Content="Browse" Command="{Binding BrowseEdiabasCommand}" />
             </StackPanel>
-            <CheckBox IsChecked="{Binding Elm327}" IsVisible="{Binding UseEdiabas}" Content="The port is an ELM327 adapter (Bluetooth or USB), not a K+DCAN cable"
-                      ToolTip.Tip="For D-CAN cars (the E90 family, and the E60 and E87 families from March 2007). Pair a Bluetooth adapter in Windows first and pick its outgoing COM port. Slower than a cable, and new: please report how it goes." />
             <TextBlock Classes="muted small" Text="{Binding EdiabasStatus}" TextWrapping="Wrap" IsVisible="{Binding EdiabasAvailable}" />
             <Button Classes="primary" Content="Connect" Command="{Binding ConnectCarCommand}" HorizontalAlignment="Left" />
             <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding ShowConnectHelp}" TextWrapping="Wrap" />

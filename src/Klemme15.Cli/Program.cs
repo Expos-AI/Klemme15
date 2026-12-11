@@ -85,7 +85,7 @@ internal static class Cli
           --demo             Use the built-in virtual car instead of a cable
           --ediabas <dir>    Use your own SGBD files from this folder (Windows build)
           --elm327           The port is an ELM327 adapter (Bluetooth or USB), not a K+DCAN cable;
-                             needs --ediabas, D-CAN cars only
+                             D-CAN cars only, with or without --ediabas
           --ecu <dir>        Read official fault texts from this BMW Ecu folder (any OS; auto-detected on Windows)
           --trust-dsr        Your cable reports ignition on DSR; refuse to run with ignition off
           --report <file>    Save the scan as .html, .md or .json
