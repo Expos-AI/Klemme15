@@ -17,6 +17,8 @@
 <p align="center"><a href="https://expos-ai.github.io/Klemme15/#download"><b>Download for Windows, macOS or Linux</b></a><br>
 <a href="https://expos-ai.github.io/Klemme15/">Website</a> &nbsp; <a href="#will-it-work-on-my-car">Supported cars</a> &nbsp; <a href="#quick-start">Quick start</a> &nbsp; <a href="docs/BETA.md">Tester guide</a></p>
 
+<p align="center"><sub>No ads, kept going by owners and shops like <a href="#supporters">RPM Motorsport</a>. <a href="#support-klemme15">Help keep it going</a>.</sub></p>
+
 ![Klemme15 after a quick test of an E90 325i demo car: every module on a top view of the car, its faults and the dash message history](https://github.com/Expos-AI/Klemme15/raw/screenshots/11-e90-325i-vehicle.png)
 
 Klemme15 is free, open-source diagnostics for older BMWs. You plug a K+DCAN cable into the car, run it on your own Windows, Mac or Linux laptop, and it reads the faults and dash warnings from every module and tells you what they mean. It also runs graphed tests, does service jobs like battery registration, and backs up and codes comfort modules. There's no account and no subscription, and nothing you read from the car leaves your computer.
