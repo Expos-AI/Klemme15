@@ -91,7 +91,7 @@ Guided tests tell you what to do (idle, hold 2,500 rpm, blip the throttle), grap
 
 Diagnostic chains walk through a mechanic's reasoning step by step. The vacuum leak hunter, the charging system check and the warm-up (thermostat) check are offered under matching faults, and anyone can write a new one ([how](docs/CHAINS.md)). Under many faults there are multimeter and swap checks for the connector, ground, coil or solenoid involved.
 
-Live data can be recorded to CSV and replayed on the Analyse page, with the healthy range for your engine drawn behind it ([baselines](docs/BASELINES.md)).
+Live data starts with the standard engine values, and you can add anything else the engine computer reports: type knock, VANOS or oil temperature and press Add ([how](docs/LIVE-DATA.md)). It can be recorded to CSV and replayed on the Analyse page, with the healthy range for your engine drawn behind it ([baselines](docs/BASELINES.md)).
 
 ### Catching what only happens sometimes
 
