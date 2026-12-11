@@ -213,4 +213,6 @@ Thank you to everyone who has tested it on their car, sent a report, shared it w
 
 These people and businesses have left a tip to help keep Klemme15 going. Thank you.
 
-Names are only added with permission, so the list starts empty and grows as people say yes. If you've left a tip and would like to be listed, with your name or business and a link if you want one, or taken off the list, send a message or [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose). Being listed is a thank-you, not an endorsement: supporters haven't reviewed or vouched for the software.
+- [RPM Motorsport](https://rpmmotorsport.net), Victoria, BC, the first business to support Klemme15
+
+Names are only added with permission, so the list grows as people say yes. If you've left a tip and would like to be listed, with your name or business and a link if you want one, or taken off the list, send a message or [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose). Being listed is a thank-you, not an endorsement: supporters haven't reviewed or vouched for the software.
