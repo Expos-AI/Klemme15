@@ -172,6 +172,7 @@ public class ServiceCaptureTests
         public Task<IReadOnlyList<Fault>> ReadFaultsAsync(EcuDefinition ecu, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<Fault>>([]);
         public Task ClearFaultsAsync(EcuDefinition ecu, CancellationToken ct = default) => Task.CompletedTask;
         public IReadOnlyList<LiveParameter> GetLiveParameters(EcuDefinition ecu) => [];
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
         public Task<IReadOnlyList<LiveValue>> ReadLiveAsync(EcuDefinition ecu, IReadOnlyList<LiveParameter> parameters, CancellationToken ct = default) =>
             Task.FromResult<IReadOnlyList<LiveValue>>([]);
     }
