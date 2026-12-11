@@ -32,7 +32,7 @@ Only when you ask, and only to these:
 | What you do | Where it goes | What it sends |
 |---|---|---|
 | Download BMW fault texts or engine readings | github.com (the [bmw-unified-db](https://github.com/gediz/bmw-unified-db) project's release, found through api.github.com) | Nothing about your car |
-| **Get the latest community maps** (Coding page) | raw.githubusercontent.com (this project) | Nothing about your car |
+| **Get the latest community maps** (Coding page) | api.github.com and github.com (this project's releases) | Nothing about your car |
 | **Translate** a BMW fault text | Google Translate, in your browser | That fault's German text |
 | **Find this part** on a fault | DuckDuckGo, in your browser | The search words: your car's model and engine, and the part's name |
 | Open a link (About, help, privacy, the PayPal tip page) | That page, in your browser | Nothing about your car |

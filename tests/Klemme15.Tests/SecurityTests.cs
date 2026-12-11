@@ -42,3 +42,36 @@ public class SecurityTests
         Assert.Equal(log, SnapshotFile.Scrub(log, vin: null));
     }
 }
+
+/// <summary>Community coding maps are shown to the owner, changes and all, before they're used.</summary>
+public class CommunityMapsUpdateTests
+{
+    private static Klemme15.Core.Coding.VerifiedCoding Map(string part, byte on) => new()
+    {
+        Chassis = "E90", Module = "FRM", PartNumber = part, CodingIndex = "0A",
+        Toggles = new Dictionary<string, IReadOnlyList<Klemme15.Core.Coding.CodingOp>> { ["mirror-fold"] = [new(0x3000, 4, 0x01, on, 0x00)] },
+    };
+
+    [Fact]
+    public void New_changed_and_removed_maps_are_listed()
+    {
+        var update = Klemme15.Data.CommunityMapsUpdate.Compare("v0.99.54",
+            incoming: [Map("1111111", 0x01), Map("2222222", 0x01)],
+            current: [Map("1111111", 0x00), Map("3333333", 0x01)]);
+        Assert.Equal("2222222", Assert.Single(update.Added).PartNumber);
+        Assert.Equal("1111111", Assert.Single(update.Changed).PartNumber);
+        Assert.Equal("3333333", Assert.Single(update.Removed).PartNumber);
+        var text = update.Describe();
+        Assert.Contains("New:", text);
+        Assert.Contains("Changed", text);
+        Assert.Contains("No longer included:", text);
+    }
+
+    [Fact]
+    public void The_same_maps_change_nothing()
+    {
+        var update = Klemme15.Data.CommunityMapsUpdate.Compare("v0.99.54", [Map("1111111", 0x01)], [Map("1111111", 0x01)]);
+        Assert.False(update.HasChanges);
+        Assert.Contains("Nothing changes", update.Describe());
+    }
+}

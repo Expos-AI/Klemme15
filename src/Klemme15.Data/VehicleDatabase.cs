@@ -147,23 +147,82 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
 
     public const string CommunityMapsFile = "coding-community.json";
 
-    /// <summary>The community maps on the project's main branch: newer than the ones shipped with this version.</summary>
-    public const string CommunityMapsUrl = "https://raw.githubusercontent.com/Expos-AI/Klemme15/main/src/Klemme15.Data/db/coding-verified.json";
+    /// <summary>The project's releases, newest first (all of them are pre-releases before 1.0, so "latest" doesn't work).</summary>
+    public const string ReleasesApi = "https://api.github.com/repos/Expos-AI/Klemme15/releases?per_page=5";
+    public const string CommunityMapsAsset = "coding-verified.json";
 
     /// <summary>
-    /// Downloads the latest community coding maps (only when the user asks). Only well-formed maps for modules Klemme15 may
-    /// code are kept. Returns how many maps the download holds.
+    /// Fetches the community coding maps from the newest published release (only when the user asks), not from the
+    /// main branch: a change only reaches anyone once a release is built, and the file must match the checksum
+    /// published with that release. Nothing is applied here; <see cref="ApplyCommunityMaps"/> does that once the owner
+    /// has seen what changed. Only well-formed maps for modules Klemme15 may code are kept.
     /// </summary>
-    public async Task<int> DownloadCommunityMapsAsync(HttpClient? http = null, CancellationToken ct = default)
+    public async Task<CommunityMapsUpdate> FetchCommunityMapsAsync(HttpClient? http = null, CancellationToken ct = default)
     {
+        var own = http is null;
         http ??= new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
-        var json = await http.GetStringAsync(CommunityMapsUrl, ct);
-        var maps = Klemme15.Core.Coding.VerifiedCodingLibrary.Load(json).Entries;
+        try
+        {
+            using var req = new HttpRequestMessage(HttpMethod.Get, ReleasesApi);
+            req.Headers.UserAgent.ParseAdd("Klemme15");
+            req.Headers.Accept.ParseAdd("application/vnd.github+json");
+            using var resp = await http.SendAsync(req, ct);
+            resp.EnsureSuccessStatusCode();
+            using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync(ct));
+            string? tag = null, mapsUrl = null, sumsUrl = null;
+            foreach (var release in doc.RootElement.EnumerateArray())
+            {
+                if (release.TryGetProperty("draft", out var d) && d.GetBoolean()) continue;
+                string? maps = null, sums = null;
+                foreach (var asset in release.GetProperty("assets").EnumerateArray())
+                {
+                    var name = asset.GetProperty("name").GetString();
+                    var url = asset.GetProperty("browser_download_url").GetString();
+                    if (name == CommunityMapsAsset) maps = url;
+                    else if (name == "SHA256SUMS.txt") sums = url;
+                }
+                if (maps is null || sums is null) continue;   // releases from before maps were published with them
+                (tag, mapsUrl, sumsUrl) = (release.GetProperty("tag_name").GetString(), maps, sums);
+                break;
+            }
+            if (mapsUrl is null || sumsUrl is null || !IsReleaseFile(mapsUrl) || !IsReleaseFile(sumsUrl))
+                throw new DiagnosticException("No release has published the community maps yet. Try again after the next update.");
+
+            var bytes = await http.GetByteArrayAsync(mapsUrl, ct);
+            if (bytes.Length > 4 << 20) throw new DiagnosticException("The community maps file is larger than it should be, so it wasn't used.");
+            var sumsText = await http.GetStringAsync(sumsUrl, ct);
+            var expected = sumsText.Split('\n').Select(l => l.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries))
+                .FirstOrDefault(p => p.Length == 2 && p[1].TrimStart('*') == CommunityMapsAsset)?[0];
+            var actual = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes));
+            if (expected is null || !actual.Equals(expected, StringComparison.OrdinalIgnoreCase))
+                throw new DiagnosticException("The downloaded community maps don't match the checksum published with the release, so they weren't used.");
+
+            var maps = Klemme15.Core.Coding.VerifiedCodingLibrary.Load(System.Text.Encoding.UTF8.GetString(bytes)).Entries;
+            return CommunityMapsUpdate.Compare(tag ?? "", maps, CurrentCommunityMaps());
+        }
+        finally
+        {
+            if (own) http.Dispose();
+        }
+    }
+
+    private static bool IsReleaseFile(string url) =>
+        url.StartsWith("https://github.com/Expos-AI/Klemme15/releases/download/", StringComparison.Ordinal);
+
+    private IReadOnlyList<Klemme15.Core.Coding.VerifiedCoding> CurrentCommunityMaps()
+    {
+        var path = Path.Combine(OverrideFolder, CommunityMapsFile);
+        try { return File.Exists(path) ? Klemme15.Core.Coding.VerifiedCodingLibrary.Load(File.ReadAllText(path)).Entries : []; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or DiagnosticException or System.Text.Json.JsonException) { return []; }
+    }
+
+    /// <summary>Uses the maps the owner agreed to, after seeing what changed.</summary>
+    public void ApplyCommunityMaps(CommunityMapsUpdate update)
+    {
         Directory.CreateDirectory(OverrideFolder);
-        File.WriteAllText(Path.Combine(OverrideFolder, CommunityMapsFile), Klemme15.Core.Coding.CodingLearner.ToFileJson(maps));
+        File.WriteAllText(Path.Combine(OverrideFolder, CommunityMapsFile), Klemme15.Core.Coding.CodingLearner.ToFileJson(update.Maps));
         _verifiedCoding = null;
         _codingMaps = null;
-        return maps.Count;
     }
 
     /// <summary>
