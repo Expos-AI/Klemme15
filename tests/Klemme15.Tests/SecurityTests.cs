@@ -1,0 +1,44 @@
+// Klemme15: open-source BMW diagnostics
+// Copyright (C) 2026 Kindric Castro
+//
+// This program is free software: you can redistribute it and/or modify it under the terms of the GNU General
+// Public License as published by the Free Software Foundation, either version 3 of the License, or (at your
+// option) any later version. This program is distributed in the hope that it will be useful, but WITHOUT ANY
+// WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+// General Public License for more details. You should have received a copy of the GNU General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+using System.Text;
+using Klemme15.Core;
+using Xunit;
+
+namespace Klemme15.Tests;
+
+/// <summary>Fixes from the December 2026 security review.</summary>
+public class SecurityTests
+{
+    // A made-up VIN, spelled as the raw bytes a module could answer with.
+    private const string Vin = "WBAVB13586PT99999";
+    private static string Spaced(string s) => string.Join(" ", Convert.ToHexString(Encoding.ASCII.GetBytes(s)).Chunk(2).Select(c => new string(c)));
+
+    [Fact]
+    public void A_vin_in_raw_traffic_is_removed_even_when_the_cars_vin_was_never_read()
+    {
+        var log = $"<- 12 1A 00 {Spaced(Vin)} 0D";
+        var scrubbed = Snapshot.Scrub(log, vin: null);
+        Assert.DoesNotContain(Spaced(Vin), scrubbed);
+        Assert.Contains("12 1A 00", scrubbed);
+
+        var plain = $"<- 121A00{Convert.ToHexString(Encoding.ASCII.GetBytes(Vin))}0D";
+        Assert.DoesNotContain(Convert.ToHexString(Encoding.ASCII.GetBytes(Vin)), Snapshot.Scrub(plain, vin: null));
+    }
+
+    [Fact]
+    public void Ordinary_traffic_is_left_as_it_was()
+    {
+        const string log = "-> 83 12 F1 22 F4 0C 9C\n<- 85 F1 12 62 F4 0C 0B B8 A3";
+        Assert.Equal(log, Snapshot.Scrub(log, vin: null));
+    }
+}

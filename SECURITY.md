@@ -35,7 +35,7 @@ Report privately anything that could:
 - turn a **service capture** into a request Klemme15 sends itself that writes data, restarts a module or uses security access;
 - leak your VIN or personal data, or make Klemme15 connect anywhere you didn't ask it to;
 - tamper with the release downloads, the Scoop install recipe or the build pipeline;
-- expose the headless mode's dashboard or MQTT data beyond the network you pointed it at.
+- expose the headless mode's dashboard or MQTT data beyond the network you pointed it at, or let a web page from another site read it (cross-origin access is off unless you start `serve --cors`).
 
 Not security issues (open a normal issue): wrong fault meanings, a test giving the wrong verdict, crashes with no security impact, and problems that need someone to already control your computer.
 

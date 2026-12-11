@@ -280,8 +280,22 @@ public static class SnapshotFile
                 text = text.Replace(spaced, "[VIN removed]", StringComparison.OrdinalIgnoreCase).Replace(hex, "[VIN removed]", StringComparison.OrdinalIgnoreCase);
             }
         }
+        // Raw bytes in the traffic log that spell a VIN, even when this car's VIN wasn't read (an E46 module's answer).
+        text = SpacedHex.Replace(text, m => ScrubHexRun(m.Value, spaced: true));
+        text = PlainHex.Replace(text, m => ScrubHexRun(m.Value, spaced: false));
         text = VinPattern.Replace(text, m => m.Value.Any(char.IsLetter) && m.Value.Any(char.IsDigit) ? "[VIN removed]" : m.Value);
         return ShortVinPattern.Replace(text, "[VIN removed]");
+    }
+
+    private static readonly Regex SpacedHex = new(@"\b[0-9A-Fa-f]{2}(?: [0-9A-Fa-f]{2}){6,}\b", RegexOptions.Compiled);
+    private static readonly Regex PlainHex = new(@"\b(?:[0-9A-Fa-f]{2}){7,}\b", RegexOptions.Compiled);
+
+    private static string ScrubHexRun(string run, bool spaced)
+    {
+        var bytes = Convert.FromHexString(spaced ? run.Replace(" ", "") : run);
+        if (Telegram.RemoveVins(bytes) == 0) return run;
+        var hex = Convert.ToHexString(bytes);
+        return spaced ? string.Join(" ", hex.Chunk(2).Select(c => new string(c))) : hex;
     }
 
     /// <summary>Zeroes the VIN's characters wherever they appear inside coding bytes (stored as ASCII).</summary>

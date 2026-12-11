@@ -19,7 +19,8 @@ using Klemme15.Core;
 namespace Klemme15.Dashboard;
 
 public sealed record DashboardOptions(int HttpPort = 8080, string? MqttHost = null, int MqttPort = 1883,
-    string MqttTopic = "klemme15", string? MqttUser = null, string? MqttPass = null, double IntervalSeconds = 1, string? CarName = null);
+    string MqttTopic = "klemme15", string? MqttUser = null, string? MqttPass = null, double IntervalSeconds = 1, string? CarName = null,
+    bool AllowCrossOrigin = false);
 
 /// <summary>
 /// Headless mode: polls the car's live values on a timer and serves them as JSON over HTTP (for Grafana, a web
@@ -119,8 +120,13 @@ public sealed class DashboardServer(IDiagnosticBackend backend, EcuDefinition en
             };
             var bytes = Encoding.UTF8.GetBytes(body);
             context.Response.ContentType = type;
-            context.Response.Headers["Access-Control-Allow-Origin"] = "*";
+            // No cross-origin access: otherwise any web page open on a phone or laptop on the same network could read
+            // the car's values and faults from this server. The dashboard page itself is served from here, so it
+            // doesn't need it; Grafana and Home Assistant fetch from their own server, where it doesn't apply.
+            if (options.AllowCrossOrigin) context.Response.Headers["Access-Control-Allow-Origin"] = "*";   // only when asked: serve --cors
             context.Response.Headers["Cache-Control"] = "no-store";
+            context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+            context.Response.Headers["Content-Security-Policy"] = "frame-ancestors 'none'";
             context.Response.ContentLength64 = bytes.Length;
             context.Response.OutputStream.Write(bytes);
         }
@@ -136,7 +142,7 @@ public sealed class DashboardServer(IDiagnosticBackend backend, EcuDefinition en
         for (var i = 0; i < values.Count; i++)
         {
             var v = values[i];
-            sb.Append(i > 0 ? "," : "").Append('"').Append(v.Parameter.Id).Append("\":{\"value\":")
+            sb.Append(i > 0 ? "," : "").Append(JsonSerializer.Serialize(v.Parameter.Id)).Append(":{\"value\":")
               .Append(v.Value?.ToString(CultureInfo.InvariantCulture) ?? "null")
               .Append(",\"unit\":").Append(JsonSerializer.Serialize(v.Parameter.Unit))
               .Append(",\"name\":").Append(JsonSerializer.Serialize(v.Parameter.Name)).Append('}');
@@ -150,7 +156,20 @@ public sealed class DashboardServer(IDiagnosticBackend backend, EcuDefinition en
             return JsonSerializer.Serialize(new { ok = _lastError is null, reads = _reads, errors = _errors, lastError = _lastError, lastUpdate = _at.ToString("o") });
     }
 
+    private string? _faultsJson;
+    private DateTimeOffset _faultsAt;
+
+    /// <summary>The engine's faults, read at most every 10 seconds however often the page asks, so requests can't flood the bus.</summary>
     private string FaultsJson()
+    {
+        lock (_gate)
+            if (_faultsJson is { } cached && DateTimeOffset.UtcNow - _faultsAt < TimeSpan.FromSeconds(10)) return cached;
+        var json = ReadFaultsJson();
+        lock (_gate) { _faultsJson = json; _faultsAt = DateTimeOffset.UtcNow; }
+        return json;
+    }
+
+    private string ReadFaultsJson()
     {
         try
         {
@@ -192,7 +211,8 @@ public sealed class DashboardServer(IDiagnosticBackend backend, EcuDefinition en
     /// <summary>The original single-table page, kept for very old browsers.</summary>
     private string ClassicHtml()
     {
-        var rows = string.Join("", parameters.Select(p => $"<tr><td>{p.Name}</td><td id=\"{p.Id}\">-</td><td>{p.Unit}</td></tr>"));
+        static string H(string s) => System.Net.WebUtility.HtmlEncode(s);
+        var rows = string.Join("", parameters.Select(p => $"<tr><td>{H(p.Name)}</td><td id=\"{H(p.Id)}\">-</td><td>{H(p.Unit)}</td></tr>"));
         const string css = "body{font-family:system-ui,sans-serif;margin:2rem;background:#121a23;color:#dce3ea}"
             + "h1{font-size:1.2rem}table{border-collapse:collapse;width:100%;max-width:480px}"
             + "td{padding:.4rem .6rem;border-bottom:1px solid #2a3746}td:nth-child(2){text-align:right;font-variant-numeric:tabular-nums;font-weight:600}"

@@ -10,7 +10,7 @@ klemme15 serve --port /dev/ttyUSB0 --vehicle E9x --model 335i
 
 - The dashboard has no password. Anyone on the same network can open it: use it only on a network you trust.
 - Reading keeps the car awake. While `serve` polls, the car's modules stay awake and draw current. Stop it (or unplug) when the car is parked, or the battery will run flat.
-- MQTT passwords: `--mqtt-pass` is part of the command line, which other users of the same computer can see in the process list. Give Klemme15 its own broker account that can only publish to its topic, and run it on a computer only you use.
+- MQTT passwords: `--mqtt-pass` is part of the command line, which other users of the same computer can see in the process list. Set it in the `KLEMME15_MQTT_PASS` environment variable instead, and give Klemme15 its own broker account that can only publish to its topic.
 - The phone dashboard needs iOS 14.5 or newer, or any current Android browser.
 
 ## HTTP
@@ -20,7 +20,7 @@ A small web server runs on port 8080 (change it with `--http`):
 - `http://<pi>:8080/`: the **phone dashboard**: big gauges (engine speed, coolant, speed, battery), a tile with a sparkline for every value, warnings when the engine runs hot, the alternator isn't charging or the fuel trims drift, and a Faults tab that reads the engine's fault memory sorted by priority. It has °C/°F and km/h/mph settings and a dark or light theme, and "Add to Home Screen" makes it a full-screen app. It only reads.
 - `http://<pi>:8080/classic`: the original one-table page, for very old browsers.
 - `http://<pi>:8080/info`: the car name, poll interval and the list of values being published.
-- `http://<pi>:8080/live.json`: the latest values as JSON (CORS open, so a web app can fetch it):
+- `http://<pi>:8080/live.json`: the latest values as JSON. Web pages from other sites can't read it unless you start with `--cors`, so a page someone opens on the same network can't read your car:
   ```json
   { "time": "...", "values": { "rpm": { "value": 820, "unit": "rpm", "name": "Engine speed" }, ... } }
   ```
@@ -50,7 +50,7 @@ klemme15 serve --port /dev/ttyUSB0 --mqtt 192.168.1.10 --mqtt-topic car/e90
 # publishes car/e90/rpm, car/e90/coolant, ...
 ```
 
-`--mqtt-user` and `--mqtt-pass` set credentials. Klemme15 publishes at QoS 0 and sends a keep-alive ping every 30 seconds. The MQTT client is built in, so no extra software is needed on the Pi.
+`--mqtt-user` and `--mqtt-pass` (or the `KLEMME15_MQTT_PASS` environment variable) set credentials. Klemme15 publishes at QoS 0 and sends a keep-alive ping every 30 seconds. The MQTT client is built in, so no extra software is needed on the Pi.
 
 ## Grafana
 

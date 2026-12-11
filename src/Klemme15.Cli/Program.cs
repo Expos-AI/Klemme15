@@ -46,6 +46,7 @@ internal static class Cli
           serve   [--http 8080]         Headless mode: live data as JSON over HTTP (and MQTT)
                   [--mqtt host[:port]]  for a Raspberry Pi, Grafana or a home dashboard
                   [--pids ...] [--interval 1] [--mqtt-topic klemme15] [--mqtt-user u --mqtt-pass p]
+                  [--cors]              let web pages from other sites read the values (off by default)
           coding --module <id> backup   Save a comfort module's coding to a file (no BMW data needed)
                  [--out file]
           coding --module <id> restore <file> [--yes]   Put a backup back (each block read back)
@@ -1214,9 +1215,11 @@ internal static class Cli
         var options = new Klemme15.Dashboard.DashboardOptions(
             HttpPort: int.TryParse(a.Get("http"), out var hp) ? hp : 8080,
             MqttHost: mqttHost, MqttPort: mqttPort,
-            MqttTopic: a.Get("mqtt-topic") ?? "klemme15", MqttUser: a.Get("mqtt-user"), MqttPass: a.Get("mqtt-pass"),
+            // The password can come from KLEMME15_MQTT_PASS instead, so it doesn't show in the process list.
+            MqttTopic: a.Get("mqtt-topic") ?? "klemme15", MqttUser: a.Get("mqtt-user"), MqttPass: a.Get("mqtt-pass") ?? Environment.GetEnvironmentVariable("KLEMME15_MQTT_PASS"),
             IntervalSeconds: double.TryParse(a.Get("interval"), NumberStyles.Float, CultureInfo.InvariantCulture, out var iv) ? iv : 1,
-            CarName: $"{vehicle.Name} {a.Get("model")}".Trim());
+            CarName: $"{vehicle.Name} {a.Get("model")}".Trim(),
+            AllowCrossOrigin: a.Has("cors"));
 
         Console.WriteLine($"Serving {parameters.Count} live values on http://localhost:{options.HttpPort}/  (Ctrl+C to stop)");
         Console.WriteLine($"  Dashboard: open http://<this computer's address>:{options.HttpPort}/ on your phone (same Wi-Fi)");
@@ -1289,7 +1292,7 @@ internal sealed class Args
     public string? Command { get; private set; }
     public List<string> Positional { get; } = [];
 
-    private static readonly HashSet<string> Flags = new(StringComparer.OrdinalIgnoreCase) { "demo", "yes", "trust-dsr", "experimental", "forum", "text", "elm327" };
+    private static readonly HashSet<string> Flags = new(StringComparer.OrdinalIgnoreCase) { "demo", "yes", "trust-dsr", "experimental", "forum", "text", "elm327", "cors" };
 
     public static Args Parse(string[] argv)
     {
