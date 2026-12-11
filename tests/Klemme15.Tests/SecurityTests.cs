@@ -27,18 +27,18 @@ public class SecurityTests
     public void A_vin_in_raw_traffic_is_removed_even_when_the_cars_vin_was_never_read()
     {
         var log = $"<- 12 1A 00 {Spaced(Vin)} 0D";
-        var scrubbed = Snapshot.Scrub(log, vin: null);
+        var scrubbed = SnapshotFile.Scrub(log, vin: null);
         Assert.DoesNotContain(Spaced(Vin), scrubbed);
         Assert.Contains("12 1A 00", scrubbed);
 
         var plain = $"<- 121A00{Convert.ToHexString(Encoding.ASCII.GetBytes(Vin))}0D";
-        Assert.DoesNotContain(Convert.ToHexString(Encoding.ASCII.GetBytes(Vin)), Snapshot.Scrub(plain, vin: null));
+        Assert.DoesNotContain(Convert.ToHexString(Encoding.ASCII.GetBytes(Vin)), SnapshotFile.Scrub(plain, vin: null));
     }
 
     [Fact]
     public void Ordinary_traffic_is_left_as_it_was()
     {
         const string log = "-> 83 12 F1 22 F4 0C 9C\n<- 85 F1 12 62 F4 0C 0B B8 A3";
-        Assert.Equal(log, Snapshot.Scrub(log, vin: null));
+        Assert.Equal(log, SnapshotFile.Scrub(log, vin: null));
     }
 }
