@@ -47,7 +47,8 @@ AvaloniaSynchronizationContext.InstallIfNeeded();
 const int W = 1120, H = 1400;
 const double Scale = 1.5;
 var settings = new AppSettings { Theme = "Dark", Units = "Metric" };
-var vm = new MainViewModel(new NoDialogs(), settings);
+var dialogs = new NoDialogs();
+var vm = new MainViewModel(dialogs, settings);
 vm.ApplyTheme();
 var window = new MainWindow { DataContext = vm, Width = W, Height = H };
 var root = (Control)window.Content!;
@@ -74,6 +75,8 @@ var scenes = new List<(string Id, string Title, string? Note, Action Play)>
     ("11-older-cars", "Older E-series too", "demo car shown", OlderCars),
     ("12-step-by-step", "Diagnosis that asks you questions", "demo car shown · sped up", StepByStep),
     ("13-compare-healthy", "Compare with healthy engines", "demo car and demo drive shown", CompareHealthy),
+    ("14-find-any-value", "Add any value to live data", "demo car shown", FindAnyValue),
+    ("15-over-time", "Graphs over time, two drives compared", "demo drives shown", OverTime),
 };
 var failed = new List<string>();
 foreach (var (id, title, note, play) in scenes)
@@ -503,6 +506,78 @@ void CompareHealthy()
     reel.Run(5000);
 }
 
+void FindAnyValue()
+{
+    EnsureDemo();
+    Go(vm.Live);
+    reel.Overview();
+    reel.Run(500);
+    var box = reel.Find<TextBox>(t => t.Watermark is string w && w.StartsWith("Add a value", StringComparison.Ordinal))
+        ?? throw new InvalidOperationException("no value search box on the Live data page");
+    reel.Focus(box.GetVisualParent<Control>() ?? box, pad: 40);
+    reel.Mark("Live data: the search for any value the engine computer has");
+    reel.Run(600);
+    reel.Click(box, () => box.Focus());
+    reel.Type("VANOS", t => vm.Live.FindText = t, 140);
+    reel.Until(() => vm.Live.Found.Count > 0, 8000);
+    reel.Mark("What the engine computer offers for VANOS");
+    reel.Run(1800);
+    var first = vm.Live.Found.First();
+    var add = reel.Find<Button>(b => ReferenceEquals(b.DataContext, first) && (b.Content as string) == "Add");
+    if (add is not null) reel.Click(add, () => first.AddCommand.Execute(null)); else first.AddCommand.Execute(null);
+    reel.Until(() => first.IsAdded, 8000);
+    reel.Mark("Added: it joins the live values");
+    reel.Run(600);
+    reel.Click(reel.Button("Start"), () => vm.Live.StartCommand.Execute(null));
+    reel.Run(600);
+    if (reel.Find<Border>(b => b.DataContext is LiveParameterViewModel && b.Classes.Contains("panel"))?.GetVisualAncestors().OfType<ItemsControl>().FirstOrDefault() is { } tiles)
+        reel.Focus(tiles);
+    reel.Mark("Values moving, the new one with them");
+    reel.Run(4000);
+    vm.Live.Stop();
+    vm.Live.FindText = "";
+    reel.Run(300);
+}
+
+// Two made-up drives (the second runs a little richer and hotter), so the chart has a solid and a dashed line.
+static string DemoDrive(int seed, double trimShift, double tempShift)
+{
+    var rng = new Random(seed);
+    var csv = new System.Text.StringBuilder("time,\"Engine speed (rpm)\",\"Coolant temperature (°C)\",\"Short-term fuel trim bank 1 (%)\",\"Engine load (%)\"\n");
+    for (var i = 0; i < 240; i++)
+    {
+        var t = i * 0.25;
+        var rpm = 800 + 2600 * Math.Max(0, Math.Sin(t / 9.0)) + rng.Next(-40, 40);
+        csv.AppendLine(System.FormattableString.Invariant($"{t:0.00},{rpm:0},{82 + tempShift + t * 0.15:0.0},{trimShift + Math.Sin(t / 2.5) * 2 + rng.NextDouble() - 0.5:0.0},{18 + rpm / 90.0:0}"));
+    }
+    return csv.ToString();
+}
+
+void OverTime()
+{
+    EnsureDemo();
+    vm.Analyse.Load(Klemme15.Core.DataLog.Parse(DemoDrive(3, 0, 0)), "a demo drive");
+    vm.CurrentPage = vm.Analyse;
+    reel.Run(500);
+    var chart = reel.Find<Klemme15.App.Controls.TimeChart>() ?? throw new InvalidOperationException("no Over time chart");
+    var panel = reel.Card(chart);
+    reel.ScrollTo(panel, 900, top: 100);
+    reel.Focus(panel, pad: 20);
+    reel.Mark("Over time: up to four values on one timeline");
+    reel.Run(1500);
+    for (var s = 0.0; s <= 45; s += 1.5) { vm.Analyse.CursorSeconds = s; reel.Run(70); }
+    reel.Mark("The cursor reads every line at that moment");
+    reel.Run(600);
+    dialogs.NextText = DemoDrive(8, 3, 6);
+    var compare = reel.Find<Button>(b => ReferenceEquals(b.Command, vm.Analyse.CompareCommand));
+    if (compare is not null) reel.Click(compare, () => vm.Analyse.CompareCommand.Execute(null)); else vm.Analyse.CompareCommand.Execute(null);
+    reel.Until(() => vm.Analyse.HasCompare, 8000);
+    reel.Focus(panel, pad: 20);
+    reel.Mark("A second drive laid over it, dashed");
+    reel.Run(4500);
+    vm.Analyse.ClearCompareCommand.Execute(null);
+}
+
 // ---------------------------------------------------------------- the recorder
 
 sealed class Reel(Window window, string dir)
@@ -724,7 +799,14 @@ sealed class NoDialogs : IDialogService
     public Task<bool> CopyTextAsync(string text) => Task.FromResult(false);
     public Task<bool> SaveTextAsync(string title, string suggestedName, string extension, string content) => Task.FromResult(false);
     public Task<string?> PickFolderAsync(string title) => Task.FromResult<string?>(null);
-    public Task<string?> OpenTextAsync(string title, string description, IReadOnlyList<string> patterns) => Task.FromResult<string?>(null);
+    // A scene can hand the next "open file" a recording, so the compare button has something to open.
+    public string? NextText { get; set; }
+    public Task<string?> OpenTextAsync(string title, string description, IReadOnlyList<string> patterns)
+    {
+        var text = NextText;
+        NextText = null;
+        return Task.FromResult(text);
+    }
     public Task OpenUrlAsync(string url) => Task.CompletedTask;
     public Task ShowAboutAsync(string version) => Task.CompletedTask;
     public Task<bool> ConfirmAsync(string title, string message, string confirm) => Task.FromResult(false);
