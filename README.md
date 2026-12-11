@@ -201,7 +201,7 @@ GPL-3.0-or-later; see [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT). Contributio
 Klemme15 is free and will stay free, with nothing locked, no ads and no account. I build it in my own time because I think every owner should be able to find out what's wrong with their own car. Every report, star and kind word since the first release has kept it going, so thank you. If you'd like to help, here's what makes the biggest difference:
 
 - Tell me how it went on your car. A [test drive report](https://github.com/Expos-AI/Klemme15/issues/new?template=beta-report.yml) with your model, cable and what worked moves features from experimental to confirmed for every owner with the same car. Good news is just as useful as bad.
-- Report what's wrong. A [bug report](https://github.com/Expos-AI/Klemme15/issues/new/choose) with a snapshot of your car is usually enough to fix it, and several fixes so far started with someone taking the time to write one.
+- Report what's wrong. A [bug report](https://github.com/Expos-AI/Klemme15/issues/new/choose) with a snapshot of your car is usually enough to fix it. Two bugs were fixed in 0.99.47 because someone took the time to write one.
 - Tell another owner about it, in a forum, a group or the comments, or star the repository so others can find it.
 - If it saved you a trip to the shop and you'd like to say thanks, you can leave a tip with [PayPal](https://paypal.me/KindricC) or through [GitHub Sponsors](https://github.com/sponsors/Expos-AI). It's never expected, and it means a lot when it happens. A tip doesn't buy support or features, Klemme15 isn't a charity so it isn't tax-deductible, and it doesn't change that Klemme15 comes with no warranty ([license](LICENSE)).
 
