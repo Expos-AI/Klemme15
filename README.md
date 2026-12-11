@@ -208,3 +208,9 @@ Klemme15 is free and will stay free, with nothing locked, no ads and no account.
 - If it saved you a trip to the shop and you'd like to say thanks, you can leave a tip with [PayPal](https://paypal.me/KindricC) or through [GitHub Sponsors](https://github.com/sponsors/Expos-AI). It's never expected, and it means a lot when it happens. A tip doesn't buy support or features, Klemme15 isn't a charity so it isn't tax-deductible, and it doesn't change that Klemme15 comes with no warranty ([license](LICENSE)).
 
 Thank you to everyone who has tested it on their car, sent a report, shared it with a friend or left a tip. You're the reason it keeps getting better.
+
+### Supporters
+
+These people and businesses have left a tip to help keep Klemme15 going. Thank you.
+
+Names are only added with permission, so the list starts empty and grows as people say yes. If you've left a tip and would like to be listed, with your name or business and a link if you want one, or taken off the list, send a message or [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose). Being listed is a thank-you, not an endorsement: supporters haven't reviewed or vouched for the software.
