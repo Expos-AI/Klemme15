@@ -97,28 +97,28 @@ internal sealed class Elm327Adapter(EdiabasNet ediabas, string portName, int bau
         Disconnect();
         _cancel.Dispose();
     }
+}
 
-    /// <summary>
-    /// A serial port as a stream EdElmInterface can use: it asks a stream's Length whether data is waiting, which a
-    /// SerialPort's own stream doesn't support, so Length here is the number of bytes waiting.
-    /// </summary>
-    private sealed class PortStream(SerialPort port) : Stream
+/// <summary>
+/// A serial port as a stream EdElmInterface can use: it asks a stream's Length whether data is waiting, which a
+/// SerialPort's own stream doesn't support, so Length here is the number of bytes waiting.
+/// </summary>
+public sealed class PortStream(SerialPort port) : Stream
+{
+    public override bool CanRead => true;
+    public override bool CanSeek => false;
+    public override bool CanWrite => true;
+    public override long Length => port.IsOpen ? port.BytesToRead : 0;
+    public override long Position { get => 0; set => throw new NotSupportedException(); }
+
+    public override int Read(byte[] buffer, int offset, int count)
     {
-        public override bool CanRead => true;
-        public override bool CanSeek => false;
-        public override bool CanWrite => true;
-        public override long Length => port.IsOpen ? port.BytesToRead : 0;
-        public override long Position { get => 0; set => throw new NotSupportedException(); }
-
-        public override int Read(byte[] buffer, int offset, int count)
-        {
-            try { return port.Read(buffer, offset, count); }
-            catch (TimeoutException) { return 0; }
-        }
-
-        public override void Write(byte[] buffer, int offset, int count) => port.Write(buffer, offset, count);
-        public override void Flush() => port.BaseStream.Flush();
-        public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
-        public override void SetLength(long value) => throw new NotSupportedException();
+        try { return port.Read(buffer, offset, count); }
+        catch (TimeoutException) { return 0; }
     }
+
+    public override void Write(byte[] buffer, int offset, int count) => port.Write(buffer, offset, count);
+    public override void Flush() => port.BaseStream.Flush();
+    public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+    public override void SetLength(long value) => throw new NotSupportedException();
 }

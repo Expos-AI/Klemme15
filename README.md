@@ -66,7 +66,7 @@ Not supported: cars built before 1996 (E30, E32, E34, E31 and early E36), the 7 
 
 A K+DCAN USB cable with a K-line / D-CAN switch and an FTDI chip, the kind sold for INPA and NCS Expert. Every real-car test so far used the [AntiBreak K+DCAN cable with switch](https://www.amazon.com/dp/B079KC43WG). Klemme15 checks the cable before it connects, and the [cable guide](docs/CABLE.md) covers the usual problems.
 
-Have a Bluetooth or USB ELM327 adapter instead? On D-CAN cars it works in EDIABAS mode, slower than a cable and new ([how](docs/CABLE.md#elm327-adapters)).
+Have a Bluetooth or USB ELM327 adapter instead? On D-CAN cars it works too, with or without BMW files, slower than a cable and new ([how](docs/CABLE.md#elm327-adapters)).
 
 A 64-bit computer with Windows 10 or 11, macOS (Apple chip or Intel) or Linux. Nothing else needs installing.
 

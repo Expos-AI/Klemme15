@@ -52,13 +52,13 @@ If another program has the port open (INPA, ISTA, NCS Expert, a terminal), close
 
 ## ELM327 adapters
 
-A Bluetooth or USB ELM327 OBD adapter can be used in EDIABAS mode on D-CAN cars (the E90 family, and the E60 and E87 families from March 2007). It can't talk to K-line cars like the E46, so those still need a K+DCAN cable.
+A Bluetooth or USB ELM327 OBD adapter works on D-CAN cars (the E90 family, and the E60 and E87 families from March 2007), with or without BMW files. It can't talk to K-line cars like the E46, so those still need a K+DCAN cable.
 
 1. Pair a Bluetooth adapter first. Windows gives it two COM ports, one incoming and one outgoing; use the outgoing one. If the ports don't appear after pairing from Settings, pair it again with the Bluetooth device pairing wizard (search for "Add a device" in the Start menu). The port numbers can change when you pair other devices.
-2. In the Garage, tick **Use my own BMW files (EDIABAS mode)**, choose the folder, then tick **The port is an ELM327 adapter**, and pick the adapter's port.
+2. In the Garage, press **Connect to my car**, tick **It's an ELM327 adapter**, and pick the adapter's port. With BMW files, also tick **Use my own BMW files (EDIABAS mode)** as usual.
 3. Connect. The first answer can take a couple of seconds while the adapter sets itself up.
 
-An adapter is slower than a cable, so the quick test takes longer and live data updates less often. Klemme15's own connection (without BMW files) needs a K+DCAN cable for now. Cheap clones vary a lot; if one won't set itself up, a different adapter often will. ELM327 support is new in 0.99.50 and hasn't been tried on a car yet, so please [report](https://github.com/Expos-AI/Klemme15/issues/new?template=beta-report.yml) how it goes, with the adapter's name.
+An adapter is slower than a cable. It waits about a second for each module that isn't fitted and can't ask every module at once, so the quick test takes noticeably longer, and live data updates less often. Cheap clones vary a lot; if one won't set itself up, a different adapter often will. Klemme15 uses EdiabasLib's ELM327 code for this, which comes with every release, but no BMW file is involved. ELM327 support is new (0.99.50 in EDIABAS mode, 0.99.52 without BMW files) and hasn't been tried on a car yet, so please [report](https://github.com/Expos-AI/Klemme15/issues/new?template=beta-report.yml) how it goes, with the adapter's name.
 
 ## When the car goes quiet
 

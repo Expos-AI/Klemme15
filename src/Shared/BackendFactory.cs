@@ -77,8 +77,6 @@ public static class BackendFactory
 
         if (settings.Elm327 && !settings.Demo && settings.Replay is null)
         {
-            if (string.IsNullOrWhiteSpace(settings.EdiabasPath))
-                throw new DiagnosticException("An ELM327 adapter works in EDIABAS mode for now. Tick 'Use my own BMW files (EDIABAS mode)', or use a K+DCAN cable.");
             if (mode != CableMode.DCan)
                 throw new DiagnosticException("An ELM327 adapter can't talk to this car: it uses BMW's K-line, which ELM327 adapters don't support. Use a K+DCAN cable with its switch on K-line.");
         }
@@ -118,6 +116,8 @@ public static class BackendFactory
         ITransport transport = settings.Demo
             ? (model is not null ? VirtualCar.ForModel(model, vehicle.Modules)
                : mode == CableMode.KLine ? VirtualCar.E46_325i() : VirtualCar.E90_325i())
+            : settings.Elm327
+                ? ElmAdapter(settings.Port ?? throw new DiagnosticException("Choose the adapter's port"))
             : NetworkTransport.IsNetworkAddress(settings.Port)
                 ? new NetworkTransport(settings.Port!)
                 : new SerialPortTransport(settings.Port ?? throw new DiagnosticException("Choose the cable's port"))
@@ -144,8 +144,16 @@ public static class BackendFactory
         return new NativeBackend(new LoggingTransport(transport, log), new NativeBackendOptions
         {
             Mode = mode,
-            RequireIgnition = settings.TrustDsr && !settings.Demo,
-            ProbeTimeout = TimeSpan.FromMilliseconds(settings.Demo ? 120 : 300),
+            RequireIgnition = settings.TrustDsr && !settings.Demo && !settings.Elm327,
+            ProbeTimeout = TimeSpan.FromMilliseconds(settings.Demo ? 120 : settings.Elm327 ? 1500 : 300),
         });
     }
+
+    /// <summary>Klemme15's own connection through an ELM327 (no BMW files). Built into every release.</summary>
+    private static ITransport ElmAdapter(string port) =>
+#if EDIABAS
+        new ElmTransport(port);
+#else
+        throw new DiagnosticException("This build of Klemme15 was made without EdiabasLib, which its ELM327 support uses. Download a release build to use an ELM327 adapter.");
+#endif
 }
