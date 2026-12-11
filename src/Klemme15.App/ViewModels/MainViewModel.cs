@@ -62,7 +62,7 @@ public sealed class MainViewModel : ViewModelBase
             () => CurrentPage = Live!,
             id => { CurrentPage = Tests!; Tests!.SelectById(id); });
         Live = new LiveViewModel(Session, dialogs, settings);
-        Service = new ServiceViewModel(Session, settings);
+        Service = new ServiceViewModel(Session, settings, dialogs);
         Coding = new CodingViewModel(Session, settings, dialogs);
         Analyse = new AnalyseViewModel(dialogs)
         {

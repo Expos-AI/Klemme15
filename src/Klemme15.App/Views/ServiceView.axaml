@@ -252,6 +252,11 @@
                 </ItemsControl>
               </StackPanel>
             </Border>
+
+            <StackPanel Spacing="6" IsVisible="{Binding HasCapture}">
+              <TextBlock Classes="small" Text="{Binding CaptureText}" TextWrapping="Wrap" />
+              <Button Content="Save what it sent" Command="{Binding SaveCaptureCommand}" HorizontalAlignment="Left" />
+            </StackPanel>
           </StackPanel>
         </Border>
 

@@ -44,8 +44,29 @@ public sealed record EdiabasOptions
 /// Runs jobs from the user's own BMW SGBD files through EdiabasLib. Gives the deepest coverage
 /// (every module, BMW fault texts, all status jobs) but needs those files. Runs on Windows, macOS and Linux.
 /// </summary>
-public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend, IJobRunner, IModuleReadings, IMeasurementReader, ICheckControlReader
+public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend, IJobRunner, IModuleReadings, IMeasurementReader, ICheckControlReader, IRequestCapture
 {
+    private readonly List<RequestCapture> _captures = [];
+
+    /// <summary>Records every telegram BMW's jobs send, and the answers, until the capture is disposed.</summary>
+    public RequestCapture StartCapture()
+    {
+        var capture = new RequestCapture(c => { lock (_captures) _captures.Remove(c); });
+        lock (_captures) _captures.Add(capture);
+        return capture;
+    }
+
+    private void Seen(byte[] sent, byte[]? received)
+    {
+        RequestCapture[] active;
+        lock (_captures)
+        {
+            if (_captures.Count == 0) return;
+            active = [.. _captures];
+        }
+        foreach (var c in active) c.Add(sent, received);
+    }
+
     private readonly SemaphoreSlim _lock = new(1, 1);
     private readonly Dictionary<string, string> _resolved = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, string> _variants = new(StringComparer.OrdinalIgnoreCase);
@@ -134,7 +155,7 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
             var cause = e.InnerException ?? e;
             throw new DiagnosticException($"EDIABAS mode couldn't start ({cause.GetType().Name}: {cause.Message}). Please report this with the Log page's contents; Klemme15 still works without EDIABAS mode.", e);
         }
-        var iface = new EdInterfaceObd();
+        var iface = new CapturingInterface(Seen);
         ediabas.EdInterfaceClass = iface;
         iface.ComPort = options.ComPort;
         ediabas.SetConfigProperty("EcuPath", options.EcuPath);

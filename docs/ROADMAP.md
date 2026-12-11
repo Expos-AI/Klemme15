@@ -44,6 +44,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - The beta: testers with E46, E60 and E90-family cars and different cables, running the [tester guide](BETA.md), before 1.0.
 - Next cars: the 7 Series E65/E66, X3s from late 2006 on (D-CAN), and the Mini R5x, once their module addresses can be validated on vehicles.
 - E36, round two: add each module an E36 tester's car answers at its real address, then confirm them on a second test. Pre-1996 E36s (older protocols, the round 20-pin plug) after that.
+- More service functions without BMW files, from owners' service captures: one successful capture per module version, confirmed by a second car ([how](CAPTURES.md)). The xDrive transfer case relearn is the first one wanted.
 - Validate the water pump tests, VANOS test and more service functions from field reports.
 - Deeper E46, E39 and E53 support without BMW files: every module's DS2 fault memory and BMW's own engine values (VANOS, cylinder roughness), once they can be validated on vehicles. Health history and the OBD-based tests already work.
 - The first community coding maps, checks and chains in the library, and the first real baselines (three or more healthy cars per engine, starting with the N52).

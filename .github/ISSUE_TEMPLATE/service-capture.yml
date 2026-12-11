@@ -1,0 +1,38 @@
+name: Service capture
+description: What a service function sent to your car in EDIABAS mode, so it can work without BMW files for owners of the same module.
+title: "Service capture: "
+labels: ["service-capture"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! After a service function finishes in EDIABAS mode, **Save what it sent** on the Service page saves a small
+        JSON file. It holds the function, the module version, and the requests your car was sent and its answers, with
+        anything that looks like a VIN blanked. Drag the file in below, or paste what's in it. How it's used: [docs/CAPTURES.md](https://github.com/Expos-AI/Klemme15/blob/main/docs/CAPTURES.md).
+  - type: textarea
+    id: capture
+    attributes:
+      label: Capture
+      description: The .json file Klemme15 saved, attached or pasted.
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: car
+    attributes:
+      label: Car
+      description: Model and year, e.g. "E90 335i xDrive 2011".
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Did it work?
+      description: What the car did afterwards (warning lights, how it drove). This is what confirms the function.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I looked at the file and it holds no personal details.
+          required: true
