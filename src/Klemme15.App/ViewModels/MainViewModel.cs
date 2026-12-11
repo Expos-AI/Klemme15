@@ -61,7 +61,7 @@ public sealed class MainViewModel : ViewModelBase
             (ecuId, filter) => { CurrentPage = Readings; Readings.ShowModule(ecuId, filter); },
             () => CurrentPage = Live!,
             id => { CurrentPage = Tests!; Tests!.SelectById(id); });
-        Live = new LiveViewModel(Session, dialogs);
+        Live = new LiveViewModel(Session, dialogs, settings);
         Service = new ServiceViewModel(Session, settings);
         Coding = new CodingViewModel(Session, settings, dialogs);
         Analyse = new AnalyseViewModel(dialogs)

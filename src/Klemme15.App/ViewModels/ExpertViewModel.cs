@@ -129,7 +129,7 @@ public sealed class ExpertViewModel : PageViewModel
         Status = $"{_job}: {sets.Count} result set(s) in {(DateTime.UtcNow - started).TotalMilliseconds:0} ms";
     }
 
-    /// <summary>Pin a numeric job result as a live value. Takes effect on next connect.</summary>
+    /// <summary>Adds a numeric job result to the Live data page, which picks it up the next time it's shown.</summary>
     private void AddToLive(JobResultRowViewModel row)
     {
         var source = $"ediabas:{_sgbd.Trim()}/{_job!.Trim()}/{row.Name}" + (string.IsNullOrWhiteSpace(_arguments) ? "" : "/" + _arguments);
@@ -139,6 +139,6 @@ public sealed class ExpertViewModel : PageViewModel
             _settings.Save();
         }
         row.Added = true;
-        Status = $"Pinned {row.Name}. It appears on the Live data page after you reconnect.";
+        Status = $"Added {row.Name} to the Live data page.";
     }
 }

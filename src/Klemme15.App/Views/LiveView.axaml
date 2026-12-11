@@ -19,7 +19,7 @@
              x:DataType="vm:LiveViewModel">
   <UserControl.Styles>
     <Style Selector="ToggleButton.chip">
-      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="CornerRadius" Value="3" />
       <Setter Property="Padding" Value="12,5" />
       <Setter Property="Margin" Value="0,0,8,8" />
       <Setter Property="FontSize" Value="13" />
@@ -69,6 +69,31 @@
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>
+      <StackPanel Spacing="8" IsVisible="{Binding HasParameters}">
+        <TextBox Text="{Binding FindText}" Watermark="Add a value: knock, VANOS, oil temperature..." IsVisible="{Binding CanFind}"
+                 MaxWidth="520" HorizontalAlignment="Left" Width="520" />
+        <TextBlock Classes="muted small" Text="{Binding FindHint}" TextWrapping="Wrap" MaxWidth="720" HorizontalAlignment="Left" />
+        <TextBlock Classes="small" Text="{Binding FindStatus}" TextWrapping="Wrap"
+                   IsVisible="{Binding FindStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        <ScrollViewer MaxHeight="230" MaxWidth="720" HorizontalAlignment="Left">
+          <ItemsControl ItemsSource="{Binding Found}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:FoundValueViewModel">
+                <Grid ColumnDefinitions="*,Auto" Margin="0,0,16,6" ToolTip.Tip="{Binding Tooltip}">
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Title}" TextWrapping="Wrap" />
+                    <TextBlock Classes="muted small" Text="{Binding Group}" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="12,0,0,0">
+                    <Button Content="Add" Command="{Binding AddCommand}" IsVisible="{Binding !IsAdded}" />
+                    <Button Classes="quiet" Content="Remove" Command="{Binding RemoveCommand}" IsVisible="{Binding IsAdded}" />
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </StackPanel>
     </StackPanel>
 
     <ScrollViewer Classes="page">
@@ -88,6 +113,8 @@
                 <c:Sparkline Values="{Binding Points}" Height="38" Stroke="{DynamicResource LitBrush}" Margin="0,4,0,4" />
                 <TextBlock Classes="muted small" Text="{Binding Range}" />
                 <TextBlock Classes="muted small" Text="{Binding Note}" IsVisible="{Binding HasNote}" TextWrapping="Wrap" />
+                <Button Classes="quiet" Content="Remove" Command="{Binding RemoveCommand}" IsVisible="{Binding IsAdded}"
+                        FontSize="12" Padding="4,0" HorizontalAlignment="Left" />
               </StackPanel>
             </Border>
           </DataTemplate>

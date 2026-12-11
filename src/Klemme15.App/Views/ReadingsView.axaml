@@ -113,7 +113,7 @@
                                   <TextBlock Grid.Column="0" Text="{Binding Label}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0" />
                                   <SelectableTextBlock Grid.Column="1" Classes="mono" Text="{Binding Text}" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Right" TextWrapping="Wrap" />
                                   <TextBlock Grid.Column="2" Classes="muted" Text="{Binding Unit}" Margin="8,0,0,0" VerticalAlignment="Center" />
-                                  <Button Grid.Column="3" Classes="quiet" Content="Pin to Live data" Command="{Binding PinCommand}"
+                                  <Button Grid.Column="3" Classes="quiet" Content="Add to Live data" Command="{Binding PinCommand}"
                                           IsVisible="{Binding CanPin}" FontSize="12" Padding="4,0" />
                                 </Grid>
                               </DataTemplate>

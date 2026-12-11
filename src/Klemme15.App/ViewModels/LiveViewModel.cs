@@ -16,6 +16,7 @@ using System.Text;
 using Avalonia.Media;
 using Klemme15.App.Services;
 using Klemme15.Core;
+using Klemme15.Data;
 
 namespace Klemme15.App.ViewModels;
 
@@ -32,6 +33,10 @@ public sealed class LiveParameterViewModel(LiveParameter parameter) : ViewModelB
 
     public LiveParameter Parameter { get; } = parameter;
     public string Name => Parameter.Name;
+
+    /// <summary>A value the owner added (from the search here, the Readings page or the Expert page), which they can remove again.</summary>
+    public bool IsAdded { get; init; }
+    public RelayCommand? RemoveCommand { get; init; }
     /// <summary>The unit as shown (°F and mph in US units); recordings keep the car's own metric unit.</summary>
     public string Unit => DisplayUnits.Unit(Parameter.Unit);
 
@@ -74,10 +79,48 @@ public sealed class LiveParameterViewModel(LiveParameter parameter) : ViewModelB
     }
 }
 
+/// <summary>One value the search found, with a button to add it to the list or take it off again.</summary>
+public sealed class FoundValueViewModel : ViewModelBase
+{
+    private readonly Func<string, bool> _isAdded;
+    private bool _busy;
+
+    public FoundValueViewModel(FoundValue found, Func<string, bool> isAdded, Func<FoundValueViewModel, Task> add, Action<string> remove)
+    {
+        Found = found;
+        _isAdded = isAdded;
+        AddCommand = new AsyncCommand(async () =>
+        {
+            IsBusy = true;
+            try { await add(this); }
+            finally { IsBusy = false; }
+        }, () => !_busy && !IsAdded);
+        RemoveCommand = new RelayCommand(() => { remove(Job); Refresh(); }, () => IsAdded);
+    }
+
+    public FoundValue Found { get; }
+    public string Job => Found.Reading.Job;
+    public string Title => Found.Title;
+    public string Group => Found.Group;
+    public string Tooltip => Found.Reading.Comment is { } c ? $"{Job}: {c}" : Job;
+    public bool IsAdded => _isAdded(Job);
+    public bool IsBusy { get => _busy; private set { if (Set(ref _busy, value)) AddCommand.RaiseCanExecuteChanged(); } }
+    public AsyncCommand AddCommand { get; }
+    public RelayCommand RemoveCommand { get; }
+
+    public void Refresh()
+    {
+        Raise(nameof(IsAdded));
+        AddCommand.RaiseCanExecuteChanged();
+        RemoveCommand.RaiseCanExecuteChanged();
+    }
+}
+
 public sealed class LiveViewModel : PageViewModel
 {
     private readonly SessionState _session;
     private readonly IDialogService _dialogs;
+    private readonly AppSettings _settings;
     private CancellationTokenSource? _cts;
     private bool _running;
     private string _rate = "";
@@ -124,10 +167,11 @@ public sealed class LiveViewModel : PageViewModel
     /// <summary>Hands the current recording's CSV text to the Analyse page.</summary>
     public Action<string>? AnalyseRecording { get; set; }
 
-    public LiveViewModel(SessionState session, IDialogService dialogs)
+    public LiveViewModel(SessionState session, IDialogService dialogs, AppSettings settings)
     {
         _session = session;
         _dialogs = dialogs;
+        _settings = settings;
         StartCommand = new AsyncCommand(RunAsync, () => _session.IsConnected && !_session.IsWatching && _session.BusyWith is null && !_running && Parameters.Any(p => p.IsSelected), e => Error = e.Message);
         StopCommand = new RelayCommand(Stop, () => _running);
         RecordCommand = new RelayCommand(() =>
@@ -151,7 +195,7 @@ public sealed class LiveViewModel : PageViewModel
         DiscardRecoveredCommand = new RelayCommand(() => ForgetRecovered(delete: true));
         _session.PropertyChanged += (_, e) =>
         {
-            if (e.PropertyName == nameof(SessionState.Backend)) OnUi(LoadParameters);
+            if (e.PropertyName == nameof(SessionState.Backend)) OnUi(() => { _catalog = null; Found.Clear(); FindStatus = ""; LoadParameters(); });
             if (e.PropertyName is nameof(SessionState.IsWatching) or nameof(SessionState.BusyWith)) OnUi(StartCommand.RaiseCanExecuteChanged);
         };
     }
@@ -196,6 +240,9 @@ public sealed class LiveViewModel : PageViewModel
     public override void OnShown()
     {
         if (Parameters.Count == 0) LoadParameters();
+        else AddFavorites();   // values added on the Readings or Expert page since
+        Raise(nameof(CanFind));
+        Raise(nameof(FindHint));
         Raise(nameof(EmptyText));
         StartCommand.RaiseCanExecuteChanged();
     }
@@ -212,17 +259,171 @@ public sealed class LiveViewModel : PageViewModel
         if (_session.Backend is { } backend && Engine is { } engine)
         {
             var defaults = new HashSet<string> { "rpm", "coolant", "iat", "load", "stft1", "ltft1", "voltage", "speed" };
+            var added = _settings.LiveFavorites.Select(f => f.Source).ToHashSet(StringComparer.Ordinal);
             foreach (var p in backend.GetLiveParameters(engine))
-            {
-                var vm = new LiveParameterViewModel(p) { IsSelected = defaults.Contains(p.Id) || p.Source.StartsWith("ediabas:", StringComparison.Ordinal) };
-                vm.PropertyChanged += OnParameterChanged;
-                Parameters.Add(vm);
-            }
+                Track(added.Contains(p.Source) ? Added(p) : new LiveParameterViewModel(p), defaults.Contains(p.Id) || p.Source.StartsWith("ediabas:", StringComparison.Ordinal));
+            AddFavorites();
         }
         Raise(nameof(HasParameters));
         Raise(nameof(Selected));
         Raise(nameof(EmptyText));
+        Raise(nameof(CanFind));
+        Raise(nameof(FindHint));
         StartCommand.RaiseCanExecuteChanged();
+    }
+
+    private void Track(LiveParameterViewModel vm, bool selected)
+    {
+        vm.IsSelected = selected;
+        vm.PropertyChanged += OnParameterChanged;
+        Parameters.Add(vm);
+    }
+
+    private LiveParameterViewModel Added(LiveParameter p) =>
+        new(p) { IsAdded = true, RemoveCommand = new RelayCommand(() => Remove(p.Source)) };
+
+    /// <summary>
+    /// Adds the owner's saved values this connection can read and the list doesn't have yet: BMW-file jobs in EDIABAS
+    /// mode, module readings otherwise. They start ticked, since the owner chose them.
+    /// </summary>
+    private void AddFavorites()
+    {
+        if (_session.Backend is not { } backend || Engine is null) return;
+        var changed = false;
+        foreach (var f in _settings.LiveFavorites)
+        {
+            if (Parameters.Any(p => p.Parameter.Source == f.Source) || !CanRead(backend, f.Source)) continue;
+            Track(Added(f.ToParameter()), true);
+            changed = true;
+        }
+        if (!changed) return;
+        Raise(nameof(HasParameters));
+        Raise(nameof(Selected));
+        StartCommand.RaiseCanExecuteChanged();
+    }
+
+    /// <summary>
+    /// True when this connection reads the saved value: jobs need EDIABAS mode, and a module reading needs the same kind
+    /// of readings it was added from (a value added on the demo car isn't read from a real one) and a car with that module.
+    /// </summary>
+    private bool CanRead(IDiagnosticBackend backend, string source)
+    {
+        if (source.StartsWith("ediabas:", StringComparison.Ordinal)) return backend is IJobRunner;
+        return PinnedReadings.Parse(source) is { } at && Module(at.Ecu) is { } ecu && _session.Readings is { } readings
+               && readings.PinSource(ecu, at.Job, at.Result) == source;
+    }
+
+    private EcuDefinition? Module(string id) =>
+        _session.Vehicle?.Modules.FirstOrDefault(m => m.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
+
+    private void Remove(string source)
+    {
+        _settings.LiveFavorites.RemoveAll(f => f.Source == source);
+        _settings.Save();
+        foreach (var p in Parameters.Where(p => p.Parameter.Source == source).ToList())
+        {
+            p.PropertyChanged -= OnParameterChanged;
+            Parameters.Remove(p);
+        }
+        foreach (var f in Found) f.Refresh();
+        Raise(nameof(HasParameters));
+        Raise(nameof(Selected));
+        StartCommand.RaiseCanExecuteChanged();
+    }
+
+    // ------------------------------------------------------------------ finding values to add
+
+    private IReadOnlyList<ModuleReading>? _catalog;
+    private string _findText = "";
+    private string _findStatus = "";
+    private int _findVersion;
+
+    /// <summary>The engine computer's readings can be searched: with the free measurement data, in EDIABAS mode, or on a demo car.</summary>
+    public bool CanFind => _session.IsConnected && !_session.IsSnapshot && Engine is { } engine && _session.Readings is { } r && r.Supports(engine);
+
+    public string FindHint => _session.IsSnapshot || !_session.IsConnected ? ""
+        : CanFind ? "Type what you're after, like knock, VANOS, oil temperature or boost. Anything the engine computer reports can be added."
+        : _session.ObdValuesOnly
+            ? "On this car, the engine computer's own values (knock, VANOS and so on) need EDIABAS mode with your own BMW files. The standard engine values are below."
+        : _session.Readings is not null
+            ? "Klemme15 doesn't know this engine computer's version yet. Run the quick test, then come back to add more values."
+            : "To add more of the engine computer's own values (knock, VANOS targets and so on), press \"Add engine readings\" in the Garage (a one-time free download, no BMW files needed) and connect again"
+              + (Klemme15.BackendFactory.EdiabasAvailable ? ", or use your own BMW files in EDIABAS mode." : ".");
+
+    public string FindText
+    {
+        get => _findText;
+        set { if (Set(ref _findText, value ?? "")) _ = SearchAsync(); }
+    }
+
+    public string FindStatus { get => _findStatus; private set => Set(ref _findStatus, value); }
+    public ObservableCollection<FoundValueViewModel> Found { get; } = [];
+
+    private async Task SearchAsync()
+    {
+        var version = ++_findVersion;
+        if (!CanFind || Engine is not { } engine || _session.Readings is not { } readings) return;
+        if (_findText.Trim().Length < 2) { Found.Clear(); FindStatus = ""; return; }
+        try
+        {
+            if (_catalog is null)
+            {
+                FindStatus = "Looking up what the engine computer offers...";
+                _catalog = await readings.ListReadingsAsync(engine);
+            }
+        }
+        catch (Exception e) when (e is DiagnosticException or NotSupportedException)
+        {
+            FindStatus = $"Couldn't list the engine computer's values: {e.Message}";
+            return;
+        }
+        if (version != _findVersion) return;   // the owner kept typing
+        Found.Clear();
+        foreach (var f in ValueFinder.Find(_catalog, _findText))
+            Found.Add(new FoundValueViewModel(f, IsAddedJob, AddAsync, RemoveJob));
+        FindStatus = Found.Count == 0 ? $"Nothing matches \"{_findText.Trim()}\" on this engine computer." : "";
+    }
+
+    private bool IsAddedJob(string job) => Engine is { } engine && _session.Readings is { } readings
+        && _settings.LiveFavorites.Any(f => PinnedOrJob(f.Source, engine, readings, job));
+
+    /// <summary>True when a saved value comes from this reading of the engine computer.</summary>
+    private static bool PinnedOrJob(string source, EcuDefinition engine, IModuleReadings readings, string job) =>
+        source == readings.PinSource(engine, job, job) || source.StartsWith(readings.PinSource(engine, job, "").TrimEnd('/') + "/", StringComparison.Ordinal);
+
+    private void RemoveJob(string job)
+    {
+        if (Engine is not { } engine || _session.Readings is not { } readings) return;
+        foreach (var source in _settings.LiveFavorites.Select(f => f.Source).Where(s => PinnedOrJob(s, engine, readings, job)).ToList())
+            Remove(source);
+    }
+
+    /// <summary>Reads the value once (for its unit, and to see the car reports it), then adds it, ticked, to the list.</summary>
+    private async Task AddAsync(FoundValueViewModel found)
+    {
+        if (Engine is not { } engine || _session.Readings is not { } readings) return;
+        Error = null;
+        IReadOnlyList<ReadingValue> values;
+        try { values = await readings.ReadAsync(engine, found.Job); }
+        catch (Exception e) when (e is DiagnosticException or NotSupportedException)
+        {
+            FindStatus = $"The engine computer didn't give {found.Title}: {e.Message}";
+            return;
+        }
+        if (values.Count == 0) { FindStatus = $"The engine computer didn't report {found.Title}."; return; }
+        foreach (var v in values)
+        {
+            var source = readings.PinSource(engine, found.Job, v.Name);
+            if (_settings.LiveFavorites.Any(f => f.Source == source)) continue;
+            var name = values.Count == 1 ? found.Title : ReadingLabels.ResultLabel(v.Name, v.Comment);
+            _settings.LiveFavorites.Add(new AppSettings.FavoriteParameter { Id = source, Name = name, Unit = Units.Normalize(v.Unit) ?? "", Source = source });
+        }
+        _settings.Save();
+        AddFavorites();
+        found.Refresh();
+        FindStatus = values.Count == 1
+            ? $"Added {found.Title}. It's ticked below and recorded with the rest."
+            : $"Added {values.Count} values from {found.Title}.";
     }
 
     private void OnParameterChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
@@ -252,9 +453,13 @@ public sealed class LiveViewModel : PageViewModel
                 // Values ticked or unticked while running take effect on the next update.
                 selected = Selected.ToList();
                 if (selected.Count == 0) { await Task.Delay(200, _cts.Token); continue; }
-                var byId = selected.ToDictionary(p => p.Parameter.Id);
+                var byId = selected.DistinctBy(p => p.Parameter.Id).ToDictionary(p => p.Parameter.Id);
                 var tick = System.Diagnostics.Stopwatch.GetTimestamp();
-                var values = await backend.ReadLiveAsync(engine, selected.Select(p => p.Parameter).ToList(), _cts.Token);
+                var fromBackend = selected.Where(p => !PinnedReadings.IsReadingSource(p.Parameter.Source)).Select(p => p.Parameter).ToList();
+                var fromReadings = selected.Where(p => PinnedReadings.IsReadingSource(p.Parameter.Source)).Select(p => p.Parameter).ToList();
+                IReadOnlyList<LiveValue> values = fromBackend.Count > 0 ? await backend.ReadLiveAsync(engine, fromBackend, _cts.Token) : [];
+                if (fromReadings.Count > 0 && _session.Readings is { } readings && _session.Vehicle is { } vehicle)
+                    values = [.. values, .. await PinnedReadings.ReadAsync(readings, vehicle.Modules, fromReadings, _cts.Token)];
                 foreach (var v in values)
                     if (byId.TryGetValue(v.Parameter.Id, out var vm)) vm.Update(v);
                 _session.LiveBuffer.Add(DateTimeOffset.Now, selected.ToDictionary(p => string.IsNullOrEmpty(p.Parameter.Unit) ? p.Name : $"{p.Name} ({p.Parameter.Unit})", p => p.Latest));

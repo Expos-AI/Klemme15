@@ -337,8 +337,8 @@ public sealed class ReadingsViewModel : PageViewModel
         foreach (var v in values)
         {
             var source = readings.PinSource(ecu, item.Job, v.Name);
-            var canPin = source.StartsWith("ediabas:", StringComparison.Ordinal);
-            var vm = new ReadingValueViewModel(v, canPin ? value => Pin(ecu, item, value) : null) { IsPinned = _settings.LiveFavorites.Any(f => f.Source == source) };
+            // Any reading can be watched on the Live data page: BMW-file jobs in EDIABAS mode, module readings otherwise.
+            var vm = new ReadingValueViewModel(v, value => Pin(ecu, item, value)) { IsPinned = _settings.LiveFavorites.Any(f => f.Source == source) };
             item.Values.Add(vm);
         }
         // Values with the same unit in one reading get the same number of decimals, when any of them has decimals.
@@ -358,11 +358,12 @@ public sealed class ReadingsViewModel : PageViewModel
         var source = readings.PinSource(ecu, item.Job, value.Name);
         if (_settings.LiveFavorites.All(f => f.Source != source))
         {
-            _settings.LiveFavorites.Add(new AppSettings.FavoriteParameter { Id = source, Name = value.Label, Unit = value.Unit, Source = source });
+            // The car's own unit: the Live data page converts to US units itself.
+            _settings.LiveFavorites.Add(new AppSettings.FavoriteParameter { Id = source, Name = value.Label, Unit = Units.Normalize(value.Value.Unit) ?? "", Source = source });
             _settings.Save();
         }
         value.IsPinned = true;
-        Status = $"Pinned {value.Label}. It appears on the Live data page after you reconnect.";
+        Status = $"Added {value.Label} to the Live data page.";
     }
 
     private async Task ReadAllAsync()
