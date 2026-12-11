@@ -172,7 +172,9 @@ public sealed class LiveViewModel : PageViewModel
         _session = session;
         _dialogs = dialogs;
         _settings = settings;
-        StartCommand = new AsyncCommand(RunAsync, () => _session.IsConnected && !_session.IsWatching && _session.BusyWith is null && !_running && Parameters.Any(p => p.IsSelected), e => Error = e.Message);
+        StartCommand = new AsyncCommand(RunAsync, () => _session.IsConnected && !_session.IsWatching && _session.BusyWith is null && !_running && Parameters.Any(p => p.IsSelected), e => Error = e is IOException or TimeoutException or UnauthorizedAccessException
+            ? $"The connection to the cable was lost ({e.Message}). Check that it's pushed in at both ends, then press Start again. If it keeps happening, the cable may be failing: try another one (the cable guide has more)."
+            : e.Message);
         StopCommand = new RelayCommand(Stop, () => _running);
         RecordCommand = new RelayCommand(() =>
         {
@@ -433,6 +435,32 @@ public sealed class LiveViewModel : PageViewModel
         StartCommand.RaiseCanExecuteChanged();
     }
 
+    private string? _linkProblem;
+
+    /// <summary>Set while the car has gone quiet (a loose or failing cable, the ignition off), so the page doesn't just look frozen.</summary>
+    public string? LinkProblem
+    {
+        get => _linkProblem;
+        private set { if (Set(ref _linkProblem, value)) Raise(nameof(HasLinkProblem)); }
+    }
+
+    public bool HasLinkProblem => _linkProblem is not null;
+
+    /// <summary>Checks once a second while live data runs: a read that hangs never reaches the end of an update.</summary>
+    private async Task WatchLinkAsync(LinkWatch watch, CancellationToken ct)
+    {
+        try
+        {
+            while (!ct.IsCancellationRequested)
+            {
+                await Task.Delay(1000, ct);
+                var problem = watch.Problem(DateTimeOffset.Now);
+                if (problem is not null) OnUi(() => { if (!ct.IsCancellationRequested) LinkProblem = problem; });
+            }
+        }
+        catch (OperationCanceledException) { }
+    }
+
     private async Task RunAsync()
     {
         if (_session.Backend is not { } backend || Engine is not { } engine) return;
@@ -444,6 +472,9 @@ public sealed class LiveViewModel : PageViewModel
         _cts = new CancellationTokenSource();
         IsRunning = true;
         using var bus = _session.ClaimBus("Live data");
+        var watch = new LinkWatch();
+        watch.Start(DateTimeOffset.Now);
+        _ = WatchLinkAsync(watch, _cts.Token);
         var frames = 0;
         var started = DateTime.UtcNow;
         try
@@ -462,6 +493,8 @@ public sealed class LiveViewModel : PageViewModel
                     values = [.. values, .. await PinnedReadings.ReadAsync(readings, vehicle.Modules, fromReadings, _cts.Token)];
                 foreach (var v in values)
                     if (byId.TryGetValue(v.Parameter.Id, out var vm)) vm.Update(v);
+                watch.Completed(values, DateTimeOffset.Now);
+                LinkProblem = watch.Problem(DateTimeOffset.Now);
                 _session.LiveBuffer.Add(DateTimeOffset.Now, selected.ToDictionary(p => string.IsNullOrEmpty(p.Parameter.Unit) ? p.Name : $"{p.Name} ({p.Parameter.Unit})", p => p.Latest));
                 if (_recording is not null)
                     Row(DateTime.Now.ToString("HH:mm:ss.fff", CultureInfo.InvariantCulture) + "," +
@@ -478,6 +511,7 @@ public sealed class LiveViewModel : PageViewModel
         catch (OperationCanceledException) { }
         finally
         {
+            LinkProblem = null;
             IsRunning = false;
             _cts.Dispose();
             _cts = null;

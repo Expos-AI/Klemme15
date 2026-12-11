@@ -88,6 +88,7 @@ public sealed class GarageViewModel : PageViewModel
         _model = _family.Family.Models.FirstOrDefault(m => m.Id == settings.ModelId) ?? _family.Family.Models.FirstOrDefault();
         _useEdiabas = settings.UseEdiabas && EdiabasAvailable;
         _ediabasPath = settings.EdiabasPath;
+        _elm327 = settings.Elm327;
         _trustDsr = settings.TrustDsr;
         _recordSessions = settings.RecordSessions;
 
@@ -386,6 +387,11 @@ public sealed class GarageViewModel : PageViewModel
     private string? PortName => UsesNetwork ? _networkAddress : _port?.Name;
     public bool EdiabasAvailable => BackendFactory.EdiabasAvailable;
     public bool UseEdiabas { get => _useEdiabas; set => Set(ref _useEdiabas, value); }
+
+    private bool _elm327;
+
+    /// <summary>The port is an ELM327 OBD adapter rather than a K+DCAN cable (EDIABAS mode, D-CAN cars).</summary>
+    public bool Elm327 { get => _elm327; set => Set(ref _elm327, value); }
     public string? EdiabasPath { get => _ediabasPath; set => Set(ref _ediabasPath, value); }
     public bool TrustDsr { get => _trustDsr; set => Set(ref _trustDsr, value); }
 
@@ -679,7 +685,7 @@ public sealed class GarageViewModel : PageViewModel
         // Pre-flight: a port another program holds can't work, so say so instead of timing out against the car.
         // Klemme15's own connection holds the port: let go of it first, or the check would blame "another program".
         if (!demo && !UsesNetwork) await _session.DisconnectAsync();
-        if (!demo && !UsesNetwork && (await CheckCableAsync(tryOpen: true)).FirstOrDefault(f => f.Title.Contains("in use", StringComparison.Ordinal)) is { } busy)
+        if (!demo && !UsesNetwork && !(_useEdiabas && _elm327) && (await CheckCableAsync(tryOpen: true)).FirstOrDefault(f => f.Title.Contains("in use", StringComparison.Ordinal)) is { } busy)
         {
             Error = $"{busy.Title}. {busy.Detail}";
             return;
@@ -694,6 +700,7 @@ public sealed class GarageViewModel : PageViewModel
             Port = demo ? null : PortName,
             Demo = demo,
             EdiabasPath = !demo && _useEdiabas ? _ediabasPath : null,
+            Elm327 = !demo && _useEdiabas && _elm327,
             TrustDsr = _trustDsr,
             RecordTo = !demo && _recordSessions && !_useEdiabas ? NewSessionRecording() : null,
             LiveFavorites = _settings.LiveFavorites.Select(f => f.ToParameter()).ToList(),
@@ -725,6 +732,7 @@ public sealed class GarageViewModel : PageViewModel
         _settings.Port = PortName ?? _settings.Port;
         _settings.UseDemo = demo;
         _settings.UseEdiabas = _useEdiabas;
+        _settings.Elm327 = _elm327;
         _settings.EdiabasPath = _ediabasPath;
         _settings.TrustDsr = _trustDsr;
         _settings.Save();

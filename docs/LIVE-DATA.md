@@ -2,6 +2,8 @@
 
 The Live data page graphs engine values as they change, records them to CSV and hands a recording to the Analyse page. It starts with the standard engine values (rpm, temperatures, load, fuel trims, voltage, speed). You can add any other value the engine computer reports.
 
+If the car stops answering while live data runs (a loose plug, the ignition off, a failing cable), Klemme15 says so after a few seconds instead of looking frozen ([more](CABLE.md#when-the-car-goes-quiet)).
+
 ## Adding a value
 
 Type what you're after in the box under the list of values, like knock, VANOS, oil temperature or boost. Klemme15 searches the engine computer's own list of values by their English name, their group and BMW's own name, and shows what matches. Press **Add** and the value joins the list, ticked, and is read and recorded with the rest. **Remove** takes it off again.

@@ -152,6 +152,9 @@ public sealed class AppSettings
     /// <summary>The person read and accepted the third-party notice for the bmw-unified-db download.</summary>
     public bool AcceptedFaultDataNotice { get; set; }
     public bool UseEdiabas { get; set; }
+
+    /// <summary>The port is an ELM327 OBD adapter (EDIABAS mode, D-CAN cars).</summary>
+    public bool Elm327 { get; set; }
     public string? EdiabasPath { get; set; }
 
     /// <summary>BMW Ecu folder to read official fault texts from (any OS). Null: use EdiabasPath or auto-detect.</summary>

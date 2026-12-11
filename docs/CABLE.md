@@ -50,6 +50,20 @@ If another program has the port open (INPA, ISTA, NCS Expert, a terminal), close
 5. Pins 7 and 8: on a D-CAN car, if moving the switch changes nothing, the cable may have them bridged permanently. Try another cable.
 6. Still nothing: save the traffic log (Log page) and [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose).
 
+## ELM327 adapters
+
+A Bluetooth or USB ELM327 OBD adapter can be used in EDIABAS mode on D-CAN cars (the E90 family, and the E60 and E87 families from March 2007). It can't talk to K-line cars like the E46, so those still need a K+DCAN cable.
+
+1. Pair a Bluetooth adapter first. Windows gives it two COM ports, one incoming and one outgoing; use the outgoing one. If the ports don't appear after pairing from Settings, pair it again with the Bluetooth device pairing wizard (search for "Add a device" in the Start menu). The port numbers can change when you pair other devices.
+2. In the Garage, tick **Use my own BMW files (EDIABAS mode)**, choose the folder, then tick **The port is an ELM327 adapter**, and pick the adapter's port.
+3. Connect. The first answer can take a couple of seconds while the adapter sets itself up.
+
+An adapter is slower than a cable, so the quick test takes longer and live data updates less often. Klemme15's own connection (without BMW files) needs a K+DCAN cable for now. Cheap clones vary a lot; if one won't set itself up, a different adapter often will. ELM327 support is new in 0.99.50 and hasn't been tried on a car yet, so please [report](https://github.com/Expos-AI/Klemme15/issues/new?template=beta-report.yml) how it goes, with the adapter's name.
+
+## When the car goes quiet
+
+If the car stops answering during live data, Klemme15 says so after about four seconds instead of looking frozen: a loose plug, the ignition switched off, or a cable that's failing. Check both ends of the cable and the ignition. If it keeps happening on a car that's otherwise fine, try another cable: a failing cable can look like a frozen program in any diagnostic tool.
+
 ## Wi-Fi cables
 
 A cable behind a Wi-Fi bridge (ser2net on a Raspberry Pi, or an ESP32) works too: type `rfc2217://address:port` or `tcp://address:port` in the Garage instead of picking a port. It's best on D-CAN cars; K-line timing over Wi-Fi is less dependable.

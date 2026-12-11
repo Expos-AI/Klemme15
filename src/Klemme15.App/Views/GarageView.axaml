@@ -308,6 +308,8 @@
               <TextBox Text="{Binding EdiabasPath}" Watermark="C:\EDIABAS\Ecu" MinWidth="320" />
               <Button Content="Browse" Command="{Binding BrowseEdiabasCommand}" />
             </StackPanel>
+            <CheckBox IsChecked="{Binding Elm327}" IsVisible="{Binding UseEdiabas}" Content="The port is an ELM327 adapter (Bluetooth or USB), not a K+DCAN cable"
+                      ToolTip.Tip="For D-CAN cars (the E90 family, and the E60 and E87 families from March 2007). Pair a Bluetooth adapter in Windows first and pick its outgoing COM port. Slower than a cable, and new: please report how it goes." />
             <TextBlock Classes="muted small" Text="{Binding EdiabasStatus}" TextWrapping="Wrap" IsVisible="{Binding EdiabasAvailable}" />
             <Button Classes="primary" Content="Connect" Command="{Binding ConnectCarCommand}" HorizontalAlignment="Left" />
             <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding ShowConnectHelp}" TextWrapping="Wrap" />

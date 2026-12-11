@@ -36,6 +36,9 @@ public sealed record ConnectionSettings
     /// <summary>Folder with the user's SGBD files. Set to use EDIABAS mode.</summary>
     public string? EdiabasPath { get; init; }
 
+    /// <summary>The port is an ELM327 OBD adapter (Bluetooth or USB) instead of a K+DCAN cable. EDIABAS mode, D-CAN cars only.</summary>
+    public bool Elm327 { get; init; }
+
     /// <summary>The cable's DSR line really reports ignition (genuine K+DCAN designs do; some clones don't).</summary>
     public bool TrustDsr { get; init; }
 
@@ -72,6 +75,14 @@ public static class BackendFactory
                 ProbeTimeout = TimeSpan.FromMilliseconds(300),
             });
 
+        if (settings.Elm327 && !settings.Demo && settings.Replay is null)
+        {
+            if (string.IsNullOrWhiteSpace(settings.EdiabasPath))
+                throw new DiagnosticException("An ELM327 adapter works in EDIABAS mode for now. Tick 'Use my own BMW files (EDIABAS mode)', or use a K+DCAN cable.");
+            if (mode != CableMode.DCan)
+                throw new DiagnosticException("An ELM327 adapter can't talk to this car: it uses BMW's K-line, which ELM327 adapters don't support. Use a K+DCAN cable with its switch on K-line.");
+        }
+
         if (!string.IsNullOrWhiteSpace(settings.EdiabasPath) && !settings.Demo)
         {
             if (settings.RecordTo is not null)
@@ -84,9 +95,11 @@ public static class BackendFactory
             {
                 EcuPath = settings.EdiabasPath,
                 ComPort = settings.Port ?? throw new DiagnosticException("Choose the cable's port"),
+                Elm327 = settings.Elm327,
                 VinSgbds = engine?.Sgbd ?? [],
                 // One native broadcast first, so EDIABAS doesn't wait several seconds on each module the car doesn't have.
-                PresenceProbe = mode == CableMode.DCan ? async ct =>
+                // Not through an ELM327: Klemme15's own connection needs a K+DCAN cable.
+                PresenceProbe = mode == CableMode.DCan && !settings.Elm327 ? async ct =>
                 {
                     await using var native = new NativeBackend(new LoggingTransport(new SerialPortTransport(settings.Port!), log),
                         new NativeBackendOptions { Mode = CableMode.DCan, ProbeTimeout = TimeSpan.FromMilliseconds(300) });

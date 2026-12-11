@@ -84,6 +84,8 @@ internal static class Cli
           --port <name>      Cable port, e.g. COM3 or /dev/ttyUSB0
           --demo             Use the built-in virtual car instead of a cable
           --ediabas <dir>    Use your own SGBD files from this folder (Windows build)
+          --elm327           The port is an ELM327 adapter (Bluetooth or USB), not a K+DCAN cable;
+                             needs --ediabas, D-CAN cars only
           --ecu <dir>        Read official fault texts from this BMW Ecu folder (any OS; auto-detected on Windows)
           --trust-dsr        Your cable reports ignition on DSR; refuse to run with ignition off
           --report <file>    Save the scan as .html, .md or .json
@@ -427,6 +429,7 @@ internal static class Cli
             Port = a.Get("port") ?? (a.Has("demo") || replay is not null ? null : PortDiscovery.List().FirstOrDefault(p => p.LikelyKDCan)?.Name),
             Demo = a.Has("demo"),
             EdiabasPath = a.Get("ediabas"),
+            Elm327 = a.Has("elm327"),
             TrustDsr = a.Has("trust-dsr"),
             RecordTo = replay is null ? a.Get("record") : null,
             Replay = replay,
@@ -1286,7 +1289,7 @@ internal sealed class Args
     public string? Command { get; private set; }
     public List<string> Positional { get; } = [];
 
-    private static readonly HashSet<string> Flags = new(StringComparer.OrdinalIgnoreCase) { "demo", "yes", "trust-dsr", "experimental", "forum", "text" };
+    private static readonly HashSet<string> Flags = new(StringComparer.OrdinalIgnoreCase) { "demo", "yes", "trust-dsr", "experimental", "forum", "text", "elm327" };
 
     public static Args Parse(string[] argv)
     {

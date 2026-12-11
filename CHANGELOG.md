@@ -2,6 +2,12 @@
 
 Every Klemme15 release, newest first. The downloads are on the [Releases page](https://github.com/Expos-AI/Klemme15/releases).
 
+## 0.99.50
+
+- Bluetooth and USB ELM327 adapters in EDIABAS mode, on D-CAN cars. Tick **The port is an ELM327 adapter** in the Garage (or `--elm327` on the command line). It's slower than a K+DCAN cable and new, so please report how it goes with your adapter ([how](https://github.com/Expos-AI/Klemme15/blob/main/docs/CABLE.md#elm327-adapters)). K-line cars still need a cable.
+- When the car stops answering during live data (a loose plug, the ignition off, a failing cable), Klemme15 now says so after about four seconds instead of looking frozen, and clears the note as soon as values come back. A lost connection to the cable says what to check.
+- Thanks to BigKuma on Bimmerforums, whose write-up of a failing cable led to both.
+
 ## 0.99.49
 
 - Service captures. After a service function works on your car in EDIABAS mode, **Save what it sent** under the result keeps the requests BMW's job sent to the module and the module's answers, with anything shaped like a VIN blanked. Shared in a Service capture issue on GitHub, one capture can let that function work without BMW files for owners of the same module version, the way battery registration already does. Only routines, output control and reads can become such a function; anything that writes data or restarts a module stays EDIABAS-only. New and not yet tried on a car ([how it works](https://github.com/Expos-AI/Klemme15/blob/main/docs/CAPTURES.md)).

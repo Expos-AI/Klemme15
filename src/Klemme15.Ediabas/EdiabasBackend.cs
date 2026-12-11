@@ -24,6 +24,9 @@ public sealed record EdiabasOptions
     /// <summary>Cable port, e.g. "COM3".</summary>
     public required string ComPort { get; init; }
 
+    /// <summary>The port is an ELM327 OBD adapter (Bluetooth or USB) rather than a K+DCAN cable. D-CAN cars only.</summary>
+    public bool Elm327 { get; init; }
+
     /// <summary>
     /// Asks the car, before EdiabasLib takes the cable, which module addresses are fitted (one broadcast, a second
     /// or two). The quick test then asks only those modules: a module that isn't there costs EDIABAS about four
@@ -47,6 +50,7 @@ public sealed record EdiabasOptions
 public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend, IJobRunner, IModuleReadings, IMeasurementReader, ICheckControlReader, IRequestCapture
 {
     private readonly List<RequestCapture> _captures = [];
+    private Elm327Adapter? _elm;
 
     /// <summary>Records every telegram BMW's jobs send, and the answers, until the capture is disposed.</summary>
     public RequestCapture StartCapture()
@@ -98,7 +102,7 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
     // 'EdiabasLib.EdiabasNet' threw an exception"). This runs once, before the first EdiabasNet is created.
     static EdiabasBackend() => System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
 
-    public string Name => $"EDIABAS ({options.ComPort}, {options.EcuPath})";
+    public string Name => $"EDIABAS ({(options.Elm327 ? "ELM327 on " : "")}{options.ComPort}, {options.EcuPath})";
 
     public BackendCapabilities Capabilities =>
         BackendCapabilities.Identify | BackendCapabilities.ReadFaults | BackendCapabilities.ClearFaults |
@@ -158,6 +162,13 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
         var iface = new CapturingInterface(Seen);
         ediabas.EdInterfaceClass = iface;
         iface.ComPort = options.ComPort;
+        _elm?.Dispose();
+        _elm = null;
+        if (options.Elm327)
+        {
+            _elm = new Elm327Adapter(ediabas, options.ComPort, Elm327Adapter.DefaultBaudRate);
+            _elm.Hook(iface);
+        }
         ediabas.SetConfigProperty("EcuPath", options.EcuPath);
         ediabas.AbortJobFunc = () => _jobToken.IsCancellationRequested;
         _ediabas = ediabas;
@@ -668,6 +679,8 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
         {
             _ediabas?.Dispose();
             _ediabas = null;
+            _elm?.Dispose();
+            _elm = null;
         }
         finally { _lock.Release(); }
     }
