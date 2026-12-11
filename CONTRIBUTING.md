@@ -1,6 +1,6 @@
 # Contributing
 
-Klemme15 gets better with every car it's tried on. Here's how to help, from easiest to most involved.
+Klemme15 gets better with every car it's tried on. Here's how to help, from easiest to most involved. Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Test it on your car
 

@@ -1,19 +1,51 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/klemme15-lockup-dark.svg">
-  <img alt="Klemme15" src="docs/brand/klemme15-lockup-light.svg" width="360">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/klemme15-lockup-dark.svg">
+    <img alt="Klemme15" src="docs/brand/klemme15-lockup-light.svg" width="360">
+  </picture>
+</p>
+
+<p align="center">Free, open-source diagnostics for older BMWs.<br>Every module's faults, explained in plain English, on your own laptop.</p>
+
+<p align="center">
+  <a href="https://github.com/Expos-AI/Klemme15/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/Expos-AI/Klemme15?include_prereleases&style=flat-square&label=release&labelColor=121A23&color=8CCBEA"></a>
+  <a href="https://github.com/Expos-AI/Klemme15/actions/workflows/build.yml"><img alt="Tests on Windows, macOS and Linux" src="https://img.shields.io/github/actions/workflow/status/Expos-AI/Klemme15/build.yml?branch=main&style=flat-square&label=tests&labelColor=121A23"></a>
+  <a href="LICENSE"><img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-8CCBEA?style=flat-square&labelColor=121A23"></a>
+  <a href="https://github.com/Expos-AI/Klemme15/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Expos-AI/Klemme15/total?style=flat-square&label=downloads&labelColor=121A23&color=8CCBEA"></a>
+</p>
+
+<p align="center"><a href="https://expos-ai.github.io/Klemme15/#download"><b>Download for Windows, macOS or Linux</b></a><br>
+<a href="https://expos-ai.github.io/Klemme15/">Website</a> &nbsp; <a href="#will-it-work-on-my-car">Supported cars</a> &nbsp; <a href="#quick-start">Quick start</a> &nbsp; <a href="docs/BETA.md">Tester guide</a></p>
+
+![Klemme15 after a quick test of an E90 325i demo car: every module on a top view of the car, its faults and the dash message history](https://github.com/Expos-AI/Klemme15/raw/screenshots/11-e90-325i-vehicle.png)
 
 Klemme15 is free, open-source diagnostics for older BMWs. You plug a K+DCAN cable into the car, run it on your own Windows, Mac or Linux laptop, and it reads the faults and dash warnings from every module and tells you what they mean. It also runs graphed tests, does service jobs like battery registration, and backs up and codes comfort modules. There's no account and no subscription, and nothing you read from the car leaves your computer.
 
 The name comes from terminal 15 (Klemme 15 in BMW's wiring diagrams), the wire that goes live when you turn the key. That's when the car can be asked what's wrong.
 
-**[Download Klemme15](https://expos-ai.github.io/Klemme15/#download)** (the page picks the right file for your computer), or see every version on the [Releases page](https://github.com/Expos-AI/Klemme15/releases).
+## At a glance
+
+<table>
+  <tr><td width="120">Price</td><td>Free and open source (GPL-3.0). No account, no subscription, no ads, nothing locked.</td></tr>
+  <tr><td width="120">Runs on</td><td>Windows 10 and 11, macOS (Apple chip or Intel) and Linux. Nothing else to install.</td></tr>
+  <tr><td width="120">Cars</td><td>E-series BMWs from 1996 on: E46, the E90 family, E60, E70, X1, Z4 and more (<a href="#will-it-work-on-my-car">the full list</a>).</td></tr>
+  <tr><td width="120">You need</td><td>A K+DCAN USB cable with a switch (<a href="#what-you-need">which one</a>). BMW's own software is optional.</td></tr>
+  <tr><td width="120">Your data</td><td>Stays on your computer. No telemetry, no server, and it only goes online when you ask.</td></tr>
+  <tr><td width="120">Status</td><td>Beta. The core is confirmed on a real E90; anything that writes to the car stays experimental until it's confirmed too (<a href="#status">details</a>).</td></tr>
+</table>
+
+## Why you can trust it
+
+- Every line of code is public, and anyone can read what Klemme15 sends to a car. The full test suite runs on Windows, macOS and Linux on every change, and the screenshots on this page are rendered from the demo cars by that same run.
+- Releases are built by GitHub from the public code, never on someone's laptop. Each one comes with checksums and a signed record of the exact commit it was built from, so you can [check your download](SECURITY.md#verifying-your-download).
+- It reads by default. Clearing faults asks first, and anything that switches a part on or writes to a module checks the car, asks you to confirm each requirement and is backed up or handed back afterwards ([safety](#safety)).
+- Some things it will never do: flash software, touch keys or the immobiliser, code the key module or change mileage. Those lines are written into the project's rules and checked by its tests.
+- No BMW software, files or texts are inside it. Fault meanings are written from public sources, with the sources listed ([legal](#legal)).
+- This page says plainly what has and hasn't been confirmed on a real car.
+
+## Status
 
 It's a beta. It has been tested on a 2006 E90 325i over D-CAN: the quick test, reading and clearing faults (Shadow and Info memory included), the dash message history, live data, the fuel trim test and battery registration. In EDIABAS mode (with your own BMW files) the quick test with BMW's fault texts and the brake fluid, spark plug and vehicle check resets have been tested too. The rest is built from published research on each module and checked against simulated cars until someone tries it on a real one. Anything that drives a part or writes to a module, battery registration included, stays behind the experimental switch until it's been confirmed on a car. If you'd like to help with that, the [tester guide](docs/BETA.md) says what to try.
-
-![The Faults page after a quick test of the demo car](https://github.com/Expos-AI/Klemme15/raw/screenshots/07-faults.png)
-
-More screenshots, rendered from the demo cars on every change, are on the [screenshots branch](https://github.com/Expos-AI/Klemme15/tree/screenshots).
 
 ## Will it work on my car?
 
@@ -77,6 +109,23 @@ No car nearby? Pick any model and press Open demo car.
 
 ## What it does
 
+<table>
+  <tr>
+    <td width="50%"><img src="https://github.com/Expos-AI/Klemme15/raw/screenshots/17-faults-guide.png" alt="A fault explained in plain words, with troubleshooting steps"><br>Each fault in plain words, with what to check, in order.</td>
+    <td width="50%"><img src="https://github.com/Expos-AI/Klemme15/raw/screenshots/19-tests.png" alt="The fuel trim test with its graph and verdict"><br>Guided tests that graph the engine and end with a verdict.</td>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/Expos-AI/Klemme15/raw/screenshots/26-chain-verdict.png" alt="The vacuum leak hunter's verdict"><br>Step-by-step checks that reason like a mechanic.</td>
+    <td><img src="https://github.com/Expos-AI/Klemme15/raw/screenshots/29-ghost-hunter.png" alt="The Ghost Hunter watching for a fault while driving"><br>The Ghost Hunter catches faults that only happen sometimes.</td>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/Expos-AI/Klemme15/raw/screenshots/08-live.png" alt="Live data with a search box to add any value"><br>Live data, with any value the engine computer reports.</td>
+    <td><img src="https://github.com/Expos-AI/Klemme15/raw/screenshots/39-mileage-check.png" alt="The pre-purchase check comparing the mileage each module remembers"><br>A pre-purchase check that compares every module's mileage.</td>
+  </tr>
+</table>
+
+Every screenshot is from the demo cars, rendered on each change. More are on the [screenshots branch](https://github.com/Expos-AI/Klemme15/tree/screenshots).
+
 ### Finding out what's wrong
 
 The quick test finds every fitted module with one broadcast and reads its part number and fault memory. Klemme15 knows 45 E90-family modules and 23 E46 modules. Faults are sorted into fix now, worth checking and background, so ten codes don't turn into ten parts, and faults that share one cause (a low-voltage event, several modules that lost contact with the same one, faults stored at the same mileage) are grouped together.
@@ -129,7 +178,7 @@ For cable or connection problems, start with the [cable guide](docs/CABLE.md). F
 
 ## Contributing
 
-Testing on your car helps most, and the [tester guide](docs/BETA.md) says what to try. You can also share a coding map, a check for a part you've tested, a healthy baseline from your car's log, or a fault meaning with sources ([how](CONTRIBUTING.md)). Building from source is covered in [CONTRIBUTING.md](CONTRIBUTING.md) and the code's layout in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Testing on your car helps most, and the [tester guide](docs/BETA.md) says what to try. You can also share a coding map, a check for a part you've tested, a healthy baseline from your car's log, or a fault meaning with sources ([how](CONTRIBUTING.md)). Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md). Building from source is covered in [CONTRIBUTING.md](CONTRIBUTING.md) and the code's layout in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Legal
 
