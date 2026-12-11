@@ -85,4 +85,4 @@ A reading map says where values sit in a module's reply, so Klemme15 can show th
 
 ## DS2 fault decoders
 
-For E46-era modules the native backend can identify modules but cannot yet decode their fault memory. Each module family uses its own record layout. If you can capture a module's fault-memory response together with what the fault actually is (for example by causing a known fault and clearing it afterwards), open an issue with the traffic log: that is enough to write a decoder.
+For E46-era modules the native backend identifies each module and reads its fault memory, but can't decode it yet: each module family uses its own record layout. The quick test puts every module's answer in the traffic log. Share a snapshot with **the traffic log** ticked, and say what the fault actually is (a warning light, what another tool showed, or a fault you caused on purpose and cleared afterwards), in a test report: that is enough to write a decoder for that module.
