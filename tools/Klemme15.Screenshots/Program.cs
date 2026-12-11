@@ -332,31 +332,26 @@ Shot("41-update-question");
 settings.AcceptedNotice = 0;
 vm.NoticeAccepted();
 
+// A short window (a 1080p laptop at 150 % with the taskbar and title bar): the legend and the side panel must still
+// fit. Taken while the window is still full width, so the window only changes size twice in the whole run.
+vm.CurrentPage = vm.Vehicle;
+Pump(200);
+window.Height = 620;
+Pump(300);
+Shot("s-vehicle-short");
+
 // Every page in a small window (a window not maximised on a laptop): nothing may run off the edge or overlap.
 window.Width = 1024; window.Height = 640;
+Pump(300);
 foreach (var page in vm.Pages)
 {
     vm.CurrentPage = page;
     Pump(200);
     Shot($"m-{page.Title.ToLowerInvariant().Replace(' ', '-')}");
 }
-vm.CurrentPage = vm.Garage;
-Shot("m-garage");
-// Let each size change settle before the next one: changing width, page and height back to back has ended the
-// run without an error now and then.
-window.Width = 1280;
-Pump(200);
-vm.CurrentPage = vm.Vehicle;
-Pump(200);
-// A short window (a 1080p laptop at 150 % with the taskbar and title bar): the legend and the side panel must still fit.
-window.Height = 620;
-Pump(200);
-Shot("s-vehicle-short");
-window.Height = 720;
-Pump(200);
-
 // Last, because it changes the car: the E46 in a small window. Every model (down to the M3) must be reachable.
-window.Width = 1024; window.Height = 640;
+// The window is already 1024x640 here, so no resize is needed: going 1024 -> 1280 -> 620 -> 1024 in a row made the
+// headless renderer end the run without an error now and then.
 vm.CurrentPage = vm.Garage;
 vm.Garage.Families.First(f => f.Family.Id == "E46").SelectCommand!.Execute(null);
 Pump(200);

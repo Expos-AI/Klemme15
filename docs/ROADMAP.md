@@ -50,7 +50,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - Session recordings in EDIABAS mode, and the first community reading maps.
 - Drift on live data while you drive, and the electric water pump's requested and actual speed against your own car's baseline, once the value names are validated on vehicles. A failure forecast needs logs from parts that later failed; until those exist Klemme15 reports drift, not a prediction.
 - Wheel speeds on the car drawing, from the stability control module, once the value names are validated on vehicles.
-- More chains: thermostat, misfire triage, boost leaks on the N54/N55.
+- More chains: misfire triage, boost leaks on the N54/N55.
 
 ## Later
 

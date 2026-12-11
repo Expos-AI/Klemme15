@@ -131,8 +131,6 @@ For cable or connection problems, start with the [cable guide](docs/CABLE.md). F
 
 Testing on your car helps most, and the [tester guide](docs/BETA.md) says what to try. You can also share a coding map, a check for a part you've tested, a healthy baseline from your car's log, or a fault meaning with sources ([how](CONTRIBUTING.md)). Building from source is covered in [CONTRIBUTING.md](CONTRIBUTING.md) and the code's layout in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-Klemme15 is free and will stay free, with nothing locked and no ads. If it saved you a trip to the shop, you can leave a tip with [PayPal](https://paypal.me/KindricC) or through [GitHub Sponsors](https://github.com/sponsors/Expos-AI). A tip is a thank-you and doesn't buy support or features. A test report from your car helps just as much.
-
 ## Legal
 
 Klemme15 contains no BMW software, SGBD files, fault texts, documents or wiring diagrams, and contributions must not add any. Its fault meanings are written from public sources, and its own connection to the car is written from public standards (ISO 14230, ISO 9141-2, SAE J1979) and community knowledge. EDIABAS mode runs files you already have from your own installation; they're never bundled or uploaded, and Klemme15 never unlocks BMW's protected ISTA databases ([fault data](docs/FAULT-DATA.md)).
@@ -148,3 +146,14 @@ Klemme15 is an independent project, not affiliated with or endorsed by BMW AG. B
 Copyright (C) 2026 Kindric Castro. Created and led by Kindric Castro.
 
 GPL-3.0-or-later; see [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT). Contributions are accepted under the same license with a [Developer Certificate of Origin](CONTRIBUTING.md#sign-off-your-commits-dco) sign-off.
+
+## Support Klemme15
+
+Klemme15 is free and will stay free, with nothing locked, no ads and no account. It's built and kept up in my own time, and a few things keep it going:
+
+- Tell me how it went on your car. A [test drive report](https://github.com/Expos-AI/Klemme15/issues/new?template=beta-report.yml) with your model, cable and what worked moves features from experimental to validated for every owner with the same car.
+- Report what's wrong. A [bug report](https://github.com/Expos-AI/Klemme15/issues/new/choose) with a snapshot of your car is usually enough to fix it.
+- Tell another owner about it, or star the repository so others can find it.
+- If it saved you a trip to the shop, you can leave a tip with [PayPal](https://paypal.me/KindricC) or through [GitHub Sponsors](https://github.com/sponsors/Expos-AI). A tip is a thank-you; it doesn't buy support or features, and it's never expected.
+
+Thank you to everyone who has tested, reported and tipped so far.
