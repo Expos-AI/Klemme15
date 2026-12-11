@@ -197,8 +197,8 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
             if (expected is null || !actual.Equals(expected, StringComparison.OrdinalIgnoreCase))
                 throw new DiagnosticException("The downloaded community maps don't match the checksum published with the release, so they weren't used.");
 
-            var maps = Klemme15.Core.Coding.VerifiedCodingLibrary.Load(System.Text.Encoding.UTF8.GetString(bytes)).Entries;
-            return CommunityMapsUpdate.Compare(tag ?? "", maps, CurrentCommunityMaps());
+            var downloaded = Klemme15.Core.Coding.VerifiedCodingLibrary.Load(System.Text.Encoding.UTF8.GetString(bytes)).Entries;
+            return CommunityMapsUpdate.Compare(tag ?? "", downloaded, CurrentCommunityMaps());
         }
         finally
         {
