@@ -111,7 +111,9 @@ public sealed class ServiceViewModel : PageViewModel
 {
     private readonly SessionState _session;
     private readonly AppSettings _settings;
+    private readonly IDialogService _dialogs;
     private readonly List<ServiceItemViewModel> _items;
+    private ServiceCapture? _capture;
     private ServiceItemViewModel? _selected;
     private bool _checking, _running, _checked;
     private string _status = "";
@@ -119,10 +121,12 @@ public sealed class ServiceViewModel : PageViewModel
     private bool _resultOk;
     private CancellationTokenSource? _cts;
 
-    public ServiceViewModel(SessionState session, AppSettings settings)
+    public ServiceViewModel(SessionState session, AppSettings settings, IDialogService dialogs)
     {
         _session = session;
         _settings = settings;
+        _dialogs = dialogs;
+        SaveCaptureCommand = new AsyncCommand(SaveCaptureAsync, () => _capture is not null, e => Status = $"Couldn't save it: {Problems.Describe(e)}");
         _items = _session.Database.Service.All.Select(f => new ServiceItemViewModel(f)).ToList();
         foreach (var item in _items) item.SelectCommand = new RelayCommand(() => Select(item));
         RebuildGroups();
@@ -352,6 +356,28 @@ public sealed class ServiceViewModel : PageViewModel
     public bool ResultFailed => HasResult && !_resultOk;
     public ObservableCollection<string> ResultDetails { get; } = [];
 
+    /// <summary>A successful run in EDIABAS mode: what BMW's job sent, which the owner can share so the function can work without BMW files.</summary>
+    public bool HasCapture => _capture is not null;
+    public string CaptureText => _capture is { } c
+        ? $"Klemme15 recorded the {c.Requests.Count} request(s) BMW's job sent to the {c.Variant.ToUpperInvariant()} and its answers. Shared on GitHub, they can let this function work without BMW files for everyone with the same module. The VIN is removed."
+        : "";
+    public AsyncCommand SaveCaptureCommand { get; }
+
+    private void SetCapture(ServiceCapture? capture)
+    {
+        _capture = capture is { Succeeded: true, Requests.Count: > 0 } ? capture : null;
+        Raise(nameof(HasCapture));
+        Raise(nameof(CaptureText));
+        SaveCaptureCommand.RaiseCanExecuteChanged();
+    }
+
+    private async Task SaveCaptureAsync()
+    {
+        if (_capture is not { } c) return;
+        if (await _dialogs.SaveTextAsync("Save what this function sent", $"klemme15-capture-{c.Function}-{c.Variant}.json", "json", c.ToJson()))
+            Status = "Saved. Attach it to a new issue on GitHub (Issues, New issue, Service capture), and say which car it's from.";
+    }
+
     public AsyncCommand CheckCommand { get; }
     public AsyncCommand RunCommand { get; }
     public RelayCommand CancelCommand { get; }
@@ -494,6 +520,7 @@ public sealed class ServiceViewModel : PageViewModel
         Changed();
         Result = null;
         ResultDetails.Clear();
+        SetCapture(null);
         Status = $"Running '{item.Title}'. Don't switch off the ignition or unplug the cable.";
         var cutOff = false;
         using var job = _session.BeginOperation(new RunningOperation
@@ -520,6 +547,7 @@ public sealed class ServiceViewModel : PageViewModel
             ResultOk = outcome.Success;
             cutOff = outcome.CutOff;
             foreach (var d in outcome.Details) ResultDetails.Add(d);
+            SetCapture(outcome.Capture);
             Result = outcome.Success ? outcome.Message : $"Didn't work: {outcome.Message}";
             Status = outcome.Success ? "Finished. Follow the steps under 'Afterwards'." : "Stopped. Nothing is running now; the traffic log (Log page) has the details.";
         }

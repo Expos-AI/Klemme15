@@ -1,10 +1,8 @@
 Beta candidate. Quick test, faults, readings, live data, guided tests and experimental service functions.
 
-**New in 0.99.48:**
-- Add any value to live data. Type what you're after under the list of values, like knock, VANOS, oil temperature or boost, and press Add. Klemme15 searches everything the engine computer reports, and the value is graphed and recorded with the rest. It needs the free engine readings download (Add engine readings in the Garage) or EDIABAS mode. Pending field validation ([how it works](https://github.com/Expos-AI/Klemme15/blob/main/docs/LIVE-DATA.md)).
-- Add to Live data on the Readings page now works without BMW files too, and a value added there or on the Expert page shows up on the Live data page straight away, without reconnecting.
-- A value added from the Readings page kept the unit it was shown in, so with US units a temperature could be labelled °F but show °C. It now keeps the car's unit and is converted like the rest.
-- The value buttons on the Live data page have square corners like the rest of the app.
+**New in 0.99.49:**
+- Service captures. After a service function works on your car in EDIABAS mode, **Save what it sent** under the result keeps the requests BMW's job sent to the module and the module's answers, with anything shaped like a VIN blanked. Shared in a Service capture issue on GitHub, one capture can let that function work without BMW files for owners of the same module version, the way battery registration already does. Only routines, output control and reads can become such a function; anything that writes data or restarts a module stays EDIABAS-only. New and not yet tried on a car ([how it works](https://github.com/Expos-AI/Klemme15/blob/main/docs/CAPTURES.md)).
+- `klemme15 capture <file.json>` checks a shared capture against those rules and prints the recipe for the service catalog.
 
 **Downloads:** unzip and run Klemme15 (Klemme15.exe on Windows). The command-line tool is in the cli folder. EDIABAS mode (your own BMW files) is included in every build.
 

@@ -25,6 +25,7 @@ klemme15 scan --port COM3 --record drive.k15log  # record the whole session (it 
 klemme15 scan --replay drive.k15log              # play it back later, without the car
 klemme15 recording drive.k15log --text           # what a recording holds, request by request
 klemme15 decode --map my-map.json --recording drive.k15log   # apply a community reading map to a recording
+klemme15 capture capture.json                    # check a shared service capture and print its recipe
 klemme15 mapped --map my-map.json --module DME --port COM3   # read values with a map (read-only)
 klemme15 discover --port COM3                    # look for modules the database doesn't list
 klemme15 scan --port COM3 --log traffic.txt      # save the raw cable traffic for a bug report
@@ -46,6 +47,6 @@ Two folder options, both pointing at the `Ecu` folder of your EDIABAS, INPA or I
 - `klemme15 mileage --odometer 152000 --miles --ediabas C:\EDIABAS\Ecu --port COM3` reads the mileage every module remembers and compares it with the odometer. It exits with 1 when the figures don't add up. Without `--ediabas` it uses the fault and dash message records, plus the engine computer's count where Klemme15's own engine tables list it.
 - `--ecu <folder>` only reads BMW's fault texts from those files, on any system.
 
-Session recordings are explained in [RECORDINGS.md](RECORDINGS.md), and reading maps in [READING-MAPS.md](READING-MAPS.md).
+Session recordings are explained in [RECORDINGS.md](RECORDINGS.md), reading maps in [READING-MAPS.md](READING-MAPS.md), and service captures in [CAPTURES.md](CAPTURES.md).
 
 For running Klemme15 unattended with a phone dashboard and MQTT, see [HEADLESS.md](HEADLESS.md).

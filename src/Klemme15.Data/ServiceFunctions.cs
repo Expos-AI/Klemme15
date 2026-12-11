@@ -88,6 +88,9 @@ public sealed record VehicleState(double? Voltage, double? Rpm, double? Speed, b
 /// <param name="CutOff">The cable or the computer stopped mid-job (as opposed to the module answering "no").</param>
 public sealed record ServiceOutcome(bool Success, string Message, IReadOnlyList<string> Details, bool CutOff = false)
 {
+    /// <summary>In EDIABAS mode, what BMW's jobs sent to the module and what it answered, ready to share (VIN removed).</summary>
+    public ServiceCapture? Capture { get; init; }
+
     /// <summary>Whether an exception means the connection itself went away: the cable, the port, or no answer at all.</summary>
     public static bool IsCutOff(Exception e) => e is TimeoutException
         || e.InnerException is IOException or TimeoutException or UnauthorizedAccessException or InvalidOperationException;
@@ -329,9 +332,32 @@ public static class ServiceRunner
         TrafficLog? log = null, CancellationToken ct = default) =>
         RunAsync(f, plan, backend, ecu, new Dictionary<string, string>(), null, log, ct);
 
-    /// <summary>Runs the function once with the user's choices; <paramref name="progress"/> gets what's happening now.</summary>
+    /// <summary>
+    /// Runs the function once with the user's choices; <paramref name="progress"/> gets what's happening now. In EDIABAS
+    /// mode the telegrams BMW's jobs send are recorded too, so the owner can share them (see docs/CAPTURES.md).
+    /// </summary>
     public static async Task<ServiceOutcome> RunAsync(ServiceFunction f, ServiceAvailability plan, IDiagnosticBackend backend, EcuDefinition ecu,
         IReadOnlyDictionary<string, string> inputs, IProgress<string>? progress, TrafficLog? log = null, CancellationToken ct = default)
+    {
+        if (plan.Mode != ServiceMode.Ediabas || backend is not IRequestCapture recorder || plan.Implementation is not { } impl || plan.Variant is null)
+            return await RunCoreAsync(f, plan, backend, ecu, inputs, progress, log, ct);
+        ServiceOutcome outcome;
+        IReadOnlyList<CapturedExchange> exchanges;
+        using (var capture = recorder.StartCapture())
+        {
+            outcome = await RunCoreAsync(f, plan, backend, ecu, inputs, progress, log, ct);
+            exchanges = capture.Exchanges;
+        }
+        if (exchanges.Count == 0) return outcome;
+        var jobs = impl.Steps.Concat(impl.Stop).Select(s => $"{Fill(s.Job, impl, inputs)} {Fill(s.Args, impl, inputs)}".Trim()).ToList();
+        var version = typeof(ServiceRunner).Assembly.GetName().Version?.ToString(3) ?? "";
+        var shared = ServiceCapture.From(f, plan.Variant, ecu, jobs, inputs, outcome, exchanges, version);
+        log?.Note($"  -> captured {shared.Requests.Count} request(s) to {ecu.Name}");
+        return outcome with { Capture = shared };
+    }
+
+    private static async Task<ServiceOutcome> RunCoreAsync(ServiceFunction f, ServiceAvailability plan, IDiagnosticBackend backend, EcuDefinition ecu,
+        IReadOnlyDictionary<string, string> inputs, IProgress<string>? progress, TrafficLog? log, CancellationToken ct)
     {
         if (!plan.Available || plan.Implementation is not { } impl || plan.Variant is null)
             return new(false, plan.Reason, []);
@@ -491,7 +517,7 @@ public static class ServiceRunner
         }
     }
 
-    private static string NegativeResponse(byte code) => code switch
+    internal static string NegativeResponse(byte code) => code switch
     {
         0x10 => "general reject",
         0x11 => "service not supported",

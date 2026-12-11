@@ -71,6 +71,8 @@ internal static class Cli
           code <module> <code>          Look up what a code means, e.g. 'code E9x.DSC 5E1A --model 325i'
           sgbd <file.prg> [TABLE]       List the tables in one of your BMW files, or print one
           recording <file.k15log>       Show what a session recording holds (add --text for every request and reply)
+          capture <file.json>           Check a service capture (saved on the Service page in EDIABAS mode) and print
+                                        the recipe that lets the function work without BMW files, if it qualifies
           decode --map <map.json> --recording <file.k15log>
                                         Apply a community reading map to a recording (or to one reply: --reply <hex>)
           mapped --map <map.json> --module <id>
@@ -183,6 +185,30 @@ internal static class Cli
             foreach (var value in values) Console.WriteLine($"  {ReadingMaps.Format(value)}");
         }
         return 0;
+    }
+
+    /// <summary>klemme15 capture FILE.json: what a reviewer needs to know about a shared service capture.</summary>
+    private static int ReviewCapture(Args a)
+    {
+        if (a.Positional.Count == 0) { Console.Error.WriteLine("usage: klemme15 capture <file.json>"); return 2; }
+        ServiceCapture capture;
+        try { capture = ServiceCapture.Load(File.ReadAllText(a.Positional[0])); }
+        catch (Exception e) when (e is DiagnosticException or IOException or UnauthorizedAccessException)
+        {
+            Console.Error.WriteLine($"error: {e.Message}");
+            return 2;
+        }
+        var review = CaptureReviewer.Review(capture);
+        foreach (var r in capture.Requests)
+            Console.WriteLine($"  {r.Seconds,7:0.00} s  {r.Target} <- {r.Request}  ->  {r.Reply ?? "no answer"}");
+        Console.WriteLine();
+        foreach (var f in review.Findings) Console.WriteLine($"- {f}");
+        if (review.Recipe is { } recipe)
+        {
+            Console.WriteLine("\nRecipe for tools/service-catalog/build_service.py (add to the function's R(...), then rerun the generator):");
+            Console.WriteLine($"  {recipe}");
+        }
+        return review.Usable ? 0 : 1;
     }
 
     /// <summary>klemme15 sgbd FILE.prg [TABLE]: lists the tables in a local EDIABAS file, or prints one as TSV.</summary>
@@ -342,6 +368,8 @@ internal static class Cli
                 return ShowRecording(a);
             case "decode":
                 return Decode(a);
+            case "capture":
+                return ReviewCapture(a);
             case "guides":
                 if (a.Positional.FirstOrDefault() is not { } gid)
                 {
