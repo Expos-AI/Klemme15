@@ -926,5 +926,19 @@
       "https://www.e90post.com/forums/showthread.php?t=1538266",
       "https://www.bimmerfest.com/threads/2007-n52-cooling-fan-running-full-speed-2eff.1361961/"
     ]
+  },
+  {
+    "module": "E9x.DME",
+    "code": "30C1",
+    "text": "The engine computer can't get the oil pressure control to the pressure it wants (oil pressure control fault).",
+    "hint": "Check the oil level and that the oil is the right specification first; then the oil pressure sensor and its wiring.",
+    "engines": [
+      "N52"
+    ],
+    "confidence": "medium",
+    "sources": [
+      "https://www.e90post.com/forums/showthread.php?t=1496404",
+      "https://www.e90post.com/forums/showthread.php?t=1768109"
+    ]
   }
 ]

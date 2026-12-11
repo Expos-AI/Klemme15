@@ -1369,6 +1369,18 @@
      "https://www.youtube.com/watch?v=1tLzreg9grs"
     ]
    },
+   "30C1": {
+    "text": "The engine computer can't get the oil pressure control to the pressure it wants (oil pressure control fault).",
+    "hint": "Check the oil level and that the oil is the right specification first; then the oil pressure sensor and its wiring.",
+    "engines": [
+     "N52"
+    ],
+    "confidence": "medium",
+    "sources": [
+     "https://www.e90post.com/forums/showthread.php?t=1496404",
+     "https://www.e90post.com/forums/showthread.php?t=1768109"
+    ]
+   },
    "30CF": {
     "text": "Problem with the wastegate control input signal.",
     "hint": "Most often an unplugged wastegate/boost solenoid connector or loose wiring, sometimes caused by a piggyback tuning module.",
@@ -1379,6 +1391,20 @@
     "confidence": "medium",
     "sources": [
      "https://bmwtuning.co/bmw-n54-common-fault-codes/"
+    ]
+   },
+   "30FC": {
+    "text": "The engine computer sees less boost pressure than it asked for, as if boost is leaking away.",
+    "hint": "Common cause: a split charge pipe, loose intercooler or throttle body connection, or wastegates that no longer close fully. Pressure-test the intake side before replacing turbos.",
+    "component": "turbo",
+    "engines": [
+     "N54"
+    ],
+    "confidence": "high",
+    "sources": [
+     "https://ezbimmer.com/fault-codes/30fc/",
+     "https://www.e90post.com/forums/showthread.php?t=871315",
+     "https://www.e90post.com/forums/showthread.php?t=1711437"
     ]
    },
    "30FE": {
@@ -1584,6 +1610,14 @@
     "sources": [
      "https://www.actronics.co.uk/news/diagnostic-help/bmw-error-code-5df0-en-5df1",
      "https://ecu-fix.com/bmw-mk60-1/"
+    ]
+   },
+   "5DF5": {
+    "text": "The ABS/DSC control module reports an internal fault in itself.",
+    "hint": "Rule out low battery voltage and a poor ground at the DSC unit first; if it stays, the control module usually needs repair or replacement.",
+    "confidence": "medium",
+    "sources": [
+     "https://www.bimmerforums.co.uk/threads/e90-abs-5df5-control-module-internal-fault.357921/"
     ]
    },
    "5E18": {

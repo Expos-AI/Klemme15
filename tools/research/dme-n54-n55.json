@@ -649,5 +649,21 @@
       "https://static.nhtsa.gov/odi/tsbs/2014/SB-10045283-4524.pdf"
     ],
     "notes": "E9x N55 (MEVD17.2) code per BMW SI B12 14 12, which also covers E82/E88 135i and E70/E71; F-series N55 uses 6-digit codes instead."
+  },
+  {
+    "module": "E9x.DME",
+    "code": "30FC",
+    "text": "The engine computer sees less boost pressure than it asked for, as if boost is leaking away.",
+    "hint": "Common cause: a split charge pipe, loose intercooler or throttle body connection, or wastegates that no longer close fully. Pressure-test the intake side before replacing turbos.",
+    "component": "turbo",
+    "engines": [
+      "N54"
+    ],
+    "confidence": "high",
+    "sources": [
+      "https://ezbimmer.com/fault-codes/30fc/",
+      "https://www.e90post.com/forums/showthread.php?t=871315",
+      "https://www.e90post.com/forums/showthread.php?t=1711437"
+    ]
   }
 ]
