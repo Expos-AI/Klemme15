@@ -98,6 +98,54 @@
           </ItemsControl>
         </ScrollViewer>
       </StackPanel>
+
+      <Expander Header="Presets, formulas and a wideband" IsVisible="{Binding HasParameters}" HorizontalAlignment="Left" MaxWidth="980">
+        <StackPanel Spacing="16" Margin="0,4,0,4">
+          <TextBlock Classes="small" Text="{Binding ToolsStatus}" TextWrapping="Wrap"
+                     IsVisible="{Binding ToolsStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+          <StackPanel Spacing="6">
+            <TextBlock Text="Presets" FontWeight="SemiBold" />
+            <TextBlock Classes="muted small" TextWrapping="Wrap" Text="Save the values that are ticked now under a name, and tick them all again with one click next time." />
+            <WrapPanel Orientation="Horizontal">
+              <ComboBox ItemsSource="{Binding PresetNames}" SelectedItem="{Binding Preset}" PlaceholderText="Load a preset" MinWidth="200" Margin="0,0,8,6" />
+              <TextBox Text="{Binding PresetName}" Watermark="Name, like N52 VANOS" Width="200" Margin="0,0,8,6" />
+              <Button Content="Save ticked values" Command="{Binding SavePresetCommand}" Margin="0,0,8,6" />
+              <Button Classes="quiet" Content="Delete preset" Command="{Binding DeletePresetCommand}" Margin="0,0,8,6" />
+            </WrapPanel>
+          </StackPanel>
+
+          <StackPanel Spacing="6">
+            <TextBlock Text="Formulas" FontWeight="SemiBold" />
+            <TextBlock Classes="muted small" TextWrapping="Wrap"
+                       Text="Work a value out from others. Put their names in braces exactly as shown above; they're in the car's own units (°C, kPa). For example {Wideband lambda} * 14.7, or {Intake manifold pressure} - {Barometric pressure}. abs, min, max, round, sqrt and avg work too." />
+            <WrapPanel Orientation="Horizontal">
+              <TextBox Text="{Binding FormulaName}" Watermark="Name, like Boost" Width="170" Margin="0,0,8,6" />
+              <TextBox Text="{Binding FormulaUnit}" Watermark="Unit" Width="80" Margin="0,0,8,6" />
+              <TextBox Text="{Binding FormulaText}" Watermark="{}{Intake manifold pressure} - {Barometric pressure}" Width="420" Margin="0,0,8,6" />
+              <Button Content="Add formula" Command="{Binding AddFormulaCommand}" Margin="0,0,8,6" />
+            </WrapPanel>
+          </StackPanel>
+
+          <StackPanel Spacing="6">
+            <TextBlock Text="Wideband" FontWeight="SemiBold" />
+            <TextBlock Classes="muted small" TextWrapping="Wrap"
+                       Text="A wideband controller that prints its reading over USB or serial (an AEM X-Series gauge, a 14Point7 Spartan 3) is logged on the same timeline as the car. Plug it into its own port. Innovate and PLX controllers aren't supported yet." />
+            <WrapPanel Orientation="Horizontal">
+              <ComboBox ItemsSource="{Binding WidebandPorts}" SelectedItem="{Binding WidebandPort}" PlaceholderText="Wideband's port" MinWidth="150" Margin="0,0,8,6" />
+              <Button Classes="quiet" Content="Refresh" Command="{Binding RefreshWidebandPortsCommand}" Margin="0,0,8,6" />
+              <TextBox Text="{Binding WidebandBaud}" Watermark="9600" Width="90" Margin="0,0,8,6" ToolTip.Tip="Baud rate: 9600 for AEM X-Series gauges" />
+              <ComboBox ItemsSource="{Binding WidebandShowsChoices}" SelectedIndex="{Binding WidebandShowsIndex}" MinWidth="190" Margin="0,0,8,6" ToolTip.Tip="What the controller prints" />
+              <TextBox Text="{Binding WidebandPoll}" Watermark="Send first (G for a Spartan 3)" Width="210" Margin="0,0,8,6" />
+              <TextBox Text="{Binding Stoichiometric}" Watermark="14.7" Width="70" Margin="0,0,8,6" ToolTip.Tip="The fuel's stoichiometric ratio: 14.7 for petrol, 14.5 for diesel" />
+              <Button Content="Connect wideband" Command="{Binding ConnectWidebandCommand}" Margin="0,0,8,6" />
+              <Button Classes="quiet" Content="Disconnect" Command="{Binding DisconnectWidebandCommand}" Margin="0,0,8,6" />
+            </WrapPanel>
+            <TextBlock Classes="small" Text="{Binding WidebandStatus}" TextWrapping="Wrap"
+                       IsVisible="{Binding WidebandStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          </StackPanel>
+        </StackPanel>
+      </Expander>
     </StackPanel>
 
     <ScrollViewer Classes="page">

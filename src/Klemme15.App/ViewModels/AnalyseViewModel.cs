@@ -68,6 +68,7 @@ public sealed partial class AnalyseViewModel : PageViewModel
         ImportBaselineCommand = new AsyncCommand(ImportBaselineAsync, null, e => BaselineStatus = e.Message);
         MakeBaselineCommand = new AsyncCommand(MakeBaselineAsync, () => HasData, e => BaselineStatus = e.Message);
         ShareBaselineCommand = new AsyncCommand(ShareBaselineAsync, () => HasData, e => BaselineStatus = e.Message);
+        InitChart();
     }
 
     public override string Title => "Analyse";
@@ -116,6 +117,7 @@ public sealed partial class AnalyseViewModel : PageViewModel
             if (!Set(ref _position, Math.Clamp(value, 0, Math.Max(0, _log.Count - 1)))) return;
             Raise(nameof(PositionTime));
             Raise(nameof(Highlight));
+            Raise(nameof(CursorSeconds));
             foreach (var r in Readouts) r.ShowSample(_position);
         }
     }
@@ -168,7 +170,9 @@ public sealed partial class AnalyseViewModel : PageViewModel
                      nameof(ScatterX), nameof(ScatterY), nameof(MapX), nameof(MapY), nameof(MapValue) })
             Raise(p);
         RaiseScatter(); RaiseMap();
+        LoadChart();
         PlayCommand.RaiseCanExecuteChanged();
+        CompareCommand.RaiseCanExecuteChanged();
         MakeBaselineCommand.RaiseCanExecuteChanged();
         ShareBaselineCommand.RaiseCanExecuteChanged();
         Raise(nameof(ShareEngine));

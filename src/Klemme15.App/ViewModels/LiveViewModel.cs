@@ -116,7 +116,7 @@ public sealed class FoundValueViewModel : ViewModelBase
     }
 }
 
-public sealed class LiveViewModel : PageViewModel
+public sealed partial class LiveViewModel : PageViewModel
 {
     private readonly SessionState _session;
     private readonly IDialogService _dialogs;
@@ -172,6 +172,7 @@ public sealed class LiveViewModel : PageViewModel
         _session = session;
         _dialogs = dialogs;
         _settings = settings;
+        InitTools();
         StartCommand = new AsyncCommand(RunAsync, () => _session.IsConnected && !_session.IsWatching && _session.BusyWith is null && !_running && Parameters.Any(p => p.IsSelected), e => Error = e is IOException or TimeoutException or UnauthorizedAccessException
             ? $"The connection to the cable was lost ({e.Message}). Check that it's pushed in at both ends, then press Start again. If it keeps happening, the cable may be failing: try another one (the cable guide has more)."
             : e.Message);
@@ -265,6 +266,8 @@ public sealed class LiveViewModel : PageViewModel
             foreach (var p in backend.GetLiveParameters(engine))
                 Track(added.Contains(p.Source) ? Added(p) : new LiveParameterViewModel(p), defaults.Contains(p.Id) || p.Source.StartsWith("ediabas:", StringComparison.Ordinal));
             AddFavorites();
+            AddWideband();
+            AddFormulas();
         }
         Raise(nameof(HasParameters));
         Raise(nameof(Selected));
@@ -486,14 +489,22 @@ public sealed class LiveViewModel : PageViewModel
                 if (selected.Count == 0) { await Task.Delay(200, _cts.Token); continue; }
                 var byId = selected.DistinctBy(p => p.Parameter.Id).ToDictionary(p => p.Parameter.Id);
                 var tick = System.Diagnostics.Stopwatch.GetTimestamp();
-                var fromBackend = selected.Where(p => !PinnedReadings.IsReadingSource(p.Parameter.Source)).Select(p => p.Parameter).ToList();
-                var fromReadings = selected.Where(p => PinnedReadings.IsReadingSource(p.Parameter.Source)).Select(p => p.Parameter).ToList();
+                // Ticked values, plus any value a ticked formula needs (read, but not shown as ticked or recorded).
+                var toRead = selected.Concat(FormulaInputs(selected)).Where(p => !ReadHere(p.Parameter.Source)).ToList();
+                foreach (var p in toRead) byId.TryAdd(p.Parameter.Id, p);
+                var fromBackend = toRead.Where(p => !PinnedReadings.IsReadingSource(p.Parameter.Source)).Select(p => p.Parameter).ToList();
+                var fromReadings = toRead.Where(p => PinnedReadings.IsReadingSource(p.Parameter.Source)).Select(p => p.Parameter).ToList();
                 IReadOnlyList<LiveValue> values = fromBackend.Count > 0 ? await backend.ReadLiveAsync(engine, fromBackend, _cts.Token) : [];
                 if (fromReadings.Count > 0 && _session.Readings is { } readings && _session.Vehicle is { } vehicle)
                     values = [.. values, .. await PinnedReadings.ReadAsync(readings, vehicle.Modules, fromReadings, _cts.Token)];
                 foreach (var v in values)
                     if (byId.TryGetValue(v.Parameter.Id, out var vm)) vm.Update(v);
                 watch.Completed(values, DateTimeOffset.Now);
+                // The wideband and the formulas last, so a formula sees this update's values.
+                foreach (var v in ReadWideband(selected).ToList())
+                    if (byId.TryGetValue(v.Parameter.Id, out var vm)) vm.Update(v);
+                foreach (var v in EvaluateFormulas(selected).ToList())
+                    if (byId.TryGetValue(v.Parameter.Id, out var vm)) vm.Update(v);
                 LinkProblem = watch.Problem(DateTimeOffset.Now);
                 _session.LiveBuffer.Add(DateTimeOffset.Now, selected.ToDictionary(p => string.IsNullOrEmpty(p.Parameter.Unit) ? p.Name : $"{p.Name} ({p.Parameter.Unit})", p => p.Latest));
                 if (_recording is not null)

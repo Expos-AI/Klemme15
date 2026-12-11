@@ -354,6 +354,9 @@ public sealed class SessionState : ViewModelBase
 
     public FaultLocation? Locate(Fault fault, EcuDefinition ecu) => Database.Locate(fault, ecu, _isDemo ? _model : null);
 
+    /// <summary>The port the car's cable is on, so nothing else (a wideband) is pointed at it by mistake.</summary>
+    public string? Port { get; private set; }
+
     public async Task ConnectAsync(ConnectionSettings settings, VehicleFamily vehicle, VehicleModel? model, CancellationToken ct)
     {
         await DisconnectAsync();
@@ -371,6 +374,7 @@ public sealed class SessionState : ViewModelBase
         }
         Vehicle = vehicle;
         Model = model;
+        Port = settings.Port;
         IsDemo = settings.Demo;
         IsReplay = settings.Replay is not null;
         Backend = backend;

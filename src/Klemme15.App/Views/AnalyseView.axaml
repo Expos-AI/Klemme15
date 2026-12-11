@@ -25,7 +25,7 @@
       </StackPanel>
       <StackPanel>
         <TextBlock Classes="title" Text="Analyse" />
-        <TextBlock Classes="muted small" TextWrapping="Wrap" Text="Scatter plots, a tuning-style map and synchronised playback of a recorded CSV. Nothing is sent to the car." />
+        <TextBlock Classes="muted small" TextWrapping="Wrap" Text="Values over time, scatter plots, a tuning-style map and synchronised playback of a recorded CSV, with a second recording to compare. Nothing is sent to the car." />
       </StackPanel>
     </DockPanel>
 
@@ -58,6 +58,35 @@
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
             </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <!-- Over time: chosen values, zoomable, with a second recording laid over to compare runs -->
+        <Border Classes="panel" Padding="18,14">
+          <StackPanel Spacing="10">
+            <DockPanel>
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+                <Button Content="Compare with another recording..." Command="{Binding CompareCommand}" />
+                <Button Classes="quiet" Content="Stop comparing" Command="{Binding ClearCompareCommand}" IsVisible="{Binding HasCompare}" />
+              </StackPanel>
+              <StackPanel>
+                <TextBlock Classes="section" FontSize="16" Text="Over time" />
+                <TextBlock Classes="muted small" TextWrapping="Wrap" Text="Tick up to four values. Scroll to zoom, drag to move along, click to move the cursor, double-click to see it all." />
+              </StackPanel>
+            </DockPanel>
+            <ItemsControl ItemsSource="{Binding ChartChannels}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ChartChannelViewModel">
+                  <CheckBox IsChecked="{Binding IsShown}" Content="{Binding Label}" Margin="0,0,14,2" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Classes="muted small" Text="{Binding CompareTitle}" IsVisible="{Binding HasCompare}" />
+            <c:TimeChart Series="{Binding ChartSeries}" Cursor="{Binding CursorSeconds}" Height="300"
+                         Grid="{DynamicResource LineBrush}" Label="{DynamicResource MutedBrush}"
+                         Colour0="{DynamicResource LitBrush}" Colour1="{DynamicResource AmberBrush}"
+                         Colour2="{DynamicResource RedBrush}" Colour3="{DynamicResource SteelBrush}" />
           </StackPanel>
         </Border>
 

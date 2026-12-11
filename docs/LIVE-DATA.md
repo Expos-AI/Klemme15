@@ -14,6 +14,34 @@ You can also add any value from the Readings page (**Add to Live data** next to 
 
 What there is to add depends on the engine computer. Whether yours reports knock values, VANOS targets or boost depends on its version, so search and see.
 
+## Presets
+
+Tick the values you want, type a name under **Presets, formulas and a wideband** (like "N52 VANOS") and press **Save ticked values**. Next time, pick it from **Load a preset** and exactly those values are ticked. Values this connection doesn't have are left out, and Klemme15 says how many.
+
+## Formulas
+
+A formula works a value out from others on every update, and it's graphed and recorded like any other value. Put the other values' names in braces exactly as the page shows them, for example:
+
+- `{Wideband lambda} * 14.7` for an air-fuel ratio
+- `{Intake manifold pressure} - {Barometric pressure}` for boost
+- `round({Engine speed} / 1000, 1)` for rpm in thousands
+
+Values are in the car's own units (°C, kPa, km/h), even if the page shows US units. Numbers, `+ - * / ^`, brackets and `abs`, `min`, `max`, `round`, `sqrt` and `avg` work; nothing else, so a formula someone shares with you can only do arithmetic. A ticked formula reads the values it needs even if they aren't ticked.
+
+## Wideband
+
+A wideband controller that prints its reading as text over USB or serial can be logged on the same timeline as the car. Plug it into its own port (not the car's cable), pick the port, and press **Connect wideband**: **Wideband lambda** and **Wideband AFR** join the list, ticked.
+
+- AEM X-Series gauges send their reading at 9600 baud, one value per line, as AFR or lambda depending on the gauge's display mode ([AEM's 30-0300 manual](https://www.manualslib.com/manual/1273740/Aem-30-0300.html?page=11)). Leave the other settings as they are.
+- A 14Point7 Spartan 3 sends a reading when asked: type `G` in **Send first** ([14Point7's forum](https://14point7.discoursehosting.net/t/reading-lambda-over-usb-serial/131)).
+- For diesel, set the fuel's ratio to 14.5.
+
+Innovate (MTS) and PLX controllers use binary formats that aren't read yet. Wideband logging is new in 0.99.51 and hasn't been tried with a controller yet, so please report how it goes with yours.
+
+## Comparing runs on the Analyse page
+
+Open a recording on the Analyse page and tick up to four values under **Over time**. Each has its own scale. Scroll to zoom, drag to move along, click to move the cursor (the readouts above follow it) and double-click to see the whole recording. **Compare with another recording...** lays a second recording over the first, dashed and lined up at the start, for before and after a change.
+
 ## What it needs
 
 - D-CAN cars (2006 on, E60 and E87 families from March 2007): the engine computer's list of values. Press **Add engine readings** in the Garage once (a free download, no BMW files needed) and connect again. Run the quick test first if Klemme15 asks for it, so it knows which version your engine computer is.

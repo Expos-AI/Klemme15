@@ -186,6 +186,34 @@ public sealed class AppSettings
     public string? NcsFolder { get; set; }
     public List<FavoriteParameter> LiveFavorites { get; set; } = [];
 
+    /// <summary>Named sets of live values ("N54 boost", "VANOS") the owner can load with one click.</summary>
+    public List<LivePreset> LivePresets { get; set; } = [];
+
+    /// <summary>The owner's own values worked out from others, like AFR from lambda.</summary>
+    public List<LiveFormula> LiveFormulas { get; set; } = [];
+
+    /// <summary>The wideband controller's port and settings, remembered between sessions. Null: none set up.</summary>
+    public string? WidebandPort { get; set; }
+    public int WidebandBaud { get; set; } = 9600;
+    public string WidebandPoll { get; set; } = "";
+    public string WidebandShows { get; set; } = "Detect";
+    public double WidebandStoichiometric { get; set; } = 14.7;
+
+    public sealed class LivePreset
+    {
+        public string Name { get; set; } = "";
+        public List<string> Sources { get; set; } = [];
+    }
+
+    public sealed class LiveFormula
+    {
+        public string Name { get; set; } = "";
+        public string Unit { get; set; } = "";
+        public string Expression { get; set; } = "";
+        public string Source => $"calc:{Name}";
+        public LiveParameter ToParameter() => new() { Id = Source, Name = Name, Unit = Unit, Source = Source };
+    }
+
     public sealed class FavoriteParameter
     {
         public string Id { get; set; } = "";
