@@ -36,7 +36,7 @@ public class ProvenanceTests
     [
         "www.gnu.org", "schemas.microsoft.com", "www.w3.org",           // license header and XML namespaces: never contacted
         "localhost",                                                      // the phone dashboard on your own computer
-        "github.com", "api.github.com", "raw.githubusercontent.com",     // downloads you ask for, links
+        "github.com", "api.github.com",     // downloads you ask for, links
         "expos-ai.github.io",                                             // the update check's version file, links
         "translate.google.com", "duckduckgo.com", "paypal.me",           // opened in your browser when you click
         "www.bmwtechinfo.com", "aos.bmwgroup.com",                       // BMW's official repair information, as links
@@ -53,7 +53,7 @@ public class ProvenanceTests
         foreach (var (file, host) in hosts)
             Assert.True(KnownHosts.Contains(host), $"{Path.GetFileName(file)} names {host}: add it to PRIVACY.md and to this list, or remove it");
         var privacy = File.ReadAllText(Path.Combine(Root(), "PRIVACY.md"));
-        foreach (var contacted in new[] { "github.com", "api.github.com", "raw.githubusercontent.com", "expos-ai.github.io", "DuckDuckGo", "Google Translate" })
+        foreach (var contacted in new[] { "github.com", "api.github.com", "expos-ai.github.io", "DuckDuckGo", "Google Translate" })
             Assert.Contains(contacted, privacy);
     }
 
