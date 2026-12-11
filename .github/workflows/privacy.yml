@@ -1,0 +1,24 @@
+# Fails any push or pull request that puts a personal email address in a file. GitHub's own "block pushes that
+# expose my email" only checks who made a commit, not what's in it. Addresses on GitHub's noreply domain are fine.
+name: privacy
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  no-personal-email:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: No personal email addresses in tracked files
+        run: |
+          pattern='[A-Za-z0-9._%+-]+@(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|icloud|me|mac|aol|gmx|web|proton|protonmail|pm|zoho|yandex|mail)\.[a-z.]{2,6}'
+          if git grep -nIE "$pattern" -- . ':!external'; then
+            echo "::error::A personal email address is in the files above. Remove it before pushing; use the GitHub noreply address instead."
+            exit 1
+          fi
+          echo "No personal email addresses found."
