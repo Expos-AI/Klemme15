@@ -242,7 +242,10 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          sparse-checkout: .github
+          sparse-checkout: |
+            .github
+            src/Klemme15.Data/db/coding-verified.json
+          sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: dist
@@ -255,7 +258,10 @@ jobs:
         run: |
           set -euo pipefail
           cd dist
-          sha256sum *.zip > SHA256SUMS.txt
+          # The community coding maps go out with each release, so the app takes them from a published, checksummed
+          # release rather than from whatever is on main at the moment.
+          cp ../src/Klemme15.Data/db/coding-verified.json coding-verified.json
+          sha256sum *.zip coding-verified.json > SHA256SUMS.txt
           cat SHA256SUMS.txt
       - name: Signed build provenance
         # A signed statement (Sigstore) that each zip was built by this workflow from this commit. Stronger than the
@@ -263,7 +269,9 @@ jobs:
         id: provenance
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          subject-path: dist/*.zip
+          subject-path: |
+            dist/*.zip
+            dist/coding-verified.json
       - name: Attach the provenance to the release
         # The same signed statement as a release file, so it can be checked offline:
         #   gh attestation verify <zip> -R Expos-AI/Klemme15 --bundle Klemme15-<version>.intoto.jsonl
@@ -290,7 +298,7 @@ jobs:
           if [[ "$RELEASE_TAG" == v0.* || "$RELEASE_TAG" == *-* ]]; then pre=(--prerelease); fi
           ls -la dist
           shopt -s nullglob
-          gh release create "$RELEASE_TAG" dist/*.zip dist/SHA256SUMS.txt dist/*.intoto.jsonl dist/*.spdx.json --target "$GITHUB_SHA" \
+          gh release create "$RELEASE_TAG" dist/*.zip dist/coding-verified.json dist/SHA256SUMS.txt dist/*.intoto.jsonl dist/*.spdx.json --target "$GITHUB_SHA" \
             --repo "$GITHUB_REPOSITORY" \
             --title "Klemme15 $RELEASE_TAG" \
             "${pre[@]}" \

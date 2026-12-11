@@ -79,13 +79,25 @@ public sealed partial class CodingViewModel
 
     private async Task DownloadMapsAsync()
     {
-        LibraryStatus = "Downloading the latest community maps...";
-        var count = await _session.Database.DownloadCommunityMapsAsync();
+        LibraryStatus = "Checking the latest release for community maps...";
+        var update = await _session.Database.FetchCommunityMapsAsync();
+        if (!update.HasChanges)
+        {
+            LibraryStatus = update.Describe();
+            return;
+        }
+        if (!await _dialogs.ConfirmAsync("Use these community maps?", update.Describe(), "Use them"))
+        {
+            LibraryStatus = "Kept the maps you had. Nothing was changed.";
+            return;
+        }
+        _session.Database.ApplyCommunityMaps(update);
         RebuildLibrary();
         if (_selected is { } m) Select(m);
+        var count = update.Maps.Count;
         LibraryStatus = count == 0
-            ? "Downloaded: the community library has no maps yet. Be the first: verify or teach an option, then press \"Share this map\"."
-            : $"Downloaded {count} community map{(count == 1 ? "" : "s")}. Maps that fit your modules unlock their options above.";
+            ? "The community library has no maps yet. Be the first: verify or teach an option, then press \"Share this map\"."
+            : $"Using {count} community map{(count == 1 ? "" : "s")} from {update.Release}. Maps that fit your modules unlock their options above.";
     }
 
     private async Task ImportMapAsync()
