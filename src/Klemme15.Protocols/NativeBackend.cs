@@ -240,8 +240,17 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                 break;
             }
             case BusProtocol.Ds2 when !ecu.IsEngine:
-                throw new NotSupportedException(
-                    "Native decoding of this module's DS2 fault memory is not in the database yet. Use EDIABAS mode, or contribute a decoder.");
+            {
+                // Each DS2 module family stores its faults in its own layout, and none is decoded yet. Reading the
+                // memory anyway (a read, DS2's common $04) puts the module's answer in the traffic log, so an owner
+                // who shares a snapshot with the log gives what's needed to write that module's decoder.
+                UseDs2();
+                var raw = _ds2.Request(ecu.Address, [Ds2.ReadFaultMemory], ct: ct);
+                var answered = raw is { Data.Length: > 0 } && raw.Data[0] == Ds2Frame.StatusOk;
+                throw new NotSupportedException(answered
+                    ? $"Klemme15 read this module's fault memory ({raw!.Data.Length - 1} bytes, kept in the traffic log) but can't decode it yet. EDIABAS mode reads it in full. To help decode it, share a snapshot with the traffic log, and say which faults or warning lights the car has."
+                    : "Native decoding of this module's DS2 fault memory is not in the database yet. Use EDIABAS mode, or contribute a decoder.");
+            }
             default:
             {
                 UseObd();
