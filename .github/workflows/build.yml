@@ -170,6 +170,20 @@ jobs:
             echo "::error::EdiabasLib failed to start in EDIABAS mode"; exit 1
           fi
           echo "$out" | grep -q "EDIABAS" || { echo "::error::EDIABAS mode wasn't used by this run"; exit 1; }
+      - name: The window opens on Linux
+        # The tests and screenshots never open the real window, so a broken Linux-only library once crashed every start
+        # on Linux without failing anything (issue #39). This opens the app on a virtual screen with a desktop session
+        # bus and fails if it stops on its own. Still running when the time is up (exit 124) means it started.
+        shell: bash
+        run: |
+          set -uo pipefail
+          sudo apt-get install -y -qq xvfb dbus-x11 > /dev/null
+          code=0
+          timeout 30 xvfb-run -a dbus-run-session -- dotnet src/Klemme15.App/bin/Release/net10.0/Klemme15.App.dll > app.log 2>&1 || code=$?
+          tail -40 app.log
+          if [ "$code" != "124" ] || grep -qE "Unhandled exception|TypeLoadException" app.log; then
+            echo "::error::The app didn't stay open on Linux (exit $code)"; exit 1
+          fi
 
   publish:
     name: Publish ${{ matrix.rid }}
