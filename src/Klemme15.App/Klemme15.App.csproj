@@ -13,8 +13,10 @@
     <PackageReference Include="Avalonia" Version="11.3.23" />
     <PackageReference Include="Avalonia.Desktop" Version="11.3.23" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.23" />
-    <!-- Avalonia 11.2 pulls Tmds.DBus.Protocol 0.20.0 (GHSA-xrw6-gwf8-vvr9); 0.21.3 is the patched version. -->
-    <PackageReference Include="Tmds.DBus.Protocol" Version="0.95.2" />
+    <!-- Avalonia 11 is built against Tmds.DBus.Protocol 0.21 and needs >= 0.21.3, the version with the fix for
+         GHSA-xrw6-gwf8-vvr9. Don't move past 0.21: 0.22 and later changed the library, and on Linux the window then
+         crashes at startup (issue #39). Dependabot is told to leave it alone; it moves with Avalonia 12. -->
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
     <PackageReference Include="Avalonia.Diagnostics" Version="11.3.23" Condition="'$(Configuration)' == 'Debug'" />
   </ItemGroup>
   <ItemGroup>

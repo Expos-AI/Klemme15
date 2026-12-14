@@ -13,6 +13,9 @@ updates:
       # Avalonia 12 changes APIs the app uses: it's a planned migration, not a routine bump.
       - dependency-name: "Avalonia*"
         update-types: ["version-update:semver-major"]
+      # Avalonia 11 needs Tmds.DBus.Protocol 0.21. Newer versions crashed the app on Linux at startup (issue #39).
+      - dependency-name: "Tmds.DBus.Protocol"
+        versions: [">= 0.22"]
     groups:
       # Minor and patch bumps arrive together; major versions get their own pull request to review.
       nuget-minor-and-patch:
