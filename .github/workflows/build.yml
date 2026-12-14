@@ -179,7 +179,7 @@ jobs:
           set -uo pipefail
           sudo apt-get install -y -qq xvfb dbus-x11 > /dev/null
           code=0
-          timeout 30 xvfb-run -a dbus-run-session -- dotnet src/Klemme15.App/bin/Release/net10.0/Klemme15.App.dll > app.log 2>&1 || code=$?
+          timeout 30 xvfb-run -a dbus-run-session -- dotnet src/Klemme15.App/bin/Release/net10.0/Klemme15.dll > app.log 2>&1 || code=$?
           tail -40 app.log
           if [ "$code" != "124" ] || grep -qE "Unhandled exception|TypeLoadException" app.log; then
             echo "::error::The app didn't stay open on Linux (exit $code)"; exit 1
