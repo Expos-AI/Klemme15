@@ -63,7 +63,8 @@
      "readings": "air mass"
     },
     {
-     "text": "After the repair, clear the fault memory and drive normally so the adaptations relearn. (A guided adaptation reset is planned in Service functions.)"
+     "text": "After the repair, clear the fault memory and drive normally so the adaptations relearn. To start them from zero instead, Service functions can reset the engine adaptations (experimental: not yet confirmed on a car).",
+     "service": "engine-adaptation-reset"
     }
    ]
   },
@@ -174,7 +175,8 @@
      "text": "Inspect the camshaft position sensors and their connectors for oil or damage."
     },
     {
-     "text": "Valvetronic faults (valve lift): check the Valvetronic motor's connector and the eccentric shaft sensor on top of the engine for oil and damage. Low battery voltage while starting can also set these faults. After replacing Valvetronic parts the end stops must be relearned (an adaptation); a workshop can run it, and it's planned for Service functions.",
+     "text": "Valvetronic faults (valve lift): check the Valvetronic motor's connector and the eccentric shaft sensor on top of the engine for oil and damage. Low battery voltage while starting can also set these faults. After replacing or refitting Valvetronic parts the end stops must be relearned: Service functions has the Valvetronic end stop learn (experimental: not yet confirmed on a car). Rough idle and a weak throttle after the work can mean the engine computer has stopped using Valvetronic and is running on the throttle instead.",
+     "service": "valvetronic-learn",
      "module": "DME",
      "readings": "eccentric",
      "engines": [
@@ -363,7 +365,8 @@
      "live": true
     },
     {
-     "text": "Check the battery's age and type. A new battery must match the type and capacity of the old one, and on these cars it must be registered so the charging adapts. (Battery registration is planned in Service functions.)"
+     "text": "Check the battery's age and type. A new battery must match the type and capacity of the old one, and on these cars it must be registered so the charging adapts. Service functions has the battery registration. It has worked on an E90 325i (N52) and stays marked experimental until more cars confirm it.",
+     "service": "battery-registration"
     },
     {
      "text": "Inspect the main ground straps and the battery terminals for corrosion. A bad ground causes strange voltage faults."
@@ -453,7 +456,8 @@
      "readings": "steering"
     },
     {
-     "text": "If it is clearly off-centre after an alignment or steering work, the sensor needs a calibration (steering angle learn). That's planned in Service functions; until then a shop can do it in a minute."
+     "text": "If it is clearly off-centre after an alignment or steering work, the sensor needs a calibration (steering angle learn). Service functions has it, but it's experimental and not yet confirmed on a car; a shop can also do it in a minute.",
+     "service": "steering-angle-calibration"
     },
     {
      "text": "If the value jumps or is missing, check the steering column switch module (where the sensor lives on these cars) and its connector."
@@ -856,7 +860,8 @@
      "text": "Eccentric shaft sensor: its harness clips to the head with two clips and its plug releases the same way. The sensor's seal must sit correctly in the cover or the plug will not reconnect afterwards."
     },
     {
-     "text": "After Valvetronic or valve cover work, reconnect the battery and run the Valvetronic adaptation before the first start, as the DIY guides advise."
+     "text": "After Valvetronic or valve cover work, reconnect the battery and run the Valvetronic end stop learn before the first start, as the DIY guides advise. Don't turn the Valvetronic motor by hand to set it: the engine computer finds the end stops itself during the learn.",
+     "service": "valvetronic-learn"
     },
     {
      "text": "DISA valves: the N52 has two flap valves on the intake manifold, a larger one on the outer side and a smaller one closer in. The outer one usually needs a metal harness bracket (T25) removed first; some guides remove the manifold for the inner one, while some DIYers reach it without doing so."

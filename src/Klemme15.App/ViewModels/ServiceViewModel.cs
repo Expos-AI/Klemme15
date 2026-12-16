@@ -414,6 +414,14 @@ public sealed class ServiceViewModel : PageViewModel
             _session.Model?.IsDiesel);
     }
 
+    /// <summary>Opens a function by its id, for the shortcut in a troubleshooting guide step.</summary>
+    public void SelectById(string id)
+    {
+        if (_items.FirstOrDefault(i => i.Function.Id == id) is not { } item) return;
+        Filter = "";
+        Select(item);
+    }
+
     private void Select(ServiceItemViewModel? item)
     {
         if (_running) return;

@@ -35,12 +35,14 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - Updates: a check-for-updates button and an optional check on start, from the website's version file; downloads open the right file for the computer.
 - Mileage check: the engine computer's and cluster's own counts, every module's mileage at programming, and every record, compared with each other and the odometer; typed-in jobs that could change mileage, flash or touch the immobiliser are refused.
 - More cars: M cars and the missing diesel and later models as their own models; the X1 E84, Z4 E85/E86 and (beta) X3 E83; tests and meanings limited to the engines they fit.
-- Support: an optional tip link (PayPal) in the app, the website and the README; Klemme15 stays free with nothing locked.
+- Support: optional tips (PayPal or GitHub Sponsors) in the app, the website and the README, and a Supporters list with names only by permission; Klemme15 stays free with nothing locked.
 - E36 beta (1996-1999): in the Garage with five models, the engine over OBD-II, and a [tester guide](E36-BETA.md) to map its other modules.
 - Catch and compare: the Ghost Hunter (trigger-based captures with a minute before and after), known good baselines on the Analyse page, live values on the car drawing.
+- Fewer dead ends: on K-line cars the quick test says when only the engine and gearbox answered (the cable's pins 7 and 8); Check cable says when it ran; troubleshooting guides open the service function they mention; every build opens the app on Linux to catch a crash at startup.
 
 ## Next
 
+- Code-signed downloads: Windows builds signed (free for open source via SignPath Foundation) and a notarised Mac app (needs a paid Apple developer account), so neither system warns before the first launch. The same startup check Linux has, on Windows and macOS.
 - The beta: testers with E46, E60 and E90-family cars and different cables, running the [tester guide](BETA.md), before 1.0.
 - Next cars: the 7 Series E65/E66, X3s from late 2006 on (D-CAN), and the Mini R5x, once their module addresses can be validated on vehicles.
 - E36, round two: add each module an E36 tester's car answers at its real address, then confirm them on a second test. Pre-1996 E36s (older protocols, the round 20-pin plug) after that.
@@ -56,7 +58,6 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 
 ## Later
 
-- Code-signed Windows builds, so a direct download shows no SmartScreen prompt (free for open source via SignPath Foundation), and a notarised Mac app (needs a paid Apple developer account), so neither system asks before the first launch.
 - F- and G-series over Ethernet (ENET), once someone can test on a car.
 - BLE adapters; an Android build.
 - Avalonia 12 (the UI framework's next major version), as a planned upgrade.

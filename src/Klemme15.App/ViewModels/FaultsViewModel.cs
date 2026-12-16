@@ -19,7 +19,7 @@ using Klemme15.Data;
 namespace Klemme15.App.ViewModels;
 
 /// <summary>Where a guide step's buttons take the user.</summary>
-public sealed record GuideActions(Action<string, string> OpenReadings, Action OpenLive, Action<string>? OpenTest = null);
+public sealed record GuideActions(Action<string, string> OpenReadings, Action OpenLive, Action<string>? OpenTest = null, Action<string>? OpenService = null);
 
 public sealed class FaultGroupViewModel : ViewModelBase
 {
@@ -128,7 +128,10 @@ public sealed class FaultGroupViewModel : ViewModelBase
             RelayCommand? readings = target is not null && step.Readings is { } filter && _guideActions is { } a && _session.Readings is not null
                 ? new RelayCommand(() => a.OpenReadings(target.Id, filter)) : null;
             RelayCommand? live = step.Live && _guideActions is { } b && _session.IsConnected ? new RelayCommand(b.OpenLive) : null;
-            return new GuideStepViewModel(i + 1, step.Text, readings, live);
+            RelayCommand? service = step.Service is { } id && _guideActions?.OpenService is { } openService
+                                    && _session.Database.Service.All.Any(f => f.Id == id)
+                ? new RelayCommand(() => openService(id)) : null;
+            return new GuideStepViewModel(i + 1, step.Text, readings, live, service);
         }).ToList();
         return new GuideViewModel(guide.Title, guide.Summary, guide.Safety, steps, guide.SourceList.Select(u => new SourceLink(u, _openUrl)).ToList());
     }

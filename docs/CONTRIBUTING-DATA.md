@@ -71,6 +71,8 @@ and in the guide list on the Tests page. It has the same shape as a guide in `gu
 - A pin number or a resistance value goes in only if you measured it on your own car or a linked source states it; say which.
 - Not comfortable editing JSON? Open a **Share a check or pin note** issue and a maintainer will add it.
 
+A step in a guide or a check can carry shortcuts: `module` with `readings` (opens that module's readings filtered to the text), `live: true` (opens Live data) and `service` with a function's `id` from `service.json` (opens it in Service functions). A test fails if a `service` id doesn't exist. Say in the step's text when the function is still experimental.
+
 ## OBD-II codes (`obd-codes.json`)
 
 Generic codes are standardised; improve the wording or add a `hint` with practical E-series advice:

@@ -60,7 +60,8 @@ public sealed class MainViewModel : ViewModelBase
         Faults.GuideActions = new GuideActions(
             (ecuId, filter) => { CurrentPage = Readings; Readings.ShowModule(ecuId, filter); },
             () => CurrentPage = Live!,
-            id => { CurrentPage = Tests!; Tests!.SelectById(id); });
+            id => { CurrentPage = Tests!; Tests!.SelectById(id); },
+            id => { CurrentPage = Service!; Service!.SelectById(id); });
         Live = new LiveViewModel(Session, dialogs, settings);
         Service = new ServiceViewModel(Session, settings, dialogs);
         Coding = new CodingViewModel(Session, settings, dialogs);

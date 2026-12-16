@@ -379,7 +379,7 @@ public sealed class FaultItemViewModel(Fault fault, EcuDefinition ecu, string? o
 
 /// <summary>A source URL shown as a short link (its site name).</summary>
 /// <summary>One numbered step of a troubleshooting guide, with optional shortcuts to readings or live data.</summary>
-public sealed class GuideStepViewModel(int number, string text, RelayCommand? readings, RelayCommand? live)
+public sealed class GuideStepViewModel(int number, string text, RelayCommand? readings, RelayCommand? live, RelayCommand? service = null)
 {
     public string Number { get; } = number.ToString(System.Globalization.CultureInfo.InvariantCulture);
     public string Text { get; } = text;
@@ -387,6 +387,8 @@ public sealed class GuideStepViewModel(int number, string text, RelayCommand? re
     public RelayCommand? LiveCommand { get; } = live;
     public bool HasReadings => ReadingsCommand is not null;
     public bool HasLive => LiveCommand is not null;
+    public RelayCommand? ServiceCommand { get; } = service;
+    public bool HasService => ServiceCommand is not null;
 }
 
 /// <summary>A troubleshooting guide shown under a fault.</summary>

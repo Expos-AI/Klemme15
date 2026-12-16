@@ -40,6 +40,7 @@
                                         <StackPanel Orientation="Horizontal" Spacing="6">
                                           <Button Classes="quiet" Content="Show readings" Command="{Binding ReadingsCommand}" IsVisible="{Binding HasReadings}" FontSize="12" Padding="4,0" />
                                           <Button Classes="quiet" Content="Open Live data" Command="{Binding LiveCommand}" IsVisible="{Binding HasLive}" FontSize="12" Padding="4,0" />
+                                          <Button Classes="quiet" Content="Open in Service functions" Command="{Binding ServiceCommand}" IsVisible="{Binding HasService}" FontSize="12" Padding="4,0" />
                                         </StackPanel>
                                       </StackPanel>
                                     </Grid>

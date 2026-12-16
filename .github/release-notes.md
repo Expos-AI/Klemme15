@@ -1,8 +1,8 @@
 Beta candidate. Quick test, faults, readings, live data, guided tests and experimental service functions.
 
-**New in 0.99.56:**
-- On K-line cars like the E46, when only the engine and gearbox answer, the quick test now says why: those two use OBD pin 7 and the rest of the car pin 8, so the cable's switch needs to be in the K-line position (or, on some early cars, the round 20-pin plug under the bonnet is needed). Before, the other modules just showed as not answering.
-- Check cable now says when it ran and whether it found anything. Pressing it again used to look like nothing happened, because the same results were already on screen. Thanks to the E46 owner who reported both (#40).
+**New in 0.99.57:**
+- Troubleshooting guides now open the service function they mention, with an "Open in Service functions" button on the step. The battery, steering angle, engine adaptation and Valvetronic guides used to call these "planned", though they were already in the app.
+- The Valvetronic guides say what rough idle and a weak throttle after Valvetronic work can mean, and that the motor shouldn't be turned by hand to set it: the engine computer finds the end stops itself during the learn.
 
 **Downloads:** unzip and run Klemme15 (Klemme15.exe on Windows). The command-line tool is in the cli folder. EDIABAS mode (your own BMW files) is included in every build.
 

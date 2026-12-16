@@ -22,7 +22,8 @@ namespace Klemme15.Data;
 /// <param name="Readings">Search text for the Readings page ("trim", "VANOS"), used with <see cref="Module"/>.</param>
 /// <param name="Live">True when the generic Live data page shows what this step needs.</param>
 /// <param name="Engines">Only for these engines (e.g. "N54"); empty for all.</param>
-public sealed record GuideStep(string Text, string? Module, string? Readings, bool Live, IReadOnlyList<string> Engines);
+/// <param name="Service">Id of the service function this step needs (db/service.json), shown as a shortcut; or null.</param>
+public sealed record GuideStep(string Text, string? Module, string? Readings, bool Live, IReadOnlyList<string> Engines, string? Service = null);
 
 /// <summary>A troubleshooting guide for a family of faults (lean mixture, misfire, VANOS...).</summary>
 public sealed record Guide(
@@ -82,7 +83,8 @@ public sealed class GuideLibrary
                 s.TryGetProperty("module", out var m) ? m.GetString() : null,
                 s.TryGetProperty("readings", out var r) ? r.GetString() : null,
                 s.TryGetProperty("live", out var l) && l.ValueKind == JsonValueKind.True,
-                List(s, "engines"))).ToList(),
+                List(s, "engines"),
+                s.TryGetProperty("service", out var sv) ? sv.GetString() : null)).ToList(),
             List(g, "obd").Select(c => c.ToUpperInvariant()).ToList(),
             List(g, "keywords").Select(k => k.ToLowerInvariant()).ToList(),
             List(g, "modules"),

@@ -70,4 +70,20 @@ public class GuideTests
         var misfire = Db.Guides.All.First(g => g.Id == "misfire");
         Assert.True(misfire.StepsFor("N54").Count > misfire.StepsFor("M54").Count);
     }
+
+    [Fact]
+    public void Guide_steps_only_point_at_service_functions_that_exist()
+    {
+        var ids = ServiceLibrary.Load().All.Select(f => f.Id).ToHashSet(StringComparer.Ordinal);
+        var links = Db.Guides.All.SelectMany(g => g.Steps).Where(s => s.Service is not null).ToList();
+        Assert.Contains(links, s => s.Service == "valvetronic-learn");
+        Assert.All(links, s => Assert.Contains(s.Service!, ids));
+    }
+
+    [Fact]
+    public void No_guide_says_a_service_function_is_only_planned()
+    {
+        // Battery registration, the steering angle learn, the adaptation reset and the Valvetronic learn all exist.
+        Assert.All(Db.Guides.All.SelectMany(g => g.Steps), s => Assert.DoesNotContain("planned", s.Text, StringComparison.OrdinalIgnoreCase));
+    }
 }
