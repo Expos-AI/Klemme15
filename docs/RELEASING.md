@@ -14,6 +14,22 @@ Every release, before tagging:
 
 Release from Actions: run the **build** workflow with the version (e.g. `v0.19.0`). It tests, publishes the downloads, creates the GitHub release with these notes and updates the Scoop and winget recipes.
 
+## How a release runs
+
+Work on a branch, then run the build workflow on it before merging: `gh workflow run build.yml --ref <branch>`. A push to a branch doesn't build on its own.
+
+When it's green, merge to `main` with a fast-forward and push. Pushes that only touch `*.md`, `docs/` or `LICENSE` don't build at all, so a docs fix needs no release.
+
+Wait for the build of that push on `main` to pass, then release: `gh workflow run build.yml --ref main -f version=v0.99.x`. A release has eight files: the Windows, macOS (Apple silicon and Intel) and Linux zips (each with the command-line tool inside), `SHA256SUMS.txt`, the community maps `coding-verified.json`, the parts list (`.spdx.json`) and the signed build record (`.intoto.jsonl`). Check them on the release page when it finishes.
+
+Things that will catch you out:
+
+- The macOS test and publish jobs sometimes get cancelled waiting for a runner. That isn't a failure of the code: rerun only the failed jobs (`gh run rerun <id> --failed`).
+- After a release, the packaging job pushes a commit to `main` (Scoop, winget and the website's download links). Pull before your next push.
+- The tests and screenshots never open the real window. The "The window opens on Linux" step does, on a virtual screen; Windows and macOS have no such check yet.
+- Avalonia 11 needs `Tmds.DBus.Protocol` 0.21. Dependabot is told not to move it, and moving it by hand crashes the app on Linux at startup (issue #39).
+- The promo reel workflow replaces the whole `reel` branch with whatever scenes it recorded. Record every scene from `main` when you need the full set.
+
 ## How Klemme15 writes
 
 Everything Klemme15 says, in the app, the docs, the website and the release notes, should read like a person who knows these cars wrote it:
