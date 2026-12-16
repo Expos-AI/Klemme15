@@ -76,4 +76,50 @@ public class CableCheckTests
         Assert.Contains("D-CAN", CableCheck.NoAnswerHelp(dcan: true));
         Assert.Contains("K-line", CableCheck.NoAnswerHelp(dcan: false));
     }
+
+    // Issue #40: a 1999 E46 where the DME and EGS answered over K-line and no other module did.
+    private static VehicleScanResult E46Scan(params string[] answering)
+    {
+        var db = Klemme15.Data.VehicleDatabase.Load(Path.Combine(Path.GetTempPath(), "klemme15-no-overrides"));
+        var modules = db.Modules.Where(m => m.Id.StartsWith("E46.", StringComparison.Ordinal)).ToList();
+        Assert.Contains(modules, m => m.Id == "E46.DME");
+        return new VehicleScanResult
+        {
+            Started = DateTimeOffset.UnixEpoch,
+            Backend = "native",
+            Ecus = modules.Select(m => new EcuScanResult
+            {
+                Ecu = m,
+                Status = answering.Contains(m.Id) ? EcuScanStatus.Ok : EcuScanStatus.NoResponse,
+            }).ToList(),
+        };
+    }
+
+    [Fact]
+    public void Only_engine_and_gearbox_answering_on_K_line_points_at_pins_7_and_8()
+    {
+        var help = CableCheck.KLinePartialHelp(E46Scan("E46.DME", "E46.EGS"));
+        Assert.NotNull(help);
+        Assert.Contains("pins 7 and 8", help);
+        Assert.Contains("K-line position", help);
+        Assert.Contains("20-pin", help);
+        Assert.NotNull(CableCheck.KLinePartialHelp(E46Scan("E46.DME")));
+    }
+
+    [Fact]
+    public void A_K_line_car_where_body_modules_answer_gets_no_pin_hint()
+    {
+        Assert.Null(CableCheck.KLinePartialHelp(E46Scan("E46.DME", "E46.EGS", "E46.IKE")));
+        Assert.Null(CableCheck.KLinePartialHelp(E46Scan()));   // nothing answered: the no-answer help covers that
+    }
+
+    [Fact]
+    public void Check_cable_says_it_ran_even_when_it_finds_nothing_new()
+    {
+        var at = new DateTime(2026, 12, 16, 15, 43, 0);
+        var mac = CableCheck.Assess(new CableFacts { Port = "/dev/cu.usbserial-A6BMLHHP", Os = HostOs.MacOs, VendorId = CableCheck.Ftdi, VendorGuessed = true, Serial = "A6BMLHHP" });
+        Assert.StartsWith("Checked at 15:43. Nothing wrong", CableCheck.CheckedNote(mac, at));
+        var busy = CableCheck.Assess(Ftdi() with { PortFree = false });
+        Assert.Equal("Checked at 15:43. Have a look at the points above.", CableCheck.CheckedNote(busy, at));
+    }
 }

@@ -101,7 +101,7 @@ public sealed class GarageViewModel : PageViewModel
         ShowCableCommand = new RelayCommand(() => ShowCable = true);
         DisconnectCommand = new AsyncCommand(_session.DisconnectAsync, () => _session.IsConnected && !_session.JobRunning);
         RefreshPortsCommand = new RelayCommand(RefreshPorts);
-        CheckCableCommand = new RelayCommand(() => _ = CheckCableAsync(tryOpen: !_session.IsConnected), () => _port is not null && !UsesNetwork && !_busy);
+        CheckCableCommand = new RelayCommand(() => _ = CheckCableAsync(tryOpen: !_session.IsConnected, pressed: true), () => _port is not null && !UsesNetwork && !_busy);
         BrowseEdiabasCommand = new AsyncCommand(BrowseEdiabasAsync);
         DownloadFaultDataCommand = new AsyncCommand(DownloadFaultDataAsync, () => !_downloading, e => { _downloading = false; DownloadText = null; FaultDataStatus = $"Download failed ({e.Message}). Check your internet connection and try again."; DownloadFaultDataCommand?.RaiseCanExecuteChanged(); });
         OpenFaultDataPageCommand = new AsyncCommand(() => _dialogs.OpenUrlAsync(FaultDataDownload.ProjectUrl));
@@ -570,15 +570,25 @@ public sealed class GarageViewModel : PageViewModel
     public ObservableCollection<CableFindingViewModel> CableFindings { get; } = [];
     public bool HasCableFindings => CableFindings.Count > 0;
 
+    /// <summary>What the last press of Check cable found, so a check that finds nothing new still says it ran.</summary>
+    public string? CableCheckNote
+    {
+        get => _cableCheckNote;
+        private set { if (Set(ref _cableCheckNote, value)) Raise(nameof(HasCableCheckNote)); }
+    }
+    private string? _cableCheckNote;
+    public bool HasCableCheckNote => CableCheckNote is not null;
+
     /// <summary>
     /// Checks the cable behind the selected port: FTDI or not, known signs of a cloned chip, the latency timer, and
     /// (when tryOpen) whether another program has the port. Reads only what the computer knows; nothing goes to the car.
     /// </summary>
     private int _cableCheck;
 
-    private async Task<IReadOnlyList<CableFinding>> CheckCableAsync(bool tryOpen)
+    private async Task<IReadOnlyList<CableFinding>> CheckCableAsync(bool tryOpen, bool pressed = false)
     {
         var mine = ++_cableCheck;
+        if (pressed) CableCheckNote = "Checking the cable...";
         IReadOnlyList<CableFinding> findings = [];
         if (_port is { } port && !UsesNetwork)
         {
@@ -590,6 +600,7 @@ public sealed class GarageViewModel : PageViewModel
         CableFindings.Clear();
         foreach (var f in findings) CableFindings.Add(new CableFindingViewModel(f));
         Raise(nameof(HasCableFindings));
+        if (pressed) CableCheckNote = CableCheck.CheckedNote(findings, DateTime.Now);
         return findings;
     }
     public AsyncCommand BrowseEdiabasCommand { get; }

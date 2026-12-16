@@ -25,6 +25,8 @@ In the Garage, pick your car and press **Connect to my car**, then choose the ca
 
 A clone can only be suspected from these signs, never proven. The latency can be read on Windows and Linux; macOS doesn't let apps read it.
 
+Under the list it says when it last checked. Check cable looks at the cable and the port only, not the car, so a cable that passes can still sit on a car that doesn't answer: the quick test shows which modules do.
+
 ## Finding the port
 
 - Windows: the cable shows up as a COM port (COM3, COM4…). Windows installs the FTDI driver by itself the first time you plug it in.
@@ -49,6 +51,14 @@ If another program has the port open (INPA, ISTA, NCS Expert, a terminal), close
 4. Battery: below about 12 V many modules don't answer reliably. Put a charger on.
 5. Pins 7 and 8: on a D-CAN car, if moving the switch changes nothing, the cable may have them bridged permanently. Try another cable.
 6. Still nothing: save the traffic log (Log page) and [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose).
+
+## Only the engine and gearbox answer
+
+On K-line cars like the E46, the engine (DME) and gearbox (EGS) use OBD pin 7 and the rest of the car uses pin 8. If those two answer and nothing else does, the cable isn't connecting pins 7 and 8, and Klemme15 says so after the quick test.
+
+1. Put the cable's switch in the K-line position. Unplug the cable, move the switch, plug it back in and run the quick test again.
+2. If that changes nothing and your car has a round 20-pin plug under the bonnet, try that plug with a 20-pin adapter. On some early cars it's the only way to reach every module.
+3. Still only the two: save the traffic log (Log page) and [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose) with your car's build date.
 
 ## ELM327 adapters
 

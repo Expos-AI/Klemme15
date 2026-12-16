@@ -293,6 +293,7 @@
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
             </ItemsControl>
+            <TextBlock Classes="muted small" Text="{Binding CableCheckNote}" IsVisible="{Binding HasCableCheckNote}" TextWrapping="Wrap" MaxWidth="760" HorizontalAlignment="Left" />
             <TextBlock Classes="muted small" IsVisible="{Binding NoPorts}" TextWrapping="Wrap"
                        Text="Plug the cable in, wait for its driver to load, then press Refresh." />
             <StackPanel Spacing="4">

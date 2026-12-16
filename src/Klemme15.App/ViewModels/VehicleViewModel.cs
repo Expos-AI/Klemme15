@@ -463,6 +463,8 @@ public sealed class VehicleViewModel : PageViewModel
                 Warning = partial;
             else if (!scan.Cancelled && !_session.IsDemo && scan.RespondingEcus == 0)
                 Warning = CableCheck.NoAnswerHelp(dcan: vehicle.Cable != "KLine");
+            else if (!scan.Cancelled && !_session.IsDemo && vehicle.Cable == "KLine" && CableCheck.KLinePartialHelp(scan) is { } pins)
+                Warning = pins;
             _session.RecordHealth(final, _engineReadings);
             _session.PublishScan(_session.WithHealth(final));
             UpdateFrmNotice(scan);

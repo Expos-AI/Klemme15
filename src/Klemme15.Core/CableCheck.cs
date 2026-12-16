@@ -101,7 +101,15 @@ public static class CableCheck
         return list.OrderByDescending(x => x.Level).ToList();
     }
 
-    /// <summary>Why a car that should answer didn't, for the quick test's "no module answered" message.</summary>
+    /// <summary>The line under Check cable after a press: when it ran, and whether anything needs attention.</summary>
+    public static string CheckedNote(IReadOnlyList<CableFinding> findings, DateTime at)
+    {
+        var when = $"Checked at {at:HH:mm}.";
+        return findings.Any(f => f.Level is CheckLevel.Warn or CheckLevel.Ask)
+            ? $"{when} Have a look at the points above."
+            : $"{when} Nothing wrong that this computer can see. This checks the cable and the port, not the car: the quick test shows which modules answer.";
+    }
+
     /// <summary>How EDIABAS mode's error starts for a module whose BMW file isn't in the user's folder.</summary>
     public const string EdiabasNoFile = "Your BMW files folder has no file for this module";
 
@@ -117,6 +125,21 @@ public static class CableCheck
         var reached = answered == 0 ? "no module" : answered == 1 ? "only one module" : $"only {answered} modules";
         var files = missingFiles > 0 ? $" Your BMW files folder has no file for {missingFiles} of them, so the folder may be incomplete or from other BMW software." : "";
         return $"EDIABAS mode reached {reached}, and not the engine.{files} Klemme15's own connection doesn't need BMW files: untick 'Use my own BMW files (EDIABAS mode)' in the Garage and run the quick test again. Switch EDIABAS mode on only for a function that needs it, and send us the traffic log (Log page) so we can see why.";
+    }
+
+    /// <summary>
+    /// After a quick test on a K-line car where only powertrain modules (engine, gearbox) answered and nothing else did.
+    /// On these cars the engine and gearbox use OBD pin 7 and the rest of the car pin 8, so this is what a cable that
+    /// doesn't connect pins 7 and 8 looks like (issue #40: an E46 whose DME and EGS answered and no other module did).
+    /// Null when the result doesn't look like that.
+    /// </summary>
+    public static string? KLinePartialHelp(VehicleScanResult scan)
+    {
+        static bool Answered(EcuScanResult r) => r.Status is EcuScanStatus.Ok or EcuScanStatus.Faults;
+        var answered = scan.Ecus.Where(Answered).ToList();
+        if (answered.Count == 0 || answered.Any(r => r.Ecu.Category != "Powertrain")) return null;
+        if (scan.Ecus.Count(r => r.Ecu.Category != "Powertrain" && r.Status == EcuScanStatus.NoResponse) < 3) return null;
+        return "Only the engine and gearbox answered. On K-line cars like the E46 those two use OBD pin 7 and the rest of the car uses pin 8, so the cable has to connect pins 7 and 8. Put the cable's switch in the K-line position (on some cables it's labelled for the E46 era, or pins 7 and 8), unplug the cable and plug it back in, then run the quick test again. If that changes nothing and your car has a round 20-pin plug under the bonnet, try that plug with a 20-pin adapter: on some early cars it's the only way to reach every module.";
     }
 
     public static string NoAnswerHelp(bool dcan) => dcan
