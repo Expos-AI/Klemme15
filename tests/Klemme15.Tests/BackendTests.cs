@@ -158,6 +158,29 @@ public class NativeBackendTests
         Assert.Equal(EcuScanStatus.Ok, ike.Status);
         Assert.Contains("EDIABAS", ike.Note);
         Assert.Equal(EcuScanStatus.Faults, scan.Ecus.Single(e => e.Ecu.Id == "E46.DME").Status);
+
+        // Issue #40: an answering module whose faults weren't read must never read as "no faults".
+        Assert.True(ike.FaultsUnread);
+        Assert.False(scan.Ecus.Single(e => e.Ecu.Id == "E46.DME").FaultsUnread);
+        Assert.Equal(5, scan.UnreadEcus);
+        Assert.Contains("couldn't be read", scan.UnreadNote);
+        var report = ReportWriter.ToMarkdown(scan);
+        Assert.Contains("Answered, faults not read", report);
+        Assert.Contains("A warning light for one of them can still mean a stored fault", report);
+        Assert.Contains("A warning light for one of them can still mean a stored fault", ReportWriter.ToForumPost(scan));
+        Assert.Contains("faults not read", ReportWriter.ToHtml(scan));
+    }
+
+    [Fact]
+    public void A_scan_where_every_module_was_read_has_no_unread_note()
+    {
+        var scan = new VehicleScanResult
+        {
+            Started = DateTimeOffset.UnixEpoch, Backend = "demo",
+            Ecus = [new EcuScanResult { Ecu = Db.FindVehicle("E9x")!.Modules[0], Status = EcuScanStatus.Ok }],
+        };
+        Assert.Equal(0, scan.UnreadEcus);
+        Assert.Null(scan.UnreadNote);
     }
 
     [Fact]

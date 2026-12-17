@@ -271,7 +271,7 @@ public sealed class FaultsViewModel : PageViewModel
     public int StoredCount => CheckCount;
     public int InfoCount => BackgroundCount;
     public bool HasBackground => BackgroundCount > 0;
-    public string Headline => !AllFaults.Any() ? "No faults"
+    public string Headline => !AllFaults.Any() ? (_session.LastScan?.UnreadEcus is > 0 ? "No faults read" : "No faults")
         : $"{FixNowCount} to fix now, {CheckCount} worth checking, {BackgroundCount} background";
     public string Verdict => !AllFaults.Any() ? ""
         : _session.IsSnapshot ? (FixNowCount > 0 ? "Start with the faults marked red; they were active when this snapshot was taken." : "No faults were active when this snapshot was taken.")
@@ -282,6 +282,7 @@ public sealed class FaultsViewModel : PageViewModel
     public string EmptyText => _session.LastScan is null
         ? "Run a quick test on the Vehicle page. Every fault the modules report will be listed here."
         : AllFaults.Any() ? "Only background entries: tick 'Show background entries' to see them."
+        : _session.LastScan?.UnreadNote is { } unread ? "No faults in the modules Klemme15 could read. " + unread
         : "No faults in any module that answered.";
 
     public string? Error

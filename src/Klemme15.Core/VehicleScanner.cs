@@ -145,10 +145,11 @@ public sealed class VehicleScanner(IDiagnosticBackend backend, IFaultCodeDatabas
 
                 IReadOnlyList<Fault> faults = [];
                 string? note = null;
+                var unread = false;
                 if (backend.Capabilities.HasFlag(BackendCapabilities.ReadFaults))
                 {
                     try { faults = Describe(await backend.ReadFaultsAsync(ecu, ct), ecu, identity); }
-                    catch (NotSupportedException e) { note = e.Message; }
+                    catch (NotSupportedException e) { note = e.Message; unread = true; }
                 }
 
                 return new EcuScanResult
@@ -158,6 +159,7 @@ public sealed class VehicleScanner(IDiagnosticBackend backend, IFaultCodeDatabas
                     Identity = identity,
                     Faults = faults,
                     Note = note,
+                    FaultsUnread = unread,
                     Elapsed = sw.Elapsed,
                 };
             }

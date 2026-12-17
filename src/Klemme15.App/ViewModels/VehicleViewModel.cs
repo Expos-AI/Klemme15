@@ -102,6 +102,10 @@ public sealed class VehicleViewModel : PageViewModel
     public bool HasFaults => Faults.Count > 0;
     public bool NoFaultsAfterScan => HasScan && !HasFaults;
 
+    public string NoFaultsText => _session.LastScan?.UnreadEcus is > 0
+        ? "No faults in the modules whose fault memory Klemme15 could read. The modules shown grey answered, but their faults couldn't be read."
+        : "No faults stored in any module that answered.";
+
     /// <summary>Faults or Shadow / Info memory entries anywhere: both are cleared, as ISTA does.</summary>
     public bool HasAnythingToClear => _session.LastScan?.Ecus.Any(e => e.Faults.Count > 0) == true;
     public bool BeforeScan => _session.IsConnected && !HasScan && !_isScanning;
@@ -118,7 +122,8 @@ public sealed class VehicleViewModel : PageViewModel
             var few = _session.Backend is IJobRunner && !_session.IsDemo && !_session.IsSnapshot && s.RespondingEcus < 4 && s.Ecus.Count > 8
                 ? " Very few modules answered. In EDIABAS mode that is often the cable's latency timer: set it to 1 ms (Garage, Check cable), then run the quick test again."
                 : "";
-            return $"{s.RespondingEcus} of {s.Ecus.Count} modules answered in {s.Elapsed.TotalSeconds:0.0} s. {faults}.{dash}{battery}{few}";
+            var unread = s.UnreadNote is { } u ? " " + u : "";
+            return $"{s.RespondingEcus} of {s.Ecus.Count} modules answered in {s.Elapsed.TotalSeconds:0.0} s. {faults}.{dash}{battery}{few}{unread}";
         }
     }
 
@@ -177,6 +182,7 @@ public sealed class VehicleViewModel : PageViewModel
             var result = _session.LastScan?.Ecus.FirstOrDefault(e => e.Ecu.Id == ecu.Id);
             var status = result?.Status switch
             {
+                EcuScanStatus.Ok when result.FaultsUnread => "Answered, but its fault memory couldn't be read, so its faults aren't shown. A warning light for it can still mean a stored fault.",
                 EcuScanStatus.Ok => "Answered, no faults stored.",
                 EcuScanStatus.Faults => "Answered with faults.",
                 EcuScanStatus.NoResponse => "Did not answer. It may not be fitted to this car.",
@@ -479,6 +485,7 @@ public sealed class VehicleViewModel : PageViewModel
 
     private static MarkerState StateOf(EcuScanResult r) => r.Status switch
     {
+        EcuScanStatus.Ok when r.FaultsUnread => MarkerState.Unread,
         EcuScanStatus.Ok => MarkerState.Ok,
         EcuScanStatus.Faults => r.Faults.Any(f => f.State == FaultState.Present && !f.IsInfo) ? MarkerState.Active : MarkerState.Stored,
         EcuScanStatus.NoResponse => MarkerState.Absent,
@@ -557,7 +564,7 @@ public sealed class VehicleViewModel : PageViewModel
         Faults.Clear();
         foreach (var f in ordered) Faults.Add(f);
 
-        foreach (var p in new[] { nameof(HasScan), nameof(HasFaults), nameof(NoFaultsAfterScan), nameof(BeforeScan), nameof(Summary), nameof(ClearAllQuestion),
+        foreach (var p in new[] { nameof(HasScan), nameof(HasFaults), nameof(NoFaultsAfterScan), nameof(NoFaultsText), nameof(BeforeScan), nameof(Summary), nameof(ClearAllQuestion),
                                   nameof(HasDashMessages), nameof(ActiveDashMessages), nameof(DashRed), nameof(DashYellow), nameof(DashNone), nameof(DashHeading),
                                   nameof(DashExplainsTriangle), nameof(DashNote), nameof(HasDashNote) })
             Raise(p);

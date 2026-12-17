@@ -35,8 +35,9 @@ public static class ReportWriter
         return info == 0 ? real.ToString(System.Globalization.CultureInfo.InvariantCulture) : $"{real} (+{info} background)";
     }
 
-    private static string Label(EcuScanStatus s) => s switch
+    private static string Label(EcuScanResult e) => e.Status switch
     {
+        EcuScanStatus.Ok when e.FaultsUnread => "Answered, faults not read",
         EcuScanStatus.Ok => "OK",
         EcuScanStatus.NoResponse => "No answer",
         _ => s.ToString(),
@@ -55,12 +56,13 @@ public static class ReportWriter
         sb.AppendLine($"- Vehicle: {scan.Chassis ?? "unknown"}  VIN: {scan.Vin ?? "not read"}");
         sb.AppendLine($"- Backend: {scan.Backend}  Duration: {scan.Elapsed.TotalSeconds:0.0}s{(scan.Cancelled ? " (cancelled)" : "")}");
         sb.AppendLine($"- Modules answering: {scan.RespondingEcus}/{scan.Ecus.Count}  Faults: {scan.TotalFaults}{(scan.InfoEntries > 0 ? $"  Shadow / Info memory: {scan.InfoEntries}" : "")}{(scan.ActiveCheckControl > 0 ? $"  Dash messages: {scan.ActiveCheckControl}" : "")}{(scan.BatteryVoltage is { } v ? $"  Battery: {v:0.0} V" : "")}");
+        if (scan.UnreadNote is { } unread) sb.AppendLine($"- {unread}");
         sb.AppendLine();
         MarkdownCheckControl(sb, scan, forum: false);
         sb.AppendLine("| Module | Address | Status | Faults | Identification |");
         sb.AppendLine("|---|---|---|---|---|");
         foreach (var e in scan.Ecus)
-            sb.AppendLine($"| {e.Ecu.Name} | {e.Ecu.AddressHex} | {Label(e.Status)} | {Count(e)} | {Info(e)} |");
+            sb.AppendLine($"| {e.Ecu.Name} | {e.Ecu.AddressHex} | {Label(e)} | {Count(e)} | {Info(e)} |");
         foreach (var e in scan.Ecus.Where(e => e.Faults.Count > 0))
         {
             sb.AppendLine();
@@ -206,6 +208,7 @@ public static class ReportWriter
         var background = all.Count(x => x.Verdict.Priority == FaultPriority.Background);
         var infoMemory = all.Count(x => x.Fault.IsInfo || x.Fault.IsShadow);
         if (all.Count == 0) sb.AppendLine(scan.ActiveCheckControl > 0 ? "No fault codes stored (the dash message above is not a fault code)." : "No faults stored.");
+        if (scan.UnreadNote is { } unread) sb.AppendLine().AppendLine($"_{unread}_");
         else if (background - infoMemory > 0) sb.AppendLine($"_Plus {background - infoMemory} background entr{(background - infoMemory == 1 ? "y" : "ies")} (one-off events) left out._");
         MarkdownInfoMemory(sb, scan, forum: true);
         MarkdownHealth(sb, scan, forum: true);
@@ -288,7 +291,7 @@ h1{font-size:22px;margin:0 0 4px}.muted{color:var(--muted)}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-.Ok{color:var(--ok)}.Faults{color:var(--warn)}.Error{color:var(--bad)}.NoResponse,.Skipped{color:var(--muted)}
+.Ok{color:var(--ok)}.Faults{color:var(--warn)}.Error{color:var(--bad)}.NoResponse,.Skipped,.Unread{color:var(--muted)}
 code{font:13px ui-monospace,Consolas,monospace}
 section{margin-top:24px}
 .table-wrap{overflow-x:auto}
@@ -346,7 +349,7 @@ section{margin-top:24px}
         }
         sb.Append("<div class=\"table-wrap\"><table><tr><th>Module</th><th>Address</th><th>Status</th><th>Faults</th><th>Identification</th></tr>");
         foreach (var e in scan.Ecus)
-            sb.Append($"<tr><td>{H(e.Ecu.Name)}</td><td><code>{e.Ecu.AddressHex}</code></td><td class=\"{e.Status}\">{Label(e.Status)}</td><td>{Count(e)}</td><td>{H(Info(e))}</td></tr>");
+            sb.Append($"<tr><td>{H(e.Ecu.Name)}</td><td><code>{e.Ecu.AddressHex}</code></td><td class=\"{(e.FaultsUnread ? "Unread" : e.Status.ToString())}\">{Label(e)}</td><td>{Count(e)}</td><td>{H(Info(e))}</td></tr>");
         sb.Append("</table></div>");
         foreach (var e in scan.Ecus.Where(e => e.Faults.Count > 0))
         {

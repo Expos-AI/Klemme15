@@ -30,6 +30,8 @@ public enum MarkerState
     Active,
     /// <summary>Module did not answer (not fitted, or asleep).</summary>
     Absent,
+    /// <summary>Module answered, but its fault memory couldn't be read: drawn like a module not asked yet, never green.</summary>
+    Unread,
 }
 
 /// <summary>Keeps fault labels on the car drawing from printing over each other.</summary>
@@ -143,7 +145,7 @@ public sealed class MarkerViewModel : ViewModelBase
         }
     }
 
-    public bool IsIdle => _state == MarkerState.Idle;
+    public bool IsIdle => _state is MarkerState.Idle or MarkerState.Unread;
     public bool IsAsking => _state == MarkerState.Asking;
     public bool IsOk => _state == MarkerState.Ok;
     public bool IsStored => _state == MarkerState.Stored;

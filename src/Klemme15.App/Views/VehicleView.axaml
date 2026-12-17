@@ -259,7 +259,7 @@
                      IsVisible="{Binding !HasScan}"
                      Text="Faults appear here after a quick test, each pinned to the part of the car it points at." />
           <TextBlock Classes="muted" TextWrapping="Wrap" Margin="6,0"
-                     IsVisible="{Binding NoFaultsAfterScan}" Text="No faults stored in any module that answered." />
+                     IsVisible="{Binding NoFaultsAfterScan}" Text="{Binding NoFaultsText}" />
           <ItemsControl ItemsSource="{Binding Faults}" />
         </StackPanel>
         </ScrollViewer>

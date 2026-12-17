@@ -2,6 +2,10 @@
 
 Every Klemme15 release, newest first. The downloads are on the [Releases page](https://github.com/Expos-AI/Klemme15/releases).
 
+## 0.99.58
+
+- A module that answers but whose fault memory Klemme15 can't read is no longer shown as having no faults. On K-line cars like the E46, every module except the engine needs BMW files (EDIABAS mode) for its faults; those modules used to turn green with "Answered, no faults stored", even an airbag module with its warning light on. They're now grey on the car drawing, the quick test and the Faults page say how many weren't read, and reports mark them "Answered, faults not read". Thanks to the E46 owner who spotted it (#40).
+
 ## 0.99.57
 
 - Troubleshooting guides now open the service function they mention, with an "Open in Service functions" button on the step. The battery, steering angle, engine adaptation and Valvetronic guides used to call these "planned", though they were already in the app.

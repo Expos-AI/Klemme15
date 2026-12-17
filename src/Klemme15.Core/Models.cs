@@ -194,6 +194,13 @@ public sealed record EcuScanResult
     /// <summary>Non-fatal remark, e.g. "fault memory needs EDIABAS mode for this module".</summary>
     public string? Note { get; init; }
 
+    /// <summary>
+    /// The module answered but its fault memory couldn't be read (no decoder for it without BMW files). Its fault list
+    /// is empty because nothing was read, not because nothing is stored: never show it as "no faults" (issue #40, an
+    /// E46 airbag module with its warning light on).
+    /// </summary>
+    public bool FaultsUnread { get; init; }
+
     public TimeSpan Elapsed { get; init; }
 }
 
@@ -226,6 +233,17 @@ public sealed record VehicleScanResult
     public HealthSummary? Health { get; init; }
 
     public int RespondingEcus => Ecus.Count(e => e.Status is EcuScanStatus.Ok or EcuScanStatus.Faults);
+
+    /// <summary>Modules that answered but whose fault memory couldn't be read.</summary>
+    public int UnreadEcus => Ecus.Count(e => e.FaultsUnread && e.Status is EcuScanStatus.Ok or EcuScanStatus.Faults);
+
+    /// <summary>One sentence about the modules whose faults weren't read, or null when every answering module was read.</summary>
+    public string? UnreadNote => UnreadEcus switch
+    {
+        0 => null,
+        1 => "1 module answered but its fault memory couldn't be read, so its faults aren't shown: without BMW files Klemme15 can't decode it yet, and EDIABAS mode reads it in full. A warning light for it can still mean a stored fault.",
+        var n => $"{n} modules answered but their fault memory couldn't be read, so their faults aren't shown: without BMW files Klemme15 can't decode them yet, and EDIABAS mode reads them in full. A warning light for one of them can still mean a stored fault.",
+    };
     public int TotalFaults => Ecus.Sum(e => e.Faults.Count(f => !f.IsInfo));
     public int InfoEntries => Ecus.Sum(e => e.Faults.Count(f => f.IsInfo));
 }

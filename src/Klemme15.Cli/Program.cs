@@ -710,6 +710,7 @@ internal static class Cli
             if (p.Latest is not { } r) return;
             var mark = r.Status switch
             {
+                EcuScanStatus.Ok when r.FaultsUnread => "?    ",
                 EcuScanStatus.Ok => "OK   ",
                 EcuScanStatus.Faults => "FAULT",
                 EcuScanStatus.NoResponse => " -   ",
@@ -727,6 +728,7 @@ internal static class Cli
 
         Console.WriteLine();
         Console.WriteLine($"VIN {scan.Vin ?? "not read"} | {scan.RespondingEcus}/{scan.Ecus.Count} modules answered | {scan.TotalFaults} fault(s) | {scan.Elapsed.TotalSeconds:0.0}s");
+        if (scan.UnreadNote is { } unread) Console.WriteLine($"[?] {unread}");
         foreach (var e in scan.Ecus.Where(e => e.Faults.Count > 0))
         {
             Console.WriteLine();
