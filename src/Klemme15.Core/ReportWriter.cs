@@ -40,7 +40,7 @@ public static class ReportWriter
         EcuScanStatus.Ok when e.FaultsUnread => "Answered, faults not read",
         EcuScanStatus.Ok => "OK",
         EcuScanStatus.NoResponse => "No answer",
-        _ => s.ToString(),
+        _ => e.Status.ToString(),
     };
 
     private static string Info(EcuScanResult e) =>
