@@ -29,6 +29,12 @@ public sealed class VirtualEcu
     public List<(ushort Code, byte Status)> Faults { get; init; } = [];
 
     /// <summary>
+    /// DS2 only: answers the paged fault request ($04 with a page number) from <see cref="Faults"/>, using the low byte
+    /// of each code. Off for a module that only takes the plain request.
+    /// </summary>
+    public bool Ds2Paged { get; init; } = true;
+
+    /// <summary>
     /// DS2 replies to specific requests, keyed by the request bytes in hex ("0400"), each the status byte then data.
     /// Lets a test replay what a real module answered.
     /// </summary>
@@ -324,10 +330,19 @@ public sealed class VirtualCar : ITransport
         {
             0x00 => [Ds2Frame.StatusOk, .. Encoding.ASCII.GetBytes(ecu.Ident)],
             0x05 => ClearDs2(ecu),
+            0x04 when ecu.Ds2Paged && !ecu.IsEngine && cmd.Length == 2 => PagedDs2Faults(ecu, cmd[1]),
             _ => [Ds2Frame.StatusRejected],
         } : [Ds2Frame.StatusRejected];
         return Ds2Frame.Build(ecu.Address, resp);
     }
+
+    /// <summary>Page 0: the count. Page 1: the count, then three bytes per fault (code, two zero bytes).</summary>
+    private static byte[] PagedDs2Faults(VirtualEcu ecu, byte page) => page switch
+    {
+        0 => [Ds2Frame.StatusOk, (byte)ecu.Faults.Count],
+        1 => [Ds2Frame.StatusOk, (byte)ecu.Faults.Count, .. ecu.Faults.SelectMany(f => new byte[] { (byte)f.Code, 0x00, 0x00 })],
+        _ => [Ds2Frame.StatusRejected],
+    };
 
     private static byte[] ClearDs2(VirtualEcu ecu)
     {
@@ -460,8 +475,8 @@ public sealed class VirtualCar : ITransport
     /// <summary>2003 E46 325i (M54) on the K-line.</summary>
     public static VirtualCar E46_325i() => new("Virtual E46 325i", [
         new VirtualEcu { Address = 0x12, IsEngine = true, Ident = "7519308 MS43 0C 07 00 03", ObdCodes = [0x0171, 0x0174, 0x0411] },
-        new VirtualEcu { Address = 0x32, Ident = "7519281 GS20 01 04" },
-        new VirtualEcu { Address = 0x56, Ident = "6758970 DSC3 03 11" },
+        new VirtualEcu { Address = 0x32, Ident = "7519281 GS20 01 04", Ds2Paged = false },
+        new VirtualEcu { Address = 0x56, Ident = "6758970 DSC3 03 11", Ds2Paged = false },
         new VirtualEcu { Address = 0x80, Ident = "6942171 IKE 05 22" },
         new VirtualEcu { Address = 0x00, Ident = "6943841 GM5 0A 19" },
         new VirtualEcu { Address = 0xD0, Ident = "6914563 LCM 04 15" },

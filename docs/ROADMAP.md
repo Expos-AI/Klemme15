@@ -38,7 +38,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - Support: optional tips (PayPal or GitHub Sponsors) in the app, the website and the README, and a Supporters list with names only by permission; Klemme15 stays free with nothing locked.
 - E36 beta (1996-1999): in the Garage with five models, the engine over OBD-II, and a [tester guide](E36-BETA.md) to map its other modules.
 - Catch and compare: the Ghost Hunter (trigger-based captures with a minute before and after), known good baselines on the Analyse page, live values on the car drawing.
-- The airbag on K-line cars: the E46-era airbag module's faults read without BMW files, page by page (pending confirmation on a car).
+- K-line modules' faults without BMW files: every E46-era module's fault memory read page by page, the airbag included; layouts checked on four modules, the rest marked unconfirmed (pending confirmation on a car).
 - Fewer dead ends: on K-line cars the quick test says when only the engine and gearbox answered (the cable's pins 7 and 8); Check cable says when it ran; troubleshooting guides open the service function they mention; every build opens the app on Linux to catch a crash at startup.
 
 ## Next
@@ -50,7 +50,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - More service functions without BMW files, from owners' service captures: one successful capture per module version, confirmed by a second car ([how](CAPTURES.md)). The xDrive transfer case relearn is the first one wanted.
 - Confirm ELM327 adapters on a car (D-CAN), with and without BMW files.
 - Validate the water pump tests, VANOS test and more service functions from field reports.
-- Deeper E46, E39 and E53 support without BMW files: every other module's DS2 fault memory (the airbag is read) and BMW's own engine values (VANOS, cylinder roughness), once they can be validated on vehicles. Health history and the OBD-based tests already work.
+- Deeper E46, E39 and E53 support without BMW files: each module's confirmed fault layout and meanings, module readings, and BMW's own engine values (VANOS, cylinder roughness), once they can be validated on vehicles. Health history and the OBD-based tests already work.
 - The first community coding maps, checks and chains in the library, and the first real baselines (three or more healthy cars per engine, starting with the N52).
 - Session recordings in EDIABAS mode, and the first community reading maps.
 - Drift on live data while you drive, and the electric water pump's requested and actual speed against your own car's baseline, once the value names are validated on vehicles. A failure forecast needs logs from parts that later failed; until those exist Klemme15 reports drift, not a prediction.

@@ -239,23 +239,19 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                 }
                 break;
             }
-            case BusProtocol.Ds2 when AirbagFaults.Applies(ecu):
-            {
-                UseDs2();
-                faults.AddRange(AirbagFaults.Read(ecu, request => _ds2.Request(ecu.Address, request, ct: ct)));
-                break;
-            }
             case BusProtocol.Ds2 when !ecu.IsEngine:
             {
-                // Each DS2 module family stores its faults in its own layout, and only the airbag module's is decoded so far. Reading the
-                // memory anyway (a read, DS2's common $04) puts the module's answer in the traffic log, so an owner
-                // who shares a snapshot with the log gives what's needed to write that module's decoder.
+                // DS2 fault memory is read page by page (see Ds2FaultMemory). A module that refuses that is asked the
+                // plain way; its answer is kept in the traffic log, so an owner who shares a snapshot with the log gives
+                // what's needed to write that module's decoder.
                 UseDs2();
+                var paged = Ds2FaultMemory.Read(ecu, request => _ds2.Request(ecu.Address, request, ct: ct));
+                if (paged is not null) { faults.AddRange(paged); break; }
                 var raw = _ds2.Request(ecu.Address, [Ds2.ReadFaultMemory], ct: ct);
                 var answered = raw is { Data.Length: > 0 } && raw.Data[0] == Ds2Frame.StatusOk;
                 throw new NotSupportedException(answered
                     ? $"Klemme15 read this module's fault memory ({raw!.Data.Length - 1} bytes, kept in the traffic log) but can't decode it yet. EDIABAS mode reads it in full. To help decode it, share a snapshot with the traffic log, and say which faults or warning lights the car has."
-                    : "Native decoding of this module's DS2 fault memory is not in the database yet. Use EDIABAS mode, or contribute a decoder.");
+                    : "This module refused both ways Klemme15 asks for DS2 faults. Use EDIABAS mode, or share a snapshot with the traffic log so a decoder can be written.");
             }
             default:
             {

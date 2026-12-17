@@ -154,15 +154,19 @@ public class NativeBackendTests
         await backend.ConnectAsync();
         var scan = await new VehicleScanner(backend, Db).ScanAsync(Db.FindVehicle("E46")!.Modules, "E46 325i");
         Assert.Equal(6, scan.RespondingEcus);
+        // The cluster, body module and light module take the paged request: read, no faults stored.
         var ike = scan.Ecus.Single(e => e.Ecu.Id == "E46.IKE");
         Assert.Equal(EcuScanStatus.Ok, ike.Status);
-        Assert.Contains("EDIABAS", ike.Note);
+        Assert.False(ike.FaultsUnread);
         Assert.Equal(EcuScanStatus.Faults, scan.Ecus.Single(e => e.Ecu.Id == "E46.DME").Status);
 
         // Issue #40: an answering module whose faults weren't read must never read as "no faults".
-        Assert.True(ike.FaultsUnread);
+        var dsc = scan.Ecus.Single(e => e.Ecu.Id == "E46.DSC");
+        Assert.Equal(EcuScanStatus.Ok, dsc.Status);
+        Assert.True(dsc.FaultsUnread);
+        Assert.Contains("EDIABAS", dsc.Note);
         Assert.False(scan.Ecus.Single(e => e.Ecu.Id == "E46.DME").FaultsUnread);
-        Assert.Equal(5, scan.UnreadEcus);
+        Assert.Equal(2, scan.UnreadEcus);
         Assert.Contains("couldn't be read", scan.UnreadNote);
         var report = ReportWriter.ToMarkdown(scan);
         Assert.Contains("Answered, faults not read", report);
@@ -218,6 +222,38 @@ public class NativeBackendTests
         Assert.NotNull(result.Identity);
         Assert.Contains("couldn't be read", result.Note);
         Assert.Contains("refused", result.Note);
+    }
+
+    [Fact]
+    public async Task Real_E46_fault_pages_are_split_into_the_right_codes()
+    {
+        // Replies a 2002 E46 316i's modules gave (bmw-scanner-1.4-webusb field logs), with the codes a shop tool decoded.
+        static async Task<IReadOnlyList<Fault>> Read(byte address, string id, byte[] page0, byte[] page1)
+        {
+            var car = new VirtualCar("E46 316i", [new VirtualEcu { Address = address, Ident = "1234567 TEST", Ds2Replies = new() { ["0400"] = page0, ["0401"] = page1 } }]);
+            await using var backend = new NativeBackend(car, new NativeBackendOptions { Mode = CableMode.KLine, ProbeTimeout = TimeSpan.FromMilliseconds(80) });
+            await backend.ConnectAsync();
+            return await backend.ReadFaultsAsync(Module(id));
+        }
+
+        var climate = await Read(0x5B, "E46.IHKA", [0xA0, 0x02], Convert.FromHexString("A002" + "1C041054529F08110389" + "1E420A54529F08110389"));
+        Assert.Equal(["1C", "1E"], climate.Select(f => f.Code).ToArray());
+        Assert.All(climate, f => Assert.False(f.Details.ContainsKey("layout")));   // checked layout: no warning
+
+        var cluster = await Read(0x80, "E46.IKE", [0xA0, 0x01], Convert.FromHexString("A001BE4828008000008000008000008000"));
+        Assert.Equal("BE", Assert.Single(cluster).Code);
+
+        var steering = await Read(0x57, "E46.LWS", [0xA0, 0x03], Convert.FromHexString("A0030B00AF090097040017000000000000"));
+        Assert.Equal(["0B", "09", "04"], steering.Select(f => f.Code).ToArray());
+
+        // The body module's "no faults" answer carries two extra bytes; the count still decides.
+        Assert.Empty(await Read(0x00, "E46.GM5", [0xA0, 0x00, 0x00, 0x00], [0xA2]));
+
+        // A module whose layout isn't checked yet: the code comes with a warning and the raw bytes.
+        var unchecked_ = Assert.Single(await Read(0xD0, "E46.LCM", [0xA0, 0x01], [0xA0, 0x01, 0x21, 0x05]));
+        Assert.Equal("21", unchecked_.Code);
+        Assert.Equal(Ds2FaultMemory.UnconfirmedNote, unchecked_.Details["layout"]);
+        Assert.Equal("2105", unchecked_.Details["bytes"]);
     }
 
     /// <summary>An E46 airbag module that refuses the plain $04 (as on the car in issue #40) and answers the paged one.</summary>
