@@ -43,7 +43,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 
 ## Next
 
-- Code-signed downloads: Windows builds signed (free for open source via SignPath Foundation) and a notarised Mac app (needs a paid Apple developer account), so neither system warns before the first launch.
+- Code-signed downloads: Windows builds signed (free for open source via SignPath Foundation) and a notarised Mac app (needs a paid Apple developer account; the release workflow already signs and notarises as soon as its details are added), so neither system warns before the first launch.
 - The beta: testers with E46, E60 and E90-family cars and different cables, running the [tester guide](BETA.md), before 1.0.
 - Next cars: the 7 Series E65/E66, X3s from late 2006 on (D-CAN), and the Mini R5x, once their module addresses can be validated on vehicles.
 - E36, round two: add each module an E36 tester's car answers at its real address, then confirm them on a second test. Pre-1996 E36s (older protocols, the round 20-pin plug) after that.
