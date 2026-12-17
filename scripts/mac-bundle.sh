@@ -8,9 +8,12 @@
 #
 #   scripts/mac-bundle.sh <publish folder> <version>
 #
-# The folder must hold the published Klemme15 executable and EdiabasLib.config; they move into the bundle. The bundle
-# is signed ad hoc (Apple Silicon refuses unsigned code); it isn't notarised, so the first launch needs
-# "Open Anyway" in System Settings, which the README explains.
+# The folder must hold the published Klemme15 executable and EdiabasLib.config; they move into the bundle.
+#
+# Signing: with MAC_SIGN_IDENTITY set (a "Developer ID Application" identity in the keychain, see docs/RELEASING.md)
+# the bundle is signed with it and the hardened runtime, and with APPLE_ID, APPLE_APP_PASSWORD and APPLE_TEAM_ID also
+# set it is notarised and stapled, so it opens without a warning. Without them it is signed ad hoc (Apple Silicon
+# refuses unsigned code) and the first launch needs "Open Anyway" in System Settings, which the README explains.
 set -euo pipefail
 
 out="$1"
@@ -57,6 +60,32 @@ PLIST
 # No extended attributes (quarantine, provenance) in the bundle: zipped, they'd come out as stray "._" files that
 # break the signature when the zip is opened with anything but Archive Utility.
 xattr -cr "$app"
-codesign --force --deep --sign - "$app"
-codesign --verify --deep "$app"
+if [ -n "${MAC_SIGN_IDENTITY:-}" ]; then
+  # .NET compiles code at run time and the single-file build unpacks its native libraries, so the hardened runtime
+  # needs these three exceptions.
+  entitlements="$(mktemp -d)/Klemme15.entitlements"
+  cat > "$entitlements" <<ENT
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>com.apple.security.cs.allow-jit</key><true/>
+  <key>com.apple.security.cs.allow-unsigned-executable-memory</key><true/>
+  <key>com.apple.security.cs.disable-library-validation</key><true/>
+</dict>
+</plist>
+ENT
+  codesign --force --deep --options runtime --timestamp --entitlements "$entitlements" --sign "$MAC_SIGN_IDENTITY" "$app"
+  codesign --verify --deep --strict "$app"
+  if [ -n "${APPLE_ID:-}" ] && [ -n "${APPLE_APP_PASSWORD:-}" ] && [ -n "${APPLE_TEAM_ID:-}" ]; then
+    submission="$(mktemp -d)/Klemme15-notarise.zip"
+    ditto -c -k --keepParent "$app" "$submission"
+    xcrun notarytool submit "$submission" --apple-id "$APPLE_ID" --password "$APPLE_APP_PASSWORD" --team-id "$APPLE_TEAM_ID" --wait
+    xcrun stapler staple "$app"
+    xcrun stapler validate "$app"
+  fi
+else
+  codesign --force --deep --sign - "$app"
+  codesign --verify --deep "$app"
+fi
 echo "Built $app ($version)"

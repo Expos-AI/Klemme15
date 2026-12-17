@@ -30,6 +30,18 @@ Things that will catch you out:
 - Avalonia 11 needs `Tmds.DBus.Protocol` 0.21. Dependabot is told not to move it, and moving it by hand crashes the app on Linux at startup (issue #39).
 - The promo reel workflow replaces the whole `reel` branch with whatever scenes it recorded. Record every scene from `main` when you need the full set.
 
+## Signing the Mac app
+
+The release workflow signs and notarises the Mac app as soon as the Apple developer account's details are in the repository's secrets; until then it's signed ad hoc and the first launch needs "Open Anyway". To switch it on:
+
+1. Join the Apple Developer Program, then in Xcode or on developer.apple.com create a "Developer ID Application" certificate.
+2. Export it from Keychain Access as a .p12 file with a password, and turn it into text: `base64 -i cert.p12 | pbcopy`.
+3. Create an app-specific password for your Apple ID at account.apple.com (Sign-In and Security).
+4. In the repository's Settings, Secrets and variables, Actions, add `MAC_CERT_P12` (the text from step 2), `MAC_CERT_PASSWORD`, `APPLE_ID` (your Apple ID email), `APPLE_APP_PASSWORD` (step 3) and `APPLE_TEAM_ID` (on developer.apple.com under Membership).
+5. Release as usual. The Mac job imports the certificate, signs with the hardened runtime, sends the app to Apple and staples the result. Then remove the "Open Anyway" steps from the README and the website.
+
+Windows signing through the SignPath Foundation is set up with SignPath once the project is accepted; their onboarding gives the exact workflow step.
+
 ## How Klemme15 writes
 
 Everything Klemme15 says, in the app, the docs, the website and the release notes, should read like a person who knows these cars wrote it:

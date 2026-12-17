@@ -212,6 +212,10 @@ jobs:
           # One Mac job builds both Mac downloads: half the Mac minutes, and one runner to wait for.
           - { os: macos-latest, rid: osx-arm64 osx-x64 }
     runs-on: ${{ matrix.os }}
+    env:
+      # Empty until the Apple developer account exists; see docs/RELEASING.md.
+      MAC_CERT_P12: ${{ secrets.MAC_CERT_P12 }}
+      MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: The release version matches the code
@@ -233,8 +237,32 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: 10.0.x
+      - name: Mac signing certificate
+        # Only once the Apple developer account exists and its secrets are added (docs/RELEASING.md). Until then the
+        # Mac app is signed ad hoc, as before.
+        if: runner.os == 'macOS' && env.MAC_CERT_P12 != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          kc="$RUNNER_TEMP/klemme15-sign.keychain-db"
+          pw="$(uuidgen)"
+          security create-keychain -p "$pw" "$kc"
+          security set-keychain-settings -lut 21600 "$kc"
+          security unlock-keychain -p "$pw" "$kc"
+          echo "$MAC_CERT_P12" | base64 --decode > "$RUNNER_TEMP/klemme15-cert.p12"
+          security import "$RUNNER_TEMP/klemme15-cert.p12" -P "$MAC_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$kc"
+          rm -f "$RUNNER_TEMP/klemme15-cert.p12"
+          security list-keychains -d user -s "$kc" $(security list-keychains -d user | tr -d '"')
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$pw" "$kc" > /dev/null
+          identity="$(security find-identity -v -p codesigning "$kc" | grep 'Developer ID Application' | head -1 | sed -E 's/.*"(.*)"/\1/')"
+          [ -n "$identity" ] || { echo "::error::No Developer ID Application identity in MAC_CERT_P12"; exit 1; }
+          echo "MAC_SIGN_IDENTITY=$identity" >> "$GITHUB_ENV"
       - name: Publish app and command-line tool
         shell: bash
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           set -eo pipefail
           for rid in ${{ matrix.rid }}; do
