@@ -45,6 +45,40 @@ public class ServiceCaptureTests
         Assert.False(Telegram.TryParseBmwFast([0x85, 0x19, 0xF1, 0x31], out _, out _, out _));   // shorter than it says
     }
 
+    private static byte[] Ds2(byte address, params byte[] data)
+    {
+        byte[] t = [address, (byte)(data.Length + 3), .. data, 0x00];
+        for (var i = 0; i < t.Length - 1; i++) t[^1] ^= t[i];
+        return t;
+    }
+
+    [Fact]
+    public void Ds2_telegrams_are_unwrapped_and_captured_for_k_line_modules()
+    {
+        Assert.True(Telegram.TryParseDs2([0xA4, 0x05, 0x04, 0x00, 0xA5], out var address, out var data));   // a real E46 airbag request
+        Assert.Equal(0xA4, address);
+        Assert.Equal(new byte[] { 0x04, 0x00 }, data);
+        Assert.False(Telegram.TryParseDs2([0xA4, 0x05, 0x04, 0x00, 0xA6], out _, out _));   // wrong checksum
+        Assert.False(Telegram.TryParseDs2([0xA4, 0x09, 0x04, 0x00, 0xA5], out _, out _));   // shorter than it says
+
+        // The cluster sits at 0x80, which also looks like a BMW-FAST format byte: the module's protocol decides.
+        var ike = new EcuDefinition { Id = "E46.IKE", Name = "Instrument cluster", Address = 0x80, Protocol = BusProtocol.Ds2 };
+        var f = Library.All.First(x => x.Id == "transfer-case-relearn");
+        var at = DateTimeOffset.Now;
+        var c = ServiceCapture.From(f, "KOMBI46", ike, ["PLACEHOLDER_JOB"], new Dictionary<string, string>(), new ServiceOutcome(true, "Done.", []),
+            [new CapturedExchange(at, Ds2(0x80, 0x0C, 0x01), Ds2(0x80, 0xA0)), new CapturedExchange(at, Ds2(0x12, 0x00), Ds2(0x12, 0xA0))], "0.99.59");
+        Assert.Equal(ServiceCapture.Ds2, c.Protocol);
+        var r = Assert.Single(c.Requests);
+        Assert.Equal("0C01", r.Request);
+        Assert.Equal("A0", r.Reply);
+        Assert.Equal(1, c.Skipped);
+        Assert.Equal(ServiceCapture.Ds2, ServiceCapture.Load(c.ToJson()).Protocol);
+
+        var review = CaptureReviewer.Review(c);
+        Assert.False(review.Usable);
+        Assert.Contains(review.Findings, x => x.Contains("kept as evidence"));
+    }
+
     [Fact]
     public void Anything_shaped_like_a_vin_is_blanked()
     {

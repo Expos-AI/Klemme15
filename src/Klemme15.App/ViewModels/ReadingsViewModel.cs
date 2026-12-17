@@ -166,7 +166,7 @@ public sealed class ReadingsViewModel : PageViewModel
         ? "This snapshot has no module readings: they're read live from the car. Faults, the car's story and any test results are on the other pages."
         : "Module readings need a table of each module's values. In the Garage, press \"Add engine readings\" (a one-time free download, no BMW files needed) and connect again."
           + (Klemme15.BackendFactory.EdiabasAvailable
-              ? " On Windows you can instead use your own BMW files: in the cable setup, tick 'Use my own BMW files (EDIABAS mode)'."
+              ? " You can instead use your own BMW files: in the cable setup, tick 'Use my own BMW files (EDIABAS mode)'."
               : "")
           + " Engine values such as RPM, temperatures and fuel trims are on the Live data page either way.";
 

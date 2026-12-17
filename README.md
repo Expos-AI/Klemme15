@@ -51,7 +51,7 @@ It's a beta. It has been tested on a 2006 E90 325i over D-CAN: the quick test, r
 
 ## Will it work on my car?
 
-| Family | Cable switch | Without BMW files | With your BMW files (EDIABAS mode, Windows) |
+| Family | Cable switch | Without BMW files | With your BMW files (EDIABAS mode) |
 |---|---|---|---|
 | E90/E91/E92/E93 3 Series (2006-2013) | D-CAN | Every module's faults and dash messages, engine readings, live data, tests, coding backups, battery registration (most engine computers), Valvetronic learning (N52 engines only) | Every module's readings and service functions, BMW fault texts |
 | E81/E82/E87/E88 1 Series, E60/E61 5 Series, E63/E64 6 Series (2007 on), E70 X5 / E71 X6, E84 X1, E89 Z4 | D-CAN | Like the E90 family | Like the E90 family |
@@ -72,7 +72,7 @@ Have a Bluetooth or USB ELM327 adapter instead? On D-CAN cars it works too, with
 
 A 64-bit computer with Windows 10 or 11, macOS (Apple chip or Intel) or Linux. Nothing else needs installing.
 
-BMW's own files are optional. If you have an ISTA, INPA or EDIABAS install on a Windows computer, Klemme15 can use its files for every module's readings, the service functions and BMW's fault texts. Klemme15 never includes them.
+BMW's own files are optional. If you have an ISTA, INPA or EDIABAS install, Klemme15 can use its files for every module's readings, the service functions and BMW's fault texts. On Windows it finds them by itself; on a Mac or Linux, copy the Ecu folder over from the Windows PC and choose it in the Garage (confirmed on a car on Windows so far). Klemme15 never includes them.
 
 ## Install
 

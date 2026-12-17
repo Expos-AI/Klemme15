@@ -45,7 +45,7 @@ Open a recording on the Analyse page and tick up to four values under **Over tim
 ## What it needs
 
 - D-CAN cars (2006 on, E60 and E87 families from March 2007): the engine computer's list of values. Press **Add engine readings** in the Garage once (a free download, no BMW files needed) and connect again. Run the quick test first if Klemme15 asks for it, so it knows which version your engine computer is.
-- EDIABAS mode (Windows, your own BMW files): every module's values, from your files.
+- EDIABAS mode (your own BMW files): every module's values, from your files.
 - K-line cars (E46 and older) without BMW files: the standard OBD-II values only. The engine computer's own values need EDIABAS mode.
 - The demo cars have a few made-up values to try it with.
 

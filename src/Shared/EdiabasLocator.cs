@@ -41,6 +41,18 @@ public static class EdiabasLocator
                     candidates.AddRange(EcuFoldersUnder(dir, depth: 4).Select(p => (p, name)));
             }
         }
+        // On a Mac or Linux there's no install: owners copy their Ecu folder over from a Windows PC, usually into
+        // their home folder, Documents, Desktop or Downloads.
+        if (!OperatingSystem.IsWindows())
+        {
+            var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            foreach (var root in new[] { home, System.IO.Path.Combine(home, "Documents"), System.IO.Path.Combine(home, "Desktop"), System.IO.Path.Combine(home, "Downloads") })
+            {
+                candidates.Add((System.IO.Path.Combine(root, "Ecu"), root));
+                foreach (var dir in SafeDirs(root).Where(d => RootNames.Any(r => System.IO.Path.GetFileName(d).Contains(r, StringComparison.OrdinalIgnoreCase))))
+                    candidates.AddRange(EcuFoldersUnder(dir, depth: 4).Select(p => (p, System.IO.Path.GetFileName(dir))));
+            }
+        }
         foreach (var programFiles in new[] { Environment.SpecialFolder.ProgramFiles, Environment.SpecialFolder.ProgramFilesX86 })
         {
             var root = Environment.GetFolderPath(programFiles);

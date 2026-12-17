@@ -87,6 +87,26 @@ public static class Telegram
     }
 
     /// <summary>
+    /// A DS2 telegram (E46-era K-line modules): the module's address, the telegram's total length, the data, then an
+    /// XOR checksum over everything before it. The same shape both ways; in an answer the data starts with the status
+    /// byte. Anything after the telegram is ignored. False when the length or the checksum doesn't fit.
+    /// </summary>
+    public static bool TryParseDs2(ReadOnlySpan<byte> telegram, out byte address, out byte[] data)
+    {
+        address = 0;
+        data = [];
+        if (telegram.Length < 4) return false;
+        var length = telegram[1];
+        if (length < 4 || length > telegram.Length) return false;
+        byte xor = 0;
+        for (var i = 0; i < length - 1; i++) xor ^= telegram[i];
+        if (xor != telegram[length - 1]) return false;
+        address = telegram[0];
+        data = telegram[2..(length - 1)].ToArray();
+        return true;
+    }
+
+    /// <summary>
     /// Zeroes anything in the bytes that reads as a VIN: 17 ASCII letters and digits from the VIN alphabet (with at
     /// least one of each), or BMW's short VIN (two letters, five digits). Returns how many were removed.
     /// </summary>

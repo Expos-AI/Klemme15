@@ -306,9 +306,9 @@
             <CheckBox IsChecked="{Binding RecordSessions}" Content="Record my sessions, to play back later without the car"
                       ToolTip.Tip="Saves everything Klemme15 asks and the car answers to a .k15log file on this computer (the newest 20 are kept). It includes the VIN, so share a recording only with people you trust. Not in EDIABAS mode yet." />
             <CheckBox IsChecked="{Binding UseEdiabas}" IsEnabled="{Binding EdiabasAvailable}" Content="Use my own BMW files (EDIABAS mode): every module's faults, readings and service functions"
-                      ToolTip.Tip="Runs the BMW files you already have from an ISTA, INPA or EDIABAS install on this computer. Windows only." />
+                      ToolTip.Tip="Runs the BMW files you already have from an ISTA, INPA or EDIABAS install. Found automatically on Windows; on a Mac or Linux, copy the Ecu folder over from the Windows PC and choose it with Browse. Confirmed on a car on Windows so far." />
             <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding UseEdiabas}">
-              <TextBox Text="{Binding EdiabasPath}" Watermark="C:\EDIABAS\Ecu" MinWidth="320" />
+              <TextBox Text="{Binding EdiabasPath}" Watermark="Folder with your .prg files, e.g. C:\EDIABAS\Ecu" MinWidth="320" />
               <Button Content="Browse" Command="{Binding BrowseEdiabasCommand}" />
             </StackPanel>
             <TextBlock Classes="muted small" Text="{Binding EdiabasStatus}" TextWrapping="Wrap" IsVisible="{Binding EdiabasAvailable}" />

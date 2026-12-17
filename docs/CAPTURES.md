@@ -1,6 +1,6 @@
 # Service captures
 
-Most service functions run BMW's own procedure from your BMW files, so they need EDIABAS mode on Windows. A service capture is how one of them can come to work without BMW files: one owner who has the files runs the function once, Klemme15 records what was sent to the car and what the car answered, and that recording becomes the evidence for a version that works over the cable alone.
+Most service functions run BMW's own procedure from your BMW files, so they need EDIABAS mode. A service capture is how one of them can come to work without BMW files: one owner who has the files runs the function once, Klemme15 records what was sent to the car and what the car answered, and that recording becomes the evidence for a version that works over the cable alone.
 
 Battery registration and Valvetronic learning already work this way, from requests documented for those exact engine computers. A capture provides the same kind of evidence for other functions, recorded on a real car instead of copied from BMW's software.
 
@@ -40,4 +40,4 @@ A capture from one module version says nothing about another, even in the same c
 
 ## Status
 
-Capturing is new in 0.99.49. It has been tested with simulated EDIABAS jobs, not yet on a car; the first real capture will show whether anything needs adjusting. DS2 modules on older K-line cars can't be captured yet, because their telegrams have a different shape.
+Capturing is new in 0.99.49. It has been tested with simulated EDIABAS jobs, not yet on a car; the first real capture will show whether anything needs adjusting. Since 0.99.59, DS2 modules on E46-era K-line cars are captured too. Those captures are kept as evidence: turning one into a function that works without BMW files needs a DS2 runner, which comes once the first DS2 captures arrive.

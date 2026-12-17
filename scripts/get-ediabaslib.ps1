@@ -1,5 +1,5 @@
 # Fetch EdiabasLib (GPLv3, https://github.com/uholeschak/ediabaslib) into external\ediabaslib.
-# Only needed for EDIABAS mode in the Windows build. Pinned to a tested commit.
+# Needed for EDIABAS mode, which every build includes. Pinned to a tested commit.
 $ErrorActionPreference = 'Stop'
 $commit = '3ef551e8ad425ee362868ff4bef1b55f15330039'
 $dir = Join-Path (Split-Path $PSScriptRoot -Parent) 'external\ediabaslib'

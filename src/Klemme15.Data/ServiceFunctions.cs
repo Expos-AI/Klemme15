@@ -196,7 +196,7 @@ public static class ServiceRunner
         if (canRunJobs && impl.Job is not null) return new(true, $"Runs BMW's own procedure for {variant.ToUpperInvariant()} from your BMW files.", impl, ServiceMode.Ediabas, v);
         if (canSendRaw && impl.NativeSequence.Count > 0) return new(true, "Runs without BMW files (Klemme15 sends the documented request itself).", impl, ServiceMode.Native, v);
         return new(false, impl.Job is not null
-            ? "This one is BMW's own procedure, which only exists in BMW's files, so it needs EDIABAS mode: tick \"Use my own BMW files (EDIABAS mode)\" in the Garage and connect again (Windows)."
+            ? "This one is BMW's own procedure, which only exists in BMW's files, so it needs EDIABAS mode: tick \"Use my own BMW files (EDIABAS mode)\" in the Garage and connect again."
             : "Not available with this connection.");
     }
 

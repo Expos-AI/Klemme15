@@ -39,6 +39,12 @@ public sealed record ServiceCapture
     public required string Module { get; init; }
     public required string Variant { get; init; }
     public IReadOnlyList<string> Jobs { get; init; } = [];
+
+    public const string BmwFast = "bmw-fast";
+    public const string Ds2 = "ds2";
+
+    /// <summary>How the module was spoken to: <see cref="BmwFast"/> (also for files saved before this was recorded) or <see cref="Ds2"/>.</summary>
+    public string Protocol { get; init; } = BmwFast;
     public IReadOnlyDictionary<string, string> Choices { get; init; } = new Dictionary<string, string>();
     public bool Succeeded { get; init; }
     public string Result { get; init; } = "";
@@ -46,7 +52,7 @@ public sealed record ServiceCapture
     /// <summary>The requests to the module the function was for, in order.</summary>
     public IReadOnlyList<CaptureRequest> Requests { get; init; } = [];
 
-    /// <summary>Telegrams that weren't BMW-FAST or went to other modules: counted, not kept.</summary>
+    /// <summary>Telegrams in another format or to other modules: counted, not kept.</summary>
     public int Skipped { get; init; }
 
     /// <summary>Pieces that looked like a VIN and were blanked.</summary>
@@ -72,8 +78,8 @@ public sealed record ServiceCapture
     }
 
     /// <summary>
-    /// Builds the shareable capture from the raw telegrams: only BMW-FAST telegrams to the function's module, each
-    /// paired with that module's answer, with anything shaped like a VIN blanked.
+    /// Builds the shareable capture from the raw telegrams: only telegrams to the function's module (BMW-FAST, or DS2 on
+    /// older K-line modules), each paired with that module's answer, with anything shaped like a VIN blanked.
     /// </summary>
     public static ServiceCapture From(ServiceFunction f, string variant, EcuDefinition ecu, IReadOnlyList<string> jobs,
         IReadOnlyDictionary<string, string> choices, ServiceOutcome outcome, IReadOnlyList<CapturedExchange> exchanges, string appVersion)
@@ -82,16 +88,23 @@ public sealed record ServiceCapture
         var skipped = 0;
         var vins = 0;
         var start = exchanges.Count > 0 ? exchanges[0].At : DateTimeOffset.Now;
+        var ds2 = ecu.Protocol == BusProtocol.Ds2;
         foreach (var x in exchanges)
         {
-            if (!Telegram.TryParseBmwFast(x.Sent, out var target, out _, out var request) || target != ecu.Address)
+            byte target;
+            byte[] request;
+            var parsed = ds2 ? Telegram.TryParseDs2(x.Sent, out target, out request) : Telegram.TryParseBmwFast(x.Sent, out target, out _, out request);
+            if (!parsed || target != ecu.Address)
             {
                 skipped++;
                 continue;
             }
             byte[]? reply = null;
-            if (x.Received is { } received && Telegram.TryParseBmwFast(received, out _, out var from, out var data) && from == ecu.Address)
-                reply = data;
+            if (x.Received is { } received)
+            {
+                if (ds2 && Telegram.TryParseDs2(received, out var addr, out var d2) && addr == ecu.Address) reply = d2;
+                else if (!ds2 && Telegram.TryParseBmwFast(received, out _, out var from, out var data) && from == ecu.Address) reply = data;
+            }
             vins += Telegram.RemoveVins(request);
             if (reply is not null) vins += Telegram.RemoveVins(reply);
             requests.Add(new CaptureRequest(ecu.Address.ToString("X2"), Convert.ToHexString(request),
@@ -106,6 +119,7 @@ public sealed record ServiceCapture
             Module = ecu.Id,
             Variant = variant.ToLowerInvariant(),
             Jobs = jobs,
+            Protocol = ds2 ? Ds2 : BmwFast,
             Choices = choices,
             Succeeded = outcome.Success,
             Result = outcome.Message,
@@ -146,7 +160,13 @@ public static class CaptureReviewer
         if (c.Requests.Count == 0)
         {
             usable = false;
-            findings.Add("No requests to the module were captured. DS2 modules (older K-line cars) can't be captured yet.");
+            findings.Add("No requests to the module were captured.");
+        }
+        if (c.Protocol == ServiceCapture.Ds2)
+        {
+            // Kept as evidence: a function for a DS2 module without BMW files needs a DS2 runner, which isn't built yet.
+            usable = false;
+            findings.Add("This is a DS2 module (an E46-era K-line car). The capture is kept as evidence for a version that works without BMW files; Klemme15 can't run DS2 recipes yet, so it isn't turned into one now.");
         }
 
         var steps = new List<string>();

@@ -58,7 +58,7 @@ What it covers (release v1.2.0, measured):
 
 ## Your own BMW files
 
-Klemme15 finds ISTA, INPA and EDIABAS installs on Windows automatically (Garage → *Official BMW fault meanings*,
+Klemme15 finds ISTA, INPA and EDIABAS installs on Windows automatically, and an Ecu folder copied into your home, Documents, Desktop or Downloads folder on a Mac or Linux (Garage → *Official BMW fault meanings*,
 or `--ecu <folder>` on the command line). On macOS or Linux, copy the `Ecu` folder from a Windows install and point
 Klemme15 at it. The reader (`SgbdFile.cs`) only reads the `FORTTEXTE`/`IORTTEXTE` tables of the variant your module
 uses. It never writes to, uploads or decrypts anything. `klemme15 sgbd <file.prg>` lists what a file contains.
