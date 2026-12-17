@@ -56,6 +56,21 @@ jobs:
           }
       - name: Demo scan through the CLI
         run: dotnet run --project src/Klemme15.Cli -c Release --no-build -- scan --demo --report demo-scan.html
+      - name: The window opens on Windows and macOS
+        # The same check Linux has (issue #39): open the real app and fail if it stops on its own within 30 seconds.
+        if: runner.os != 'Linux'
+        shell: bash
+        run: |
+          set -uo pipefail
+          dotnet src/Klemme15.App/bin/Release/net10.0/Klemme15.dll > app.log 2>&1 &
+          pid=$!
+          sleep 30
+          alive=0; kill -0 "$pid" 2>/dev/null && alive=1
+          kill "$pid" 2>/dev/null; sleep 2; kill -9 "$pid" 2>/dev/null || true
+          tail -40 app.log
+          if [ "$alive" != "1" ] || grep -qE "Unhandled exception|TypeLoadException" app.log; then
+            echo "::error::The app didn't stay open on ${{ runner.os }}"; exit 1
+          fi
 
   screenshots:
     name: UI screenshots

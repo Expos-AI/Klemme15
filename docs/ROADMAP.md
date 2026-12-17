@@ -39,11 +39,11 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - E36 beta (1996-1999): in the Garage with five models, the engine over OBD-II, and a [tester guide](E36-BETA.md) to map its other modules.
 - Catch and compare: the Ghost Hunter (trigger-based captures with a minute before and after), known good baselines on the Analyse page, live values on the car drawing.
 - K-line modules' faults without BMW files: every E46-era module's fault memory read page by page, the airbag included; layouts checked on four modules, the rest marked unconfirmed (pending confirmation on a car).
-- Fewer dead ends: on K-line cars the quick test says when only the engine and gearbox answered (the cable's pins 7 and 8); Check cable says when it ran; troubleshooting guides open the service function they mention; every build opens the app on Linux to catch a crash at startup.
+- Fewer dead ends: on K-line cars the quick test says when only the engine and gearbox answered (the cable's pins 7 and 8); Check cable says when it ran; troubleshooting guides open the service function they mention; every build opens the app on Linux, Windows and macOS to catch a crash at startup.
 
 ## Next
 
-- Code-signed downloads: Windows builds signed (free for open source via SignPath Foundation) and a notarised Mac app (needs a paid Apple developer account), so neither system warns before the first launch. The same startup check Linux has, on Windows and macOS.
+- Code-signed downloads: Windows builds signed (free for open source via SignPath Foundation) and a notarised Mac app (needs a paid Apple developer account), so neither system warns before the first launch.
 - The beta: testers with E46, E60 and E90-family cars and different cables, running the [tester guide](BETA.md), before 1.0.
 - Next cars: the 7 Series E65/E66, X3s from late 2006 on (D-CAN), and the Mini R5x, once their module addresses can be validated on vehicles.
 - E36, round two: add each module an E36 tester's car answers at its real address, then confirm them on a second test. Pre-1996 E36s (older protocols, the round 20-pin plug) after that.
