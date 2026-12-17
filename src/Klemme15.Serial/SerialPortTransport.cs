@@ -80,13 +80,43 @@ public sealed class SerialPortTransport(string portName) : ITransport
 
     public void Configure(int baudRate, SerialParity parity)
     {
-        _port.BaudRate = baudRate;
-        _port.Parity = parity switch
+        var p = parity switch
         {
             SerialParity.Even => Parity.Even,
             SerialParity.Odd => Parity.Odd,
             _ => Parity.None,
         };
+        if (OperatingSystem.IsMacOS() && _port.IsOpen)
+        {
+            ConfigureMac(baudRate, p);
+            return;
+        }
+        _port.BaudRate = baudRate;
+        _port.Parity = p;
+    }
+
+    // Set by IOSSIOSPEED, so .NET still believes the port runs at the placeholder speed.
+    private bool _macCustomSpeed;
+
+    private void ConfigureMac(int baudRate, Parity parity)
+    {
+        if (_macCustomSpeed)
+        {
+            // .NET skips setting a speed it believes is already set, so move it off the placeholder first: otherwise
+            // going back from 10,400 to 9,600 baud would leave the line at 10,400.
+            _port.BaudRate = _port.BaudRate == 19200 ? 9600 : 19200;
+            _macCustomSpeed = false;
+        }
+        if (MacSerialSpeed.IsStandard(baudRate))
+        {
+            _port.BaudRate = baudRate;
+            _port.Parity = parity;
+            return;
+        }
+        _port.Parity = parity;          // every termios change resets a custom speed, so these go first
+        _port.BaudRate = 9600;          // a speed macOS accepts, as the placeholder
+        MacSerialSpeed.Apply(_port, baudRate);
+        _macCustomSpeed = true;
     }
 
     public void SetBreak(bool on) => _port.BreakState = on;

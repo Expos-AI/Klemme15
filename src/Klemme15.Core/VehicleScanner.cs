@@ -135,11 +135,13 @@ public sealed class VehicleScanner(IDiagnosticBackend backend, IFaultCodeDatabas
     {
         var sw = Stopwatch.StartNew();
         Exception? last = null;
+        EcuIdentity? answered = null;
         for (var attempt = 0; attempt <= Retries; attempt++)
         {
             try
             {
                 var identity = await backend.IdentifyAsync(ecu, ct);
+                answered ??= identity;
                 if (identity is null)
                     return new EcuScanResult { Ecu = ecu, Status = EcuScanStatus.NoResponse, Elapsed = sw.Elapsed };
 
@@ -169,6 +171,14 @@ public sealed class VehicleScanner(IDiagnosticBackend backend, IFaultCodeDatabas
                 last = e;
             }
         }
+        // It answered, but reading its faults failed every time: say so, not "error" in the colour of stored faults
+        // (issue #40: an E46's engine computer, whose faults need a cable speed macOS refused, looked like it had faults).
+        if (answered is not null)
+            return new EcuScanResult
+            {
+                Ecu = ecu, Status = EcuScanStatus.Ok, Identity = answered, FaultsUnread = true, Elapsed = sw.Elapsed,
+                Note = $"It answered, but its faults couldn't be read: {last?.Message}",
+            };
         return new EcuScanResult { Ecu = ecu, Status = EcuScanStatus.Error, Error = last?.Message, Elapsed = sw.Elapsed };
     }
 

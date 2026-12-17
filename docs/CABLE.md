@@ -60,6 +60,8 @@ On K-line cars like the E46, the engine (DME) and gearbox (EGS) use OBD pin 7 an
 2. If that changes nothing and your car has a round 20-pin plug under the bonnet, try that plug with a 20-pin adapter. On some early cars it's the only way to reach every module.
 3. Still only the two: save the traffic log (Log page) and [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose) with your car's build date.
 
+On a Mac, K-line cars read the engine over generic OBD-II at 10,400 baud, a speed macOS only allows through its own serial call. Klemme15 uses that call; if your Mac still refuses the speed, the app says so, and the traffic log helps us fix it.
+
 ## ELM327 adapters
 
 A Bluetooth or USB ELM327 OBD adapter works on D-CAN cars (the E90 family, and the E60 and E87 families from March 2007), with or without BMW files. It can't talk to K-line cars like the E46, so those still need a K+DCAN cable.

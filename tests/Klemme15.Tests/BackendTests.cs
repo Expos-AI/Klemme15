@@ -204,4 +204,36 @@ public class NativeBackendTests
         Assert.True(scan.Cancelled);
         Assert.Empty(scan.Ecus);
     }
+
+    // Issue #40: the E46's engine computer answered, but reading its faults failed (macOS refused the K-line OBD-II
+    // speed). It showed yellow like a module with stored faults; it must say its faults weren't read.
+    [Fact]
+    public async Task A_module_that_answers_but_whose_fault_read_fails_is_unread_not_an_error()
+    {
+        var dme = Db.FindVehicle("E46")!.Modules.Single(m => m.Id == "E46.DME");
+        await using var backend = new FailingFaults();
+        var result = await new VehicleScanner(backend, Db).ScanEcuAsync(dme);
+        Assert.Equal(EcuScanStatus.Ok, result.Status);
+        Assert.True(result.FaultsUnread);
+        Assert.NotNull(result.Identity);
+        Assert.Contains("couldn't be read", result.Note);
+        Assert.Contains("refused", result.Note);
+    }
+
+    private sealed class FailingFaults : IDiagnosticBackend
+    {
+        public string Name => "failing faults";
+        public BackendCapabilities Capabilities => BackendCapabilities.ReadFaults;
+        public bool? IgnitionOn => true;
+        public Task ConnectAsync(CancellationToken ct = default) => Task.CompletedTask;
+        public Task<string?> ReadVinAsync(CancellationToken ct = default) => Task.FromResult<string?>(null);
+        public Task<EcuIdentity?> IdentifyAsync(EcuDefinition ecu, CancellationToken ct = default) => Task.FromResult<EcuIdentity?>(new EcuIdentity { PartNumber = "7500255" });
+        public Task<IReadOnlyList<Fault>> ReadFaultsAsync(EcuDefinition ecu, CancellationToken ct = default) =>
+            throw new DiagnosticException("the serial driver refused the speed");
+        public Task ClearFaultsAsync(EcuDefinition ecu, CancellationToken ct = default) => Task.CompletedTask;
+        public IReadOnlyList<LiveParameter> GetLiveParameters(EcuDefinition ecu) => [];
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+        public Task<IReadOnlyList<LiveValue>> ReadLiveAsync(EcuDefinition ecu, IReadOnlyList<LiveParameter> parameters, CancellationToken ct = default) =>
+            Task.FromResult<IReadOnlyList<LiveValue>>([]);
+    }
 }
