@@ -1,9 +1,8 @@
 Beta candidate. Quick test, faults, readings, live data, guided tests and experimental service functions.
 
-**New in 0.99.58:**
-- A module that answers but whose fault memory Klemme15 can't read is no longer shown as having no faults. On K-line cars like the E46, every module except the engine needs BMW files (EDIABAS mode) for its faults; those modules used to turn green with "Answered, no faults stored", even an airbag module with its warning light on. They're now grey on the car drawing, the quick test and the Faults page say how many weren't read, and reports mark them "Answered, faults not read". Thanks to the E46 owner who spotted it (#40).
-- On a Mac, K-line cars (E46 and older) couldn't read the engine's faults or live data: macOS's serial support in .NET refuses the 10,400 baud that generic OBD-II uses, and Klemme15 showed it as "couldn't read the module's answer". Klemme15 now sets that speed with macOS's own call, the way other Mac serial tools do, and if a Mac still refuses it, says so in plain words. This still needs confirming with a cable on a Mac.
-- A module that answers but whose faults can't be read is shown grey with the reason. It used to be drawn yellow, the colour of stored faults, which made the E46's engine look like it had a fault.
+**New in 0.99.59:**
+- Klemme15 now reads the airbag module's faults on the E46 and the other K-line cars (E36, E39, E53, X3 E83) without BMW files. The airbag module refuses the fault request the other K-line modules accept and only answers when its fault memory is asked for page by page, so until now it showed as "Answered, faults not read". If the module says it has faults Klemme15 can't decode, it stays marked as not read rather than looking clean.
+- The page layout comes from the airbag module of a 2002 E46, recorded by the open-source bmw-scanner-1.4-webusb project, and matches how DS2PlusPlus reads the earlier version of the module. Each fault shows its code and raw bytes. Code 06 (front right side airbag) has a meaning, because both sources agree on it; any other code gets the general text until it's confirmed. This still needs confirming with a cable on a car. Thanks to the E46 owner whose log showed the refusal (#40).
 
 **Downloads:** unzip and run Klemme15 (Klemme15.exe on Windows). The command-line tool is in the cli folder. EDIABAS mode (your own BMW files) is included in every build.
 

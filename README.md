@@ -55,7 +55,7 @@ It's a beta. It has been tested on a 2006 E90 325i over D-CAN: the quick test, r
 |---|---|---|---|
 | E90/E91/E92/E93 3 Series (2006-2013) | D-CAN | Every module's faults and dash messages, engine readings, live data, tests, coding backups, battery registration (most engine computers), Valvetronic learning (N52 engines only) | Every module's readings and service functions, BMW fault texts |
 | E81/E82/E87/E88 1 Series, E60/E61 5 Series, E63/E64 6 Series (2007 on), E70 X5 / E71 X6, E84 X1, E89 Z4 | D-CAN | Like the E90 family | Like the E90 family |
-| E46 3 Series (1999-2006), E39 5 Series, E53 X5, E38 7 Series, E85/E86 Z4 | K-line | Module identification, engine faults and live data (OBD-II), health history, the fuel trim test | Every module's faults, readings and service functions |
+| E46 3 Series (1999-2006), E39 5 Series, E53 X5, E38 7 Series, E85/E86 Z4 | K-line | Module identification, engine faults and live data (OBD-II), airbag faults, health history, the fuel trim test | Every module's faults, readings and service functions |
 | E36 3 Series (1996-1999), E83 X3 (2004-2006), both in beta | K-line | Engine faults, live data and the fuel trim test (OBD-II); the other modules are being mapped with testers | Not tried yet |
 
 Your chassis code is on the sticker in the door jamb. All-wheel-drive models, the E46 coupes and convertibles, the M cars and the diesels sold outside North America are listed under their own names in the app. Tips and tests written for one engine aren't offered on another, so a diesel doesn't get the fuel trim test and only engines with an electric water pump (N51 to N55) get the pump tests.

@@ -28,6 +28,12 @@ public sealed class VirtualEcu
     /// <summary>BMW fault memory: (code, ISO 14230 status byte).</summary>
     public List<(ushort Code, byte Status)> Faults { get; init; } = [];
 
+    /// <summary>
+    /// DS2 replies to specific requests, keyed by the request bytes in hex ("0400"), each the status byte then data.
+    /// Lets a test replay what a real module answered.
+    /// </summary>
+    public Dictionary<string, byte[]> Ds2Replies { get; init; } = new();
+
     /// <summary>OBD-II codes as raw 16-bit values, e.g. 0x0171 for P0171.</summary>
     public List<ushort> ObdCodes { get; init; } = [];
 
@@ -313,6 +319,7 @@ public sealed class VirtualCar : ITransport
         var frames = Ds2Frame.ParseAll(data);
         if (frames.Count == 0 || !_ecus.TryGetValue(frames[0].Address, out var ecu)) return null;
         var cmd = frames[0].Data;
+        if (ecu.Ds2Replies.TryGetValue(Convert.ToHexString(cmd), out var canned)) return Ds2Frame.Build(ecu.Address, canned);
         byte[] resp = cmd.Length > 0 ? cmd[0] switch
         {
             0x00 => [Ds2Frame.StatusOk, .. Encoding.ASCII.GetBytes(ecu.Ident)],

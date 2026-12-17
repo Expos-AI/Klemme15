@@ -239,9 +239,15 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                 }
                 break;
             }
+            case BusProtocol.Ds2 when AirbagFaults.Applies(ecu):
+            {
+                UseDs2();
+                faults.AddRange(AirbagFaults.Read(ecu, request => _ds2.Request(ecu.Address, request, ct: ct)));
+                break;
+            }
             case BusProtocol.Ds2 when !ecu.IsEngine:
             {
-                // Each DS2 module family stores its faults in its own layout, and none is decoded yet. Reading the
+                // Each DS2 module family stores its faults in its own layout, and only the airbag module's is decoded so far. Reading the
                 // memory anyway (a read, DS2's common $04) puts the module's answer in the traffic log, so an owner
                 // who shares a snapshot with the log gives what's needed to write that module's decoder.
                 UseDs2();

@@ -220,6 +220,81 @@ public class NativeBackendTests
         Assert.Contains("refused", result.Note);
     }
 
+    /// <summary>An E46 airbag module that refuses the plain $04 (as on the car in issue #40) and answers the paged one.</summary>
+    private static async Task<(NativeBackend Backend, TrafficLog Log)> Airbag(Dictionary<string, byte[]> replies)
+    {
+        replies.TryAdd("04", [0xB0]);
+        var car = new VirtualCar("E46 with airbag", [new VirtualEcu { Address = 0xA4, Ident = "6912755 MRS4", Ds2Replies = replies }]);
+        var log = new TrafficLog();
+        var backend = new NativeBackend(new LoggingTransport(car, log), new NativeBackendOptions { Mode = CableMode.KLine, ProbeTimeout = TimeSpan.FromMilliseconds(80) });
+        await backend.ConnectAsync();
+        return (backend, log);
+    }
+
+    [Fact]
+    public async Task The_E46_airbag_module_is_read_page_by_page()
+    {
+        // Page 0 answering "no faults" is what a real 2002 E46 MRS 4 (part 6912755) sends: A4 05 A0 00 01.
+        var (clean, log) = await Airbag(new() { ["0400"] = [0xA0, 0x00] });
+        await using (clean)
+        {
+            Assert.Empty(await clean.ReadFaultsAsync(Module("E46.MRS")));
+            Assert.Contains(log.Snapshot(), e => e.Direction == TrafficDirection.Tx && Convert.ToHexString(e.Data) == "A4050400A5");
+            var scan = await new VehicleScanner(clean, Db).ScanEcuAsync(Module("E46.MRS"));
+            Assert.Equal(EcuScanStatus.Ok, scan.Status);
+            Assert.False(scan.FaultsUnread);
+        }
+
+        // One fault, laid out like the same module's shadow store answered on that car (count, then 06 20).
+        var (one, _) = await Airbag(new() { ["0400"] = [0xA0, 0x01], ["0401"] = [0xA0, 0x01, 0x06, 0x20] });
+        await using (one)
+        {
+            var f = Assert.Single(await one.ReadFaultsAsync(Module("E46.MRS")));
+            Assert.Equal("06", f.Code);
+            Assert.Equal("0620", f.Details["bytes"]);
+            Assert.Contains("front right side airbag", f.Description);
+            Assert.Equal(2, f.Sources.Count);
+        }
+
+        // Two faults, all on page 1, later pages refused.
+        var (both, _) = await Airbag(new() { ["0400"] = [0xA0, 0x02], ["0401"] = [0xA0, 0x02, 0x06, 0x20, 0x0B, 0x05, 0x00, 0x00] });
+        await using (both)
+            Assert.Equal(["06", "0B"], (await both.ReadFaultsAsync(Module("E46.MRS"))).Select(f => f.Code).ToArray());
+
+        // Two faults, one per page (the earlier MRS 3's layout): page 1 lists both, page 2 holds the second on its own.
+        var (paged, _) = await Airbag(new()
+        {
+            ["0400"] = [0xA0, 0x02],
+            ["0401"] = [0xA0, 0x02, 0x06, 0x20, 0x03, 0x11, 0x00, 0x02],
+            ["0402"] = [0xA0, 0x02, 0x11, 0x00, 0x02],
+        });
+        await using (paged)
+        {
+            var faults = await paged.ReadFaultsAsync(Module("E46.MRS"));
+            Assert.Equal(["06", "11"], faults.Select(f => f.Code).ToArray());
+            Assert.Null(faults[1].Description);   // only 06 has a confirmed meaning
+        }
+    }
+
+    [Fact]
+    public async Task An_airbag_module_that_refuses_the_paged_read_stays_unread_with_advice()
+    {
+        var (backend, _) = await Airbag(new() { ["0400"] = [0xA2] });
+        await using (backend)
+        {
+            var ex = await Assert.ThrowsAsync<NotSupportedException>(() => backend.ReadFaultsAsync(Module("E46.MRS")));
+            Assert.Contains("refused", ex.Message);
+            var scan = await new VehicleScanner(backend, Db).ScanEcuAsync(Module("E46.MRS"));
+            Assert.True(scan.FaultsUnread);
+            Assert.Contains("airbag light", scan.Note);
+        }
+
+        // It says it has a fault but no page can be read: never shown as clean.
+        var (silent, _) = await Airbag(new() { ["0400"] = [0xA0, 0x01] });
+        await using (silent)
+            Assert.Contains("couldn't decode it", (await Assert.ThrowsAsync<NotSupportedException>(() => silent.ReadFaultsAsync(Module("E46.MRS")))).Message);
+    }
+
     private sealed class FailingFaults : IDiagnosticBackend
     {
         public string Name => "failing faults";
