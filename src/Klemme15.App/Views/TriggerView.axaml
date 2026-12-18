@@ -144,7 +144,7 @@
               <Button Classes="primary" Content="Start watching" Command="{Binding StartCommand}" FontSize="16" Padding="22,10" IsVisible="{Binding NotWatching}" />
               <Button Content="Stop" Command="{Binding StopCommand}" FontSize="16" Padding="22,10" IsVisible="{Binding IsWatching}" />
             </StackPanel>
-            <TextBlock Text="{Binding Status}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <SelectableTextBlock Text="{Binding Status}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" />
             <TextBlock Classes="muted small" Text="{Binding StartHint}" TextWrapping="Wrap" />
           </StackPanel>
         </Border>

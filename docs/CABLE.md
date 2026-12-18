@@ -60,7 +60,7 @@ On K-line cars like the E46, the engine (DME) and gearbox (EGS) use OBD pin 7 an
 2. If that changes nothing and your car has a round 20-pin plug under the bonnet, try that plug with a 20-pin adapter. On some early cars it's the only way to reach every module.
 3. Still only the two: save the traffic log (Log page) and [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose) with your car's build date.
 
-On a Mac, K-line cars read the engine over generic OBD-II at 10,400 baud, a speed macOS only allows through its own serial call. Klemme15 uses that call; if your Mac still refuses the speed, the app says so, and the traffic log helps us fix it.
+On a Mac, K-line cars read the engine over generic OBD-II at 10,400 baud, a speed macOS only allows through its own serial call. Klemme15 uses that call, and it's confirmed working on a Mac with an FTDI cable (#40). If your Mac still refuses the speed, the app says so, and the traffic log helps us fix it. Some early E46 engine computers (the MS42) don't answer OBD-II at all; Klemme15 then reads their faults, and the MS42's live values, over BMW's DS2 protocol at 9,600 baud instead.
 
 ## ELM327 adapters
 

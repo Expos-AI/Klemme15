@@ -113,7 +113,7 @@
       <StackPanel Spacing="12" MaxWidth="760" HorizontalAlignment="Left" Margin="0,4,0,32"
                   DataContext="{Binding Plan}" x:DataType="vm:SymptomPlanViewModel">
         <TextBlock Classes="section" Text="{Binding Title}" TextWrapping="Wrap" />
-        <TextBlock Classes="muted" Text="{Binding Summary}" TextWrapping="Wrap" />
+        <SelectableTextBlock Classes="muted" Text="{Binding Summary}" TextWrapping="Wrap" />
         <Border Classes="panel" Padding="14,10" IsVisible="{Binding HasReported}">
           <StackPanel Spacing="4">
             <TextBlock Classes="small" FontWeight="SemiBold" Text="Your car already reports" />
@@ -147,7 +147,7 @@
       <StackPanel Spacing="10" MaxWidth="760" HorizontalAlignment="Left" Margin="0,4,0,32"
                   DataContext="{Binding Guide}" x:DataType="vm:GuideViewModel">
         <TextBlock Classes="section" Text="{Binding Title}" TextWrapping="Wrap" />
-        <TextBlock Classes="muted" Text="{Binding Summary}" TextWrapping="Wrap" />
+        <SelectableTextBlock Classes="muted" Text="{Binding Summary}" TextWrapping="Wrap" />
         <ItemsControl ItemsSource="{Binding Safety}" IsVisible="{Binding HasSafety}">
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="sys:String">
@@ -182,7 +182,7 @@
       </Border>
       <StackPanel Spacing="14" MaxWidth="760" HorizontalAlignment="Left" Margin="0,4,0,32" IsVisible="{Binding ShowingTest}">
         <TextBlock Classes="section" Text="{Binding TestTitle}" TextWrapping="Wrap" />
-        <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" />
+        <SelectableTextBlock Text="{Binding Summary}" TextWrapping="Wrap" />
         <StackPanel Spacing="2">
           <TextBlock Classes="muted small" Text="Before you start" FontWeight="SemiBold" />
           <TextBlock Text="{Binding Requirements}" TextWrapping="Wrap" />
@@ -199,7 +199,7 @@
               <Button Content="Stop" Command="{Binding StopCommand}" />
             </StackPanel>
             <TextBlock Text="{Binding Instruction}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
-            <TextBlock Classes="mono muted" Text="{Binding Status}" />
+            <SelectableTextBlock Classes="mono muted" Text="{Binding Status}" />
             <ProgressBar Value="{Binding Fraction}" Minimum="0" Maximum="100" IsVisible="{Binding IsRunning}" Height="6" />
             <!-- A chain's question -->
             <Border IsVisible="{Binding IsAsking}" Padding="14,12" CornerRadius="3" Background="{DynamicResource LitSoftBrush}">

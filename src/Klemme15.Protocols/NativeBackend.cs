@@ -74,6 +74,15 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
 
     /// <summary>The PIDs each engine computer says it supports (PIDs 00, 20, 40), or null when it didn't say.</summary>
     private readonly Dictionary<byte, HashSet<byte>?> _supportedPids = [];
+
+    /// <summary>
+    /// DS2 engine computers that didn't answer OBD-II on the K-line (the MS42 in issue #40). Each try costs about eight
+    /// seconds of wake-up attempts, so after one failure their faults and values come over DS2 only.
+    /// </summary>
+    private readonly HashSet<byte> _noObd = [];
+
+    /// <summary>DS2 engine computers' part numbers, asked once, to know whether their DS2 values can be read.</summary>
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<byte, string?> _ds2EngineParts = new();
     private readonly Dictionary<byte, int> _bitmapTries = [];
 
     /// <summary>
@@ -183,7 +192,9 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                 UseDs2();
                 var r = _ds2.Request(ecu.Address, [Ds2.Identify], _options.ProbeTimeout, ct);
                 if (r is null) return null;
-                return ParseIdent(r.Data.Length > 1 ? r.Data[1..] : []);
+                var identity = ParseIdent(r.Data.Length > 1 ? r.Data[1..] : []);
+                if (ecu.IsEngine) _ds2EngineParts[ecu.Address] = identity.PartNumber;
+                return identity;
             }
             default:
             {
@@ -239,6 +250,29 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                 }
                 break;
             }
+            case BusProtocol.Ds2 when ecu.IsEngine:
+            {
+                // OBD-II first: standard codes with meanings. An engine computer that doesn't answer it (the MS42 in
+                // issue #40) still answers DS2, so its own fault memory is read instead.
+                if (!_noObd.Contains(ecu.Address))
+                {
+                    try
+                    {
+                        UseObd();
+                        foreach (var p in _obd.Request([0x03], ct))
+                            faults.AddRange(ObdFaults(ecu, Obd2.DecodeDtcs(p, hasCountByte: false)));
+                        break;
+                    }
+                    catch (DiagnosticException)
+                    {
+                        _noObd.Add(ecu.Address);
+                    }
+                }
+                UseDs2();
+                faults.AddRange(Ds2FaultMemory.Read(ecu, request => _ds2.Request(ecu.Address, request, ct: ct))
+                    ?? throw new DiagnosticException($"{ecu.Name} answered neither OBD-II on the K-line nor Klemme15's DS2 fault request. If the car has the round 20-pin plug and the 16-pin socket, try the other one."));
+                break;
+            }
             case BusProtocol.Ds2 when !ecu.IsEngine:
             {
                 // DS2 fault memory is read page by page (see Ds2FaultMemory). A module that refuses that is asked the
@@ -274,7 +308,8 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                 if (ecu.IsEngine) _fast.Request(ecu.Address, [0x04], ct: ct);
                 ClearInfoMemory(ecu, ct);
                 break;
-            case BusProtocol.Ds2 when !ecu.IsEngine:
+            case BusProtocol.Ds2 when !ecu.IsEngine || _noObd.Contains(ecu.Address):
+                // An engine computer that didn't answer OBD-II had its faults read over DS2, so they're cleared there too.
                 UseDs2();
                 Ds2Channel.EnsureOk(_ds2.Request(ecu.Address, [Ds2.ClearFaultMemory], ct: ct), $"Clearing faults in {ecu.Name}");
                 break;
@@ -331,14 +366,36 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
     }, ct);
 
     public IReadOnlyList<LiveParameter> GetLiveParameters(EcuDefinition ecu) =>
-        ecu.IsEngine || ecu.Protocol == BusProtocol.Obd2 ? Obd2.AllParameters : [];
+        // DS2 values for an engine computer whose layout is known, or that hasn't identified itself yet (they then say so).
+        ecu.IsEngine && ProtocolFor(ecu) == BusProtocol.Ds2
+            && (!_ds2EngineParts.TryGetValue(ecu.Address, out var part) || part is not null && Ds2EngineValues.KnownParts.Contains(part))
+            ? [.. Obd2.AllParameters, .. Ds2EngineValues.Parameters]
+        : ecu.IsEngine || ecu.Protocol == BusProtocol.Obd2 ? Obd2.AllParameters : [];
 
     public Task<IReadOnlyList<LiveValue>> ReadLiveAsync(EcuDefinition ecu, IReadOnlyList<LiveParameter> parameters, CancellationToken ct = default) =>
         OnBus<IReadOnlyList<LiveValue>>(() =>
         {
             var values = new List<LiveValue>(parameters.Count);
-            var supported = SupportedPids(ecu, ct);
-            foreach (var p in parameters)
+            var ds2 = parameters.Where(Ds2EngineValues.IsDs2).ToList();
+            if (ds2.Count > 0) values.AddRange(ReadDs2Engine(ecu, ds2, ct));
+            var obd = parameters.Where(p => !Ds2EngineValues.IsDs2(p)).ToList();
+            if (obd.Count == 0) return values;
+            const string NoObd = "the engine computer doesn't answer OBD-II here; see the (DS2) values";
+            if (_noObd.Contains(ecu.Address) && ds2.Count > 0)
+            {
+                // This engine computer didn't answer OBD-II; its DS2 values are read instead, so don't wait on it again.
+                values.AddRange(obd.Select(p => new LiveValue(p, null, NoObd, DateTimeOffset.Now)));
+                return values;
+            }
+            HashSet<byte>? supported;
+            try { supported = SupportedPids(ecu, ct); }
+            catch (DiagnosticException) when (ds2.Count > 0)
+            {
+                _noObd.Add(ecu.Address);
+                values.AddRange(obd.Select(p => new LiveValue(p, null, NoObd, DateTimeOffset.Now)));
+                return values;
+            }
+            foreach (var p in obd)
             {
                 ct.ThrowIfCancellationRequested();
                 double? value = null;
@@ -358,6 +415,25 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
             }
             return values;
         }, ct);
+
+    /// <summary>Reads the DS2 engine values with one status request (see <see cref="Ds2EngineValues"/>).</summary>
+    private List<LiveValue> ReadDs2Engine(EcuDefinition ecu, IReadOnlyList<LiveParameter> parameters, CancellationToken ct)
+    {
+        UseDs2();
+        if (!_ds2EngineParts.TryGetValue(ecu.Address, out var part))
+        {
+            var ident = _ds2.Request(ecu.Address, [Ds2.Identify], ct: ct);
+            part = ident is { Data.Length: > 1 } && ident.Data[0] == Ds2Frame.StatusOk ? ParseIdent(ident.Data[1..]).PartNumber : null;
+            if (ident is not null) _ds2EngineParts[ecu.Address] = part;
+        }
+        if (part is null || !Ds2EngineValues.KnownParts.Contains(part))
+            return parameters.Select(p => new LiveValue(p, null, part is null ? "the engine computer didn't identify itself" : Ds2EngineValues.UnknownEngine, DateTimeOffset.Now)).ToList();
+        var reply = _ds2.Request(ecu.Address, Ds2EngineValues.Request, ct: ct);
+        var data = reply?.Data ?? [];
+        return parameters.Select(p => Ds2EngineValues.Decode(p, data) is { } v
+            ? new LiveValue(p, v, null, DateTimeOffset.Now)
+            : new LiveValue(p, null, reply is null ? "no answer" : "no data", DateTimeOffset.Now)).ToList();
+    }
 
     private IEnumerable<byte[]> ObdRequest(EcuDefinition ecu, byte[] request, CancellationToken ct)
     {

@@ -25,6 +25,9 @@ public sealed class VirtualEcu
     public required string Ident { get; init; }
     public bool IsEngine { get; init; }
 
+    /// <summary>Engine only: answers OBD-II on the K-line. Off for an engine computer that only speaks DS2 (the MS42 in issue #40).</summary>
+    public bool AnswersObd { get; init; } = true;
+
     /// <summary>BMW fault memory: (code, ISO 14230 status byte).</summary>
     public List<(ushort Code, byte Status)> Faults { get; init; } = [];
 
@@ -357,7 +360,7 @@ public sealed class VirtualCar : ITransport
         var frames = KwpFrame.ParseAll(data);
         if (frames.Count == 0 || frames[0].Target != 0x33) return null;
         var req = frames[0].Data;
-        var engine = _ecus.Values.FirstOrDefault(e => e.IsEngine);
+        var engine = _ecus.Values.FirstOrDefault(e => e.IsEngine && e.AnswersObd);
         if (engine is null) return null;
         if (req[0] == 0x81)
         {

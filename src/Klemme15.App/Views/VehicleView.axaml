@@ -66,7 +66,7 @@
                   ToolTip.Tip="Asks every address the database doesn't list (read-only). Takes about a minute." />
         </StackPanel>
         <StackPanel Margin="18,0,0,0" VerticalAlignment="Center" Spacing="5">
-          <TextBlock Text="{Binding Summary}" IsVisible="{Binding HasScan}" TextWrapping="Wrap" />
+          <SelectableTextBlock Text="{Binding Summary}" IsVisible="{Binding HasScan}" TextWrapping="Wrap" />
           <!-- Report links sit under the summary, so a long summary never gets squeezed into a narrow column -->
           <WrapPanel IsVisible="{Binding HasScan}">
             <TextBlock Classes="muted small" Text="Save report" VerticalAlignment="Center" Margin="0,0,6,0" />
@@ -253,12 +253,12 @@
           </Border>
           <TextBlock Classes="muted small" TextWrapping="Wrap" Margin="6,0,0,10" Text="{Binding DashNote}" IsVisible="{Binding HasDashNote}" />
           <TextBlock Classes="section" Text="Faults" Margin="6,0,0,10" />
-          <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" Margin="6,0,0,10" />
+          <SelectableTextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" Margin="6,0,0,10" />
           <TextBlock Classes="muted" TextWrapping="Wrap" Text="{Binding ClearResult}" IsVisible="{Binding HasClearResult}" Margin="6,0,0,10" />
           <TextBlock Classes="muted" TextWrapping="Wrap" Margin="6,0"
                      IsVisible="{Binding !HasScan}"
                      Text="Faults appear here after a quick test, each pinned to the part of the car it points at." />
-          <TextBlock Classes="muted" TextWrapping="Wrap" Margin="6,0"
+          <SelectableTextBlock Classes="muted" TextWrapping="Wrap" Margin="6,0"
                      IsVisible="{Binding NoFaultsAfterScan}" Text="{Binding NoFaultsText}" />
           <ItemsControl ItemsSource="{Binding Faults}" />
         </StackPanel>

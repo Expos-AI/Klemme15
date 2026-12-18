@@ -256,6 +256,95 @@ public class NativeBackendTests
         Assert.Equal("2105", unchecked_.Details["bytes"]);
     }
 
+    [Fact]
+    public async Task The_issue_40_cars_fault_pages_decode_to_the_right_codes()
+    {
+        // Exactly what the E46 in issue #40 answered (traffic log of 2026-12-18), one module at a time.
+        static async Task<IReadOnlyList<Fault>> Read(byte address, string id, Dictionary<string, byte[]> replies)
+        {
+            var car = new VirtualCar("E46 in #40", [new VirtualEcu { Address = address, Ident = "1234567 TEST", Ds2Replies = replies }]);
+            await using var backend = new NativeBackend(car, new NativeBackendOptions { Mode = CableMode.KLine, ProbeTimeout = TimeSpan.FromMilliseconds(80) });
+            await backend.ConnectAsync();
+            return await backend.ReadFaultsAsync(Module(id));
+        }
+
+        // Airbag: four faults, one per page, nine bytes each. 05 is the driver's door side airbag the owner knew about.
+        var airbag = await Read(0xA4, "E46.MRS", new()
+        {
+            ["0400"] = Convert.FromHexString("A004"),
+            ["0401"] = Convert.FromHexString("A00411A00177432082 1E2C".Replace(" ", "")),
+            ["0402"] = Convert.FromHexString("A00412880182025082 02FC".Replace(" ", "")),
+            ["0403"] = Convert.FromHexString("A00405C004856E6A85 71DE".Replace(" ", "")),
+            ["0404"] = Convert.FromHexString("A0041AA01C8A1D5C8B 6003".Replace(" ", "")),
+        });
+        Assert.Equal(["11", "12", "05", "1A"], airbag.Select(f => f.Code).ToArray());
+        Assert.Contains("front left side airbag", airbag.Single(f => f.Code == "05").Description);
+        Assert.Contains("issues/40", string.Join(" ", airbag.Single(f => f.Code == "05").Sources));
+        Assert.Equal("05C004856E6A8571DE", airbag.Single(f => f.Code == "05").Details["bytes"]);
+
+        // Immobiliser: page 1 lists all three, two bytes each, and pages 2 and 3 repeat it.
+        var page = Convert.FromHexString("A00313020305 0F3F".Replace(" ", ""));
+        var ews = await Read(0x44, "E46.EWS", new() { ["0400"] = Convert.FromHexString("A003"), ["0401"] = page, ["0402"] = page, ["0403"] = page });
+        Assert.Equal(["13", "03", "0F"], ews.Select(f => f.Code).ToArray());
+
+        // Body module: page 1 is empty, the two faults are on page 0.
+        var gm5 = await Read(0x00, "E46.GM5", new() { ["0400"] = Convert.FromHexString("A00200003D093001"), ["0401"] = [0xA0] });
+        Assert.Equal(["3D", "30"], gm5.Select(f => f.Code).ToArray());
+        Assert.All(gm5, f => Assert.False(f.Details.ContainsKey("layout")));
+
+        // Climate: one ten-byte fault.
+        var ihka = await Read(0x5B, "E46.IHKA", new() { ["0400"] = Convert.FromHexString("A001"), ["0401"] = Convert.FromHexString("A0011C04033C0096081103 87".Replace(" ", "")) });
+        Assert.Equal("1C", Assert.Single(ihka).Code);
+    }
+
+    /// <summary>An MS42 engine computer like the one in issue #40: answers DS2, never OBD-II.</summary>
+    private static VirtualCar Ms42Car() => new("E46 with MS42", [new VirtualEcu
+    {
+        Address = 0x12,
+        IsEngine = true,
+        AnswersObd = false,
+        Ident = "7500255 MS42",
+        Ds2Replies = new()
+        {
+            ["0400"] = Convert.FromHexString("A001"),
+            ["0401"] = Convert.FromHexString("A00127A00301000000FFF0"),
+            // Status block in DS2PlusPlus's layout: 800 rpm, 0 km/h, intake 24 °C, coolant 71.25 °C, 14.07 V.
+            ["0B03"] = Convert.FromHexString("A003200000000000609FA0A0A000000000000000008A"),
+        },
+    }]);
+
+    [Fact]
+    public async Task An_engine_computer_that_only_speaks_ds2_gives_its_faults_and_values_over_ds2()
+    {
+        await using var backend = new NativeBackend(Ms42Car(), new NativeBackendOptions { Mode = CableMode.KLine, ProbeTimeout = TimeSpan.FromMilliseconds(80) });
+        await backend.ConnectAsync();
+        var dme = Module("E46.DME");
+
+        // OBD-II gets no answer, so the engine's own fault memory is read over DS2 instead of failing.
+        var fault = Assert.Single(await backend.ReadFaultsAsync(dme));
+        Assert.Equal("27", fault.Code);
+        Assert.Equal(FaultSource.Bmw, fault.Source);
+
+        Assert.NotNull(await backend.IdentifyAsync(dme));
+        var parameters = backend.GetLiveParameters(dme);
+        var ds2 = parameters.Where(p => p.Source.StartsWith("ds2:")).ToList();
+        Assert.Equal(8, ds2.Count);
+        var values = await backend.ReadLiveAsync(dme, [.. ds2, parameters.First(p => p.Id == "rpm")]);
+        double? Value(string id) => values.Single(v => v.Parameter.Id == id).Value;
+        Assert.Equal(800, Value("ds2-rpm"));
+        Assert.Equal(24, Value("ds2-iat"));
+        Assert.Equal(71.25, Value("ds2-coolant"));
+        Assert.Equal(14.07, Value("ds2-voltage"));
+        Assert.Contains("OBD-II", values.Single(v => v.Parameter.Id == "rpm").Text);
+
+        // A different engine computer: no DS2 values offered, since its layout isn't known.
+        var other = new VirtualCar("E46 MS43", [new VirtualEcu { Address = 0x12, IsEngine = true, Ident = "7519308 MS43" }]);
+        await using var ms43 = new NativeBackend(other, new NativeBackendOptions { Mode = CableMode.KLine, ProbeTimeout = TimeSpan.FromMilliseconds(80) });
+        await ms43.ConnectAsync();
+        await ms43.IdentifyAsync(dme);
+        Assert.DoesNotContain(ms43.GetLiveParameters(dme), p => p.Source.StartsWith("ds2:"));
+    }
+
     /// <summary>An E46 airbag module that refuses the plain $04 (as on the car in issue #40) and answers the paged one.</summary>
     private static async Task<(NativeBackend Backend, TrafficLog Log)> Airbag(Dictionary<string, byte[]> replies)
     {

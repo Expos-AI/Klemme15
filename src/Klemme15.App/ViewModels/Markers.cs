@@ -356,7 +356,8 @@ public sealed class FaultItemViewModel(Fault fault, EcuDefinition ecu, string? o
         FaultState.Present => "Active now",
         FaultState.Intermittent => "Intermittent",
         FaultState.Stored => "Stored",
-        _ => "Stored",
+        // DS2 modules on E46-era cars: whether the fault is active now isn't decoded yet (issue #40).
+        _ => "Stored or active (not known yet)",
     };
 
     public string SourceText => Fault.Source == FaultSource.Obd2 ? "OBD-II" : "BMW";

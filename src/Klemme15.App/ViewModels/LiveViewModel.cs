@@ -264,7 +264,9 @@ public sealed partial class LiveViewModel : PageViewModel
             var defaults = new HashSet<string> { "rpm", "coolant", "iat", "load", "stft1", "ltft1", "voltage", "speed" };
             var added = _settings.LiveFavorites.Select(f => f.Source).ToHashSet(StringComparer.Ordinal);
             foreach (var p in backend.GetLiveParameters(engine))
-                Track(added.Contains(p.Source) ? Added(p) : new LiveParameterViewModel(p), defaults.Contains(p.Id) || p.Source.StartsWith("ediabas:", StringComparison.Ordinal));
+                Track(added.Contains(p.Source) ? Added(p) : new LiveParameterViewModel(p),
+                    defaults.Contains(p.Id) || p.Source.StartsWith("ediabas:", StringComparison.Ordinal)
+                    || p.Source.StartsWith("ds2:", StringComparison.Ordinal));   // an E46-era engine's own values, in case it doesn't answer OBD-II
             AddFavorites();
             AddWideband();
             AddFormulas();

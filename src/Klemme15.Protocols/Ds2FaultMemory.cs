@@ -23,9 +23,16 @@ namespace Klemme15.Protocols;
 /// <remarks>
 /// <para>
 /// DS2's fault request takes a page number. Page 0 answers with the number of stored faults in the byte after the
-/// status; page 1 answers with that number again, then the entries, each starting with the fault code. Some modules
-/// also give each fault on a page of its own from page 2 on. The airbag module refuses the request without a page.
+/// status. Then modules differ, in three ways seen on real cars:
 /// </para>
+/// <list type="bullet">
+/// <item>Page 1 holds the count again and every entry; later pages repeat it (immobiliser) or hold fewer (climate
+/// control, and the engine computer per DS2PlusPlus).</item>
+/// <item>Every page holds one fault, all the same size (the airbag module, which also refuses the request without a page).</item>
+/// <item>Page 1 is empty and page 0 carries the entries, two bytes each from the fourth byte after the status (the
+/// body module, GM5).</item>
+/// </list>
+/// <para>
 /// <para>
 /// Sources. The count on page 0 is the generic fault-count request of DS2PlusPlus (github.com/inferiorhumanorgans/
 /// DS2PlusPlus, base.json), and a real 2002 E46 316i answered it that way on its body module (00), immobiliser (44),
@@ -33,7 +40,10 @@ namespace Klemme15.Protocols;
 /// github.com/mogyiii/bmw-scanner-1.4-webusb. On that car page 1's entries were checked against a shop tool's decoded
 /// output: 3 bytes each on the steering angle sensor, 10 on the climate module, 14 on the cluster, and the airbag
 /// module's second store answered with one entry, code 06, which the tool and DS2PlusPlus both call the front right
-/// side airbag. On other modules the entry size is worked out from the reply, so their codes are marked unconfirmed.
+/// side airbag. An E46 with an MS42 engine in issue #40 then showed the airbag module's one-per-page layout (four
+/// faults, nine bytes each), the immobiliser's repeating page 1 and the body module's faults on page 0, each matching
+/// the layouts DS2PlusPlus gives for those modules. On other modules the entry size is worked out from the reply, so
+/// their codes are marked unconfirmed.
 /// </para>
 /// <para>
 /// Every fault keeps its raw bytes, because what follows the code isn't confirmed. The airbag module's second (shadow)
@@ -50,7 +60,9 @@ public static class Ds2FaultMemory
         [0x57] = "steering angle sensor, 3 bytes per fault",
         [0x5B] = "climate control, 10 bytes per fault",
         [0x80] = "instrument cluster, 14 bytes per fault",
-        [Airbag] = "airbag module",
+        [Airbag] = "airbag module, one fault per page",
+        [0x00] = "body module (GM5), faults on page 0, 2 bytes each (DS2PlusPlus; fits a real E46 in issue #40)",
+        [0x44] = "immobiliser, 2 bytes per fault (DS2PlusPlus; fits a real E46 in issue #40)",
     };
 
     /// <summary>More stored faults than this means the reply isn't a count.</summary>
@@ -58,6 +70,7 @@ public static class Ds2FaultMemory
 
     private const string SourceLogs = "https://github.com/mogyiii/bmw-scanner-1.4-webusb";
     private const string SourceDpp = "https://github.com/inferiorhumanorgans/DS2PlusPlus";
+    private const string SourceIssue40 = "https://github.com/Expos-AI/Klemme15/issues/40";
 
     private const string AirbagSafety =
         "Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring.";
@@ -94,23 +107,29 @@ public static class Ds2FaultMemory
             throw new NotSupportedException(AirbagUnreadable($"answered with a count Klemme15 doesn't understand ({count})"));
         }
 
-        // Each page's data after the status and the count byte: the entry, or on page 1 possibly every entry.
-        var pages = new List<byte[]>();
-        for (var page = 1; page <= count; page++)
+        // Data after the status and the count byte.
+        static byte[]? After(Ds2Frame? f) => IsOk(f) && f!.Data.Length > 2 ? f.Data[2..] : null;
+        var p1 = After(request([Ds2.ReadFaultMemory, 0x01]));
+        List<byte[]> entries = [];
+        if (p1 is not null)
         {
-            var r = request([Ds2.ReadFaultMemory, (byte)page]);
-            if (!IsOk(r) || r!.Data.Length <= 2) break;
-            pages.Add(Trim(r.Data[2..]));
+            var p2 = count > 1 ? After(request([Ds2.ReadFaultMemory, 0x02])) : null;
+            if (p2 is not null && p2.Length == p1.Length && !p2.AsSpan().SequenceEqual(p1))
+            {
+                // One fault per page, every page the same size.
+                entries = [Trim(p1), Trim(p2)];
+                for (var page = 3; page <= count; page++)
+                {
+                    if (After(request([Ds2.ReadFaultMemory, (byte)page])) is not { } p) break;
+                    entries.Add(Trim(p));
+                }
+            }
+            else entries = Split(p1, count);   // every fault on page 1; later pages repeat it or hold fewer
         }
-
-        List<byte[]> entries;
-        if (pages.Count <= 1)
-            entries = pages.Count == 0 ? [] : Split(pages[0], count);   // everything on page 1
-        else
+        else if (first.Data is var page0 && page0.Length >= 4 + 2 * count)
         {
-            // One fault per page. Page 1 may list them all, so it is cut to the size the later pages show.
-            var size = pages.Skip(1).Max(p => p.Length);
-            entries = pages.Select(p => p.Length > size ? p[..size] : p).ToList();
+            // Page 1 is empty but page 0 carried more than the count: the entries are there, two bytes each.
+            for (var i = 0; i < count; i++) entries.Add(page0[(4 + 2 * i)..(6 + 2 * i)]);
         }
 
         if (entries.Count == 0)
@@ -158,7 +177,7 @@ public static class Ds2FaultMemory
         if (!confirmed) details["layout"] = UnconfirmedNote;
         if (partial is not null) details["note"] = partial;
         var code = entry[0];
-        var known = Meaning(ecu, code);
+        var (known, sources) = Meaning(ecu, code);
         return new Fault
         {
             EcuId = ecu.Id,
@@ -168,18 +187,20 @@ public static class Ds2FaultMemory
             DescriptionOrigin = known is null ? null : "community",
             Hint = ecu.Address == Airbag ? AirbagSafety : null,
             Confidence = known is null ? null : "medium",
-            Sources = known is null ? [] : [SourceLogs, SourceDpp],
+            Sources = sources,
             Details = details,
         };
     }
 
     /// <summary>
-    /// Meanings two sources agree on for this module. Only one so far: anything else gets the general text, because a
-    /// wrong meaning sends someone to the wrong part.
+    /// Meanings two sources agree on for this module: anything else gets the general text, because a wrong meaning sends
+    /// someone to the wrong part. 06: DS2PlusPlus's list and a shop tool on a real E46. 05: DS2PlusPlus's list and the
+    /// car in issue #40, whose owner knew of a fault on the driver's (left) door side airbag before reading it.
     /// </summary>
-    private static string? Meaning(EcuDefinition ecu, byte code) => (ecu.Id, code) switch
+    private static (string? Text, IReadOnlyList<string> Sources) Meaning(EcuDefinition ecu, byte code) => (ecu.Id, code) switch
     {
-        ("E46.MRS", 0x06) => "Airbag module reports a fault in the circuit of the front right side airbag (in the front right door).",
-        _ => null,
+        ("E46.MRS", 0x05) => ("Airbag module reports a fault in the circuit of the front left side airbag (in the front left door).", [SourceDpp, SourceIssue40]),
+        ("E46.MRS", 0x06) => ("Airbag module reports a fault in the circuit of the front right side airbag (in the front right door).", [SourceLogs, SourceDpp]),
+        _ => (null, []),
     };
 }

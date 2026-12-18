@@ -122,7 +122,7 @@
                   <StackPanel Spacing="4">
                     <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" />
                     <TextBlock Classes="muted small" Text="{Binding LastScan}" TextWrapping="Wrap" />
-                    <TextBlock Classes="small" Text="{Binding Status}" TextWrapping="Wrap" />
+                    <SelectableTextBlock Classes="small" Text="{Binding Status}" TextWrapping="Wrap" />
                     <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding HasTrend}">
                       <Ellipse Width="9" Height="9" Fill="{DynamicResource RedBrush}" IsVisible="{Binding TrendIsAct}" VerticalAlignment="Center" />
                       <Ellipse Width="9" Height="9" Fill="{DynamicResource AmberBrush}" IsVisible="{Binding TrendIsWatch}" VerticalAlignment="Center" />
@@ -220,7 +220,7 @@
           <TextBlock Text="{Binding DemoSummary}" Classes="muted" TextWrapping="Wrap" />
           <TextBlock Text="{Binding ConnectedText}" Classes="lit" IsVisible="{Binding IsConnected}" TextWrapping="Wrap" />
           <TextBlock Text="{Binding CompareResult}" IsVisible="{Binding HasCompareResult}" TextWrapping="Wrap" />
-          <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" />
+          <SelectableTextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" />
         </StackPanel>
 
         <!-- Official BMW fault texts: the user's own BMW files and/or the optional third-party download -->
@@ -293,7 +293,7 @@
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
             </ItemsControl>
-            <TextBlock Classes="muted small" Text="{Binding CableCheckNote}" IsVisible="{Binding HasCableCheckNote}" TextWrapping="Wrap" MaxWidth="760" HorizontalAlignment="Left" />
+            <SelectableTextBlock Classes="muted small" Text="{Binding CableCheckNote}" IsVisible="{Binding HasCableCheckNote}" TextWrapping="Wrap" MaxWidth="760" HorizontalAlignment="Left" />
             <TextBlock Classes="muted small" IsVisible="{Binding NoPorts}" TextWrapping="Wrap"
                        Text="Plug the cable in, wait for its driver to load, then press Refresh." />
             <StackPanel Spacing="4">
@@ -313,7 +313,7 @@
             </StackPanel>
             <TextBlock Classes="muted small" Text="{Binding EdiabasStatus}" TextWrapping="Wrap" IsVisible="{Binding EdiabasAvailable}" />
             <Button Classes="primary" Content="Connect" Command="{Binding ConnectCarCommand}" HorizontalAlignment="Left" />
-            <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding ShowConnectHelp}" TextWrapping="Wrap" />
+            <SelectableTextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding ShowConnectHelp}" TextWrapping="Wrap" />
             <!-- The car didn't answer: what to check, in order -->
             <Border Classes="warn" IsVisible="{Binding ShowConnectHelp}">
               <StackPanel Spacing="4">

@@ -38,7 +38,8 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - Support: optional tips (PayPal or GitHub Sponsors) in the app, the website and the README, and a Supporters list with names only by permission; Klemme15 stays free with nothing locked.
 - E36 beta (1996-1999): in the Garage with five models, the engine over OBD-II, and a [tester guide](E36-BETA.md) to map its other modules.
 - Catch and compare: the Ghost Hunter (trigger-based captures with a minute before and after), known good baselines on the Analyse page, live values on the car drawing.
-- K-line modules' faults without BMW files: every E46-era module's fault memory read page by page, the airbag included; layouts checked on four modules, the rest marked unconfirmed (pending confirmation on a car).
+- E46-era engines that don't answer OBD-II: faults over DS2, and the MS42's live values (pending confirmation on a running car).
+- K-line modules' faults without BMW files: every E46-era module's fault memory read page by page, the airbag included; layouts checked on seven modules, the rest marked unconfirmed (pending confirmation on a car).
 - Fewer dead ends: on K-line cars the quick test says when only the engine and gearbox answered (the cable's pins 7 and 8); Check cable says when it ran; troubleshooting guides open the service function they mention; every build opens the app on Linux, Windows and macOS to catch a crash at startup.
 
 ## Next

@@ -127,7 +127,7 @@
                   <TextBlock DockPanel.Dock="Right" Classes="small" Text="{Binding LevelText}" FontWeight="SemiBold" VerticalAlignment="Top" Margin="12,0,0,0" />
                   <StackPanel Spacing="2">
                     <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" />
-                    <TextBlock Classes="muted small" Text="{Binding Summary}" TextWrapping="Wrap" />
+                    <SelectableTextBlock Classes="muted small" Text="{Binding Summary}" TextWrapping="Wrap" />
                   </StackPanel>
                 </DockPanel>
               </Border>
@@ -144,7 +144,7 @@
           <TextBlock Classes="section" Text="{Binding FunctionTitle}" TextWrapping="Wrap" />
           <TextBlock Classes="muted small" Text="{Binding ModuleText}" />
         </StackPanel>
-        <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" />
+        <SelectableTextBlock Text="{Binding Summary}" TextWrapping="Wrap" />
         <StackPanel Spacing="2">
           <TextBlock Classes="muted small" Text="When to use it" FontWeight="SemiBold" />
           <TextBlock Text="{Binding When}" TextWrapping="Wrap" />
@@ -206,7 +206,7 @@
 
             <StackPanel Orientation="Horizontal" Spacing="10">
               <Button Content="1. Check the car" Command="{Binding CheckCommand}" />
-              <TextBlock Classes="muted small" Text="{Binding Status}" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="520" />
+              <SelectableTextBlock Classes="muted small" Text="{Binding Status}" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="520" />
             </StackPanel>
 
             <ItemsControl ItemsSource="{Binding Checks}" IsVisible="{Binding HasChecks}">

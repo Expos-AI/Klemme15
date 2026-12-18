@@ -29,7 +29,7 @@
       </StackPanel>
     </DockPanel>
 
-    <TextBlock Classes="muted" Text="{Binding Status}" TextWrapping="Wrap" IsVisible="{Binding NoData}" VerticalAlignment="Top" />
+    <SelectableTextBlock Classes="muted" Text="{Binding Status}" TextWrapping="Wrap" IsVisible="{Binding NoData}" VerticalAlignment="Top" />
 
     <ScrollViewer Classes="page" IsVisible="{Binding HasData}">
       <StackPanel Spacing="16" Margin="0,0,0,32">

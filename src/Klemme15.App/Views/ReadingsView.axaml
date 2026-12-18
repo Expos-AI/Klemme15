@@ -76,8 +76,8 @@
           </StackPanel>
           <TextBox Text="{Binding Filter}" Watermark="Search readings" ToolTip.Tip="For example lambda, VANOS or temperature" MaxWidth="420" HorizontalAlignment="Left" />
         </DockPanel>
-        <TextBlock Classes="muted small" Text="{Binding Status}" TextWrapping="Wrap" />
-        <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" TextWrapping="Wrap" />
+        <SelectableTextBlock Classes="muted small" Text="{Binding Status}" TextWrapping="Wrap" />
+        <SelectableTextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" TextWrapping="Wrap" />
       </StackPanel>
 
       <ScrollViewer Classes="page">
@@ -105,7 +105,7 @@
                               <TextBlock Classes="mono muted small" Text="{Binding Job}" />
                             </StackPanel>
                           </DockPanel>
-                          <TextBlock Classes="error small" Text="{Binding Error}" IsVisible="{Binding HasError}" TextWrapping="Wrap" />
+                          <SelectableTextBlock Classes="error small" Text="{Binding Error}" IsVisible="{Binding HasError}" TextWrapping="Wrap" />
                           <ItemsControl ItemsSource="{Binding Values}" IsVisible="{Binding HasValues}">
                             <ItemsControl.ItemTemplate>
                               <DataTemplate x:DataType="vm:ReadingValueViewModel">

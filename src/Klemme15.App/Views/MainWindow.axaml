@@ -130,7 +130,7 @@
       <Border IsVisible="{Binding HasProblem}" Background="{DynamicResource RedSoftBrush}" BorderBrush="{DynamicResource RedBrush}" BorderThickness="0,0,0,1" Padding="28,10" VerticalAlignment="Top">
         <DockPanel>
           <Button DockPanel.Dock="Right" Content="Dismiss" Command="{Binding DismissProblemCommand}" VerticalAlignment="Top" Margin="12,0,0,0" />
-          <TextBlock Text="{Binding Problem}" TextWrapping="Wrap" MaxWidth="900" HorizontalAlignment="Left" />
+          <SelectableTextBlock Text="{Binding Problem}" TextWrapping="Wrap" MaxWidth="900" HorizontalAlignment="Left" />
         </DockPanel>
       </Border>
 

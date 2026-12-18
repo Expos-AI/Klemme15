@@ -48,8 +48,8 @@
         </StackPanel>
         <TextBlock Classes="title" Text="Live data" />
       </DockPanel>
-      <TextBlock Classes="muted" Text="{Binding EmptyText}" TextWrapping="Wrap" IsVisible="{Binding !HasParameters}" />
-      <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" />
+      <SelectableTextBlock Classes="muted" Text="{Binding EmptyText}" TextWrapping="Wrap" IsVisible="{Binding !HasParameters}" />
+      <SelectableTextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" />
       <!-- The car went quiet: a note in the margin (a rule in amber), not a box. -->
       <Border IsVisible="{Binding HasLinkProblem}" BorderBrush="{DynamicResource AmberBrush}" BorderThickness="3,0,0,0" Padding="12,3" MaxWidth="760" HorizontalAlignment="Left">
         <TextBlock Text="{Binding LinkProblem}" TextWrapping="Wrap" />
