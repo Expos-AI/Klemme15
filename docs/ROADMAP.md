@@ -41,6 +41,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - E46-era engines that don't answer OBD-II: faults over DS2, and the MS42's live values, which behave as they should in a log from a running engine (still to be compared with the gauges); a reminder to switch the engine off before clearing its faults; baselines from your own DS2 logs (ignition timing and voltage).
 - K-line modules' faults without BMW files: every E46-era module's fault memory read page by page, the airbag included; layouts checked on six modules, the rest marked unconfirmed (pending confirmation on a car); the airbag module's two versions (MRS3 and MRS4) told apart by part number, with the MRS3's codes checked against a shop report, and whether its circuit faults are active now (unconfirmed).
 - Fewer dead ends: on K-line cars the quick test says when only the engine and gearbox answered (the cable's pins 7 and 8); Check cable says when it ran; troubleshooting guides open the service function they mention; every build opens the app on Linux, Windows and macOS to catch a crash at startup.
+- The app in German: every page, button and message, following the computer's language with a switch in the Garage, and string tables any contributor can extend to another language ([how](TRANSLATING.md)). Asked for in #40.
 
 ## Next
 
@@ -57,6 +58,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - Drift on live data while you drive, and the electric water pump's requested and actual speed against your own car's baseline, once the value names are validated on vehicles. A failure forecast needs logs from parts that later failed; until those exist Klemme15 reports drift, not a prediction.
 - Wheel speeds on the car drawing, from the stability control module, once the value names are validated on vehicles.
 - More chains: misfire triage, boost leaks on the N54/N55.
+- German for the rest: fault meanings, module notes, troubleshooting guides and service-function descriptions from the module database, the safety notice, reports and the command-line tool, which are still English. Then more languages from contributors.
 
 ## Later
 

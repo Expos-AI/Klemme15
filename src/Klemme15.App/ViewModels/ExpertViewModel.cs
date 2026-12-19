@@ -57,7 +57,7 @@ public sealed class ExpertViewModel : PageViewModel
         };
     }
 
-    public override string Title => "Expert";
+    public override string Title => Tr.Get("main.page.expert");
     public override Geometry Icon => Icons.Expert;
 
     private IJobRunner? Runner => _session.Backend as IJobRunner;
@@ -113,7 +113,7 @@ public sealed class ExpertViewModel : PageViewModel
         Error = null;
         Jobs.Clear();
         foreach (var j in await Runner!.ListJobsAsync(_sgbd.Trim())) Jobs.Add(j);
-        Status = $"{Jobs.Count} jobs in {_sgbd}";
+        Status = Tr.F("expert.jobCount", Jobs.Count, _sgbd);
         Job ??= Jobs.FirstOrDefault(j => j.Equals("IDENT", StringComparison.OrdinalIgnoreCase));
     }
 
@@ -126,7 +126,8 @@ public sealed class ExpertViewModel : PageViewModel
         for (var i = 0; i < sets.Count; i++)
             foreach (var kv in sets[i])
                 Results.Add(new JobResultRowViewModel(i, kv.Key, kv.Value, AddToLive));
-        Status = $"{_job}: {sets.Count} result set(s) in {(DateTime.UtcNow - started).TotalMilliseconds:0} ms";
+        var ms = (DateTime.UtcNow - started).TotalMilliseconds;
+        Status = sets.Count == 1 ? Tr.F("expert.ranOne", _job, ms) : Tr.F("expert.ranMany", _job, sets.Count, ms);
     }
 
     /// <summary>Adds a numeric job result to the Live data page, which picks it up the next time it's shown.</summary>
@@ -139,6 +140,6 @@ public sealed class ExpertViewModel : PageViewModel
             _settings.Save();
         }
         row.Added = true;
-        Status = $"Added {row.Name} to the Live data page.";
+        Status = Tr.F("expert.added", row.Name);
     }
 }

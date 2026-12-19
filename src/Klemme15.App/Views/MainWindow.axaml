@@ -13,6 +13,7 @@
 -->
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Klemme15.App.Services"
         xmlns:vm="using:Klemme15.App.ViewModels"
         xmlns:views="using:Klemme15.App.Views"
         xmlns:controls="using:Klemme15.App.Controls"
@@ -48,19 +49,19 @@
         <StackPanel DockPanel.Dock="Bottom" Margin="0,0,0,10" Spacing="6">
           <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Margin="12,0" Padding="0,8,0,0">
             <WrapPanel HorizontalAlignment="Center" MaxWidth="84" ItemWidth="28" ItemHeight="28">
-              <Button Classes="quiet" Command="{Binding AboutCommand}" ToolTip.Tip="About Klemme15" Width="28" Height="28" Padding="0">
+              <Button Classes="quiet" Command="{Binding AboutCommand}" ToolTip.Tip="{l:T main.about}" Width="28" Height="28" Padding="0">
                 <PathIcon Data="{x:Static vm:Icons.Info}" Width="14" Height="14" Foreground="{DynamicResource MutedBrush}" />
               </Button>
-              <Button Classes="quiet" Command="{Binding SupportCommand}" ToolTip.Tip="Help and support" Width="28" Height="28" Padding="0">
+              <Button Classes="quiet" Command="{Binding SupportCommand}" ToolTip.Tip="{l:T main.support}" Width="28" Height="28" Padding="0">
                 <PathIcon Data="{x:Static vm:Icons.Support}" Width="14" Height="14" Foreground="{DynamicResource MutedBrush}" />
               </Button>
-              <Button Classes="quiet" Command="{Binding PrivacyCommand}" ToolTip.Tip="Safety, legal and privacy" Width="28" Height="28" Padding="0">
+              <Button Classes="quiet" Command="{Binding PrivacyCommand}" ToolTip.Tip="{l:T main.privacy}" Width="28" Height="28" Padding="0">
                 <PathIcon Data="{x:Static vm:Icons.Privacy}" Width="14" Height="14" Foreground="{DynamicResource MutedBrush}" />
               </Button>
-              <Button Classes="quiet" Command="{Binding CoffeeCommand}" ToolTip.Tip="Support Klemme15: leave a tip with PayPal (optional, it stays free)" Width="28" Height="28" Padding="0" IsVisible="{Binding HasCoffee}">
+              <Button Classes="quiet" Command="{Binding CoffeeCommand}" ToolTip.Tip="{l:T main.coffee}" Width="28" Height="28" Padding="0" IsVisible="{Binding HasCoffee}">
                 <PathIcon Data="{x:Static vm:Icons.Coffee}" Width="14" Height="14" Foreground="{DynamicResource MutedBrush}" />
               </Button>
-              <Button Classes="quiet" Command="{Binding CheckUpdatesCommand}" ToolTip.Tip="Check for updates" Width="28" Height="28" Padding="0">
+              <Button Classes="quiet" Command="{Binding CheckUpdatesCommand}" ToolTip.Tip="{l:T main.checkUpdates}" Width="28" Height="28" Padding="0">
                 <PathIcon Data="{x:Static vm:Icons.Update}" Width="14" Height="14" Foreground="{DynamicResource MutedBrush}" />
               </Button>
               <Button Classes="quiet" Command="{Binding ToggleThemeCommand}" ToolTip.Tip="{Binding ThemeTip}" Width="28" Height="28" Padding="0">
@@ -108,8 +109,8 @@
       <!-- Snapshot banner: always visible while a snapshot is open -->
       <Border Grid.Row="1" IsVisible="{Binding IsSnapshot}" Background="{DynamicResource AmberSoftBrush}" BorderBrush="{DynamicResource AmberBrush}" BorderThickness="0,0,0,1" Padding="28,8">
         <DockPanel>
-          <Button DockPanel.Dock="Right" Content="Close snapshot" Command="{Binding CloseSnapshotCommand}" VerticalAlignment="Center" Margin="12,0,0,0"
-                  ToolTip.Tip="Close the snapshot and go back to the Garage to connect or open the demo car" />
+          <Button DockPanel.Dock="Right" Content="{l:T main.closeSnapshot}" Command="{Binding CloseSnapshotCommand}" VerticalAlignment="Center" Margin="12,0,0,0"
+                  ToolTip.Tip="{l:T main.closeSnapshotTip}" />
           <StackPanel Spacing="2">
             <TextBlock Text="{Binding SnapshotBanner}" FontWeight="SemiBold" TextWrapping="Wrap" />
             <TextBlock Text="{Binding SnapshotNote}" TextWrapping="Wrap" IsVisible="{Binding HasSnapshotNote}" />
@@ -121,7 +122,7 @@
       <!-- Something else holds the cable: why buttons elsewhere are greyed out -->
       <Border IsVisible="{Binding HasCableBusy}" Background="{DynamicResource LitSoftBrush}" BorderBrush="{DynamicResource LitBrush}" BorderThickness="0,0,0,1" Padding="28,8">
         <DockPanel>
-          <Button DockPanel.Dock="Right" Content="Show it" Command="{Binding GoToBusyCommand}" IsVisible="{Binding CanGoToBusy}" VerticalAlignment="Center" Margin="12,0,0,0" />
+          <Button DockPanel.Dock="Right" Content="{l:T main.showIt}" Command="{Binding GoToBusyCommand}" IsVisible="{Binding CanGoToBusy}" VerticalAlignment="Center" Margin="12,0,0,0" />
           <TextBlock Text="{Binding CableBusy}" TextWrapping="Wrap" MaxWidth="900" HorizontalAlignment="Left" VerticalAlignment="Center" />
         </DockPanel>
       </Border>
@@ -129,7 +130,7 @@
       <!-- An unexpected error, in plain words -->
       <Border IsVisible="{Binding HasProblem}" Background="{DynamicResource RedSoftBrush}" BorderBrush="{DynamicResource RedBrush}" BorderThickness="0,0,0,1" Padding="28,10" VerticalAlignment="Top">
         <DockPanel>
-          <Button DockPanel.Dock="Right" Content="Dismiss" Command="{Binding DismissProblemCommand}" VerticalAlignment="Top" Margin="12,0,0,0" />
+          <Button DockPanel.Dock="Right" Content="{l:T main.dismiss}" Command="{Binding DismissProblemCommand}" VerticalAlignment="Top" Margin="12,0,0,0" />
           <SelectableTextBlock Text="{Binding Problem}" TextWrapping="Wrap" MaxWidth="900" HorizontalAlignment="Left" />
         </DockPanel>
       </Border>
@@ -138,11 +139,11 @@
       <Border IsVisible="{Binding HasUpdateMessage}" Background="{DynamicResource RaisedBrush}" BorderBrush="{DynamicResource LitBrush}" BorderThickness="0,0,0,1" Padding="28,10">
         <DockPanel>
           <WrapPanel DockPanel.Dock="Right" VerticalAlignment="Center">
-            <Button Classes="primary" Content="Download" Command="{Binding DownloadUpdateCommand}" IsVisible="{Binding HasUpdate}" Margin="8,0,0,0"
-                    ToolTip.Tip="Opens the download for this computer in your browser. Unzip it and use it in place of this version; your settings and cars are kept." />
-            <Button Classes="quiet" Content="What's new" Command="{Binding UpdateNotesCommand}" IsVisible="{Binding HasUpdate}" Margin="8,0,0,0" />
-            <Button Classes="quiet" Content="Skip this version" Command="{Binding SkipUpdateCommand}" IsVisible="{Binding HasUpdate}" Margin="8,0,0,0" />
-            <Button Classes="quiet" Content="Close" Command="{Binding DismissUpdateCommand}" Margin="8,0,0,0" />
+            <Button Classes="primary" Content="{l:T main.download}" Command="{Binding DownloadUpdateCommand}" IsVisible="{Binding HasUpdate}" Margin="8,0,0,0"
+                    ToolTip.Tip="{l:T main.downloadTip}" />
+            <Button Classes="quiet" Content="{l:T main.whatsNew}" Command="{Binding UpdateNotesCommand}" IsVisible="{Binding HasUpdate}" Margin="8,0,0,0" />
+            <Button Classes="quiet" Content="{l:T main.skipVersion}" Command="{Binding SkipUpdateCommand}" IsVisible="{Binding HasUpdate}" Margin="8,0,0,0" />
+            <Button Classes="quiet" Content="{l:T main.close}" Command="{Binding DismissUpdateCommand}" Margin="8,0,0,0" />
           </WrapPanel>
           <TextBlock Text="{Binding UpdateMessage}" TextWrapping="Wrap" VerticalAlignment="Center" FontWeight="SemiBold" />
         </DockPanel>
@@ -152,19 +153,19 @@
       <Border IsVisible="{Binding AskUpdateChecks}" Background="{DynamicResource RaisedBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1" Padding="28,10">
         <DockPanel>
           <WrapPanel DockPanel.Dock="Right" VerticalAlignment="Center">
-            <Button Classes="primary" Content="Yes, check" Command="{Binding AllowUpdateChecksCommand}" Margin="8,0,0,0" />
-            <Button Classes="quiet" Content="No thanks" Command="{Binding DeclineUpdateChecksCommand}" Margin="8,0,0,0" />
+            <Button Classes="primary" Content="{l:T main.yesCheck}" Command="{Binding AllowUpdateChecksCommand}" Margin="8,0,0,0" />
+            <Button Classes="quiet" Content="{l:T main.noThanks}" Command="{Binding DeclineUpdateChecksCommand}" Margin="8,0,0,0" />
           </WrapPanel>
           <TextBlock TextWrapping="Wrap" VerticalAlignment="Center"
-                     Text="Check for new versions when Klemme15 starts? It reads one small version file from the Klemme15 website, at most once a day; nothing about you or your car is sent. You can also check any time with the arrow button in the sidebar." />
+                     Text="{l:T main.askUpdates}" />
         </DockPanel>
       </Border>
 
       <!-- A job that changes the car was cut off: what happened and what to do -->
       <Border IsVisible="{Binding HasInterrupted}" Background="{DynamicResource RedSoftBrush}" BorderBrush="{DynamicResource RedBrush}" BorderThickness="0,0,0,1" Padding="28,10">
         <DockPanel>
-          <Button DockPanel.Dock="Right" Content="Dismiss" Command="{Binding DismissInterruptedCommand}" VerticalAlignment="Top" Margin="12,0,0,0"
-                  ToolTip.Tip="Hide this once you've followed the steps" />
+          <Button DockPanel.Dock="Right" Content="{l:T main.dismiss}" Command="{Binding DismissInterruptedCommand}" VerticalAlignment="Top" Margin="12,0,0,0"
+                  ToolTip.Tip="{l:T main.hideInterrupted}" />
           <StackPanel Spacing="2" MaxWidth="900" HorizontalAlignment="Left">
             <TextBlock Text="{Binding InterruptedHeadline}" FontWeight="SemiBold" TextWrapping="Wrap" />
             <TextBlock Text="{Binding InterruptedAdvice}" TextWrapping="Wrap" />

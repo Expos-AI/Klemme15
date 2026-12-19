@@ -33,18 +33,13 @@ public sealed class AboutViewModel : ViewModelBase
     public string Version { get; }
     public Geometry Logo => Icons.Scan; // placeholder; the real logo mark is drawn by the control
 
-    public string Tagline => "Free, open-source diagnostics for older BMWs.";
-    public string Blurb =>
-        "Read and clear every module's faults, watch and record live data, run guided tests and service functions, " +
-        "and back up before you code. It works with a K+DCAN cable on Windows, macOS and Linux, without dealer software.";
-    public string Confirmed =>
-        "Validated on a 2006 E90 325i over D-CAN. Other models, service functions and coding are developed from published research " +
-        "on each module and verified against simulated vehicles; field validation on more models is in progress, and test reports are welcome.";
-    public string Independent =>
-        "Independent project, not affiliated with or endorsed by BMW AG. BMW, ISTA, INPA, NCS Expert and EDIABAS are trademarks of BMW AG.";
-    public string Author => "Created and maintained by Kindric Castro";
+    public string Tagline => Tr.Get("about.tagline");
+    public string Blurb => Tr.Get("about.blurb");
+    public string Confirmed => Tr.Get("about.confirmed");
+    public string Independent => Tr.Get("about.independent");
+    public string Author => Tr.Get("about.author");
     public string Copyright => "Copyright (C) 2026 Kindric Castro";
-    public string License => "Licensed under GPL-3.0-or-later. Your data stays on your computer: see the privacy policy.";
+    public string License => Tr.Get("about.license");
 
     public bool HasCoffee => !string.IsNullOrWhiteSpace(Links.Coffee);
 

@@ -10,6 +10,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+using Klemme15.App.Services;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Text.Json;
@@ -56,9 +57,9 @@ public sealed class ConditionRow : ViewModelBase
     public TriggerCondition? ToCondition(out string? problem)
     {
         problem = null;
-        if (_signal is null) { problem = "Pick a value for every condition."; return null; }
-        if (!TriggerViewModel.TryNumber(_threshold, out var t)) { problem = $"{_signal.Label}: the threshold isn't a number."; return null; }
-        if (!TriggerViewModel.TryNumber(_hold, out var h) || h < 0) { problem = $"{_signal.Label}: hold for how many seconds?"; return null; }
+        if (_signal is null) { problem = Tr.Get("trigger.pickValue"); return null; }
+        if (!TriggerViewModel.TryNumber(_threshold, out var t)) { problem = Tr.F("trigger.thresholdNotNumber", _signal.Label); return null; }
+        if (!TriggerViewModel.TryNumber(_hold, out var h) || h < 0) { problem = Tr.F("trigger.holdHowLong", _signal.Label); return null; }
         return new TriggerCondition { Parameter = _signal.Id, Operator = _op.Value, Threshold = t, HoldDuration = TimeSpan.FromSeconds(h) };
     }
 }
@@ -81,9 +82,9 @@ public sealed class RuleItem : ViewModelBase
     public string Title => Template?.Title ?? Rule.Title;
     public string? WhenToUse => Template?.WhenToUse;
     public bool HasWhenToUse => WhenToUse is not null;
-    public string? DriveTip => Template is { } t ? "How to catch it: " + t.DriveTip : null;
+    public string? DriveTip => Template is { } t ? Tr.F("trigger.driveTip", t.DriveTip) : null;
     public bool HasDriveTip => DriveTip is not null;
-    public string Describe => $"{TriggerViewModel.Plain(Rule)}. Keeps {Rule.Before.TotalSeconds:0} s before and {Rule.After.TotalSeconds:0} s after";
+    public string Describe => Tr.F("trigger.describe", TriggerViewModel.Plain(Rule), Rule.Before.TotalSeconds.ToString("0", CultureInfo.CurrentCulture), Rule.After.TotalSeconds.ToString("0", CultureInfo.CurrentCulture));
     public bool IsArmed { get => _armed; set => Set(ref _armed, value); }
     public RelayCommand? DeleteCommand { get; }
     public bool CanDelete => DeleteCommand is not null;
@@ -127,8 +128,8 @@ public sealed class TriggerViewModel : PageViewModel
 
     public static readonly IReadOnlyList<OperatorOption> Operators =
     [
-        new(TriggerOperator.Above, "above"), new(TriggerOperator.Below, "below"), new(TriggerOperator.AtOrAbove, "at or above"),
-        new(TriggerOperator.AtOrBelow, "at or below"), new(TriggerOperator.Equal, "equal to"), new(TriggerOperator.NotEqual, "not equal to"),
+        new(TriggerOperator.Above, Tr.Get("trigger.opAbove")), new(TriggerOperator.Below, Tr.Get("trigger.opBelow")), new(TriggerOperator.AtOrAbove, Tr.Get("trigger.opAtOrAbove")),
+        new(TriggerOperator.AtOrBelow, Tr.Get("trigger.opAtOrBelow")), new(TriggerOperator.Equal, Tr.Get("trigger.opEqual")), new(TriggerOperator.NotEqual, Tr.Get("trigger.opNotEqual")),
     ];
 
     /// <summary>Values worth watching; only those the car actually reports are offered.</summary>
@@ -138,12 +139,12 @@ public sealed class TriggerViewModel : PageViewModel
          DerivedSignals.StftMax, DerivedSignals.StftMin, DerivedSignals.RoughRatio];
 
     /// <summary>A rule in words: "Engine speed above 1500 rpm and Short-term trim, leaner bank above 15 % for 2 s".</summary>
-    public static string Plain(TriggerRule rule) => string.Join(" and ", rule.Conditions.Select(c =>
+    public static string Plain(TriggerRule rule) => string.Join($" {Tr.Get("trigger.and")} ", rule.Conditions.Select(c =>
     {
         var unit = SignalLabels.Unit(c.Parameter);
         var op = Operators.First(o => o.Value == c.Operator).Label;
         var value = c.Threshold.ToString("0.##", CultureInfo.CurrentCulture) + (unit.Length == 0 ? "" : unit is "%" or "×" ? (unit == "%" ? " %" : "×") : " " + unit);
-        return $"{SignalLabels.Name(c.Parameter)} {op} {value}" + (c.HoldDuration > TimeSpan.Zero ? $" for {c.HoldDuration.TotalSeconds:0.#} s" : "");
+        return $"{SignalLabels.Name(c.Parameter)} {op} {value}" + (c.HoldDuration > TimeSpan.Zero ? " " + Tr.F("trigger.forSeconds", c.HoldDuration.TotalSeconds.ToString("0.#", CultureInfo.CurrentCulture)) : "");
     }));
 
     /// <summary>Ready-made rules to start from: picking one fills the builder.</summary>
@@ -195,7 +196,7 @@ public sealed class TriggerViewModel : PageViewModel
             NewConditions.Add(row);
         }
         TemplateHint = $"{template.WhenToUse} {template.DriveTip}" +
-            (missing.Count > 0 ? $" This car doesn't report {string.Join(", ", missing)} on this connection, so this rule can't be saved for it." : " Adjust the numbers if you like, then add the rule.");
+            " " + (missing.Count > 0 ? Tr.F("trigger.templateMissing", string.Join(", ", missing)) : Tr.Get("trigger.templateAdjust"));
     }
 
     public TriggerViewModel(SessionState session, string version)
@@ -225,10 +226,10 @@ public sealed class TriggerViewModel : PageViewModel
                     Changed();
                 });
         };
-        Status = "Not watching yet.";
+        Status = Tr.Get("trigger.notWatching");
     }
 
-    public override string Title => "Ghost Hunter";
+    public override string Title => Tr.Get("main.page.trigger");
     public override Geometry Icon => Icons.GhostHunter;
 
     public static string CapturesFolder =>
@@ -259,12 +260,12 @@ public sealed class TriggerViewModel : PageViewModel
 
     public bool CanStart => _session.IsConnected && !_session.IsSnapshot && !_watching && _session.BusyWith is null && _session.LastScan is not null && Rules.Any(r => r.IsArmed);
 
-    public string StartHint => !_session.IsConnected ? "Connect to the car (or a demo car) in the Garage first."
-        : _session.IsSnapshot ? "Watching needs a car: this is a snapshot."
-        : _session.BusyWith is { } busy ? $"Wait for {busy} to finish (or stop it): one cable can only carry one conversation with the car."
-        : _session.LastScan is null ? "Run a quick test first: every capture includes it, so whoever opens it sees the car's modules and faults too."
-        : !Rules.Any(r => r.IsArmed) ? "Tick at least one rule."
-        : "Then drive the way the problem usually shows up. Nothing to tap while driving: captures are saved by themselves. Stop when you park.";
+    public string StartHint => !_session.IsConnected ? Tr.Get("trigger.hintConnect")
+        : _session.IsSnapshot ? Tr.Get("trigger.hintSnapshot")
+        : _session.BusyWith is { } busy ? Tr.F("trigger.hintBusy", busy)
+        : _session.LastScan is null ? Tr.Get("trigger.hintQuickTest")
+        : !Rules.Any(r => r.IsArmed) ? Tr.Get("trigger.hintTick")
+        : Tr.Get("trigger.hintDrive");
 
     public RelayCommand AddConditionCommand { get; }
     public RelayCommand SaveRuleCommand { get; }
@@ -307,7 +308,7 @@ public sealed class TriggerViewModel : PageViewModel
         if (Source() is not { } source) return;
         _probing = true;
         Changed();
-        SignalsText = "Checking which values this car reports...";
+        SignalsText = Tr.Get("trigger.probing");
         try
         {
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
@@ -316,12 +317,12 @@ public sealed class TriggerViewModel : PageViewModel
             if (source is DerivedSignals { ReportsRoughness: true }) _available.UnionWith([DerivedSignals.RoughRatio, DerivedSignals.RoughCylinder]);
             Signals.Clear();
             foreach (var id in Candidates.Where(_available.Contains)) Signals.Add(new SignalOption(id, SignalLabels.Header(id)));
-            SignalsText = _available.Count == 0 ? "The engine computer didn't report any live values on this connection." : $"This car reports {_available.Count} values to watch.";
+            SignalsText = _available.Count == 0 ? Tr.Get("trigger.noValues") : Tr.F("trigger.valuesFound", _available.Count);
             foreach (var r in Rules)
             {
                 var missing = r.Rule.Parameters.Where(p => !_available.Contains(p)).ToList();
                 r.IsAvailable = missing.Count == 0;
-                r.Unavailable = missing.Count == 0 ? null : $"Not reported on this connection: {string.Join(", ", missing.Select(SignalLabels.Name))}";
+                r.Unavailable = missing.Count == 0 ? null : Tr.F("trigger.notReported", string.Join(", ", missing.Select(SignalLabels.Name)));
                 if (!r.IsAvailable) r.IsArmed = false;
             }
             var refreshed = Rules.ToList();
@@ -329,7 +330,7 @@ public sealed class TriggerViewModel : PageViewModel
             foreach (var r in refreshed) Rules.Add(r);
             foreach (var row in NewConditions) row.Signal ??= Signals.FirstOrDefault();
         }
-        catch (OperationCanceledException) { SignalsText = "The car didn't answer in time. Check the connection and try again."; }
+        catch (OperationCanceledException) { SignalsText = Tr.Get("trigger.probeTimeout"); }
         finally { _probing = false; Changed(); }
     }
 
@@ -349,10 +350,10 @@ public sealed class TriggerViewModel : PageViewModel
         foreach (var row in NewConditions)
         {
             if (row.ToCondition(out var problem) is { } c) conditions.Add(c);
-            else { BuilderError = problem ?? "Check the conditions."; return; }
+            else { BuilderError = problem ?? Tr.Get("trigger.checkConditions"); return; }
         }
         if (!TryNumber(_before, out var before) || !TryNumber(_after, out var after))
-        { BuilderError = "Seconds before and after must be numbers."; return; }
+        { BuilderError = Tr.Get("trigger.secondsNotNumbers"); return; }
         var rule = new TriggerRule
         {
             Id = "custom-" + Guid.NewGuid().ToString("N")[..8],
@@ -423,7 +424,7 @@ public sealed class TriggerViewModel : PageViewModel
             Directory.CreateDirectory(System.IO.Path.GetDirectoryName(RulesFile)!);
             File.WriteAllText(RulesFile, JsonSerializer.Serialize(Rules.Where(r => !r.IsPreset).Select(r => r.Rule).ToList(), Json));
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { BuilderError = $"Couldn't save your rules: {e.Message}"; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { BuilderError = Tr.F("trigger.cantSaveRules", e.Message); }
     }
 
     // ---------------------------------------------------------------- watching
@@ -436,8 +437,8 @@ public sealed class TriggerViewModel : PageViewModel
         // Worked-out values (the roughest cylinder) come from others the car reports, so they're never filtered out.
         var ids = TriggerMonitor.SignalsFor(rules).Where(id => _available is null || _available.Contains(id) || DerivedSignals.Ids.Contains(id)).ToList();
         var monitor = new TriggerMonitor(rules, (capture, ct) => SaveCaptureAsync(capture, baseSnapshot));
-        monitor.Fired += ev => OnUi(() => Banner = $"Caught {ev.At.LocalDateTime:HH:mm:ss}: {ev.Title}. Recording {rules.First(r => r.Id == ev.RuleId).After.TotalSeconds:0} s more...");
-        monitor.Captured += c => OnUi(() => { LoadCaptures(); Banner = $"Saved {c.Event.At.LocalDateTime:HH:mm:ss}: {c.Event.Title}. Open it below."; });
+        monitor.Fired += ev => OnUi(() => Banner = Tr.F("trigger.caught", ev.At.LocalDateTime.ToString("HH:mm:ss", CultureInfo.CurrentCulture), ev.Title, rules.First(r => r.Id == ev.RuleId).After.TotalSeconds.ToString("0", CultureInfo.CurrentCulture)));
+        monitor.Captured += c => OnUi(() => { LoadCaptures(); Banner = Tr.F("trigger.saved", c.Event.At.LocalDateTime.ToString("HH:mm:ss", CultureInfo.CurrentCulture), c.Event.Title); });
         var lastShown = DateTime.MinValue;
         monitor.FrameSeen += frame =>
         {
@@ -447,8 +448,10 @@ public sealed class TriggerViewModel : PageViewModel
             var lines = rules.Select(r => RuleProgress.Describe(r, frame.Values)).ToList();
             OnUi(() => ShowRightNow(lines));
         };
-        monitor.StatusChanged += st => OnUi(() => Status = st.State == WatchState.Stopped ? $"Stopped. {st.Captures} capture{(st.Captures == 1 ? "" : "s")} this drive."
-            : $"Watching {st.ArmedRules} rule{(st.ArmedRules == 1 ? "" : "s")}, {st.FramesPerSecond:0.0} readings a second, {st.Captures} caught");
+        monitor.StatusChanged += st => OnUi(() => Status = st.State == WatchState.Stopped
+            ? (st.Captures == 1 ? Tr.Get("trigger.stoppedOne") : Tr.F("trigger.stoppedMany", st.Captures))
+            : st.ArmedRules == 1 ? Tr.F("trigger.watchingOne", st.FramesPerSecond.ToString("0.0", CultureInfo.CurrentCulture), st.Captures)
+            : Tr.F("trigger.watchingMany", st.ArmedRules, st.FramesPerSecond.ToString("0.0", CultureInfo.CurrentCulture), st.Captures));
 
         _cts = new CancellationTokenSource();
         using var awake = Klemme15.App.Services.SleepGuard.Hold("Ghost Hunter watching");
@@ -464,8 +467,8 @@ public sealed class TriggerViewModel : PageViewModel
                 onStall: stalled => OnUi(() =>
                 {
                     Banner = stalled
-                        ? $"The car stopped answering at {DateTime.Now:HH:mm}. Check the cable is still plugged in and the ignition is on: watching carries on when it answers again."
-                        : "The car is answering again. Still watching.";
+                        ? Tr.F("trigger.stalled", DateTime.Now.ToString("HH:mm", CultureInfo.CurrentCulture))
+                        : Tr.Get("trigger.answeringAgain");
                     _session.Log.Note(stalled ? "Ghost Hunter: no values from the car" : "Ghost Hunter: values again");
                 }));
             await Task.Run(() => monitor.RunAsync(_cts.Token));
@@ -517,8 +520,8 @@ public sealed class TriggerViewModel : PageViewModel
                 foreach (var f in new DirectoryInfo(CapturesFolder).GetFiles("*" + SnapshotFile.Extension).OrderByDescending(f => f.LastWriteTime).Take(50))
                 {
                     var title = f.Name;
-                    try { if (SnapshotFile.Read(File.ReadAllBytes(f.FullName)).Manifest.Trigger is { } t) title = t.Title + (t.Partial ? " (stopped early)" : ""); }
-                    catch (SnapshotException) { title += " (can't be read)"; }
+                    try { if (SnapshotFile.Read(File.ReadAllBytes(f.FullName)).Manifest.Trigger is { } t) title = t.Partial ? Tr.F("trigger.stoppedEarly", t.Title) : t.Title; }
+                    catch (SnapshotException) { title = Tr.F("trigger.unreadable", title); }
                     var path = f.FullName;
                     Captures.Add(new CaptureItem(path, title, f.LastWriteTime.ToString("d MMM yyyy HH:mm:ss", CultureInfo.CurrentCulture),
                         () => OpenCaptureAsync(path), () => DeleteCapture(path)));
@@ -534,13 +537,13 @@ public sealed class TriggerViewModel : PageViewModel
 
     private async Task OpenCaptureAsync(string path)
     {
-        if (_watching) { Banner = "Stop watching before opening a capture: opening it disconnects from the car."; return; }
-        if (_session.JobRunning) { Banner = $"Wait for \"{_session.BusyWith}\" to finish first: opening a capture disconnects from the car."; return; }
+        if (_watching) { Banner = Tr.Get("trigger.stopBeforeOpen"); return; }
+        if (_session.JobRunning) { Banner = Tr.F("trigger.waitBeforeOpen", _session.BusyWith); return; }
         if (OpenSnapshot is not { } open) return;
         byte[] data;
         try { data = await File.ReadAllBytesAsync(path); }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Banner = $"That capture can't be opened: {Problems.Describe(e)}"; LoadCaptures(); return; }
-        if (await open(data) is { } problem) Banner = $"That capture can't be opened: {problem}";
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Banner = Tr.F("trigger.cantOpen", Problems.Describe(e)); LoadCaptures(); return; }
+        if (await open(data) is { } problem) Banner = Tr.F("trigger.cantOpen", problem);
     }
 
     private void DeleteCapture(string path)

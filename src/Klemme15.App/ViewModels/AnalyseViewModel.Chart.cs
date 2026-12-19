@@ -10,6 +10,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+using Klemme15.App.Services;
 using System.Collections.ObjectModel;
 using Klemme15.App.Controls;
 using Klemme15.Core;
@@ -36,7 +37,7 @@ public sealed partial class AnalyseViewModel
 
     public ObservableCollection<ChartChannelViewModel> ChartChannels { get; } = [];
     public IReadOnlyList<TimeSeries> ChartSeries { get; private set; } = [];
-    public string CompareTitle => _compareName is null ? "" : $"Compared with {_compareName} (dashed), lined up at the start.";
+    public string CompareTitle => _compareName is null ? "" : Tr.Get("analyse.compareTitle");
     public bool HasCompare => _compare is not null;
     public AsyncCommand CompareCommand { get; private set; } = null!;
     public RelayCommand ClearCompareCommand { get; private set; } = null!;
@@ -72,14 +73,14 @@ public sealed partial class AnalyseViewModel
 
     private async Task CompareAsync()
     {
-        var text = await _dialogs.OpenTextAsync("Open a recording to compare (CSV)", "CSV datalog", ["*.csv", "*.txt"]);
+        var text = await _dialogs.OpenTextAsync(Tr.Get("analyse.compareDialog"), Tr.Get("analyse.csvFilter"), ["*.csv", "*.txt"]);
         if (text is null) return;
         var log = DataLog.Parse(text);
-        if (log.Count == 0) { Status = "That file has no rows Klemme15 could read."; return; }
+        if (log.Count == 0) { Status = Tr.Get("analyse.noRowsShort"); return; }
         var shared = ChartChannels.Count(c => log.Channel(c.Channel.Name)?.HasData == true);
         _compare = WithTotalTrims(log);
         _compareName = "the second recording";
-        Status = shared == 0 ? "The second recording has none of this one's values, so there's nothing to lay over it." : "";
+        Status = shared == 0 ? Tr.Get("analyse.nothingShared") : "";
         RaiseChart();
     }
 

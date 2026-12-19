@@ -71,7 +71,7 @@ public sealed class VehicleViewModel : PageViewModel
         _session.ScanUpdated += () => OnUi(Rebuild);
     }
 
-    public override string Title => "Vehicle";
+    public override string Title => Tr.Get("main.page.vehicle");
     public override Geometry Icon => Icons.Car;
 
     public ObservableCollection<MarkerViewModel> Markers { get; } = [];
@@ -86,9 +86,9 @@ public sealed class VehicleViewModel : PageViewModel
     public bool DashNone => HasDashMessages && !DashRed && !DashYellow;
     public string DashHeading => ActiveDashMessages switch
     {
-        0 => "Dash messages: none showing now",
-        1 => "1 dash message (Check Control)",
-        var n => $"{n} dash messages (Check Control)",
+        0 => Tr.Get("vehicle.dash.none"),
+        1 => Tr.Get("vehicle.dash.one"),
+        var n => Tr.F("vehicle.dash.many", n),
     };
 
     /// <summary>Shown when the triangle has a reason but the fault memory is empty.</summary>
@@ -103,8 +103,8 @@ public sealed class VehicleViewModel : PageViewModel
     public bool NoFaultsAfterScan => HasScan && !HasFaults;
 
     public string NoFaultsText => _session.LastScan?.UnreadEcus is > 0
-        ? "No faults in the modules whose fault memory Klemme15 could read. The modules shown grey answered, but their faults couldn't be read."
-        : "No faults stored in any module that answered.";
+        ? Tr.Get("vehicle.noFaultsUnread")
+        : Tr.Get("vehicle.noFaults");
 
     /// <summary>Faults or Shadow / Info memory entries anywhere: both are cleared, as ISTA does.</summary>
     public bool HasAnythingToClear => _session.LastScan?.Ecus.Any(e => e.Faults.Count > 0) == true;
@@ -115,18 +115,39 @@ public sealed class VehicleViewModel : PageViewModel
         get
         {
             if (_session.LastScan is not { } s) return "";
-            var faults = s.TotalFaults == 1 ? "1 fault" : $"{s.TotalFaults} faults";
-            var battery = s.BatteryVoltage is { } v ? $" Battery {v:0.0} V." : "";
-            var dash = s.ActiveCheckControl switch { 0 => "", 1 => " 1 dash message.", var n => $" {n} dash messages." };
+            var faults = s.TotalFaults == 1 ? Tr.Get("vehicle.summary.oneFault") : Tr.F("vehicle.summary.faults", s.TotalFaults);
+            var battery = s.BatteryVoltage is { } v ? " " + Tr.F("vehicle.summary.battery", $"{v:0.0}") : "";
+            var dash = s.ActiveCheckControl switch { 0 => "", 1 => " " + Tr.Get("vehicle.summary.oneDash"), var n => " " + Tr.F("vehicle.summary.dash", n) };
             // In EDIABAS mode a slow cable setting shows up as modules that don't answer, not as an error.
             var few = _session.Backend is IJobRunner && !_session.IsDemo && !_session.IsSnapshot && s.RespondingEcus < 4 && s.Ecus.Count > 8
-                ? " Very few modules answered. In EDIABAS mode that is often the cable's latency timer: set it to 1 ms (Garage, Check cable), then run the quick test again."
+                ? " " + Tr.Get("vehicle.summary.fewAnswered")
                 : "";
-            var unread = s.UnreadNote is { } u ? " " + u : "";
-            var extras = s.SilentExtrasNote is { } x ? " " + x : "";
-            return $"{s.RespondingEcus} of {s.Ecus.Count} modules answered in {s.Elapsed.TotalSeconds:0.0} s.{extras} {faults}.{dash}{battery}{few}{unread}";
+            var unread = UnreadNote(s) is { } u ? " " + u : "";
+            var extras = SilentExtrasNote(s) is { } x ? " " + x : "";
+            return Tr.F("vehicle.summary.answered", s.RespondingEcus, s.Ecus.Count, $"{s.Elapsed.TotalSeconds:0.0}") + $"{extras} {faults}.{dash}{battery}{few}{unread}";
         }
     }
+
+    /// <summary>VehicleScanResult.SilentExtrasNote in the app's language.</summary>
+    public static string? SilentExtrasNote(VehicleScanResult s)
+    {
+        var silent = s.Ecus.Where(e => e.Status == EcuScanStatus.NoResponse).ToList();
+        var extras = silent.Count(e => e.Ecu.Optional);
+        if (extras == 0) return null;
+        if (extras == silent.Count)
+            return silent.Count == 1 ? Tr.Get("vehicle.silent.oneExtra") : Tr.F("vehicle.silent.allExtras", silent.Count);
+        var others = string.Join(", ", silent.Where(e => !e.Ecu.Optional).Select(e => e.Ecu.Name));
+        return silent.Count - extras == 1 ? Tr.F("vehicle.silent.someExtrasOne", extras, silent.Count, others)
+            : Tr.F("vehicle.silent.someExtrasMany", extras, silent.Count, others);
+    }
+
+    /// <summary>VehicleScanResult.UnreadNote in the app's language.</summary>
+    public static string? UnreadNote(VehicleScanResult s) => s.UnreadEcus switch
+    {
+        0 => null,
+        1 => Tr.Get("vehicle.unread.one"),
+        var n => Tr.F("vehicle.unread.many", n),
+    };
 
     public bool IsScanning
     {
@@ -169,7 +190,7 @@ public sealed class VehicleViewModel : PageViewModel
     public bool HasSelection => _selected is not null;
     public bool NoSelection => _selected is null;
     public string SelectedTitle => _selected is null ? "" : _selected.IsFaultSource ? _selected.Detail : _selected.Ecu?.Name ?? _selected.Label;
-    public string SelectedKind => _selected?.Kind == MarkerKind.FaultSource ? "Where the fault points" : "Module";
+    public string SelectedKind => _selected?.Kind == MarkerKind.FaultSource ? Tr.Get("vehicle.kind.faultSource") : Tr.Get("vehicle.kind.module");
     public IReadOnlyList<FaultItemViewModel> SelectedFaults => _selected?.Faults ?? [];
     public bool SelectedHasFaults => SelectedFaults.Count > 0;
 
@@ -178,26 +199,26 @@ public sealed class VehicleViewModel : PageViewModel
         get
         {
             if (_selected is null) return "";
-            if (_selected.IsFaultSource) return "Check this area first. Positions are approximate.";
+            if (_selected.IsFaultSource) return Tr.Get("vehicle.info.faultSource");
             var ecu = _selected.Ecu!;
             var result = _session.LastScan?.Ecus.FirstOrDefault(e => e.Ecu.Id == ecu.Id);
             var status = result?.Status switch
             {
-                EcuScanStatus.Ok when result.FaultsUnread => "Answered, but its fault memory couldn't be read, so its faults aren't shown. A warning light for it can still mean a stored fault.",
-                EcuScanStatus.Ok => "Answered, no faults stored.",
-                EcuScanStatus.Faults => "Answered with faults.",
-                EcuScanStatus.NoResponse => "Did not answer. It may not be fitted to this car.",
-                EcuScanStatus.Error => $"Error: {result.Error}",
-                _ => "Not asked yet. Run a quick test.",
+                EcuScanStatus.Ok when result.FaultsUnread => Tr.Get("vehicle.info.unread"),
+                EcuScanStatus.Ok => Tr.Get("vehicle.info.ok"),
+                EcuScanStatus.Faults => Tr.Get("vehicle.info.faults"),
+                EcuScanStatus.NoResponse => Tr.Get("vehicle.info.noResponse"),
+                EcuScanStatus.Error => Tr.F("vehicle.info.error", result.Error),
+                _ => Tr.Get("vehicle.info.notAsked"),
             };
             var ident = result?.Identity?.Summary;
             var lines = new List<string>();
             if (ModuleGlossary.For(ecu) is { } what) lines.Add(what);
-            lines.Add($"Address {ecu.AddressHex}");
+            lines.Add(Tr.F("vehicle.info.address", ecu.AddressHex));
             lines.Add(status);
             if (!string.IsNullOrWhiteSpace(ident)) lines.Add(ident);
             if (result?.Note is { } note) lines.Add(note);
-            if (!ecu.Verified) lines.Add("Address pending validation on this model.");
+            if (!ecu.Verified) lines.Add(Tr.Get("vehicle.info.unverified"));
             return string.Join("\n", lines);
         }
     }
@@ -260,9 +281,9 @@ public sealed class VehicleViewModel : PageViewModel
         // Only a confirmed FRM3 gets the loud banner; an unidentified one still gets the strict rules, said calmly.
         _frmFragile = a.Generation == FrmGeneration.Frm3;
         FrmShort = _frmFragile
-            ? $"{a.Label}: extra voltage rules apply before Klemme15 writes to it."
-            : $"{a.Label}{(frm.Identity!.PartNumber is { } p ? $", part {p}" : "")}: strict voltage rules apply before writes.";
-        FrmNotice = $"{a.Label}{(frm.Identity!.PartNumber is { } pn ? $", part {pn}" : "")}: {a.Advice}";
+            ? Tr.F("vehicle.frm.fragile", a.Label)
+            : frm.Identity!.PartNumber is { } p ? Tr.F("vehicle.frm.strictPart", a.Label, p) : Tr.F("vehicle.frm.strict", a.Label);
+        FrmNotice = frm.Identity!.PartNumber is { } pn ? Tr.F("vehicle.frm.noticePart", a.Label, pn, a.Advice) : $"{a.Label}: {a.Advice}";
     }
 
     public bool ConfirmClearAll
@@ -274,7 +295,7 @@ public sealed class VehicleViewModel : PageViewModel
     public bool NotConfirmClearAll => !_confirmClearAll;
 
     public string ClearAllQuestion =>
-        $"Clear the fault memory, and the background entries where the module allows it, of {(_session.LastScan?.Ecus.Count(e => e.Faults.Count > 0) ?? 0)} modules? Read them again after a drive to see what returns. Dash messages clear by themselves once their cause is fixed." +
+        Tr.F("vehicle.clear.question", _session.LastScan?.Ecus.Count(e => e.Faults.Count > 0) ?? 0) +
         (_session.LastScan?.Ecus.Any(e => e.Ecu.IsEngine && e.Faults.Count > 0) == true ? " " + ClearAdvice.EngineOff : "");
 
     /// <summary>Clears every module that reported faults, then runs the quick test again.</summary>
@@ -308,8 +329,8 @@ public sealed class VehicleViewModel : PageViewModel
         await RunAsync();
         ClearResult = AfterClear(before, _session.LastScan);
         var problems = new List<string>();
-        if (failed.Count > 0) problems.Add("Couldn't clear: " + string.Join(", ", failed));
-        if (skipped.Count > 0) problems.Add("Left alone to protect it: " + string.Join("; ", skipped));
+        if (failed.Count > 0) problems.Add(Tr.F("vehicle.clear.failed", string.Join(", ", failed)));
+        if (skipped.Count > 0) problems.Add(Tr.F("vehicle.clear.skipped", string.Join("; ", skipped)));
         if (problems.Count > 0) Error = string.Join("\n", problems);
     }
 
@@ -326,10 +347,11 @@ public sealed class VehicleViewModel : PageViewModel
         var kept = after.Ecus.Where(e => e.Faults.Any(f => f.IsInfo)).Select(e => e.Ecu.Name).ToList();
         var parts = new List<string>();
         if (before.Count > 0)
-            parts.Add(back.Count == 0 ? "Cleared. No fault came straight back." :
-                $"Came straight back: {string.Join(", ", back)}. {(back.Count == 1 ? "Its cause is" : "Their causes are")} still there right now, so {(back.Count == 1 ? "it's" : "they're")} worth fixing rather than clearing again.");
+            parts.Add(back.Count == 0 ? Tr.Get("vehicle.clear.noneBack")
+                : back.Count == 1 ? Tr.F("vehicle.clear.backOne", string.Join(", ", back))
+                : Tr.F("vehicle.clear.backMany", string.Join(", ", back)));
         if (kept.Count > 0)
-            parts.Add($"Background entries kept by: {string.Join(", ", kept)}. Many modules don't let these be cleared; they never light a warning and are safe to ignore.");
+            parts.Add(Tr.F("vehicle.clear.kept", string.Join(", ", kept)));
         return parts.Count == 0 ? null : string.Join(" ", parts);
     }
 
@@ -364,12 +386,12 @@ public sealed class VehicleViewModel : PageViewModel
             _session.Voltage = v;
             Warning = v switch
             {
-                < 12.0 => $"Battery at {v:0.0} V. Low voltage makes modules log faults that aren't real. Charge the battery or connect a charger, then run the quick test again."
+                < 12.0 => Tr.F("vehicle.battery.low", $"{v:0.0}")
                           + (FrmGuard.FamiliesWithFrm.Contains(vehicle.Id)
-                              ? " Don't clear faults, code or run service functions until it's charged: the footwell module (FRM) on these cars can corrupt itself if the voltage dips while it writes."
+                              ? " " + Tr.Get("vehicle.battery.lowFrm")
                               : ""),
-                < 12.4 => $"Battery at {v:0.0} V with the engine off. While Klemme15 is connected the car stays awake and draws 10-20 A, so keep this short, start the engine, or connect a charger. Switch the ignition off when you're done.",
-                > 15.2 => $"Voltage is {v:0.0} V, higher than normal. Check the charger or alternator before trusting new faults.",
+                < 12.4 => Tr.F("vehicle.battery.engineOff", $"{v:0.0}"),
+                > 15.2 => Tr.F("vehicle.battery.high", $"{v:0.0}"),
                 _ => null,
             };
             return v;
@@ -395,16 +417,16 @@ public sealed class VehicleViewModel : PageViewModel
         _isDiscovering = true;
         DiscoverCommand.RaiseCanExecuteChanged();
         RunCommand.RaiseCanExecuteChanged();
-        Discovery = $"Asking {addresses.Count} other addresses...";
+        Discovery = Tr.F("vehicle.discover.asking", addresses.Count);
         try
         {
-            var progress = new Progress<int>(n => Discovery = $"Asking other addresses: {n} of {addresses.Count}");
+            var progress = new Progress<int>(n => Discovery = Tr.F("vehicle.discover.progress", n, addresses.Count));
             var found = await discovery.DiscoverAsync(addresses, progress);
             Discovery = found.Count == 0
-                ? "No other modules answered. The database already covers everything on this car."
-                : $"{found.Count} more module(s) answered at addresses the database doesn't list yet:\n"
+                ? Tr.Get("vehicle.discover.none")
+                : (found.Count == 1 ? Tr.Get("vehicle.discover.foundOne") : Tr.F("vehicle.discover.foundMany", found.Count)) + "\n"
                   + string.Join("\n", found.Select(m => $"{m.AddressHex}  {m.Identity.Summary}"))
-                  + "\nPlease report these with your traffic log so they can be named and placed on the car.";
+                  + "\n" + Tr.Get("vehicle.discover.report");
             foreach (var m in found) _session.Log.Note($"Discovered module at {m.AddressHex}: {m.Identity.Summary}");
         }
         finally
@@ -447,7 +469,7 @@ public sealed class VehicleViewModel : PageViewModel
         using var bus = _session.ClaimBus("The quick test");
         IsScanning = true;
         _cts = new CancellationTokenSource();
-        ProgressText = "Checking battery voltage";
+        ProgressText = Tr.Get("vehicle.progress.battery");
         var battery = await CheckBatteryAsync(backend, vehicle);
         var progress = new Progress<ScanProgress>(p =>
         {
@@ -462,7 +484,7 @@ public sealed class VehicleViewModel : PageViewModel
             var scan = await new VehicleScanner(backend, _session.Codes).ScanAsync(
                 vehicle.Modules, $"{vehicle.Id} {_session.Model?.Name}".Trim(), progress, _cts.Token);
             Progress = 100;
-            ProgressText = scan.Cancelled ? "Quick test stopped." : "";
+            ProgressText = scan.Cancelled ? Tr.Get("vehicle.progress.stopped") : "";
             var final = scan with { BatteryVoltage = battery };
             if (!scan.Cancelled && !_session.IsDemo && backend is IJobRunner
                 && CableCheck.EdiabasPartialHelp(scan.RespondingEcus,
@@ -591,9 +613,9 @@ public sealed class VehicleViewModel : PageViewModel
         var car = _session.Model is { } m ? $"{_session.Vehicle?.Id} {m.Name} ({m.Engine})" : null;
         var text = ReportWriter.ToForumPost(scan, car);
         if (await _dialogs.CopyTextAsync(text))
-            CopiedText = "Copied (VIN removed). Paste it into your forum post.";
+            CopiedText = Tr.Get("vehicle.copied");
         else
-            await _dialogs.SaveTextAsync("Save forum summary", $"klemme15-forum-{scan.Started:yyyyMMdd-HHmm}.md", "md", text);
+            await _dialogs.SaveTextAsync(Tr.Get("vehicle.saveForumTitle"), $"klemme15-forum-{scan.Started:yyyyMMdd-HHmm}.md", "md", text);
     }
 
     private async Task ExportAsync(string ext)
@@ -606,6 +628,6 @@ public sealed class VehicleViewModel : PageViewModel
             _ => ReportWriter.ToHtml(scan),
         };
         var name = $"klemme15-{scan.Chassis?.Replace(' ', '-')}-{scan.Started:yyyyMMdd-HHmm}.{ext}";
-        await _dialogs.SaveTextAsync("Save quick test report", name, ext, content);
+        await _dialogs.SaveTextAsync(Tr.Get("vehicle.saveReportTitle"), name, ext, content);
     }
 }

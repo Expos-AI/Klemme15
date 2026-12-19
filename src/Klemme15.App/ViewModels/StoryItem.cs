@@ -10,6 +10,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+using Klemme15.App.Services;
 using Klemme15.Core;
 
 namespace Klemme15.App.ViewModels;
@@ -25,10 +26,10 @@ public sealed class StoryItem(Incident incident)
     public bool IsRed => Event is { Severity: CcSeverity.Critical } e && e.Kind != StoryKind.LowVoltage;
     public bool IsBattery => Event?.Kind is StoryKind.LowVoltage or StoryKind.BatteryWork || (Event is null && Incident.Faults.All(f => f.Supply));
     public bool IsOther => !IsRed && !IsBattery;
-    public string Codes => Event is not { } e ? "" : string.Join("  ", e.Messages.Select(m => m.Code)) + (e.Times > e.Messages.Count ? $", shown {e.Times} times" : "");
+    public string Codes => Event is not { } e ? "" : string.Join("  ", e.Messages.Select(m => m.Code)) + (e.Times > e.Messages.Count ? Tr.F("faults.storyShownTimes", e.Times) : "");
     public bool HasCodes => Codes.Length > 0;
 
     /// <summary>The faults modules stored at this mileage.</summary>
-    public string Faults => Incident.Faults.Count == 0 ? "" : "Faults stored then:  " + Incident.FaultLine;
+    public string Faults => Incident.Faults.Count == 0 ? "" : Tr.Get("faults.story.faultsThen") + Incident.FaultLine;
     public bool HasFaults => Incident.Faults.Count > 0;
 }

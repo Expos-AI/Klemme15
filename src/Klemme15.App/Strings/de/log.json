@@ -1,0 +1,8 @@
+{
+  "log.pause": "Anhalten",
+  "log.clear": "Leeren",
+  "log.save": "Protokoll speichern …",
+  "log.title": "Kommunikationsprotokoll",
+  "log.intro": "Jedes Byte, das an das Auto gesendet und von ihm empfangen wird. Hängen Sie ein gespeichertes Protokoll an Fehlerberichte an.",
+  "log.saveTitle": "Kommunikationsprotokoll speichern"
+}

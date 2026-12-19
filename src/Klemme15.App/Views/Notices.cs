@@ -10,6 +10,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+using Klemme15.App.Services;
 using System.Text.RegularExpressions;
 using Avalonia;
 using Avalonia.Controls;
@@ -128,30 +129,30 @@ public sealed class WelcomeNoticeWindow : Window
 {
     public WelcomeNoticeWindow()
     {
-        Title = "Before you start - Klemme15";
+        Title = Tr.Get("main.notice.windowTitle");
         Width = 640;
         SizeToContent = SizeToContent.Height;
         MaxHeight = 820;
         CanResize = false;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
 
-        var heading = new TextBlock { Text = "Before you start", TextWrapping = TextWrapping.Wrap };
+        var heading = new TextBlock { Text = Tr.Get("main.notice.heading"), TextWrapping = TextWrapping.Wrap };
         heading.Classes.Add("title");
         var intro = new TextBlock
         {
-            Text = "Klemme15 talks to the computers in your car. Most of it only reads, but some functions switch parts on or write to a module. Please read this once.",
+            Text = Tr.Get("main.notice.intro"),
             TextWrapping = TextWrapping.Wrap,
         };
         intro.Classes.Add("muted");
 
-        var readAll = new Button { Content = "Read everything (safety, copyright, privacy, how it's made)", HorizontalAlignment = HorizontalAlignment.Left };
+        var readAll = new Button { Content = Tr.Get("main.notice.readAll"), HorizontalAlignment = HorizontalAlignment.Left };
         readAll.Classes.Add("quiet");
         readAll.Click += async (_, _) => await new NoticesWindow().ShowDialog(this);
 
-        var agree = new CheckBox { Content = new TextBlock { Text = "I understand: I use Klemme15 at my own risk and I'm responsible for my car.", TextWrapping = TextWrapping.Wrap } };
-        var go = new Button { Content = "Continue", IsEnabled = false, Padding = new Thickness(18, 7) };
+        var agree = new CheckBox { Content = new TextBlock { Text = Tr.Get("main.notice.agree"), TextWrapping = TextWrapping.Wrap } };
+        var go = new Button { Content = Tr.Get("main.notice.continue"), IsEnabled = false, Padding = new Thickness(18, 7) };
         go.Classes.Add("primary");
-        var quit = new Button { Content = "Quit", Padding = new Thickness(14, 7) };
+        var quit = new Button { Content = Tr.Get("main.notice.quit"), Padding = new Thickness(14, 7) };
         agree.IsCheckedChanged += (_, _) => go.IsEnabled = agree.IsChecked == true;
         go.Click += (_, _) => Close(true);
         quit.Click += (_, _) => Close(false);

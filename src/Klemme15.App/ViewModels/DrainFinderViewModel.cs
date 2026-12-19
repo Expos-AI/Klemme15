@@ -12,6 +12,7 @@
 
 using System.Collections.ObjectModel;
 using System.Globalization;
+using Klemme15.App.Services;
 using Klemme15.Core;
 
 namespace Klemme15.App.ViewModels;
@@ -52,15 +53,15 @@ public sealed class DrainFinderViewModel : ViewModelBase
     }
 
     public bool IsOpen { get => _open; set { if (Set(ref _open, value)) { Raise(nameof(ToggleText)); if (value) Refresh(); } } }
-    public string ToggleText => _open ? "Close" : "Battery going flat?";
+    public string ToggleText => _open ? Tr.Get("faults.close") : Tr.Get("faults.drain.toggle");
     public RelayCommand ToggleCommand { get; }
 
     public ObservableCollection<DrainClueViewModel> Clues { get; } = [];
     public ObservableCollection<DrainStepViewModel> Steps { get; } = [];
     public bool HasClues => Clues.Count > 0;
-    public string CluesHeadline => _session.LastScan is null ? "Run a quick test first, and Klemme15 lists what the car itself recorded about its battery."
-        : Clues.Count == 0 ? "The car recorded nothing about its battery running down. A drain can still be there: measure it below."
-        : $"What the car itself recorded ({Clues.Count}):";
+    public string CluesHeadline => _session.LastScan is null ? Tr.Get("faults.drain.noScan")
+        : Clues.Count == 0 ? Tr.Get("faults.drain.noClues")
+        : Tr.F("faults.drain.cluesCount", Clues.Count);
 
     public string Milliamps { get => _milliamps; set { if (Set(ref _milliamps, value)) Recalculate(); } }
     public string BatteryAh { get => _ah; set { if (Set(ref _ah, value)) Recalculate(); } }

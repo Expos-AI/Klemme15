@@ -11,6 +11,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 using System.Collections.ObjectModel;
+using Klemme15.App.Services;
 using Klemme15.Core;
 
 namespace Klemme15.App.ViewModels;
@@ -84,11 +85,11 @@ public sealed partial class CodingViewModel
     private void CheckRetrofit()
     {
         if (Retrofit is not { } guide) return;
-        if (_session.LastScan is not { } scan) { RetrofitCheckText = "Run a quick test after fitting, then check again."; return; }
+        if (_session.LastScan is not { } scan) { RetrofitCheckText = Tr.Get("coding.retrofit.noScan"); return; }
         var result = RetrofitAdvisor.Check(guide, scan);
         RetrofitCheckText = result.Clean
-            ? $"Looks finished: the last quick test ({scan.Started.LocalDateTime:t}) shows none of the dash messages or faults that would say otherwise. Drive it, then run a quick test again to be sure."
-            : "Not finished yet. The last quick test still shows:\n• " + string.Join("\n• ", result.Remaining);
+            ? Tr.F("coding.retrofit.done", scan.Started.LocalDateTime)
+            : Tr.Get("coding.retrofit.notDone") + "\n• " + string.Join("\n• ", result.Remaining);
     }
 
     private void RebuildRetrofits()

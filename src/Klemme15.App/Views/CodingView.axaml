@@ -13,6 +13,7 @@
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Klemme15.App.Services"
              xmlns:vm="using:Klemme15.App.ViewModels"
              xmlns:sys="using:System"
              xmlns:core="using:Klemme15.Core.Coding"
@@ -39,16 +40,16 @@
 
   <Grid ColumnDefinitions="300,*" Margin="36,26,36,0">
     <StackPanel Grid.Column="0" Margin="0,0,24,0" Spacing="10">
-      <TextBlock Classes="title" Text="Coding" />
+      <TextBlock Classes="title" Text="{l:T coding.title}" />
       <StackPanel Spacing="4">
         <ToggleButton Classes="help" x:Name="helpCoding1" HorizontalAlignment="Left">
           <StackPanel Orientation="Horizontal" Spacing="6">
-            <TextBlock Text="What this page does" />
+            <TextBlock Text="{l:T coding.help.page}" />
             <Path Classes="chevron" Data="M0,0 L5,5 L10,0" VerticalAlignment="Center" />
           </StackPanel>
         </ToggleButton>
         <TextBlock IsVisible="{Binding #helpCoding1.IsChecked}" Classes="muted small" TextWrapping="Wrap"
-                   Text="Back up a module's coding before any coding tool touches it, put it back in one click, and switch popular comfort options. The key module (CAS), engine and safety modules are never coded." />
+                   Text="{l:T coding.help.pageText}" />
       </StackPanel>
       <ItemsControl ItemsSource="{Binding Modules}">
         <ItemsControl.ItemTemplate>
@@ -63,7 +64,7 @@
         </ItemsControl.ItemTemplate>
       </ItemsControl>
       <TextBlock Classes="muted small" TextWrapping="Wrap" IsVisible="{Binding NoModules}"
-                 Text="Run the quick test: the comfort modules that answer it (footwell module, cluster, junction box...) appear here." />
+                 Text="{l:T coding.noModules}" />
     </StackPanel>
 
     <ScrollViewer Classes="page" Grid.Column="1">
@@ -80,7 +81,7 @@
           <Border Classes="panel" Padding="18,14" IsVisible="{Binding HasSetupHeadline}" BorderBrush="{DynamicResource LitBrush}" BorderThickness="1">
             <StackPanel Spacing="8">
               <DockPanel>
-                <Button DockPanel.Dock="Right" Classes="quiet" Content="Step-by-step guide" Command="{Binding OpenGuideCommand}" VerticalAlignment="Center" />
+                <Button DockPanel.Dock="Right" Classes="quiet" Content="{l:T coding.guide}" Command="{Binding OpenGuideCommand}" VerticalAlignment="Center" />
                 <TextBlock FontWeight="SemiBold" Text="{Binding SetupHeadline}" TextWrapping="Wrap" VerticalAlignment="Center" />
               </DockPanel>
               <ItemsControl ItemsSource="{Binding SetupSteps}" IsVisible="{Binding ShowSetup}">
@@ -98,42 +99,42 @@
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
               <WrapPanel IsVisible="{Binding ShowSetup}">
-                <Button Classes="primary" Content="Verify with NCS Expert's latest reading" Command="{Binding VerifyLatestCommand}" Margin="0,0,8,6" />
-                <Button Content="Share this map" Command="{Binding ShareCommand}" Margin="0,0,8,6"
-                        ToolTip.Tip="Opens a pre-filled GitHub issue with this module's map, so the next owner of this module gets quick codes with no setup" />
+                <Button Classes="primary" Content="{l:T coding.verifyLatest}" Command="{Binding VerifyLatestCommand}" Margin="0,0,8,6" />
+                <Button Content="{l:T coding.share}" Command="{Binding ShareCommand}" Margin="0,0,8,6"
+                        ToolTip.Tip="{l:T coding.shareTip}" />
               </WrapPanel>
               <StackPanel Spacing="4" IsVisible="{Binding ShowSetup}">
                 <ToggleButton Classes="help" x:Name="helpCoding2" HorizontalAlignment="Left">
                   <StackPanel Orientation="Horizontal" Spacing="6">
-                    <TextBlock Text="No NCS Expert?" />
+                    <TextBlock Text="{l:T coding.help.noNcs}" />
                     <Path Classes="chevron" Data="M0,0 L5,5 L10,0" VerticalAlignment="Center" />
                   </StackPanel>
                 </ToggleButton>
                 <TextBlock IsVisible="{Binding #helpCoding2.IsChecked}" Classes="muted small" TextWrapping="Wrap"
-                           Text="Klemme15 doesn't include BMW's software or coding data. If you don't have NCS Expert, teach Klemme15 below with any coding tool you already use. Workshops can get BMW's own software legally from BMW's aftersales portal." />
+                           Text="{l:T coding.help.noNcsText}" />
               </StackPanel>
-              <Button Classes="quiet" Content="BMW aftersales portal (official)" Command="{Binding OpenBmwCommand}" HorizontalAlignment="Left" IsVisible="{Binding ShowSetup}" />
+              <Button Classes="quiet" Content="{l:T coding.bmwPortal}" Command="{Binding OpenBmwCommand}" HorizontalAlignment="Left" IsVisible="{Binding ShowSetup}" />
             </StackPanel>
           </Border>
 
           <!-- Backups -->
           <Border Classes="panel" Padding="18,14">
             <StackPanel Spacing="10">
-              <TextBlock FontWeight="SemiBold" Text="1. Back up" />
+              <TextBlock FontWeight="SemiBold" Text="{l:T coding.backup.heading}" />
               <StackPanel Spacing="4">
                 <ToggleButton Classes="help" x:Name="helpCoding3" HorizontalAlignment="Left">
                   <StackPanel Orientation="Horizontal" Spacing="6">
-                    <TextBlock Text="What a backup does" />
+                    <TextBlock Text="{l:T coding.help.backup}" />
                     <Path Classes="chevron" Data="M0,0 L5,5 L10,0" VerticalAlignment="Center" />
                   </StackPanel>
                 </ToggleButton>
                 <TextBlock IsVisible="{Binding #helpCoding3.IsChecked}" Classes="muted small" TextWrapping="Wrap"
-                           Text="Reads every coding block the module has and saves it on this computer. Works on any car, with no BMW data. Klemme15 also saves one automatically before every change it makes." />
+                           Text="{l:T coding.help.backupText}" />
               </StackPanel>
               <StackPanel Orientation="Horizontal" Spacing="10">
-                <Button Classes="primary" Content="Back up now" Command="{Binding BackupCommand}" />
-                <Button Content="Read coding" Command="{Binding ReadCommand}" />
-                <Button Content="Restore from a file..." Command="{Binding RestoreFileCommand}" />
+                <Button Classes="primary" Content="{l:T coding.backupNow}" Command="{Binding BackupCommand}" />
+                <Button Content="{l:T coding.read}" Command="{Binding ReadCommand}" />
+                <Button Content="{l:T coding.restoreFile}" Command="{Binding RestoreFileCommand}" />
               </StackPanel>
               <ItemsControl ItemsSource="{Binding Backups}" IsVisible="{Binding HasBackups}">
                 <ItemsControl.ItemTemplate>
@@ -144,8 +145,8 @@
                         <TextBlock Classes="muted small" Text="{Binding Detail}" />
                       </StackPanel>
                       <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
-                        <Button Content="Compare with car" Command="{Binding CompareCommand}" />
-                        <Button Content="Restore" Command="{Binding RestoreCommand}" />
+                        <Button Content="{l:T coding.backup.compare}" Command="{Binding CompareCommand}" />
+                        <Button Content="{l:T coding.backup.restore}" Command="{Binding RestoreCommand}" />
                       </StackPanel>
                     </Grid>
                   </DataTemplate>
@@ -158,24 +159,24 @@
           <!-- NCS data and verification -->
           <Border Classes="panel" Padding="18,14">
             <StackPanel Spacing="10">
-              <TextBlock FontWeight="SemiBold" Text="2. Settings by name (your NCS Expert data)" />
+              <TextBlock FontWeight="SemiBold" Text="{l:T coding.ncs.heading}" />
               <TextBlock Classes="muted small" Text="{Binding NcsStatus}" TextWrapping="Wrap" />
               <StackPanel Orientation="Horizontal" Spacing="10">
-                <Button Content="Choose NCS data folder..." Command="{Binding ChooseNcsCommand}" />
-                <Button Content="Verify with NCS Expert's trace file..." Command="{Binding VerifyCommand}" />
+                <Button Content="{l:T coding.ncs.choose}" Command="{Binding ChooseNcsCommand}" />
+                <Button Content="{l:T coding.ncs.verify}" Command="{Binding VerifyCommand}" />
               </StackPanel>
               <StackPanel Spacing="4">
                 <ToggleButton Classes="help" x:Name="helpCoding4" HorizontalAlignment="Left">
                   <StackPanel Orientation="Horizontal" Spacing="6">
-                    <TextBlock Text="Why verification?" />
+                    <TextBlock Text="{l:T coding.help.verify}" />
                     <Path Classes="chevron" Data="M0,0 L5,5 L10,0" VerticalAlignment="Center" />
                   </StackPanel>
                 </ToggleButton>
                 <TextBlock IsVisible="{Binding #helpCoding4.IsChecked}" Classes="muted small" TextWrapping="Wrap"
-                           Text="Writing unlocks only after verification: read this module once with NCS Expert, then pick the FSW_PSW.TRC it saved. Klemme15 must decode every setting exactly as NCS Expert did." />
+                           Text="{l:T coding.help.verifyText}" />
               </StackPanel>
               <TextBlock Text="{Binding Verification}" TextWrapping="Wrap" />
-              <Button Content="Export this map to contribute..." Command="{Binding ExportCommand}" HorizontalAlignment="Left" />
+              <Button Content="{l:T coding.ncs.export}" Command="{Binding ExportCommand}" HorizontalAlignment="Left" />
               <Border Classes="panel" Background="{DynamicResource LitSoftBrush}" Padding="12,8" IsVisible="{Binding HasShared}">
                 <TextBlock Text="{Binding SharedText}" TextWrapping="Wrap" />
               </Border>
@@ -185,17 +186,17 @@
           <!-- One-click presets -->
           <Border Classes="panel" Padding="18,14" IsVisible="{Binding HasPresetLocked}">
             <StackPanel Spacing="6">
-              <TextBlock FontWeight="SemiBold" Text="One-click presets" />
+              <TextBlock FontWeight="SemiBold" Text="{l:T coding.presets.heading}" />
               <TextBlock Classes="muted small" Text="{Binding PresetLockedText}" TextWrapping="Wrap" />
             </StackPanel>
           </Border>
           <StackPanel Spacing="8" IsVisible="{Binding HasPresets}">
-            <TextBlock Classes="section" FontSize="16" Text="One-click presets" />
+            <TextBlock Classes="section" FontSize="16" Text="{l:T coding.presets.heading}" />
             <Border Classes="panel" Padding="14,10" IsVisible="{Binding PendingIsPreset}">
               <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" Margin="12,0,0,0">
-                  <Button Classes="primary" Content="Code it" Command="{Binding ConfirmCommand}" Padding="14,6" />
-                  <Button Content="Cancel" Command="{Binding CancelCommand}" Padding="12,6" />
+                  <Button Classes="primary" Content="{l:T coding.codeIt}" Command="{Binding ConfirmCommand}" Padding="14,6" />
+                  <Button Content="{l:T coding.cancel}" Command="{Binding CancelCommand}" Padding="12,6" />
                 </StackPanel>
                 <TextBlock Text="{Binding PendingText}" TextWrapping="Wrap" />
               </DockPanel>
@@ -228,32 +229,32 @@
           <!-- Teach from another coding tool -->
           <Border Classes="panel" Padding="18,14" IsVisible="{Binding CanLearn}">
             <StackPanel Spacing="8">
-              <TextBlock FontWeight="SemiBold" Text="Teach Klemme15 from another coding tool" />
+              <TextBlock FontWeight="SemiBold" Text="{l:T coding.learn.heading}" />
               <StackPanel Spacing="4">
                 <ToggleButton Classes="help" x:Name="helpCoding5" HorizontalAlignment="Left">
                   <StackPanel Orientation="Horizontal" Spacing="6">
-                    <TextBlock Text="How teaching works" />
+                    <TextBlock Text="{l:T coding.help.learn}" />
                     <Path Classes="chevron" Data="M0,0 L5,5 L10,0" VerticalAlignment="Center" />
                   </StackPanel>
                 </ToggleButton>
                 <TextBlock IsVisible="{Binding #helpCoding5.IsChecked}" Classes="muted small" TextWrapping="Wrap"
-                           Text="Already use BimmerCode, NCS Expert or another tool? Klemme15 reads the module, you change one option with your tool, Klemme15 reads again and learns exactly which bits that option is on your module. From then on it works here, offline, with backup and read-back, and you can share it." />
+                           Text="{l:T coding.help.learnText}" />
               </StackPanel>
               <WrapPanel>
-                <ComboBox ItemsSource="{Binding LearnOptions}" SelectedItem="{Binding LearnOption}" PlaceholderText="Which option will you change?" MinWidth="300" MaxWidth="520" Margin="0,0,12,6">
+                <ComboBox ItemsSource="{Binding LearnOptions}" SelectedItem="{Binding LearnOption}" PlaceholderText="{l:T coding.learn.pick}" MinWidth="300" MaxWidth="520" Margin="0,0,12,6">
                   <ComboBox.ItemTemplate>
                     <DataTemplate x:DataType="core:CodingToggle">
                       <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
                     </DataTemplate>
                   </ComboBox.ItemTemplate>
                 </ComboBox>
-                <RadioButton GroupName="learnDir" Content="I'll switch it on" IsChecked="{Binding LearnTurnedOn}" Margin="0,0,12,6" VerticalAlignment="Center" />
-                <RadioButton GroupName="learnDir" Content="I'll switch it off" IsChecked="{Binding LearnTurnedOff}" Margin="0,0,12,6" VerticalAlignment="Center" />
+                <RadioButton GroupName="learnDir" Content="{l:T coding.learn.willTurnOn}" IsChecked="{Binding LearnTurnedOn}" Margin="0,0,12,6" VerticalAlignment="Center" />
+                <RadioButton GroupName="learnDir" Content="{l:T coding.learn.willTurnOff}" IsChecked="{Binding LearnTurnedOff}" Margin="0,0,12,6" VerticalAlignment="Center" />
               </WrapPanel>
               <WrapPanel>
-                <Button Content="1. Read before" Command="{Binding LearnBeforeCommand}" Margin="0,0,8,6" />
-                <Button Content="2. Read after" Command="{Binding LearnAfterCommand}" Margin="0,0,8,6" />
-                <Button Classes="primary" Content="3. Save" Command="{Binding LearnSaveCommand}" Margin="0,0,8,6" />
+                <Button Content="{l:T coding.learn.before}" Command="{Binding LearnBeforeCommand}" Margin="0,0,8,6" />
+                <Button Content="{l:T coding.learn.after}" Command="{Binding LearnAfterCommand}" Margin="0,0,8,6" />
+                <Button Classes="primary" Content="{l:T coding.learn.save}" Command="{Binding LearnSaveCommand}" Margin="0,0,8,6" />
               </WrapPanel>
               <TextBlock Text="{Binding LearnStatus}" TextWrapping="Wrap" />
               <SelectableTextBlock Classes="mono small" Text="{Binding LearnChanges}" TextWrapping="Wrap" IsVisible="{Binding HasLearnChanges}" />
@@ -262,14 +263,14 @@
 
           <!-- Toggles -->
           <StackPanel Spacing="8" IsVisible="{Binding HasToggles}">
-            <TextBlock Classes="section" FontSize="16" Text="3. Comfort options" />
+            <TextBlock Classes="section" FontSize="16" Text="{l:T coding.toggles.heading}" />
             <TextBlock Classes="muted small" TextWrapping="Wrap" IsVisible="{Binding NotExperimental}"
-                       Text="Coding is experimental: switch on experimental functions on the Service page to change these." />
+                       Text="{l:T coding.toggles.notExperimental}" />
             <Border Classes="panel" Padding="14,10" IsVisible="{Binding PendingIsToggle}">
               <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" Margin="12,0,0,0">
-                  <Button Classes="primary" Content="Code it" Command="{Binding ConfirmCommand}" Padding="14,6" />
-                  <Button Content="Cancel" Command="{Binding CancelCommand}" Padding="12,6" />
+                  <Button Classes="primary" Content="{l:T coding.codeIt}" Command="{Binding ConfirmCommand}" Padding="14,6" />
+                  <Button Content="{l:T coding.cancel}" Command="{Binding CancelCommand}" Padding="12,6" />
                 </StackPanel>
                 <TextBlock Text="{Binding PendingText}" TextWrapping="Wrap" />
               </DockPanel>
@@ -287,8 +288,8 @@
                       <StackPanel Grid.Column="1" Spacing="6" Margin="12,0,0,0" VerticalAlignment="Center">
                         <TextBlock Classes="mono small" Text="{Binding StateText}" HorizontalAlignment="Right" />
                         <StackPanel Orientation="Horizontal" Spacing="6">
-                          <Button Content="Turn on" Command="{Binding TurnOnCommand}" IsEnabled="{Binding CanTurnOn}" />
-                          <Button Content="Turn off" Command="{Binding TurnOffCommand}" IsEnabled="{Binding CanTurnOff}" />
+                          <Button Content="{l:T coding.turnOn}" Command="{Binding TurnOnCommand}" IsEnabled="{Binding CanTurnOn}" />
+                          <Button Content="{l:T coding.turnOff}" Command="{Binding TurnOffCommand}" IsEnabled="{Binding CanTurnOff}" />
                         </StackPanel>
                       </StackPanel>
                     </Grid>
@@ -300,8 +301,8 @@
 
           <!-- All settings -->
           <StackPanel Spacing="8" IsVisible="{Binding HasSettings}">
-            <TextBlock Classes="section" FontSize="16" Text="All settings (read-only)" />
-            <TextBox Watermark="Filter by name" Text="{Binding Filter}" MaxWidth="320" HorizontalAlignment="Left" />
+            <TextBlock Classes="section" FontSize="16" Text="{l:T coding.settings.heading}" />
+            <TextBox Watermark="{l:T coding.settings.filter}" Text="{Binding Filter}" MaxWidth="320" HorizontalAlignment="Left" />
             <ItemsControl ItemsSource="{Binding Settings}">
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:CodingSettingItem">
@@ -319,23 +320,23 @@
         <!-- Retrofit checker -->
         <Border Classes="panel" Padding="18,14" Margin="0,8,0,0">
           <StackPanel Spacing="10">
-            <TextBlock Classes="section" FontSize="16" Text="Retrofit checker" />
+            <TextBlock Classes="section" FontSize="16" Text="{l:T coding.retrofit.heading}" />
             <StackPanel Spacing="4">
               <ToggleButton Classes="help" x:Name="helpCoding6" HorizontalAlignment="Left">
                 <StackPanel Orientation="Horizontal" Spacing="6">
-                  <TextBlock Text="What the retrofit checker does" />
+                  <TextBlock Text="{l:T coding.help.retrofit}" />
                   <Path Classes="chevron" Data="M0,0 L5,5 L10,0" VerticalAlignment="Center" />
                 </StackPanel>
               </ToggleButton>
               <TextBlock IsVisible="{Binding #helpCoding6.IsChecked}" Classes="muted small" TextWrapping="Wrap"
-                         Text="Swapped in a used module or fitted parts from another car? Klemme15 notices replaced and added modules, tells you what that kind of job usually needs, and checks the car afterwards. It never writes the vehicle order (that lives in the key module), flashes modules or touches mileage: for those steps it names the tool that does them." />
+                         Text="{l:T coding.help.retrofitText}" />
             </StackPanel>
             <ItemsControl ItemsSource="{Binding RetrofitFindings}" IsVisible="{Binding HasRetrofitFindings}">
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:RetrofitFindingItem">
                   <Border Classes="card" Margin="0,0,0,8">
                     <DockPanel>
-                      <Button DockPanel.Dock="Right" Classes="quiet" Content="What it needs" Command="{Binding OpenCommand}" IsVisible="{Binding HasGuide}" VerticalAlignment="Center" />
+                      <Button DockPanel.Dock="Right" Classes="quiet" Content="{l:T coding.retrofit.needs}" Command="{Binding OpenCommand}" IsVisible="{Binding HasGuide}" VerticalAlignment="Center" />
                       <StackPanel Spacing="2">
                         <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
                         <TextBlock Classes="muted small" Text="{Binding Detail}" TextWrapping="Wrap" />
@@ -345,7 +346,7 @@
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
             </ItemsControl>
-            <TextBlock Classes="small" Text="What did you fit?" FontWeight="SemiBold" />
+            <TextBlock Classes="small" Text="{l:T coding.retrofit.pick}" FontWeight="SemiBold" />
             <ItemsControl ItemsSource="{Binding RetrofitOptions}">
               <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
@@ -361,7 +362,7 @@
             <StackPanel Spacing="8" IsVisible="{Binding HasRetrofit}">
               <TextBlock Text="{Binding RetrofitTitle}" FontWeight="SemiBold" TextWrapping="Wrap" />
               <TextBlock Classes="muted" Text="{Binding RetrofitSummary}" TextWrapping="Wrap" />
-              <TextBlock Classes="small" Text="What it needs" FontWeight="SemiBold" />
+              <TextBlock Classes="small" Text="{l:T coding.retrofit.needs}" FontWeight="SemiBold" />
               <ItemsControl ItemsSource="{Binding RetrofitNeeds}">
                 <ItemsControl.ItemTemplate>
                   <DataTemplate x:DataType="sys:String">
@@ -369,7 +370,7 @@
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
-              <TextBlock Classes="small" Text="What Klemme15 does for it" FontWeight="SemiBold" />
+              <TextBlock Classes="small" Text="{l:T coding.retrofit.helps}" FontWeight="SemiBold" />
               <ItemsControl ItemsSource="{Binding RetrofitHelps}">
                 <ItemsControl.ItemTemplate>
                   <DataTemplate x:DataType="sys:String">
@@ -378,7 +379,7 @@
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
               <StackPanel Orientation="Horizontal" Spacing="8">
-                <Button Content="Check my car" Command="{Binding CheckRetrofitCommand}" ToolTip.Tip="Looks at the last quick test for anything that says the job isn't finished" />
+                <Button Content="{l:T coding.retrofit.check}" Command="{Binding CheckRetrofitCommand}" ToolTip.Tip="{l:T coding.retrofit.checkTip}" />
               </StackPanel>
               <TextBlock Classes="small" Text="{Binding RetrofitCheckText}" TextWrapping="Wrap" />
               <ItemsControl ItemsSource="{Binding RetrofitSources}">
@@ -402,21 +403,21 @@
             <StackPanel Spacing="4">
               <ToggleButton Classes="help" x:Name="helpCoding7" HorizontalAlignment="Left">
                 <StackPanel Orientation="Horizontal" Spacing="6">
-                  <TextBlock Text="What a coding map is" />
+                  <TextBlock Text="{l:T coding.help.map}" />
                   <Path Classes="chevron" Data="M0,0 L5,5 L10,0" VerticalAlignment="Center" />
                 </StackPanel>
               </ToggleButton>
               <TextBlock IsVisible="{Binding #helpCoding7.IsChecked}" Classes="muted small" TextWrapping="Wrap"
-                         Text="A coding map says exactly which bits an option is on one module (part number and coding index), so quick codes work without NCS Expert. Maps come with Klemme15, from the community, or from your own car. Klemme15 never guesses: a map is only used on the exact module it was made on, always with a backup and read-back." />
+                         Text="{l:T coding.help.mapText}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="8">
-              <Button Content="Get the latest community maps" Command="{Binding DownloadMapsCommand}"
-                      ToolTip.Tip="Downloads the shared maps from the project page. Nothing about your car is sent." />
-              <Button Classes="quiet" Content="Import a map file..." Command="{Binding ImportMapCommand}" />
+              <Button Content="{l:T coding.library.download}" Command="{Binding DownloadMapsCommand}"
+                      ToolTip.Tip="{l:T coding.library.downloadTip}" />
+              <Button Classes="quiet" Content="{l:T coding.library.import}" Command="{Binding ImportMapCommand}" />
             </StackPanel>
             <TextBlock Classes="small" Text="{Binding LibraryStatus}" TextWrapping="Wrap" IsVisible="{Binding HasLibraryStatus}" />
             <TextBlock Classes="muted small" TextWrapping="Wrap" IsVisible="{Binding NoMaps}"
-                       Text="The library starts empty: every map comes from a real car. Teach Klemme15 an option with the steps above (or verify against NCS Expert) and press &quot;Share this map&quot;, and everyone with the same module gets it." />
+                       Text="{l:T coding.library.empty}" />
             <ItemsControl ItemsSource="{Binding Maps}" IsVisible="{Binding HasMaps}">
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:CodingMapItem">
@@ -424,7 +425,7 @@
                     <StackPanel Spacing="2">
                       <StackPanel Orientation="Horizontal" Spacing="10">
                         <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
-                        <TextBlock Classes="small" Foreground="{DynamicResource LitBrush}" Text="Fits your car" IsVisible="{Binding FitsYourCar}" VerticalAlignment="Center" />
+                        <TextBlock Classes="small" Foreground="{DynamicResource LitBrush}" Text="{l:T coding.library.fits}" IsVisible="{Binding FitsYourCar}" VerticalAlignment="Center" />
                       </StackPanel>
                       <TextBlock Classes="mono muted small" Text="{Binding Detail}" />
                       <TextBlock Classes="small" Text="{Binding Options}" TextWrapping="Wrap" />

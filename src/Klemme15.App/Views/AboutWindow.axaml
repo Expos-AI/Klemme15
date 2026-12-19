@@ -13,11 +13,12 @@
 -->
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Klemme15.App.Services"
         xmlns:vm="using:Klemme15.App.ViewModels"
         xmlns:controls="using:Klemme15.App.Controls"
         x:Class="Klemme15.App.Views.AboutWindow"
         x:DataType="vm:AboutViewModel"
-        Title="About Klemme15"
+        Title="{l:T main.about}"
         Width="520" SizeToContent="Height" CanResize="False"
         WindowStartupLocation="CenterOwner"
         Background="{DynamicResource BaseBrush}">
@@ -37,11 +38,11 @@
 
     <!-- Wraps onto a second line rather than running past the window edge -->
     <WrapPanel>
-      <Button Content="Project &amp; source" Command="{Binding ProjectCommand}" Margin="0,0,8,8" />
-      <Button Content="Report an issue" Command="{Binding SupportCommand}" Margin="0,0,8,8" />
-      <Button Content="Privacy" Command="{Binding PrivacyCommand}" Margin="0,0,8,8" />
-      <Button Classes="primary" Content="Support Klemme15" Command="{Binding CoffeeCommand}" IsVisible="{Binding HasCoffee}" Margin="0,0,8,8"
-              ToolTip.Tip="Klemme15 is free and stays free. Tips through PayPal keep it going." />
+      <Button Content="{l:T main.about.project}" Command="{Binding ProjectCommand}" Margin="0,0,8,8" />
+      <Button Content="{l:T main.about.report}" Command="{Binding SupportCommand}" Margin="0,0,8,8" />
+      <Button Content="{l:T main.about.privacy}" Command="{Binding PrivacyCommand}" Margin="0,0,8,8" />
+      <Button Classes="primary" Content="{l:T main.about.coffee}" Command="{Binding CoffeeCommand}" IsVisible="{Binding HasCoffee}" Margin="0,0,8,8"
+              ToolTip.Tip="{l:T main.about.coffeeTip}" />
     </WrapPanel>
 
     <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Padding="0,12,0,0">

@@ -29,7 +29,7 @@ public sealed class ServiceCheckViewModel(CheckResult result, Action changed) : 
     public bool Passed => Result.State == CheckState.Pass;
     public bool Failed => Result.State == CheckState.Fail;
     public bool Unknown => Result.State == CheckState.Unknown;
-    public string Mark => Result.State switch { CheckState.Pass => "OK", CheckState.Fail => "NO", _ => "?" };
+    public string Mark => Result.State switch { CheckState.Pass => "OK", CheckState.Fail => Tr.Get("service.checkNo"), _ => "?" };
     public bool Confirmed { get => _confirmed; set { if (Set(ref _confirmed, value)) changed(); } }
     public bool Satisfied => Passed || (Unknown && _confirmed);
 }
@@ -80,7 +80,7 @@ public sealed class ServiceItemViewModel(ServiceFunction function) : ViewModelBa
     public ServiceAvailability Availability { get => _availability; set { Set(ref _availability, value); Raise(nameof(IsAvailable)); Raise(nameof(Badge)); Raise(nameof(Opacity)); } }
     public double Opacity => _availability.Available ? 1 : 0.55;
     public bool IsAvailable => _availability.Available;
-    public string Badge => _availability.Available ? "" : "not available";
+    public string Badge => _availability.Available ? "" : Tr.Get("service.notAvailable");
     public RelayCommand? SelectCommand { get; set; }
 }
 
@@ -126,13 +126,13 @@ public sealed class ServiceViewModel : PageViewModel
         _session = session;
         _settings = settings;
         _dialogs = dialogs;
-        SaveCaptureCommand = new AsyncCommand(SaveCaptureAsync, () => _capture is not null, e => Status = $"Couldn't save it: {Problems.Describe(e)}");
+        SaveCaptureCommand = new AsyncCommand(SaveCaptureAsync, () => _capture is not null, e => Status = Tr.F("service.saveFailed", Problems.Describe(e)));
         _items = _session.Database.Service.All.Select(f => new ServiceItemViewModel(f)).ToList();
         foreach (var item in _items) item.SelectCommand = new RelayCommand(() => Select(item));
         RebuildGroups();
 
         CheckCommand = new AsyncCommand(CheckAsync, () => _selected is { IsAvailable: true } && !_checking && !_running);
-        RunCommand = new AsyncCommand(RunAsync, CanRun, e => { Result = $"Didn't work: {Problems.Describe(e)}"; ResultOk = false; Status = "Nothing is running now. The traffic log (Log page) has the details."; });
+        RunCommand = new AsyncCommand(RunAsync, CanRun, e => { Result = Tr.F("service.didntWork", Problems.Describe(e)); ResultOk = false; Status = Tr.Get("service.nothingRunning"); });
         CancelCommand = new RelayCommand(() => _cts?.Cancel(), () => _running);
         _session.PropertyChanged += (_, e) =>
         {
@@ -141,12 +141,12 @@ public sealed class ServiceViewModel : PageViewModel
         };
         _session.ScanUpdated += () => OnUi(Refresh);
         DueCommand = new AsyncCommand(ReadDueAsync, () => !_readingDue && !_running,
-            e => { DueHeadline = "Couldn't read what's due."; DueStatus = Problems.Describe(e); });
+            e => { DueHeadline = Tr.Get("service.dueFailed"); DueStatus = Problems.Describe(e); });
         CloseDueCommand = new RelayCommand(() => ShowingDue = false);
         Select(_items.FirstOrDefault());
     }
 
-    public override string Title => "Service";
+    public override string Title => Tr.Get("main.page.service");
     public override Geometry Icon => Icons.Service;
 
     public ObservableCollection<ServiceGroupViewModel> Groups { get; } = [];
@@ -160,7 +160,7 @@ public sealed class ServiceViewModel : PageViewModel
         ? ServiceRunner.ValidateInputs(item.Function, item.Availability.Mode == ServiceMode.Demo ? null : item.Availability.Implementation, InputValues()) ?? ""
         : "";
     public bool HasInputProblem => InputProblem.Length > 0;
-    public string Duration => _selected?.Function.Duration is { } d ? $"Takes: {d}" : "";
+    public string Duration => _selected?.Function.Duration is { } d ? Tr.F("service.takes", d) : "";
     public bool HasDuration => _selected?.Function.Duration is not null;
 
     private Dictionary<string, string> InputValues() =>
@@ -180,7 +180,7 @@ public sealed class ServiceViewModel : PageViewModel
         get
         {
             var available = _items.Count(i => i.IsAvailable);
-            return _session.IsConnected ? $"{available} of {_items.Count} functions available for this car" : $"{_items.Count} functions";
+            return _session.IsConnected ? Tr.F("service.countConnected", available, _items.Count) : Tr.F("service.count", _items.Count);
         }
     }
 
@@ -204,8 +204,8 @@ public sealed class ServiceViewModel : PageViewModel
 
     public bool NothingShown => Groups.Count == 0;
     public string NothingText => _filter.Trim().Length > 0
-        ? $"Nothing matches \"{_filter.Trim()}\". Clear the search{(_onlyMine ? " or untick 'Only my car'" : "")}."
-        : "None of the functions fits the modules that answered in your quick test. Untick 'Only my car' to see them all.";
+        ? (_onlyMine ? Tr.F("service.nothingMatchesMine", _filter.Trim()) : Tr.F("service.nothingMatches", _filter.Trim()))
+        : Tr.Get("service.nothingFits");
 
     public bool NotConnected => !_session.IsConnected;
     public bool HasScan => _session.LastScan is not null;
@@ -246,19 +246,19 @@ public sealed class ServiceViewModel : PageViewModel
         DueItems.Clear();
         DueStatus = "";
         var cluster = _session.Vehicle?.Modules.FirstOrDefault(ServiceDue.IsCluster);
-        if (_session.IsSnapshot) { DueHeadline = "A snapshot can't be asked what's due."; DueStatus = "Connect to the car itself to read its service list."; return; }
-        if (!_session.IsConnected) { DueHeadline = "Connect to your car first."; DueStatus = "Connect in the Garage, then come back here."; return; }
-        if (cluster is null) { DueHeadline = "This car doesn't keep a service list Klemme15 can read."; return; }
+        if (_session.IsSnapshot) { DueHeadline = Tr.Get("service.dueSnapshot"); DueStatus = Tr.Get("service.dueSnapshotHint"); return; }
+        if (!_session.IsConnected) { DueHeadline = Tr.Get("service.dueConnectFirst"); DueStatus = Tr.Get("service.dueConnectHint"); return; }
+        if (cluster is null) { DueHeadline = Tr.Get("service.dueNoList"); return; }
         IReadOnlyList<ServiceDueItem> items;
         if (_session.IsDemo) items = DemoDue();
         else if (_session.Backend is IJobRunner jobs)
         {
             _readingDue = true;
             DueCommand.RaiseCanExecuteChanged();
-            DueHeadline = "Reading the instrument cluster's service list...";
+            DueHeadline = Tr.Get("service.dueReading");
             try
             {
-                using var bus = _session.ClaimBus("Reading what's due for service");
+                using var bus = _session.ClaimBus(Tr.Get("service.dueBusy"));
                 // The cluster keeps some items; the engine computer (oil), stability control (brake pads) and climate
                 // control (microfilter) keep the rest. Ask each one that answered the quick test.
                 var answered = _session.LastScan?.Ecus.Where(e => e.Status is EcuScanStatus.Ok or EcuScanStatus.Faults).Select(e => e.Ecu.Id).ToHashSet();
@@ -267,12 +267,12 @@ public sealed class ServiceViewModel : PageViewModel
                     .OrderByDescending(ServiceDue.IsCluster)
                     .Select(m => (m, _session.Readings?.VariantOf(m) ?? m.Sgbd.FirstOrDefault() ?? $"D_{m.Address:X4}"));
                 items = await ServiceDue.ReadAllAsync(jobs, keepers);
-                if (items.Count == 0) throw new DiagnosticException("No module reported a service item.");
+                if (items.Count == 0) throw new DiagnosticException(Tr.Get("service.dueNoItem"));
             }
             catch (Exception e) when (e is not OperationCanceledException)
             {
-                DueHeadline = "The instrument cluster didn't give a service list.";
-                DueStatus = "Cars from before Condition Based Service (E46, E39, E53 and other older models) show their service interval on the cluster only. " + Problems.Describe(e);
+                DueHeadline = Tr.Get("service.dueNoReply");
+                DueStatus = Tr.F("service.dueNoCbs", Problems.Describe(e));
                 return;
             }
             finally
@@ -283,14 +283,14 @@ public sealed class ServiceViewModel : PageViewModel
         }
         else
         {
-            DueHeadline = "Reading what's due needs EDIABAS mode.";
-            DueStatus = "The service list is read with BMW's own job from your BMW files. In the Garage's cable panel, tick 'Use my own BMW files (EDIABAS mode)' and connect again. Reading it without BMW files is in development.";
+            DueHeadline = Tr.Get("service.dueNeedsEdiabas");
+            DueStatus = Tr.Get("service.dueEdiabasHint");
             return;
         }
         foreach (var i in items) DueItems.Add(new ServiceDueRowViewModel(i));
         DueHeadline = ServiceDue.Headline(items);
-        DueStatus = _session.IsDemo ? "Demo car: the figures are made up."
-            : "Read from the instrument cluster and the modules that keep the other items (engine oil, brake pads, microfilter); nothing was changed. Compare it with the service menu on the cluster, and reset an item with the service functions on the left after the work is done.";
+        DueStatus = _session.IsDemo ? Tr.Get("service.dueDemo")
+            : Tr.Get("service.dueRead");
     }
 
     private static IReadOnlyList<ServiceDueItem> DemoDue() => ServiceDue.Parse(
@@ -310,12 +310,12 @@ public sealed class ServiceViewModel : PageViewModel
     public string FunctionTitle => _selected?.Title ?? "";
     public string Summary => _selected?.Function.Summary ?? "";
     public string When => _selected?.Function.When ?? "";
-    public string ModuleText => _selected is null ? "" : $"Module: {ModuleOf(_selected.Function)?.Name ?? _selected.Function.Module}";
+    public string ModuleText => _selected is null ? "" : Tr.F("service.module", ModuleOf(_selected.Function)?.Name ?? _selected.Function.Module);
     public string RiskText => _selected?.Function.Risk switch
     {
-        ServiceRisk.Low => "Low risk: it only switches a part on briefly or tells a module something.",
-        ServiceRisk.Medium => "Medium risk: the car drives differently until it relearns.",
-        ServiceRisk.High => "High risk: done wrongly, safety systems can misbehave. Follow the steps exactly.",
+        ServiceRisk.Low => Tr.Get("service.riskLow"),
+        ServiceRisk.Medium => Tr.Get("service.riskMedium"),
+        ServiceRisk.High => Tr.Get("service.riskHigh"),
         _ => "",
     };
     public bool IsHighRisk => _selected?.Function.Risk == ServiceRisk.High;
@@ -324,11 +324,11 @@ public sealed class ServiceViewModel : PageViewModel
     /// <summary>What "experimental" means for the selected function on this connection.</summary>
     public string UnverifiedText => _selected?.Availability.Mode switch
     {
-        ServiceMode.Native => "Experimental, pending field validation. Klemme15 sends the documented request for your module version directly.",
-        ServiceMode.Ediabas => "Experimental, pending field validation. Runs BMW's own job from your BMW files.",
-        _ => "Experimental, pending field validation.",
+        ServiceMode.Native => Tr.Get("service.unverifiedNative"),
+        ServiceMode.Ediabas => Tr.Get("service.unverifiedEdiabas"),
+        _ => Tr.Get("service.unverified"),
     };
-    public string ConfirmedText => _selected?.Function.Confirmations is { Count: > 0 } c ? "Validated on: " + string.Join("; ", c) : "";
+    public string ConfirmedText => _selected?.Function.Confirmations is { Count: > 0 } c ? Tr.F("service.validatedOn", string.Join("; ", c)) : "";
     public bool HasConfirmed => ConfirmedText.Length > 0;
     public string Caution => string.Join("\n\n", new[] { _selected?.Function.Caution, FrmCaution }.Where(x => x is not null));
     public bool HasCaution => Caution.Length > 0;
@@ -359,7 +359,7 @@ public sealed class ServiceViewModel : PageViewModel
     /// <summary>A successful run in EDIABAS mode: what BMW's job sent, which the owner can share so the function can work without BMW files.</summary>
     public bool HasCapture => _capture is not null;
     public string CaptureText => _capture is { } c
-        ? $"Klemme15 recorded the {c.Requests.Count} request(s) BMW's job sent to the {c.Variant.ToUpperInvariant()} and its answers. Shared on GitHub, they can let this function work without BMW files for everyone with the same module. The VIN is removed."
+        ? Tr.F("service.captureText", c.Requests.Count, c.Variant.ToUpperInvariant())
         : "";
     public AsyncCommand SaveCaptureCommand { get; }
 
@@ -374,8 +374,8 @@ public sealed class ServiceViewModel : PageViewModel
     private async Task SaveCaptureAsync()
     {
         if (_capture is not { } c) return;
-        if (await _dialogs.SaveTextAsync("Save what this function sent", $"klemme15-capture-{c.Function}-{c.Variant}.json", "json", c.ToJson()))
-            Status = "Saved. Attach it to a new issue on GitHub (Issues, New issue, Service capture), and say which car it's from.";
+        if (await _dialogs.SaveTextAsync(Tr.Get("service.saveCaptureTitle"), $"klemme15-capture-{c.Function}-{c.Variant}.json", "json", c.ToJson()))
+            Status = Tr.Get("service.captureSaved");
     }
 
     public AsyncCommand CheckCommand { get; }
@@ -401,9 +401,9 @@ public sealed class ServiceViewModel : PageViewModel
     private ServiceAvailability AvailabilityOf(ServiceFunction f)
     {
         if (_session.IsSnapshot)
-            return new(false, "This is a snapshot: service functions need the car itself. Close the snapshot and connect in the Garage.");
+            return new(false, Tr.Get("service.snapshot"));
         if (!_session.IsConnected || _session.Backend is not { } backend)
-            return new(false, "Connect to your car in the Garage first.");
+            return new(false, Tr.Get("service.connectFirst"));
         var ecu = ModuleOf(f);
         var scan = _session.LastScan;
         // The demo car only has the modules its quick test shows (before the first quick test, assume it has them all).
@@ -482,7 +482,7 @@ public sealed class ServiceViewModel : PageViewModel
         if (_selected is not { } item || _session.Backend is not { } backend) return;
         _checking = true;
         Changed();
-        Status = "Checking the car...";
+        Status = Tr.Get("service.checking");
         try
         {
             var state = _session.IsDemo
@@ -498,20 +498,21 @@ public sealed class ServiceViewModel : PageViewModel
                 Checks.Add(new ServiceCheckViewModel(c, Changed));
             _checked = true;
             Raise(nameof(HasChecks));
-            Status = Checks.Any(c => c.Failed) ? "Fix the items marked NO, then check again."
-                : Checks.Any(c => c.Unknown) ? "Confirm the items Klemme15 couldn't measure, tick the boxes, then run."
-                : "All checks passed. Tick the boxes, then run.";
+            Status = Checks.Any(c => c.Failed) ? Tr.Get("service.fixNo")
+                : Checks.Any(c => c.Unknown) ? Tr.Get("service.confirmUnknown")
+                : Tr.Get("service.allPassed");
             // A module with faults stored often refuses jobs (some faults put it in a fallback mode): say so up front.
             if (ModuleOf(item.Function) is { } module
                 && _session.LastScan?.Ecus.FirstOrDefault(r => r.Ecu.Id == module.Id) is { } last
                 && last.Faults.Count(f => !f.IsInfo) is var stored and > 0)
-                Status += $" Note: the {module.Name} had {stored} fault{(stored == 1 ? "" : "s")} stored at the last quick test"
-                          + $" ({string.Join(", ", last.Faults.Where(f => !f.IsInfo).Take(4).Select(f => f.Code))}{(stored > 4 ? ", ..." : "")})."
-                          + " A module can refuse to run this until they're dealt with: look at them on the Faults page first.";
+            {
+                var codes = string.Join(", ", last.Faults.Where(f => !f.IsInfo).Take(4).Select(f => f.Code)) + (stored > 4 ? ", ..." : "");
+                Status += " " + (stored == 1 ? Tr.F("service.faultNoteOne", module.Name, codes) : Tr.F("service.faultNoteMany", module.Name, stored, codes));
+            }
         }
         catch (Exception e)
         {
-            Status = $"Couldn't check the car: {e.Message}";
+            Status = Tr.F("service.checkFailed", e.Message);
         }
         finally
         {
@@ -529,7 +530,7 @@ public sealed class ServiceViewModel : PageViewModel
         Result = null;
         ResultDetails.Clear();
         SetCapture(null);
-        Status = $"Running '{item.Title}'. Don't switch off the ignition or unplug the cable.";
+        Status = Tr.F("service.running", item.Title);
         var cutOff = false;
         using var job = _session.BeginOperation(new RunningOperation
         {
@@ -545,8 +546,8 @@ public sealed class ServiceViewModel : PageViewModel
                 if (!guard.Allowed)
                 {
                     ResultOk = false;
-                    Result = $"Not started: {guard.Reason}";
-                    Status = "Nothing was sent to the module.";
+                    Result = Tr.F("service.notStarted", guard.Reason);
+                    Status = Tr.Get("service.nothingSent");
                     return;
                 }
             }
@@ -556,27 +557,27 @@ public sealed class ServiceViewModel : PageViewModel
             cutOff = outcome.CutOff;
             foreach (var d in outcome.Details) ResultDetails.Add(d);
             SetCapture(outcome.Capture);
-            Result = outcome.Success ? outcome.Message : $"Didn't work: {outcome.Message}";
-            Status = outcome.Success ? "Finished. Follow the steps under 'Afterwards'." : "Stopped. Nothing is running now; the traffic log (Log page) has the details.";
+            Result = outcome.Success ? outcome.Message : Tr.F("service.didntWork", outcome.Message);
+            Status = outcome.Success ? Tr.Get("service.finished") : Tr.Get("service.stoppedLog");
         }
         catch (OperationCanceledException)
         {
             ResultOk = false;
-            Result = "Stopped. The module takes back control of anything it was driving.";
+            Result = Tr.Get("service.stopped");
             Status = "";
         }
         catch (Exception e) when (e is DiagnosticException or TimeoutException && ServiceOutcome.IsCutOff(e))
         {
             cutOff = true;
             ResultOk = false;
-            Result = $"Cut off: {e.Message}";
+            Result = Tr.F("service.cutOff", e.Message);
         }
         finally
         {
             if (cutOff)
             {
                 _session.OperationCutOff();
-                Status = "The connection was lost mid-job. The message at the top says what to do now.";
+                Status = Tr.Get("service.connectionLost");
             }
             else _session.EndOperation();
             _running = false;

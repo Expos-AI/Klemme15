@@ -10,6 +10,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+using Klemme15.App.Services;
 using Klemme15.Core;
 using Klemme15.Data;
 
@@ -21,8 +22,8 @@ public sealed class SessionState : ViewModelBase
     private IDiagnosticBackend? _backend;
     private VehicleFamily? _vehicle;
     private VehicleModel? _model;
-    private string _status = "Not connected";
-    private string _connection = "Not connected";
+    private string _status = Tr.Get("session.notConnected");
+    private string _connection = Tr.Get("session.notConnected");
     private VehicleScanResult? _lastScan;
     private bool _isDemo;
 
@@ -208,7 +209,7 @@ public sealed class SessionState : ViewModelBase
     public bool IsSnapshot => _snapshot is not null;
 
     public string SnapshotBanner => _snapshot is { } s
-        ? $"Viewing a snapshot from {s.Manifest.Created.LocalDateTime:d MMM yyyy HH:mm}, {s.Manifest.ModelName ?? s.Manifest.Chassis ?? "BMW"}. Nothing is connected and nothing can be changed.{(s.Fingerprint is { } fp ? $" Fingerprint {fp}." : "")}"
+        ? Tr.F("session.snapshotBanner", s.Manifest.Created.LocalDateTime.ToString("d MMM yyyy HH:mm"), s.Manifest.ModelName ?? s.Manifest.Chassis ?? "BMW") + (s.Fingerprint is { } fp ? " " + Tr.F("session.fingerprint", fp) : "")
         : "";
 
     private bool _isWatching;
@@ -240,7 +241,7 @@ public sealed class SessionState : ViewModelBase
         IsDemo = false;
         Snapshot = snapshot;
         Backend = new SnapshotBackend(snapshot);
-        Connection = $"Snapshot {snapshot.Manifest.Created.LocalDateTime:d MMM yyyy}";
+        Connection = Tr.F("session.snapshotConnection", snapshot.Manifest.Created.LocalDateTime.ToString("d MMM yyyy"));
         Status = SnapshotBanner;
         PublishScan(snapshot.Scan);
         SnapshotOpened?.Invoke(snapshot);
@@ -249,7 +250,7 @@ public sealed class SessionState : ViewModelBase
     /// <summary>Builds a snapshot of the car now: the last quick test, live data, tests and (if asked) coding and the traffic log.</summary>
     public CarSnapshot BuildSnapshot(string? note, bool includeLive, bool includeTests, bool includeCoding, bool includeLog, string appVersion)
     {
-        var scan = _lastScan ?? throw new DiagnosticException("Run a quick test first: the snapshot is built around it.");
+        var scan = _lastScan ?? throw new DiagnosticException(Tr.Get("session.needQuickTest"));
         return new CarSnapshot
         {
             Manifest = new SnapshotManifest
@@ -369,7 +370,7 @@ public sealed class SessionState : ViewModelBase
         catch
         {
             await backend.DisposeAsync();
-            Status = "Not connected";
+            Status = Tr.Get("session.notConnected");
             throw;
         }
         Vehicle = vehicle;
@@ -384,14 +385,14 @@ public sealed class SessionState : ViewModelBase
                 if (!ReferenceEquals(_backend, backend)) return;   // already disconnected, or another car by now
                 Log.Note("The cable stopped responding; disconnecting");
                 await DisconnectAsync();
-                Status = "The cable stopped responding, so Klemme15 disconnected. Check the plug at both ends, then connect again in the Garage.";
+                Status = Tr.Get("session.cableLost");
             });
         // The connection is up from here. What follows is optional and can be slow (in EDIABAS mode a module that
         // doesn't answer takes seconds), so it must never leave the app looking half-connected.
-        Connection = settings.Replay is not null ? "Recording (playback)" : settings.Demo ? "Demo car" : Klemme15.Protocols.Transport.NetworkTransport.IsNetworkAddress(settings.Port) ? $"Network cable {settings.Port![(settings.Port!.IndexOf("://") + 3)..]}" : $"Cable on {settings.Port}";
-        Status = settings.Replay is { } played ? $"Playing back a {vehicle.Id} {model?.Name} recording from {played.Info.Started:d MMM yyyy}: nothing is sent to a car. Pages that weren't used while recording have nothing to show.".Replace("  ", " ")
-            : settings.Demo ? $"{vehicle.Id} {model?.Name} demo car: nothing is sent to a real car".Replace("  ", " ")
-            : $"{vehicle.Id} {model?.Name} via {backend.Name}".Replace("  ", " ");
+        Connection = settings.Replay is not null ? Tr.Get("session.playback") : settings.Demo ? Tr.Get("session.demoCar") : Klemme15.Protocols.Transport.NetworkTransport.IsNetworkAddress(settings.Port) ? Tr.F("session.networkCable", settings.Port![(settings.Port!.IndexOf("://") + 3)..]) : Tr.F("session.cableOn", settings.Port);
+        Status = settings.Replay is { } played ? Tr.F("session.playingBack", vehicle.Id, model?.Name, played.Info.Started.ToString("d MMM yyyy")).Replace("  ", " ")
+            : settings.Demo ? Tr.F("session.demoStatus", vehicle.Id, model?.Name).Replace("  ", " ")
+            : Tr.F("session.connectedVia", vehicle.Id, model?.Name, backend.Name).Replace("  ", " ");
         // The engine computer's part number pins down its exact version (MSV70 vs MSV80 on an N52), which the
         // readings and guided tests need before any quick test has run.
         _engineIdentity = null;
@@ -428,12 +429,12 @@ public sealed class SessionState : ViewModelBase
         Backend = null;
         Voltage = null;
         PublishScan(null);
-        Connection = "Not connected";
+        Connection = Tr.Get("session.notConnected");
         if (b is not null)
         {
             try { await b.DisposeAsync(); } catch (Exception) { /* cable may already be gone */ }
         }
         // While a tool is connected the car stays awake and draws 10-20 A with the engine off; a reminder costs nothing.
-        Status = wasCar ? "Disconnected. Switch the ignition off (Start/Stop) so the car can go to sleep." : "Not connected";
+        Status = wasCar ? Tr.Get("session.disconnected") : Tr.Get("session.notConnected");
     }
 }

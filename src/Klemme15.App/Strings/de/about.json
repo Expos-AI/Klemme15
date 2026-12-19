@@ -1,0 +1,8 @@
+{
+  "about.tagline": "Kostenlose Open-Source-Diagnose für ältere BMW.",
+  "about.blurb": "Fehlerspeicher aller Steuergeräte lesen und löschen, Live-Daten ansehen und aufzeichnen, geführte Tests und Servicefunktionen ausführen und vor dem Codieren eine Sicherung anlegen. Es läuft mit einem K+DCAN-Kabel unter Windows, macOS und Linux, ohne Händlersoftware.",
+  "about.confirmed": "Erprobt an einem E90 325i von 2006 über D-CAN. Andere Modelle, Servicefunktionen und Codierung entstehen aus veröffentlichten Untersuchungen zu jedem Steuergerät und werden an simulierten Fahrzeugen geprüft; die Erprobung an weiteren Modellen läuft, Testberichte sind willkommen.",
+  "about.independent": "Unabhängiges Projekt, ohne Verbindung zur BMW AG und nicht von ihr unterstützt. BMW, ISTA, INPA, NCS Expert und EDIABAS sind Marken der BMW AG.",
+  "about.author": "Entwickelt und gepflegt von Kindric Castro",
+  "about.license": "Lizenziert unter GPL-3.0-or-later. Ihre Daten bleiben auf Ihrem Computer: siehe Datenschutzerklärung."
+}

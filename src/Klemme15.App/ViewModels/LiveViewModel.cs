@@ -47,7 +47,7 @@ public sealed class LiveParameterViewModel(LiveParameter parameter) : ViewModelB
     public bool IsSelected { get => _isSelected; set => Set(ref _isSelected, value); }
     public string Value { get => _value; private set => Set(ref _value, value); }
     public IReadOnlyList<double> Points { get => _points; private set => Set(ref _points, value); }
-    public string Range => _min is null ? "" : $"min {_min:0.#}  max {_max:0.#}";
+    public string Range => _min is null ? "" : Tr.F("live.range", _min.Value.ToString("0.#", CultureInfo.CurrentCulture), _max!.Value.ToString("0.#", CultureInfo.CurrentCulture));
     public double? Latest { get; private set; }
 
     public void Update(LiveValue v)
@@ -149,7 +149,7 @@ public sealed partial class LiveViewModel : PageViewModel
     /// <summary>A recording from a session that ended without saving it.</summary>
     public bool HasRecovered => _recovered is not null;
     public string RecoveredText => _recovered is { } file
-        ? $"A live data recording from {RecordingAutosave.When(file)} wasn't saved before Klemme15 closed. It's still here."
+        ? Tr.F("live.recovered", RecordingAutosave.When(file))
         : "";
     public RelayCommand OpenRecoveredCommand { get; }
     public RelayCommand DiscardRecoveredCommand { get; }
@@ -174,7 +174,7 @@ public sealed partial class LiveViewModel : PageViewModel
         _settings = settings;
         InitTools();
         StartCommand = new AsyncCommand(RunAsync, () => _session.IsConnected && !_session.IsWatching && _session.BusyWith is null && !_running && Parameters.Any(p => p.IsSelected), e => Error = e is IOException or TimeoutException or UnauthorizedAccessException
-            ? $"The connection to the cable was lost ({e.Message}). Check that it's pushed in at both ends, then press Start again. If it keeps happening, the cable may be failing: try another one (the cable guide has more)."
+            ? Tr.F("live.connectionLost", e.Message)
             : e.Message);
         StopCommand = new RelayCommand(Stop, () => _running);
         RecordCommand = new RelayCommand(() =>
@@ -193,7 +193,7 @@ public sealed partial class LiveViewModel : PageViewModel
         {
             if (_recovered is not { } file) return;
             try { AnalyseRecording?.Invoke(File.ReadAllText(file)); }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Error = $"Couldn't open the recording: {e.Message}"; }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Error = Tr.F("live.openFailed", e.Message); }
         });
         DiscardRecoveredCommand = new RelayCommand(() => ForgetRecovered(delete: true));
         _session.PropertyChanged += (_, e) =>
@@ -203,7 +203,7 @@ public sealed partial class LiveViewModel : PageViewModel
         };
     }
 
-    public override string Title => "Live data";
+    public override string Title => Tr.Get("main.page.live");
     public override Geometry Icon => Icons.Live;
 
     public ObservableCollection<LiveParameterViewModel> Parameters { get; } = [];
@@ -212,10 +212,10 @@ public sealed partial class LiveViewModel : PageViewModel
     public bool IsRecording => _recording is not null;
     public string Rate { get => _rate; private set => Set(ref _rate, value); }
     public bool HasParameters => Parameters.Count > 0;
-    public string EmptyText => _session.IsSnapshot ? "This snapshot has no live data. If the owner included some, it replays on the Analyse page."
+    public string EmptyText => _session.IsSnapshot ? Tr.Get("live.empty.snapshot")
         : _session.IsConnected
-        ? "This connection offers no live engine values yet. In EDIABAS mode, add values from the Expert page."
-        : "Connect to your car (or open a demo car) in the Garage first.";
+        ? Tr.Get("live.empty.noValues")
+        : Tr.Get("live.empty.notConnected");
 
     public string? Error
     {
@@ -349,13 +349,12 @@ public sealed partial class LiveViewModel : PageViewModel
     public bool CanFind => _session.IsConnected && !_session.IsSnapshot && Engine is { } engine && _session.Readings is { } r && r.Supports(engine);
 
     public string FindHint => _session.IsSnapshot || !_session.IsConnected ? ""
-        : CanFind ? "Type what you're after, like knock, VANOS, oil temperature or boost. Anything the engine computer reports can be added."
+        : CanFind ? Tr.Get("live.findHint.search")
         : _session.ObdValuesOnly
-            ? "On this car, the engine computer's own values (knock, VANOS and so on) need EDIABAS mode with your own BMW files. The standard engine values are below."
+            ? Tr.Get("live.findHint.obdOnly")
         : _session.Readings is not null
-            ? "Klemme15 doesn't know this engine computer's version yet. Run the quick test, then come back to add more values."
-            : "To add more of the engine computer's own values (knock, VANOS targets and so on), press \"Add engine readings\" in the Garage (a one-time free download, no BMW files needed) and connect again"
-              + (Klemme15.BackendFactory.EdiabasAvailable ? ", or use your own BMW files in EDIABAS mode." : ".");
+            ? Tr.Get("live.findHint.unknownVersion")
+            : Klemme15.BackendFactory.EdiabasAvailable ? Tr.Get("live.findHint.downloadOrEdiabas") : Tr.Get("live.findHint.download");
 
     public string FindText
     {
@@ -375,20 +374,20 @@ public sealed partial class LiveViewModel : PageViewModel
         {
             if (_catalog is null)
             {
-                FindStatus = "Looking up what the engine computer offers...";
+                FindStatus = Tr.Get("live.find.looking");
                 _catalog = await readings.ListReadingsAsync(engine);
             }
         }
         catch (Exception e) when (e is DiagnosticException or NotSupportedException)
         {
-            FindStatus = $"Couldn't list the engine computer's values: {e.Message}";
+            FindStatus = Tr.F("live.find.listFailed", e.Message);
             return;
         }
         if (version != _findVersion) return;   // the owner kept typing
         Found.Clear();
         foreach (var f in ValueFinder.Find(_catalog, _findText))
             Found.Add(new FoundValueViewModel(f, IsAddedJob, AddAsync, RemoveJob));
-        FindStatus = Found.Count == 0 ? $"Nothing matches \"{_findText.Trim()}\" on this engine computer." : "";
+        FindStatus = Found.Count == 0 ? Tr.F("live.find.nothing", _findText.Trim()) : "";
     }
 
     private bool IsAddedJob(string job) => Engine is { } engine && _session.Readings is { } readings
@@ -414,10 +413,10 @@ public sealed partial class LiveViewModel : PageViewModel
         try { values = await readings.ReadAsync(engine, found.Job); }
         catch (Exception e) when (e is DiagnosticException or NotSupportedException)
         {
-            FindStatus = $"The engine computer didn't give {found.Title}: {e.Message}";
+            FindStatus = Tr.F("live.find.didntGive", found.Title, e.Message);
             return;
         }
-        if (values.Count == 0) { FindStatus = $"The engine computer didn't report {found.Title}."; return; }
+        if (values.Count == 0) { FindStatus = Tr.F("live.find.didntReport", found.Title); return; }
         foreach (var v in values)
         {
             var source = readings.PinSource(engine, found.Job, v.Name);
@@ -429,8 +428,8 @@ public sealed partial class LiveViewModel : PageViewModel
         AddFavorites();
         found.Refresh();
         FindStatus = values.Count == 1
-            ? $"Added {found.Title}. It's ticked below and recorded with the rest."
-            : $"Added {values.Count} values from {found.Title}.";
+            ? Tr.F("live.find.addedOne", found.Title)
+            : Tr.F("live.find.addedMany", values.Count, found.Title);
     }
 
     private void OnParameterChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
@@ -514,7 +513,7 @@ public sealed partial class LiveViewModel : PageViewModel
                         string.Join(",", _columns.Select(p => byId.ContainsKey(p.Parameter.Id) ? p.Latest?.ToString(CultureInfo.InvariantCulture) ?? "" : "")));
                 frames++;
                 var seconds = (DateTime.UtcNow - started).TotalSeconds;
-                if (seconds > 0) Rate = $"{frames / seconds:0.0} updates/s";
+                if (seconds > 0) Rate = Tr.F("live.rate", (frames / seconds).ToString("0.0", CultureInfo.CurrentCulture));
                 // Pace to about 25 updates a second at most. A read that already took that long (many values, a slow
                 // module) goes straight on: the old fixed 50 ms pause on top of every read halved the rate for nothing.
                 var took = System.Diagnostics.Stopwatch.GetElapsedTime(tick).TotalMilliseconds;
@@ -536,7 +535,7 @@ public sealed partial class LiveViewModel : PageViewModel
         if (_recording is null) return;
         var text = _recording.ToString();
         // Keep the recording until it's really saved: cancelling the dialog, or a save that fails, loses nothing.
-        if (!await _dialogs.SaveTextAsync("Save live data recording", $"klemme15-live-{DateTime.Now:yyyyMMdd-HHmm}.csv", "csv", text)) return;
+        if (!await _dialogs.SaveTextAsync(Tr.Get("live.saveDialogTitle"), $"klemme15-live-{DateTime.Now:yyyyMMdd-HHmm}.csv", "csv", text)) return;
         _recording = null;
         _autosave?.Discard();   // it's saved where the owner wants it; the safety copy isn't needed any more
         _autosave = null;

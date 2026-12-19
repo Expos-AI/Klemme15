@@ -25,7 +25,7 @@ public sealed class CodingModuleItem(EcuDefinition ecu, EcuIdentity? identity, A
     public EcuDefinition Ecu { get; } = ecu;
     public EcuIdentity? Identity { get; } = identity;
     public string Name => Ecu.Name;
-    public string Detail => Identity is null ? "" : string.Join("  ", new[] { Identity.PartNumber is { } p ? $"Part {p}" : null, Identity.CodingIndex is { } c ? $"CI {c}" : null }.Where(x => x is not null));
+    public string Detail => Identity is null ? "" : string.Join("  ", new[] { Identity.PartNumber is { } p ? Tr.F("coding.module.part", p) : null, Identity.CodingIndex is { } c ? Tr.F("coding.module.ci", c) : null }.Where(x => x is not null));
     public bool IsSelected { get => _isSelected; set => Set(ref _isSelected, value); }
     public RelayCommand SelectCommand => new(() => select(this));
 }
@@ -45,7 +45,7 @@ public sealed class CodingBackupItem : ViewModelBase
     public string Path { get; }
     public CodingBackup Backup { get; }
     public string Title => $"{Backup.Taken.LocalDateTime:yyyy-MM-dd HH:mm}" + (Backup.Note is { } n ? $", {n}" : "");
-    public string Detail => $"{Backup.Blocks.Count} blocks" + (Backup.PartNumber is { } p ? $", part {p}" : "");
+    public string Detail => Tr.F("coding.backup.blocks", Backup.Blocks.Count) + (Backup.PartNumber is { } p ? Tr.F("coding.backup.part", p) : "");
     public AsyncCommand RestoreCommand { get; }
     public AsyncCommand CompareCommand { get; }
 }
@@ -67,18 +67,18 @@ public sealed class CodingToggleItem(string title, string description, string? c
     public bool HasCaveat => caveat is not null;
     public string StateText => State switch
     {
-        ToggleState.On => IsPreset ? "All on" : $"On ({count} setting{(count == 1 ? "" : "s")})",
-        ToggleState.Off => IsPreset ? "All off (factory)" : "Off (factory)",
-        ToggleState.Mixed => "Partly on",
-        ToggleState.Unknown => "Can't tell",
-        _ => "Not in this module",
+        ToggleState.On => IsPreset ? Tr.Get("coding.state.allOn") : count == 1 ? Tr.Get("coding.state.onOne") : Tr.F("coding.state.onMany", count),
+        ToggleState.Off => IsPreset ? Tr.Get("coding.state.allOff") : Tr.Get("coding.state.off"),
+        ToggleState.Mixed => Tr.Get("coding.state.mixed"),
+        ToggleState.Unknown => Tr.Get("coding.state.unknown"),
+        _ => Tr.Get("coding.state.unavailable"),
     };
-    public string IncludesText => IsPreset ? "Includes: " + string.Join(", ", Toggles.Select(t => t.Title.Split(':')[0])) : "";
+    public string IncludesText => IsPreset ? Tr.F("coding.preset.includes", string.Join(", ", Toggles.Select(t => t.Title.Split(':')[0]))) : "";
     public bool Available => State is not ToggleState.Unavailable;
     public bool CanTurnOn => canWrite && State is ToggleState.Off or ToggleState.Mixed;
     public bool CanTurnOff => canWrite && State is ToggleState.On or ToggleState.Mixed;
-    public string OnLabel => IsPreset ? "Apply all" : "Turn on";
-    public string OffLabel => IsPreset ? "Undo all" : "Turn off";
+    public string OnLabel => IsPreset ? Tr.Get("coding.preset.applyAll") : Tr.Get("coding.turnOn");
+    public string OffLabel => IsPreset ? Tr.Get("coding.preset.undoAll") : Tr.Get("coding.turnOff");
     public RelayCommand TurnOnCommand => new(() => request(this, true));
     public RelayCommand TurnOffCommand => new(() => request(this, false));
 }
@@ -132,7 +132,7 @@ public sealed partial class CodingViewModel : PageViewModel
         UpdateNcsStatus();
     }
 
-    public override string Title => "Coding";
+    public override string Title => Tr.Get("main.page.coding");
     public override Geometry Icon => Icons.Coding;
 
     public ObservableCollection<CodingModuleItem> Modules { get; } = [];
@@ -154,9 +154,7 @@ public sealed partial class CodingViewModel : PageViewModel
             if (_selected is not { } m || HasPresets) return "";
             var names = CodingPresets.All.Where(p => p.Module.Equals(CodingProtocol.ShortName(m.Ecu), StringComparison.OrdinalIgnoreCase)).Select(p => p.Title).ToList();
             if (names.Count == 0) return "";
-            return $"One-click: {string.Join("; ", names)}. This unlocks as soon as Klemme15 knows exactly where these settings live in your module " +
-                   $"(part {m.Identity?.PartNumber ?? "unknown"}): either pick your NCS Expert data folder and verify it once (step 2), or once someone with " +
-                   "the same module shares a verified map. Klemme15 never guesses coding bits: a wrong bit in this module can switch off lights or worse.";
+            return Tr.F("coding.presets.locked", string.Join("; ", names), m.Identity?.PartNumber ?? Tr.Get("coding.unknown"));
         }
     }
     public bool HasPresetLocked => PresetLockedText.Length > 0;
@@ -199,7 +197,7 @@ public sealed partial class CodingViewModel : PageViewModel
     }
 
     public string PendingText => _pending is { } p
-        ? $"{(p.On ? (p.Item.IsPreset ? "Apply" : "Turn on") : (p.Item.IsPreset ? "Undo" : "Turn off"))}: {p.Item.Title} on {ModuleTitle}? Klemme15 saves a backup first, writes only these settings' bits in one go, reads everything back and puts the original back if anything looks wrong."
+        ? Tr.F("coding.pending.text", p.On ? (p.Item.IsPreset ? Tr.Get("coding.pending.apply") : Tr.Get("coding.pending.turnOn")) : (p.Item.IsPreset ? Tr.Get("coding.pending.undo") : Tr.Get("coding.pending.turnOff")), p.Item.Title, ModuleTitle)
         : "";
     public bool HasPending => _pending is not null;
     public bool PendingIsPreset => _pending is { Item.IsPreset: true };
@@ -242,11 +240,11 @@ public sealed partial class CodingViewModel : PageViewModel
         if (again is not null) Select(again);
         else if (_selected is not null) Select(null);
         Status = _session.Snapshot is { } snap
-            ? "Viewing a snapshot: nothing can be read from or written to a car. " + (snap.Coding.Count == 0 ? "The owner didn't include any coding."
-                : "The owner included the coding of " + string.Join(", ", snap.Coding.Select(c => $"{c.Module} (part {c.PartNumber}, CI {c.CodingIndex}, {c.Blocks.Count} blocks)")) + ". It's there to look at: it can never be written to a car from a snapshot.")
-            : _session.Backend is null ? "Connect to the car (or a demo car) in the Garage first."
-            : _session.Backend is not IRawRequests ? "Coding uses Klemme15's own connection: reconnect without \"Use my own BMW files (EDIABAS mode)\"."
-            : scan is null ? "Run the quick test first: Klemme15 codes only modules that answered it." : "";
+            ? Tr.Get("coding.status.snapshot") + " " + (snap.Coding.Count == 0 ? Tr.Get("coding.status.snapshotNoCoding")
+                : Tr.F("coding.status.snapshotCoding", string.Join(", ", snap.Coding.Select(c => Tr.F("coding.status.snapshotModule", c.Module, c.PartNumber, c.CodingIndex, c.Blocks.Count)))))
+            : _session.Backend is null ? Tr.Get("coding.status.noCar")
+            : _session.Backend is not IRawRequests ? Tr.Get("coding.status.ediabas")
+            : scan is null ? Tr.Get("coding.status.noScan") : "";
         Refresh(ReadCommand, BackupCommand, RestoreFileCommand, VerifyCommand, ExportCommand);
         RebuildLibrary();
         RebuildRetrofits();
@@ -296,12 +294,12 @@ public sealed partial class CodingViewModel : PageViewModel
         Raise(nameof(HasBackups));
     }
 
-    private IRawRequests Raw => _session.Backend as IRawRequests ?? throw new DiagnosticException("This connection can't read coding.");
+    private IRawRequests Raw => _session.Backend as IRawRequests ?? throw new DiagnosticException(Tr.Get("coding.error.noRaw"));
 
     private async Task<T> Busy<T>(Func<Task<T>> work)
     {
-        if (_session.IsWatching) { Status = "Stop the Ghost Hunter first: one cable can only carry one conversation with the car."; return default!; }
-        if (_session.BusyWith is { } other && other != "coding") { Status = $"Wait for \"{other}\" to finish (or stop it) first: one cable can only carry one conversation with the car."; return default!; }
+        if (_session.IsWatching) { Status = Tr.Get("coding.busy.ghostHunter"); return default!; }
+        if (_session.BusyWith is { } other && other != "coding") { Status = Tr.F("coding.busy.other", other); return default!; }
         using var bus = _session.ClaimBus("coding");
         _busy = true;
         Refresh(ReadCommand, BackupCommand, RestoreFileCommand, VerifyCommand, ConfirmCommand, ChooseNcsCommand, ExportCommand);
@@ -333,12 +331,12 @@ public sealed partial class CodingViewModel : PageViewModel
         if (_selected is not { } m) return;
         await Busy(async () =>
         {
-            Status = "Reading the coding...";
+            Status = Tr.Get("coding.reading");
             _blocks = await CodingProtocol.DiscoverAsync(Raw, m.Ecu, new Progress<string>(s => Status = s));
             _session.Log.Note($"Coding read from {m.Ecu.Name}: {_blocks.Count} blocks");
             RememberForSnapshot(m, _blocks);
-            if (_blocks.Count == 0) { Status = $"{m.Name} didn't return any coding blocks."; return 0; }
-            Status = $"Read {_blocks.Count} coding blocks.";
+            if (_blocks.Count == 0) { Status = Tr.F("coding.noBlocks", m.Name); return 0; }
+            Status = Tr.F("coding.readDone", _blocks.Count);
             PickModuleFile(null);
             return 0;
         });
@@ -352,19 +350,19 @@ public sealed partial class CodingViewModel : PageViewModel
         if (_library is null)
         {
             NcsStatus = _settings.NcsFolder is null
-                ? "To see settings by name, point Klemme15 at your NCS Expert data folder (usually C:\\NCSEXPER\\DATEN). Backups and restores work without it."
-                : $"No NCS data for this car family in {_settings.NcsFolder}.";
+                ? Tr.Get("coding.ncs.noFolder")
+                : Tr.F("coding.ncs.noFamilyData", _settings.NcsFolder);
             FillToggles();
             return;
         }
         var candidates = _library.Candidates(CodingProtocol.ShortName(m.Ecu), m.Identity?.CodingIndex, _blocks, trace);
-        if (candidates.Count == 0) { NcsStatus = $"None of the module files in {_library.Folder} fits {m.Name}."; FillToggles(); return; }
+        if (candidates.Count == 0) { NcsStatus = Tr.F("coding.ncs.noFit", _library.Folder, m.Name); FillToggles(); return; }
         _module = _library.Load(candidates[0].FileName);
         if (_evidence is not null && _evidence.Module.FileName != _module.FileName) _evidence = null; // a different file isn't verified
         _layout = trace is null
             ? NcsLayout.Candidates.MaxBy(l => NcsDecoder.Plausibility(_module, l, _blocks))
             : NcsDecoder.Verify(_module, _blocks, trace).Layout;
-        NcsStatus = $"Module file {_module.FileName}: {candidates[0].Why}. {_module.Supported.Count()} settings.";
+        NcsStatus = Tr.F("coding.ncs.moduleFile", _module.FileName, candidates[0].Why, _module.Supported.Count());
         FillSettings();
         FillToggles();
         VerifyCommand.RaiseCanExecuteChanged();
@@ -432,13 +430,13 @@ public sealed partial class CodingViewModel : PageViewModel
     }
 
     public bool HasShared => _shared is not null && _module is null;
-    public string SharedText => _shared is { } s ? $"A community-verified map for this module (part {s.PartNumber}) is built in, so these options work without NCS data." : "";
+    public string SharedText => _shared is { } s ? Tr.F("coding.sharedMap", s.PartNumber) : "";
 
     private async Task<CodingBackup> TakeBackupAsync(string? note)
     {
         var m = _selected!;
         var blocks = _blocks ?? await CodingProtocol.DiscoverAsync(Raw, m.Ecu, new Progress<string>(s => Status = s));
-        if (blocks.Count == 0) throw new DiagnosticException($"{m.Name} didn't return any coding blocks.");
+        if (blocks.Count == 0) throw new DiagnosticException(Tr.F("coding.noBlocks", m.Name));
         var backup = new CodingBackup
         {
             ModuleId = m.Ecu.Id, ModuleName = m.Name, PartNumber = m.Identity?.PartNumber, CodingIndex = m.Identity?.CodingIndex,
@@ -465,7 +463,7 @@ public sealed partial class CodingViewModel : PageViewModel
             var b = await TakeBackupAsync(null);
             _blocks = b.Blocks;
             RememberForSnapshot(_selected, b.Blocks);
-            Status = $"Backup saved: {b.Blocks.Count} blocks. Keep a copy somewhere safe: it is the way back if any coding tool goes wrong.";
+            Status = Tr.F("coding.backupSaved", b.Blocks.Count);
             return 0;
         });
     }
@@ -476,7 +474,7 @@ public sealed partial class CodingViewModel : PageViewModel
         if (_session.IsDemo) return true;
         var guard = await WriteGuard.CheckAsync(_session.Backend!, m.Ecu, m.Identity, WriteKind.Coding,
             _session.Vehicle?.Modules.FirstOrDefault(x => x.IsEngine), _session.Measurements);
-        if (!guard.Allowed) Status = $"Not written: {guard.Reason}";
+        if (!guard.Allowed) Status = Tr.F("coding.notWritten", guard.Reason);
         return guard.Allowed;
     }
 
@@ -485,7 +483,7 @@ public sealed partial class CodingViewModel : PageViewModel
         if (_selected is not { } m) return;
         await Busy(async () =>
         {
-            if (!Experimental) { Status = "Restoring writes to the module: switch on experimental functions on the Service page first."; return 0; }
+            if (!Experimental) { Status = Tr.Get("coding.restore.needsExperimental"); return 0; }
             if (CodingProtocol.Mismatch(item.Backup, m.Ecu, m.Identity) is { } why) { Status = why; return 0; }
             if (!await GuardAsync()) return 0;
             _blocks = null;
@@ -506,21 +504,21 @@ public sealed partial class CodingViewModel : PageViewModel
             }
             _session.Log.Note($"Coding of {m.Name} restored from {item.Title}: {written} blocks written");
             _blocks = null;
-            Status = written == 0 ? "The module already matches this backup: nothing to write."
-                : $"Restored {written} block{(written == 1 ? "" : "s")} and read them back. Switch the ignition off for 10 seconds and on again.";
+            Status = written == 0 ? Tr.Get("coding.restore.nothing")
+                : written == 1 ? Tr.Get("coding.restore.doneOne") : Tr.F("coding.restore.doneMany", written);
             return 0;
         });
     }
 
     private async Task RestoreFromFileAsync()
     {
-        var text = await _dialogs.OpenTextAsync("Restore a coding backup", "Klemme15 coding backup", ["*.k15coding.json", "*.json"]);
+        var text = await _dialogs.OpenTextAsync(Tr.Get("coding.restore.dialogTitle"), Tr.Get("coding.restore.fileType"), ["*.k15coding.json", "*.json"]);
         if (text is null || _selected is null) return;
         CodingBackup backup;
         try { backup = CodingBackup.FromJson(text); }
         catch (Exception e) when (e is System.Text.Json.JsonException or InvalidDataException or FormatException or ArgumentException or InvalidOperationException or NullReferenceException)
         {
-            Status = "That file isn't a Klemme15 coding backup. Pick a file saved with Back up now (it ends in .k15coding.json).";
+            Status = Tr.Get("coding.restore.notBackup");
             return;
         }
         await RestoreAsync(new CodingBackupItem("", backup, RestoreAsync, CompareAsync));
@@ -540,8 +538,8 @@ public sealed partial class CodingViewModel : PageViewModel
                 foreach (var (s, v) in NcsDecoder.Decode(_module, _layout, now))
                     if (before.TryGetValue(s.Key, out var old) && old != v) named.Add($"{s.Key}: {old ?? "?"} → {v ?? "?"}");
             }
-            Diff = diffs.Count == 0 ? $"The module's coding is identical to the backup from {item.Title}."
-                : $"{diffs.Count} byte{(diffs.Count == 1 ? "" : "s")} differ from the backup from {item.Title}:\n"
+            Diff = diffs.Count == 0 ? Tr.F("coding.compare.same", item.Title)
+                : (diffs.Count == 1 ? Tr.F("coding.compare.diffOne", item.Title) : Tr.F("coding.compare.diffMany", diffs.Count, item.Title)) + "\n"
                   + string.Join("\n", named.Count > 0 ? named : diffs.Select(d => d.ToString()));
             Status = "";
             return 0;
@@ -550,7 +548,7 @@ public sealed partial class CodingViewModel : PageViewModel
 
     private async Task ChooseNcsAsync()
     {
-        var folder = await _dialogs.PickFolderAsync("Your NCS Expert data folder (NCSEXPER\\DATEN)");
+        var folder = await _dialogs.PickFolderAsync(Tr.Get("coding.ncs.pickTitle"));
         if (folder is null) return;
         _settings.NcsFolder = folder;
         _settings.Save();
@@ -569,12 +567,12 @@ public sealed partial class CodingViewModel : PageViewModel
         }
         if (_settings.NcsFolder is null)
         {
-            NcsStatus = "Optional: point Klemme15 at your NCS Expert data folder (usually C:\\NCSEXPER\\DATEN) to see settings by name. Klemme15 doesn't include BMW's coding data.";
+            NcsStatus = Tr.Get("coding.ncs.optional");
             return;
         }
         var family = _session.Vehicle?.Id ?? _settings.VehicleId;
         _library = NcsLibrary.Open(_settings.NcsFolder, family);
-        NcsStatus = _library is null ? $"No NCS data for {family} found in {_settings.NcsFolder}." : $"NCS data: {_library.Folder} ({_library.ModuleFiles.Count} module files).";
+        NcsStatus = _library is null ? Tr.F("coding.ncs.notFound", family, _settings.NcsFolder) : Tr.F("coding.ncs.found", _library.Folder, _library.ModuleFiles.Count);
         UpdateSetup();
     }
 
@@ -584,7 +582,7 @@ public sealed partial class CodingViewModel : PageViewModel
     /// </summary>
     private async Task VerifyAsync()
     {
-        var text = await _dialogs.OpenTextAsync("NCS Expert's reading of this module (FSW_PSW.TRC)", "NCS Expert trace", ["*.TRC", "*.trc"]);
+        var text = await _dialogs.OpenTextAsync(Tr.Get("coding.verify.dialogTitle"), Tr.Get("coding.verify.fileType"), ["*.TRC", "*.trc"]);
         if (text is null) return;
         await VerifyWithTraceAsync(text);
     }
@@ -597,13 +595,13 @@ public sealed partial class CodingViewModel : PageViewModel
         {
             _blocks = await CodingProtocol.DiscoverAsync(Raw, _selected!.Ecu, new Progress<string>(s => Status = s));
             PickModuleFile(trace);
-            if (_module is null) { Verification = "No module file to verify."; return 0; }
+            if (_module is null) { Verification = Tr.Get("coding.verify.noModule"); return 0; }
             var result = NcsDecoder.Verify(_module, _blocks, trace);
             var evidence = new NcsEvidence(_module, trace, _blocks);
             _evidence = evidence.Layouts.Count > 0 ? evidence : null;
             Verification = _evidence is not null
-                ? $"Verified: {result.Summary} Klemme15 decodes this module the same way NCS Expert does. Writing is still experimental, and a backup is taken first."
-                : $"Not verified: {result.Summary} {string.Join("; ", result.Mismatches)}. Make sure the trace was read from this car's {_selected!.Name} just now. Writing stays locked.";
+                ? Tr.F("coding.verify.ok", result.Summary)
+                : Tr.F("coding.verify.failed", result.Summary, string.Join("; ", result.Mismatches), _selected!.Name);
             _session.Log.Note($"Coding map check for {_selected!.Name} with {_module.FileName}: {result.Summary}");
             FillSettings();
             FillToggles();
@@ -620,7 +618,7 @@ public sealed partial class CodingViewModel : PageViewModel
         var shared = evidence is null ? _shared : null;
         if (evidence is null && shared is null) return;
         Pending = null;
-        if (!Experimental) { Status = "Switch on experimental functions on the Service page first."; return; }
+        if (!Experimental) { Status = Tr.Get("coding.needsExperimental"); return; }
         await Busy(async () =>
         {
             if (!await GuardAsync()) return 0;
@@ -676,9 +674,9 @@ public sealed partial class CodingViewModel : PageViewModel
     {
         if (_selected is not { } m || _evidence is not { } evidence || _module?.FileName != evidence.Module.FileName) return;
         var entry = VerifiedCodingExport.FromEvidence(m.Ecu, m.Identity, _session.Vehicle?.Id ?? "", evidence);
-        if (entry is null) { Status = "Nothing verified to export yet."; return; }
-        var saved = await _dialogs.SaveTextAsync("Save a verified coding map to contribute",
+        if (entry is null) { Status = Tr.Get("coding.export.nothing"); return; }
+        var saved = await _dialogs.SaveTextAsync(Tr.Get("coding.export.dialogTitle"),
             $"{m.Ecu.Id}-{entry.PartNumber}.coding-verified.json", "json", VerifiedCodingExport.ToJson(entry));
-        Status = saved ? "Saved. Please open a pull request adding it to db/coding-verified.json so others with this module can use it." : "";
+        Status = saved ? Tr.Get("coding.export.saved") : "";
     }
 }

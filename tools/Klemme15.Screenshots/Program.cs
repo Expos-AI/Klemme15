@@ -35,6 +35,8 @@ AppBuilder.Configure<App>()
     .SetupWithoutStarting();
 AvaloniaSynchronizationContext.InstallIfNeeded();
 
+// English by default; KLEMME15_LANGUAGE=de renders the German screens (and their layout report) instead.
+Tr.Use(Environment.GetEnvironmentVariable("KLEMME15_LANGUAGE") ?? "en");
 var settings = new AppSettings { Theme = "Dark", Units = "Metric" };
 var vm = new MainViewModel(new NoDialogs(), settings);
 vm.ApplyTheme();

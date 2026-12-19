@@ -119,7 +119,7 @@ public sealed class ReadingGroupViewModel(string name, IReadOnlyList<ReadingItem
 {
     public string Name { get; } = name;
     public IReadOnlyList<ReadingItemViewModel> Items { get; } = items;
-    public string Count => Items.Count == 1 ? "1 reading" : $"{Items.Count} readings";
+    public string Count => Items.Count == 1 ? Tr.Get("readings.oneReading") : Tr.F("readings.nReadings", Items.Count);
 }
 
 /// <summary>
@@ -151,7 +151,7 @@ public sealed class ReadingsViewModel : PageViewModel
         _session.ScanUpdated += () => OnUi(RebuildModules);
     }
 
-    public override string Title => "Readings";
+    public override string Title => Tr.Get("main.page.readings");
     public override Geometry Icon => Icons.Readings;
 
     public ObservableCollection<ReadingModuleViewModel> Modules { get; } = [];
@@ -163,12 +163,10 @@ public sealed class ReadingsViewModel : PageViewModel
 
     /// <summary>What to do when readings aren't available, for this connection and this build.</summary>
     public string NotAvailableText => _session.IsSnapshot
-        ? "This snapshot has no module readings: they're read live from the car. Faults, the car's story and any test results are on the other pages."
-        : "Module readings need a table of each module's values. In the Garage, press \"Add engine readings\" (a one-time free download, no BMW files needed) and connect again."
-          + (Klemme15.BackendFactory.EdiabasAvailable
-              ? " You can instead use your own BMW files: in the cable setup, tick 'Use my own BMW files (EDIABAS mode)'."
-              : "")
-          + " Engine values such as RPM, temperatures and fuel trims are on the Live data page either way.";
+        ? Tr.Get("readings.snapshot")
+        : Tr.Get("readings.needTable")
+          + (Klemme15.BackendFactory.EdiabasAvailable ? " " + Tr.Get("readings.orEdiabas") : "")
+          + " " + Tr.Get("readings.liveAnyway");
 
     /// <summary>Readings work, but none of the modules that answered has a table yet.</summary>
     public bool NoModules => Available && Modules.Count == 0;
@@ -176,10 +174,10 @@ public sealed class ReadingsViewModel : PageViewModel
 
     public string ModuleTitle => _module?.Name ?? "";
     public string VariantText => _module is null || _session.Readings?.VariantOf(_module.Ecu) is not { } v ? ""
-        : _session.IsDemo ? "Demo values (made up, so you can try the page)"
+        : _session.IsDemo ? Tr.Get("readings.demoValues")
         : _session.Readings is Klemme15.Protocols.NativeReadings
-            ? $"Module version {v}: values read by Klemme15 using BMW's measurement table from the database you downloaded"
-            : $"Module version {v}: values computed by BMW's own scripts in your files";
+            ? Tr.F("readings.variantNative", v)
+            : Tr.F("readings.variantEdiabas", v);
 
     public string Filter
     {
@@ -257,7 +255,7 @@ public sealed class ReadingsViewModel : PageViewModel
             m.SelectCommand = new RelayCommand(() => Select(m));
             Modules.Add(m);
         }
-        Status = scan is null ? "Tip: run the quick test first, so only the modules your car has are listed." : "";
+        Status = scan is null ? Tr.Get("readings.tipQuickTest") : "";
         Raise(nameof(NoModules));
         Select(Modules.FirstOrDefault(m => m.Ecu.Id == keep) ?? Modules.FirstOrDefault());
     }
@@ -276,7 +274,7 @@ public sealed class ReadingsViewModel : PageViewModel
         if (module is null || _session.Readings is not { } readings) return;
 
         IsLoading = true;
-        Status = $"Finding the readings {module.Name} offers...";
+        Status = Tr.F("readings.finding", module.Name);
         try
         {
             var list = await readings.ListReadingsAsync(module.Ecu);
@@ -285,12 +283,12 @@ public sealed class ReadingsViewModel : PageViewModel
             Regroup();
             Raise(nameof(VariantText));
             Status = _all.Count == 0
-                ? $"{module.Name} offers no status readings without extra input."
-                : $"{_all.Count} readings. Press Read on any of them, or Read all.";
+                ? Tr.F("readings.noneOffered", module.Name)
+                : Tr.F("readings.listed", _all.Count);
         }
         catch (Exception e)
         {
-            Error = $"Couldn't list the readings: {e.Message}";
+            Error = Tr.F("readings.listFailed", e.Message);
             Status = "";
         }
         finally
@@ -348,7 +346,7 @@ public sealed class ReadingsViewModel : PageViewModel
             if (places > 0 && unit.Count() > 1)
                 foreach (var v in unit.Where(v => Math.Abs(v.Value.Number!.Value) < 1000)) v.Decimals = places;
         }
-        item.Error = values.Count == 0 ? "No values returned." : null;
+        item.Error = values.Count == 0 ? Tr.Get("readings.noValues") : null;
         item.Updated = DateTime.Now.ToString("HH:mm:ss", CultureInfo.CurrentCulture);
     }
 
@@ -363,7 +361,7 @@ public sealed class ReadingsViewModel : PageViewModel
             _settings.Save();
         }
         value.IsPinned = true;
-        Status = $"Added {value.Label} to the Live data page.";
+        Status = Tr.F("readings.added", value.Label);
     }
 
     private async Task ReadAllAsync()
@@ -383,7 +381,7 @@ public sealed class ReadingsViewModel : PageViewModel
                 {
                     cts.Token.ThrowIfCancellationRequested();
                     done += chunk.Length;
-                    Status = $"Reading {done} of {items.Count}...";
+                    Status = Tr.F("readings.readingBatch", done, items.Count);
                     foreach (var i in chunk) i.IsBusy = true;
                     IReadOnlyDictionary<string, IReadOnlyList<ReadingValue>> values;
                     try { values = await batch.ReadManyAsync(module.Ecu, chunk.Select(i => i.Job).ToList(), cts.Token); }
@@ -391,18 +389,18 @@ public sealed class ReadingsViewModel : PageViewModel
                     foreach (var item in chunk)
                         ShowValues(module.Ecu, item, values.TryGetValue(item.Job, out var v) ? v : []);
                 }
-                Status = $"Read {items.Count} readings at {DateTime.Now:HH:mm:ss}.";
+                Status = Tr.F("readings.readDone", items.Count, DateTime.Now);
                 return;
             }
             foreach (var item in items)
             {
                 cts.Token.ThrowIfCancellationRequested();
-                Status = $"Reading {++done} of {items.Count}: {item.Title}";
+                Status = Tr.F("readings.readingOne", ++done, items.Count, item.Title);
                 await ReadOneAsync(module.Ecu, item, cts.Token);
             }
-            Status = $"Read {items.Count} readings at {DateTime.Now:HH:mm:ss}.";
+            Status = Tr.F("readings.readDone", items.Count, DateTime.Now);
         }
-        catch (OperationCanceledException) { Status = $"Stopped after {done - 1} readings."; }
+        catch (OperationCanceledException) { Status = Tr.F("readings.stopped", done - 1); }
         finally
         {
             if (_cts == cts) _cts = null;
@@ -422,9 +420,9 @@ public sealed class ReadingsViewModel : PageViewModel
             {
                 var watched = _all.Where(i => i.Watch).ToList();
                 var items = watched.Count > 0 ? watched : Groups.SelectMany(g => g.Items).Where(i => i.HasValues).ToList();
-                if (items.Count == 0) { Status = "Read something first, or tick Watch on the readings to refresh."; AutoRefresh = false; break; }
+                if (items.Count == 0) { Status = Tr.Get("readings.readFirst"); AutoRefresh = false; break; }
                 foreach (var item in items) await ReadOneAsync(module.Ecu, item, cts.Token);
-                Status = $"Refreshing {items.Count} reading{(items.Count == 1 ? "" : "s")}, last at {DateTime.Now:HH:mm:ss}.";
+                Status = items.Count == 1 ? Tr.F("readings.refreshingOne", DateTime.Now) : Tr.F("readings.refreshingMany", items.Count, DateTime.Now);
                 await Task.Delay(TimeSpan.FromSeconds(1), cts.Token);
             }
         }

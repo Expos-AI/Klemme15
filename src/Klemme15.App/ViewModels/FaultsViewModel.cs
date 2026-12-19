@@ -62,8 +62,8 @@ public sealed class FaultGroupViewModel : ViewModelBase
     public string Address => Ecu.AddressHex;
     public ObservableCollection<FaultItemViewModel> Faults { get; } = [];
     public string CountText => Faults.Count == All.Count
-        ? (Faults.Count == 1 ? "1 entry" : $"{Faults.Count} entries")
-        : $"{Faults.Count} of {All.Count} entries shown";
+        ? (Faults.Count == 1 ? Tr.Get("faults.entryOne") : Tr.F("faults.entries", Faults.Count))
+        : Tr.F("faults.entriesShown", Faults.Count, All.Count);
 
     public bool Confirming
     {
@@ -108,7 +108,7 @@ public sealed class FaultGroupViewModel : ViewModelBase
             {
                 var query = PartSearch.Query(part.Title, _session.Vehicle, _session.Model);
                 item.FindPartCommand = new RelayCommand(() => _openUrl(PartSearch.Url(query)));
-                item.FindPartTip = $"Searches the web for \"{query}\" in your browser. Test the part first: a fault code alone doesn't prove it's bad.";
+                item.FindPartTip = Tr.F("faults.findPartTip", query);
             }
             if (_session.Database.Guides.For(f, Ecu) is { } guide) item.Guide = BuildGuide(guide);
             if (_session.Database.Checks.For(f, Ecu) is { } check) item.Check = BuildGuide(check);
@@ -149,15 +149,15 @@ public sealed class FaultGroupViewModel : ViewModelBase
         {
             var guard = await WriteGuard.CheckAsync(backend, Ecu, identity, WriteKind.ClearFaults,
                 _session.Vehicle?.Modules.FirstOrDefault(m => m.IsEngine), _session.Measurements);
-            if (!guard.Allowed) { Message = $"Not cleared: {guard.Reason}"; return; }
+            if (!guard.Allowed) { Message = Tr.F("faults.notCleared", guard.Reason); return; }
         }
         await backend.ClearFaultsAsync(Ecu);
         var remaining = new VehicleScanner(backend, _session.Codes).Describe(await backend.ReadFaultsAsync(Ecu), Ecu, identity);
         Fill(remaining);
         var real = remaining.Count(f => !f.IsInfo);
         Message = real == 0
-            ? "Fault memory cleared. Drive the car, then read it again to see which faults come back." + (remaining.Count > 0 ? " The module kept its background entries: many modules don't let those be cleared, and they never light a warning." : "")
-            : "Cleared, but these came straight back: their cause is still there.";
+            ? Tr.Get("faults.clear.done") + (remaining.Count > 0 ? Tr.Get("faults.clear.keptBackground") : "")
+            : Tr.Get("faults.clear.cameBack");
         Cleared?.Invoke(Ecu, remaining, Message);
     }
 }
@@ -182,7 +182,7 @@ public sealed class FaultsViewModel : PageViewModel
         };
     }
 
-    public override string Title => "Faults";
+    public override string Title => Tr.Get("main.page.faults");
     public override Geometry Icon => Icons.Faults;
 
     public ObservableCollection<FaultGroupViewModel> Groups { get; } = [];
@@ -195,15 +195,15 @@ public sealed class FaultsViewModel : PageViewModel
     public ObservableCollection<StoryItem> Story { get; } = [];
     public bool HasStory => Story.Count > 0;
     public string StoryHeadline => _session.LastScan?.Story is { } s
-        ? $"Your car's story: {s.Entries} warnings the instrument cluster remembers" + (s.LastKm is { } km ? $", up to ~{DisplayUnits.Distance(km)}" : "")
-        : Story.Count > 0 ? "Your car's story: when its faults were stored" : "";
+        ? Tr.F("faults.storyHeadline", s.Entries) + (s.LastKm is { } km ? Tr.F("faults.storyUpTo", DisplayUnits.Distance(km)) : "")
+        : Story.Count > 0 ? Tr.Get("faults.storyHeadlineFaults") : "";
     /// <summary>Whether faults could be placed on the timeline, and why not when they couldn't.</summary>
     public string StoryNote { get => _storyNote; private set { if (Set(ref _storyNote, value)) Raise(nameof(ShowStoryNote)); } }
     public bool ShowStoryNote => _storyOpen && _storyNote.Length > 0;
     private string _storyNote = "";
     private bool _storyOpen = true;
     public bool StoryOpen { get => _storyOpen; set { if (Set(ref _storyOpen, value)) { Raise(nameof(StoryToggleText)); Raise(nameof(ShowStoryNote)); } } }
-    public string StoryToggleText => _storyOpen ? "Hide" : "Show";
+    public string StoryToggleText => _storyOpen ? Tr.Get("faults.story.hide") : Tr.Get("faults.story.show");
     public RelayCommand ToggleStoryCommand => new(() => StoryOpen = !StoryOpen);
 
     /// <summary>What changed across every scan of this car on this computer.</summary>
@@ -221,12 +221,12 @@ public sealed class FaultsViewModel : PageViewModel
         if (_session.LastScan?.Health is { } h)
         {
             foreach (var t in h.Trends) Trends.Add(new TrendItem(t));
-            TrendsHeadline = $"Health over time: {h.Scans} quick test{(h.Scans == 1 ? "" : "s")} since {h.Since.LocalDateTime:d MMM yyyy}";
+            TrendsHeadline = h.Scans == 1 ? Tr.F("faults.trendsHeadlineOne", h.Since.LocalDateTime) : Tr.F("faults.trendsHeadline", h.Scans, h.Since.LocalDateTime);
             TrendsNote = Trends.Count > 0
-                ? (h.MadeUp ? "A made-up history for the demo car. " : "") + "Klemme15 compares every quick test of this car on this computer, so slow changes show up before they become faults."
+                ? (h.MadeUp ? Tr.Get("faults.trends.demo") : "") + Tr.Get("faults.trends.note")
                 : h.Scans < 3
-                    ? "Nothing to compare yet. Each quick test is saved on this computer; after a few, slow changes (a battery resting lower, fuel trims creeping) show up here."
-                    : "Nothing is drifting. Battery, charging, fuel trims and faults look the same as in earlier quick tests.";
+                    ? Tr.Get("faults.trends.nothingYet")
+                    : Tr.Get("faults.trends.stable");
         }
         Raise(nameof(HasTrends));
         Raise(nameof(ShowTrendsCard));
@@ -275,19 +275,19 @@ public sealed class FaultsViewModel : PageViewModel
     public int StoredCount => CheckCount;
     public int InfoCount => BackgroundCount;
     public bool HasBackground => BackgroundCount > 0;
-    public string Headline => !AllFaults.Any() ? (_session.LastScan?.UnreadEcus is > 0 ? "No faults read" : "No faults")
-        : $"{FixNowCount} to fix now, {CheckCount} worth checking, {BackgroundCount} background";
+    public string Headline => !AllFaults.Any() ? (_session.LastScan?.UnreadEcus is > 0 ? Tr.Get("faults.noFaultsRead") : Tr.Get("faults.noFaults"))
+        : Tr.F("faults.headline", FixNowCount, CheckCount, BackgroundCount);
     public string Verdict => !AllFaults.Any() ? ""
-        : _session.IsSnapshot ? (FixNowCount > 0 ? "Start with the faults marked red; they were active when this snapshot was taken." : "No faults were active when this snapshot was taken.")
-        : FixNowCount > 0 ? "Start with the faults marked red; they are active now."
-        : CheckCount > 0 ? "No active faults. Clear the stored faults, drive for a few days and read them again; only those that return need repair."
-        : "No repairs needed. Only background entries remain (info memory and records left by battery work).";
+        : _session.IsSnapshot ? (FixNowCount > 0 ? Tr.Get("faults.verdict.snapshotRed") : Tr.Get("faults.verdict.snapshotNone"))
+        : FixNowCount > 0 ? Tr.Get("faults.verdict.red")
+        : CheckCount > 0 ? Tr.Get("faults.verdict.stored")
+        : Tr.Get("faults.verdict.background");
 
     public string EmptyText => _session.LastScan is null
-        ? "Run a quick test on the Vehicle page. Every fault the modules report will be listed here."
-        : AllFaults.Any() ? "Only background entries: tick 'Show background entries' to see them."
-        : _session.LastScan?.UnreadNote is { } unread ? "No faults in the modules Klemme15 could read. " + unread
-        : "No faults in any module that answered.";
+        ? Tr.Get("faults.empty.noScan")
+        : AllFaults.Any() ? Tr.Get("faults.empty.onlyBackground")
+        : (_session.LastScan is { } ls ? VehicleViewModel.UnreadNote(ls) : null) is { } unread ? Tr.Get("faults.empty.unread") + unread
+        : Tr.Get("faults.empty.none");
 
     public string? Error
     {
@@ -344,10 +344,10 @@ public sealed class FaultsViewModel : PageViewModel
         foreach (var incident in (timeline?.Incidents ?? []).Reverse()) Story.Add(new StoryItem(incident));
         StoryNote = timeline switch
         {
-            { FaultsWithMileage: > 0, FaultsWithoutMileage: 0 } => "Faults are placed by the mileage their module stored with them.",
-            { FaultsWithMileage: > 0 } t => $"Faults are placed by the mileage their module stored with them. {t.FaultsWithoutMileage} fault{(t.FaultsWithoutMileage == 1 ? "" : "s")} carry no mileage and aren't shown here.",
+            { FaultsWithMileage: > 0, FaultsWithoutMileage: 0 } => Tr.Get("faults.storyNote.all"),
+            { FaultsWithMileage: > 0 } t => t.FaultsWithoutMileage == 1 ? Tr.Get("faults.storyNoteSomeOne") : Tr.F("faults.storyNoteSome", t.FaultsWithoutMileage),
             { FaultsWithoutMileage: > 0, Incidents.Count: > 0 } when _session.Backend is not IJobRunner && !_session.IsSnapshot && !_session.IsDemo =>
-                "Faults aren't on this timeline: the mileage a module stores with a fault is read in EDIABAS mode (your own BMW files).",
+                Tr.Get("faults.storyNote.ediabas"),
             _ => "",
         };
         foreach (var p in new[] { nameof(HasStory), nameof(StoryHeadline), nameof(IsEmpty), nameof(EmptyText), nameof(Headline), nameof(ActiveCount), nameof(StoredCount), nameof(Verdict),
@@ -390,8 +390,8 @@ public sealed class FaultsViewModel : PageViewModel
     public bool ShowFaultDataPrompt => _faultData is { NeedsFaultData: true } && !_session.IsDemo && Unexplained > 0;
 
     public string FaultDataPrompt => _faultData?.DownloadText ?? (Unexplained == 1
-        ? "1 code here only has a general meaning. The optional fault database from the bmw-unified-db project (third-party, BMW-derived) gives BMW's own text for every code."
-        : $"{Unexplained} codes here only have a general meaning. The optional fault database from the bmw-unified-db project (third-party, BMW-derived) gives BMW's own text for every code.");
+        ? Tr.Get("faults.faultDataPromptOne")
+        : Tr.F("faults.faultDataPrompt", Unexplained));
 
     /// <summary>Re-read fault memory of every module that answered in the last scan.</summary>
     private async Task RefreshAsync()
@@ -423,6 +423,6 @@ public sealed class FaultsViewModel : PageViewModel
         }
         _session.PublishScan(scan with { Ecus = updated });
         if (silent.Count > 0)
-            Error = $"{string.Join(", ", silent)} didn't answer this time, so {(silent.Count == 1 ? "its" : "their")} faults are from the last read. Check the ignition is on and read again.";
+            Error = silent.Count == 1 ? Tr.F("faults.silentOne", silent[0]) : Tr.F("faults.silent", string.Join(", ", silent));
     }
 }

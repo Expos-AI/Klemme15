@@ -1,0 +1,16 @@
+{
+  "session.notConnected": "Nicht verbunden",
+  "session.snapshotBanner": "Sie sehen eine Momentaufnahme vom {0}, {1}. Es ist nichts verbunden und nichts lässt sich ändern.",
+  "session.fingerprint": "Fingerabdruck {0}.",
+  "session.snapshotConnection": "Momentaufnahme {0}",
+  "session.needQuickTest": "Machen Sie zuerst einen Kurztest: Die Momentaufnahme baut darauf auf.",
+  "session.cableLost": "Das Kabel hat nicht mehr geantwortet, deshalb hat Klemme15 die Verbindung getrennt. Prüfen Sie den Stecker an beiden Enden und verbinden Sie dann in der Garage neu.",
+  "session.playback": "Aufzeichnung (Wiedergabe)",
+  "session.demoCar": "Demo-Auto",
+  "session.networkCable": "Netzwerkkabel {0}",
+  "session.cableOn": "Kabel an {0}",
+  "session.playingBack": "Wiedergabe einer Aufzeichnung von einem {0} {1} vom {2}: Es wird nichts an ein Auto gesendet. Seiten, die beim Aufzeichnen nicht benutzt wurden, zeigen nichts an.",
+  "session.demoStatus": "{0} {1} Demo-Auto: Es wird nichts an ein echtes Auto gesendet",
+  "session.connectedVia": "{0} {1} über {2}",
+  "session.disconnected": "Getrennt. Schalten Sie die Zündung aus (Start/Stop), damit das Auto in den Ruhezustand gehen kann."
+}

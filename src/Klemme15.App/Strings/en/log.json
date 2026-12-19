@@ -1,0 +1,8 @@
+{
+  "log.pause": "Pause",
+  "log.clear": "Clear",
+  "log.save": "Save log...",
+  "log.title": "Traffic log",
+  "log.intro": "Every byte sent to and received from the car. Attach a saved log to bug reports.",
+  "log.saveTitle": "Save traffic log"
+}

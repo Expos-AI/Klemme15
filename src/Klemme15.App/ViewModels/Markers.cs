@@ -10,6 +10,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+using Klemme15.App.Services;
 using Klemme15.Core;
 
 namespace Klemme15.App.ViewModels;
@@ -222,25 +223,25 @@ public sealed class FaultItemViewModel(Fault fault, EcuDefinition ecu, string? o
     /// <summary>Where the meaning comes from, so people know how far to trust it.</summary>
     public string Provenance => Fault.DescriptionOrigin switch
     {
-        "bmw-en" => $"BMW's own English text, from {Fault.OfficialSource ?? "your BMW data"}",
-        "bmw-de-glossary" => "BMW's German text, put into English by Klemme15's glossary (approximate)",
-        "bmw-de" => "BMW's German text (no English yet: use Translate)",
-        "klemme15-generic" => "General meaning from the code's number range and module (no specific text on file)",
+        "bmw-en" => Tr.F("fault.provBmwEn", Fault.OfficialSource ?? Tr.Get("fault.yourBmwData")),
+        "bmw-de-glossary" => Tr.Get("fault.provDeGlossary"),
+        "bmw-de" => Tr.Get("fault.provDe"),
+        "klemme15-generic" => Tr.Get("fault.provGeneric"),
         _ => LegacyProvenance,
     };
 
     private string LegacyProvenance => Fault.Confidence switch
     {
-        "official" => "Official text from your SGBD file",
+        "official" => Tr.Get("fault.provOfficial"),
         "high" => Fault.Sources.Count switch
         {
-            0 => "Community meaning, high confidence",
-            1 => "Community meaning, high confidence, 1 source:",
-            var n => $"Community meaning, high confidence, {n} sources:",
+            0 => Tr.Get("fault.provHigh"),
+            1 => Tr.Get("fault.provHighOne"),
+            var n => Tr.F("fault.provHighMany", n),
         },
-        "medium" => "Community meaning, medium confidence: treat as a lead",
-        _ when Fault.Source == FaultSource.Obd2 && Fault.Description is not null => "Standard OBD-II meaning",
-        _ when Fault.Description is null => "No meaning on file yet",
+        "medium" => Tr.Get("fault.provMedium"),
+        _ when Fault.Source == FaultSource.Obd2 && Fault.Description is not null => Tr.Get("fault.provObd"),
+        _ when Fault.Description is null => Tr.Get("fault.provNone"),
         _ => "",
     };
 
@@ -250,18 +251,18 @@ public sealed class FaultItemViewModel(Fault fault, EcuDefinition ecu, string? o
     public string ProvenanceAlone => Provenance.TrimEnd(':');
 
     /// <summary>BMW's original wording when the headline is something else (community text or a translation).</summary>
-    public string? OfficialLine => Fault.OfficialText is { } t && t != Fault.Description ? $"BMW text: {t}" : null;
+    public string? OfficialLine => Fault.OfficialText is { } t && t != Fault.Description ? Tr.F("fault.bmwText", t) : null;
     public bool HasOfficialLine => OfficialLine is not null;
 
     /// <summary>Which module version the meaning belongs to, and how sure we are.</summary>
     public string? VariantLine => Fault.ModuleVariant is not { } v ? null
-        : Fault.VariantConfirmed ? $"Module {v} (identified from the module)"
-        : $"Module {v} (most likely for your car; a quick test with the cable confirms it)";
+        : Fault.VariantConfirmed ? Tr.F("fault.variantConfirmed", v)
+        : Tr.F("fault.variantGuess", v);
     public bool HasVariantLine => VariantLine is not null;
 
     /// <summary>Same code, different meaning on other versions of this module.</summary>
     public string? AlternativesText => Fault.Alternatives.Count == 0 || Fault.VariantConfirmed ? null
-        : "On other versions of this module the code means: " + string.Join("  |  ", Fault.Alternatives);
+        : Tr.Get("fault.alternatives") + string.Join("  |  ", Fault.Alternatives);
     public bool HasAlternatives => AlternativesText is not null;
 
     /// <summary>Offered while the headline is still BMW's German or only a glossary translation.</summary>
@@ -276,7 +277,7 @@ public sealed class FaultItemViewModel(Fault fault, EcuDefinition ecu, string? o
     public GuideViewModel? Guide { get => _guide; set { _guide = value; Raise(nameof(HasGuide)); } }
     public bool HasGuide => _guide is not null;
     public bool GuideOpen { get => _guideOpen; set { Set(ref _guideOpen, value); Raise(nameof(GuideButtonText)); if (value) Expanded = true; } }
-    public string GuideButtonText => _guideOpen ? "Hide steps" : "Troubleshoot";
+    public string GuideButtonText => _guideOpen ? Tr.Get("fault.hideSteps") : Tr.Get("fault.troubleshoot");
 
     // ------------------------------------------------------------------ one line until opened
 
@@ -292,7 +293,7 @@ public sealed class FaultItemViewModel(Fault fault, EcuDefinition ecu, string? o
         set { if (Set(ref _expanded, value)) { Raise(nameof(Collapsed)); Raise(nameof(ExpandText)); Raise(nameof(DescriptionLines)); } }
     }
     public bool Collapsed => !_expanded;
-    public string ExpandText => _expanded ? "Less" : "More";
+    public string ExpandText => _expanded ? Tr.Get("fault.less") : Tr.Get("fault.more");
     public RelayCommand ToggleExpandCommand => _toggleExpand ??= new RelayCommand(() => Expanded = !Expanded);
     private RelayCommand? _toggleExpand;
 
@@ -305,12 +306,12 @@ public sealed class FaultItemViewModel(Fault fault, EcuDefinition ecu, string? o
         get
         {
             var parts = new List<string>();
-            if (HasTip) parts.Add("tip");
-            parts.Add("where to look");
-            if (HasGuide) parts.Add("troubleshooting steps");
-            if (HasCheck) parts.Add("how to check it");
-            if (HasDetails) parts.Add("stored details");
-            if (HasSourceLinks) parts.Add(SourceLinks.Count == 1 ? "1 source" : $"{SourceLinks.Count} sources");
+            if (HasTip) parts.Add(Tr.Get("fault.hintTip"));
+            parts.Add(Tr.Get("fault.hintWhere"));
+            if (HasGuide) parts.Add(Tr.Get("fault.hintSteps"));
+            if (HasCheck) parts.Add(Tr.Get("fault.hintCheck"));
+            if (HasDetails) parts.Add(Tr.Get("fault.hintDetails"));
+            if (HasSourceLinks) parts.Add(SourceLinks.Count == 1 ? Tr.Get("fault.oneSource") : Tr.F("fault.sources", SourceLinks.Count));
             return string.Join(", ", parts);
         }
     }
@@ -320,7 +321,7 @@ public sealed class FaultItemViewModel(Fault fault, EcuDefinition ecu, string? o
     /// <summary>A community diagnostic chain written for this fault, and the command that opens it on the Tests page.</summary>
     public string? ChainTitle { get; set; }
     public bool HasChain => ChainTitle is not null;
-    public string ChainButtonText => "Run the chain";
+    public string ChainButtonText => Tr.Get("fault.runChain");
     public RelayCommand? RunChainCommand { get; set; }
 
     private GuideViewModel? _check;
@@ -330,7 +331,7 @@ public sealed class FaultItemViewModel(Fault fault, EcuDefinition ecu, string? o
     public GuideViewModel? Check { get => _check; set { _check = value; Raise(nameof(HasCheck)); } }
     public bool HasCheck => _check is not null;
     public bool CheckOpen { get => _checkOpen; set { Set(ref _checkOpen, value); Raise(nameof(CheckButtonText)); if (value) Expanded = true; } }
-    public string CheckButtonText => _checkOpen ? "Hide check" : "How to check it";
+    public string CheckButtonText => _checkOpen ? Tr.Get("fault.hideCheck") : Tr.Get("fault.howToCheck");
     public RelayCommand ToggleCheckCommand => _toggleCheck ??= new RelayCommand(() => CheckOpen = !CheckOpen);
     private RelayCommand? _toggleCheck;
 
@@ -343,7 +344,14 @@ public sealed class FaultItemViewModel(Fault fault, EcuDefinition ecu, string? o
     /// <summary>Klemme15's answer to "does this need fixing?".</summary>
     public FaultVerdict Verdict => _verdict ??= FaultTriage.Assess(Fault);
     private FaultVerdict? _verdict;
-    public string VerdictLabel => Verdict.Label;
+    public string VerdictLabel => Verdict.Label switch
+    {
+        "Fix now" => Tr.Get("fault.verdictFixNow"),
+        "Check it" => Tr.Get("fault.verdictCheckIt"),
+        "Background" => Tr.Get("fault.verdictBackground"),
+        "Probably harmless" => Tr.Get("fault.verdictHarmless"),
+        var other => other,
+    };
     public string VerdictAdvice => Verdict.Advice;
     public bool FixNow => Verdict.Priority == FaultPriority.FixNow;
     public bool CheckIt => Verdict.Priority == FaultPriority.CheckIt;
@@ -354,21 +362,21 @@ public sealed class FaultItemViewModel(Fault fault, EcuDefinition ecu, string? o
     public string StateText => Fault.IsShadow || Fault.IsInfo ? Fault.InfoMemoryLabel : Fault.State switch
     {
         // The MRS3 airbag module's circuit status (issue #40) isn't confirmed on a car yet, so it says so.
-        FaultState.Present when Fault.Details.ContainsKey("state") => "Active now (unconfirmed)",
-        FaultState.Stored when Fault.Details.ContainsKey("state") => "Stored, not active now (unconfirmed)",
-        FaultState.Present => "Active now",
-        FaultState.Intermittent => "Intermittent",
-        FaultState.Stored => "Stored",
+        FaultState.Present when Fault.Details.ContainsKey("state") => Tr.Get("fault.activeUnconfirmed"),
+        FaultState.Stored when Fault.Details.ContainsKey("state") => Tr.Get("fault.storedUnconfirmed"),
+        FaultState.Present => Tr.Get("fault.active"),
+        FaultState.Intermittent => Tr.Get("fault.intermittent"),
+        FaultState.Stored => Tr.Get("fault.stored"),
         // DS2 modules on E46-era cars: whether the fault is active now isn't decoded yet (issue #40).
-        _ => "Stored or active (not known yet)",
+        _ => Tr.Get("fault.stateUnknown"),
     };
 
     public string SourceText => Fault.Source == FaultSource.Obd2 ? "OBD-II" : "BMW";
 
     /// <summary>"Check here" text: the component the code points at, or the module itself.</summary>
-    public string Where => origin is null ? $"Reported by {Ecu.Name}"
+    public string Where => origin is null ? Tr.F("fault.reportedBy", Ecu.Name)
         : originIsComponent ? origin
-        : $"{origin} (no specific part known for this code)";
+        : Tr.F("fault.noPart", origin);
 
     public string Details => string.Join("   ", Fault.Details.Select(kv => $"{kv.Key}: {kv.Value}"));
     public bool HasDetails => Fault.Details.Count > 0;

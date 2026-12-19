@@ -13,6 +13,7 @@
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Klemme15.App.Services"
              xmlns:vm="using:Klemme15.App.ViewModels"
              xmlns:sys="using:System"
              xmlns:core="using:Klemme15.Core"
@@ -26,10 +27,10 @@
     <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,1,0">
       <DockPanel Margin="28,26,20,20">
         <StackPanel DockPanel.Dock="Top" Spacing="16" Margin="0,0,0,14">
-          <TextBlock Classes="title" Text="Garage" />
+          <TextBlock Classes="title" Text="{l:T garage.title}" />
           <!-- Find my car: for owners who know "2011 328i" but not "E9x" -->
-          <TextBox Text="{Binding Search}" Watermark="Find your car: 2011 328i, E92, X5..."
-                   ToolTip.Tip="Type the model and year, or the chassis code from the sticker in the door jamb" />
+          <TextBox Text="{Binding Search}" Watermark="{l:T garage.searchWatermark}"
+                   ToolTip.Tip="{l:T garage.searchTip}" />
           <StackPanel Spacing="6" IsVisible="{Binding IsSearching}">
             <ItemsControl ItemsSource="{Binding SearchResults}">
               <ItemsControl.ItemsPanel>
@@ -64,10 +65,18 @@
         </StackPanel>
         <!-- Units for everything on screen; the files Klemme15 writes stay metric -->
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="12" Margin="0,12,0,0"
-                    ToolTip.Tip="Units shown on screen and in reports. Recordings, snapshots and baselines stay metric so they can be shared.">
-          <TextBlock Classes="muted small" Text="Units" VerticalAlignment="Center" />
+                    ToolTip.Tip="{l:T garage.unitsTip}">
+          <TextBlock Classes="muted small" Text="{l:T garage.units}" VerticalAlignment="Center" />
           <RadioButton GroupName="units" Content="km, °C" IsChecked="{Binding MetricUnits}" />
-          <RadioButton GroupName="units" Content="miles, °F" IsChecked="{Binding UsUnits}" />
+          <RadioButton GroupName="units" Content="{l:T garage.unitsUs}" IsChecked="{Binding UsUnits}" />
+        </StackPanel>
+        <!-- The app's language; saved, and used from the next start -->
+        <StackPanel DockPanel.Dock="Bottom" Spacing="4" Margin="0,8,0,0">
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <TextBlock Classes="muted small" Text="{l:T garage.language}" VerticalAlignment="Center" />
+            <ComboBox ItemsSource="{Binding LanguageOptions}" SelectedItem="{Binding Language}" MinWidth="200" />
+          </StackPanel>
+          <TextBlock Classes="muted small" Text="{Binding LanguageNote}" IsVisible="{Binding HasLanguageNote}" TextWrapping="Wrap" />
         </StackPanel>
         <TextBlock DockPanel.Dock="Top" Classes="muted small" FontWeight="SemiBold" Text="{Binding ModelsHeading}" TextWrapping="Wrap"
                    Margin="0,0,0,6" IsVisible="{Binding NotSearching}" />
@@ -97,20 +106,20 @@
         <!-- Start here: three steps for someone new, until a real car has been scanned or it's closed -->
         <Border Classes="panel" Padding="18,14" IsVisible="{Binding ShowStartHere}" BorderBrush="{DynamicResource LitBrush}" BorderThickness="1">
           <DockPanel>
-            <Button DockPanel.Dock="Right" Classes="quiet" Content="Hide" Command="{Binding HideStartHereCommand}" VerticalAlignment="Top" />
+            <Button DockPanel.Dock="Right" Classes="quiet" Content="{l:T garage.hideStartHere}" Command="{Binding HideStartHereCommand}" VerticalAlignment="Top" />
             <StackPanel Spacing="6">
-              <TextBlock Classes="section" FontSize="16" Text="Start here" />
-              <TextBlock TextWrapping="Wrap" Text="1.  Pick your car on the left. Not sure of the chassis code? Type the model and year in the search box." />
+              <TextBlock Classes="section" FontSize="16" Text="{l:T garage.startHere}" />
+              <TextBlock TextWrapping="Wrap" Text="{l:T garage.startStep1}" />
               <TextBlock TextWrapping="Wrap" Text="{Binding StartCableStep, StringFormat='2.  {0}'}" />
-              <TextBlock TextWrapping="Wrap" Text="3.  Press Run quick test. Klemme15 asks every module for its faults and explains what it finds. Nothing is changed on the car." />
-              <TextBlock Classes="muted small" TextWrapping="Wrap" Text="No cable yet? Press Open demo car to look around first." />
+              <TextBlock TextWrapping="Wrap" Text="{l:T garage.startStep3}" />
+              <TextBlock Classes="muted small" TextWrapping="Wrap" Text="{l:T garage.noCableYet}" />
             </StackPanel>
           </DockPanel>
         </Border>
 
         <!-- Your cars: every real car scanned on this computer -->
         <StackPanel Spacing="8" IsVisible="{Binding HasCars}">
-          <TextBlock Classes="section" Text="Your cars" />
+          <TextBlock Classes="section" Text="{l:T garage.yourCars}" />
           <TextBlock Classes="muted small" Text="{Binding CarsNote}" TextWrapping="Wrap" />
           <ItemsControl ItemsSource="{Binding Cars}">
             <ItemsControl.ItemsPanel>
@@ -129,13 +138,13 @@
                       <TextBlock Classes="small" Text="{Binding TopTrend}" TextWrapping="Wrap" MaxWidth="240" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,6,0,0" IsVisible="{Binding NotConfirming}">
-                      <Button Content="Select" Command="{Binding SelectCommand}" Padding="12,5" ToolTip.Tip="Select this car's model below" />
-                      <Button Classes="quiet" Content="Forget" Command="{Binding AskForgetCommand}" ToolTip.Tip="Delete this car's saved quick tests from this computer" />
+                      <Button Content="{l:T garage.carSelect}" Command="{Binding SelectCommand}" Padding="12,5" ToolTip.Tip="{l:T garage.carSelectTip}" />
+                      <Button Classes="quiet" Content="{l:T garage.carForget}" Command="{Binding AskForgetCommand}" ToolTip.Tip="{l:T garage.carForgetTip}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,6,0,0" IsVisible="{Binding Confirming}">
-                      <TextBlock Classes="small" Text="Delete its history?" VerticalAlignment="Center" />
-                      <Button Classes="primary" Content="Delete" Command="{Binding ForgetCommand}" Padding="12,5" />
-                      <Button Content="Keep" Command="{Binding KeepCommand}" Padding="12,5" />
+                      <TextBlock Classes="small" Text="{l:T garage.carDeleteHistory}" VerticalAlignment="Center" />
+                      <Button Classes="primary" Content="{l:T garage.carDelete}" Command="{Binding ForgetCommand}" Padding="12,5" />
+                      <Button Content="{l:T garage.carKeep}" Command="{Binding KeepCommand}" Padding="12,5" />
                     </StackPanel>
                   </StackPanel>
                 </Border>
@@ -149,16 +158,16 @@
           <DockPanel>
             <Button DockPanel.Dock="Right" Classes="primary" Content="{Binding DownloadButtonText}" Command="{Binding DownloadFaultDataCommand}" VerticalAlignment="Center" />
             <StackPanel Spacing="2" Margin="0,0,16,0">
-              <TextBlock Text="Get BMW's own meaning for every fault code" FontWeight="SemiBold" TextWrapping="Wrap" />
+              <TextBlock Text="{l:T garage.faultDataPrompt}" FontWeight="SemiBold" TextWrapping="Wrap" />
               <StackPanel Spacing="4">
                 <ToggleButton Classes="help" x:Name="helpGarage1" HorizontalAlignment="Left">
                   <StackPanel Orientation="Horizontal" Spacing="6">
-                    <TextBlock Text="What is this?" />
+                    <TextBlock Text="{l:T garage.whatIsThis}" />
                     <Path Classes="chevron" Data="M0,0 L5,5 L10,0" VerticalAlignment="Center" />
                   </StackPanel>
                 </ToggleButton>
                 <TextBlock IsVisible="{Binding #helpGarage1.IsChecked}" Classes="muted small" TextWrapping="Wrap"
-                           Text="Optional: a one-time download from the independent project bmw-unified-db (third-party data derived from BMW's; you'll see what that means before anything downloads), or use your own ISTA/INPA files." />
+                           Text="{l:T garage.faultDataHelp}" />
               </StackPanel>
               <TextBlock Classes="lit small" Text="{Binding DownloadText}" IsVisible="{Binding IsDownloading}" />
             </StackPanel>
@@ -168,7 +177,7 @@
         <!-- Families still being mapped with testers (E36) -->
         <Border Classes="warn" IsVisible="{Binding HasFamilyNote}">
           <StackPanel Spacing="4">
-            <TextBlock Text="Beta, in development" FontWeight="SemiBold" />
+            <TextBlock Text="{l:T garage.betaHeading}" FontWeight="SemiBold" />
             <TextBlock Text="{Binding FamilyNote}" TextWrapping="Wrap" Classes="small" />
           </StackPanel>
         </Border>
@@ -193,11 +202,11 @@
 
         <!-- Specs -->
         <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto">
-          <TextBlock Classes="muted small" Text="Drive" />
+          <TextBlock Classes="muted small" Text="{l:T garage.specDrive}" />
           <TextBlock Grid.Row="1" Text="{Binding Drive}" FontWeight="Medium" TextWrapping="Wrap" Margin="0,0,16,0" />
-          <TextBlock Grid.Column="1" Classes="muted small" Text="Body styles" />
+          <TextBlock Grid.Column="1" Classes="muted small" Text="{l:T garage.specBody}" />
           <TextBlock Grid.Column="1" Grid.Row="1" Text="{Binding Body}" FontWeight="Medium" TextWrapping="Wrap" Margin="0,0,16,0" />
-          <TextBlock Grid.Column="2" Classes="muted small" Text="Model years" />
+          <TextBlock Grid.Column="2" Classes="muted small" Text="{l:T garage.specYears}" />
           <TextBlock Grid.Column="2" Grid.Row="1" Text="{Binding Years}" FontWeight="Medium" TextWrapping="Wrap" />
         </Grid>
 
@@ -206,15 +215,15 @@
         <!-- Actions -->
         <StackPanel Spacing="12">
           <WrapPanel>
-            <Button Classes="primary" Content="Open demo car" Command="{Binding OpenDemoCommand}" Margin="0,0,10,8" />
-            <Button Content="Connect to my car" Command="{Binding ShowCableCommand}" IsVisible="{Binding !ShowCable}" Margin="0,0,10,8" />
-            <Button Content="Open a snapshot..." Command="{Binding OpenSnapshotCommand}" Margin="0,0,10,8"
-                    ToolTip.Tip="Open a .k15 file someone shared and explore their car as it was, read-only" />
-            <Button Content="Compare two snapshots..." Command="{Binding CompareSnapshotsCommand}" Margin="0,0,10,8"
-                    ToolTip.Tip="Pick two .k15 files (before and after a repair, or two cars) and see which faults are gone, new or unchanged" />
-            <Button Content="Play back a recording..." Command="{Binding PlayRecordingCommand}" Margin="0,0,10,8"
-                    ToolTip.Tip="Open a .k15log session recording and go through it as if the car were connected. Nothing is sent anywhere" />
-            <Button Content="Disconnect" Command="{Binding DisconnectCommand}" IsVisible="{Binding IsConnected}" Margin="0,0,10,8" />
+            <Button Classes="primary" Content="{l:T garage.openDemo}" Command="{Binding OpenDemoCommand}" Margin="0,0,10,8" />
+            <Button Content="{l:T garage.connectMyCar}" Command="{Binding ShowCableCommand}" IsVisible="{Binding !ShowCable}" Margin="0,0,10,8" />
+            <Button Content="{l:T garage.openSnapshot}" Command="{Binding OpenSnapshotCommand}" Margin="0,0,10,8"
+                    ToolTip.Tip="{l:T garage.openSnapshotTip}" />
+            <Button Content="{l:T garage.compareSnapshots}" Command="{Binding CompareSnapshotsCommand}" Margin="0,0,10,8"
+                    ToolTip.Tip="{l:T garage.compareSnapshotsTip}" />
+            <Button Content="{l:T garage.playRecording}" Command="{Binding PlayRecordingCommand}" Margin="0,0,10,8"
+                    ToolTip.Tip="{l:T garage.playRecordingTip}" />
+            <Button Content="{l:T garage.disconnect}" Command="{Binding DisconnectCommand}" IsVisible="{Binding IsConnected}" Margin="0,0,10,8" />
           </WrapPanel>
           <TextBlock Classes="muted small" TextWrapping="Wrap" Text="{Binding RecordingNote}" IsVisible="{Binding HasRecordingNote}" />
           <TextBlock Text="{Binding DemoSummary}" Classes="muted" TextWrapping="Wrap" />
@@ -226,30 +235,30 @@
         <!-- Official BMW fault texts: the user's own BMW files and/or the optional third-party download -->
         <Border Classes="panel" Padding="20">
           <StackPanel Spacing="10">
-            <TextBlock Classes="section" Text="Official BMW fault meanings" />
+            <TextBlock Classes="section" Text="{l:T garage.officialHeading}" />
             <TextBlock Classes="muted" TextWrapping="Wrap"
-                       Text="Klemme15 explains codes with its own researched meanings. For BMW's own text on every code of every module, add one of these. Both stay on your computer." />
+                       Text="{l:T garage.officialIntro}" />
             <TextBlock Text="{Binding FaultDataStatus}" TextWrapping="Wrap" />
             <WrapPanel>
               <Button Margin="0,0,8,8" Classes="primary" Content="{Binding DownloadButtonText}" Command="{Binding DownloadFaultDataCommand}" />
               <Button Margin="0,0,8,8" Content="{Binding DownloadReadingsText}" Command="{Binding DownloadReadingsCommand}"
-                      ToolTip.Tip="Engine values on the Readings page without ISTA: downloads the full database once and keeps only the engine tables (a few MB)" />
-              <Button Margin="0,0,8,8" Content="Use my BMW files (ISTA / INPA)" Command="{Binding ChooseEcuFolderCommand}" />
+                      ToolTip.Tip="{l:T garage.readingsTip}" />
+              <Button Margin="0,0,8,8" Content="{l:T garage.useMyFiles}" Command="{Binding ChooseEcuFolderCommand}" />
             </WrapPanel>
             <TextBlock Classes="lit" Text="{Binding DownloadText}" IsVisible="{Binding IsDownloading}" />
             <StackPanel Spacing="4">
               <ToggleButton Classes="help" x:Name="helpGarage2" HorizontalAlignment="Left">
                 <StackPanel Orientation="Horizontal" Spacing="6">
-                  <TextBlock Text="About this download" />
+                  <TextBlock Text="{l:T garage.aboutDownload}" />
                   <Path Classes="chevron" Data="M0,0 L5,5 L10,0" VerticalAlignment="Center" />
                 </StackPanel>
               </ToggleButton>
               <TextBlock IsVisible="{Binding #helpGarage2.IsChecked}" Classes="muted small" TextWrapping="Wrap"
-                         Text="The download is bmw-unified-db, a free community project on GitHub (not part of Klemme15). Its fault texts are derived from BMW's diagnostic data, which BMW owns; that project publishes them for right-to-repair. Klemme15 checks the file's checksum and keeps only the modules for your car family." />
+                         Text="{l:T garage.aboutDownloadText}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="14">
               <Button Classes="quiet" Content="{Binding FaultDataProject}" Command="{Binding OpenFaultDataPageCommand}" />
-              <Button Classes="quiet" Content="Data sources and licences" Command="{Binding OpenFaultDataLicenseCommand}" />
+              <Button Classes="quiet" Content="{l:T garage.dataSources}" Command="{Binding OpenFaultDataLicenseCommand}" />
             </StackPanel>
           </StackPanel>
         </Border>
@@ -257,10 +266,10 @@
         <!-- Cable setup, shown on request -->
         <Border Classes="panel" Padding="20" IsVisible="{Binding ShowCable}">
           <StackPanel Spacing="14">
-            <TextBlock Classes="section" Text="Connect the K+DCAN cable" />
+            <TextBlock Classes="section" Text="{l:T garage.cableHeading}" />
             <TextBlock Text="{Binding CableHint}" Classes="muted" TextWrapping="Wrap" />
             <StackPanel Orientation="Horizontal" Spacing="8">
-              <ComboBox ItemsSource="{Binding Ports}" SelectedItem="{Binding Port}" MinWidth="320" PlaceholderText="No cable found">
+              <ComboBox ItemsSource="{Binding Ports}" SelectedItem="{Binding Port}" MinWidth="320" PlaceholderText="{l:T garage.noCableFound}">
                 <ComboBox.ItemTemplate>
                   <DataTemplate x:DataType="serial:PortInfo">
                     <StackPanel Orientation="Horizontal" Spacing="8">
@@ -271,9 +280,9 @@
                   </DataTemplate>
                 </ComboBox.ItemTemplate>
               </ComboBox>
-              <Button Content="Refresh" Command="{Binding RefreshPortsCommand}" />
-              <Button Content="Check cable" Command="{Binding CheckCableCommand}"
-                      ToolTip.Tip="Checks the cable before talking to the car: genuine FTDI chip or a likely clone, the latency setting, and whether another program has the port" />
+              <Button Content="{l:T garage.refresh}" Command="{Binding RefreshPortsCommand}" />
+              <Button Content="{l:T garage.checkCable}" Command="{Binding CheckCableCommand}"
+                      ToolTip.Tip="{l:T garage.checkCableTip}" />
             </StackPanel>
             <ItemsControl ItemsSource="{Binding CableFindings}" IsVisible="{Binding HasCableFindings}" MaxWidth="760" HorizontalAlignment="Left">
               <ItemsControl.ItemTemplate>
@@ -295,29 +304,29 @@
             </ItemsControl>
             <SelectableTextBlock Classes="muted small" Text="{Binding CableCheckNote}" IsVisible="{Binding HasCableCheckNote}" TextWrapping="Wrap" MaxWidth="760" HorizontalAlignment="Left" />
             <TextBlock Classes="muted small" IsVisible="{Binding NoPorts}" TextWrapping="Wrap"
-                       Text="Plug the cable in, wait for its driver to load, then press Refresh." />
+                       Text="{l:T garage.plugCableIn}" />
             <StackPanel Spacing="4">
-              <TextBox Text="{Binding NetworkAddress}" Watermark="Or a Wi-Fi cable: rfc2217://192.168.4.1:2217" MaxWidth="420" HorizontalAlignment="Left" />
+              <TextBox Text="{Binding NetworkAddress}" Watermark="{l:T garage.networkWatermark}" MaxWidth="420" HorizontalAlignment="Left" />
               <TextBlock Classes="muted small" Text="{Binding NetworkHint}" TextWrapping="Wrap" />
             </StackPanel>
-            <CheckBox IsChecked="{Binding Elm327}" Content="It's an ELM327 adapter (Bluetooth or USB), not a K+DCAN cable"
-                      ToolTip.Tip="For D-CAN cars (the E90 family, and the E60 and E87 families from March 2007). Works without BMW files, and in EDIABAS mode. Pair a Bluetooth adapter in Windows first and pick its outgoing COM port. Slower than a cable, and new: please report how it goes." />
-            <CheckBox IsChecked="{Binding TrustDsr}" Content="My cable reports ignition (stop me if the key is off)" />
-            <CheckBox IsChecked="{Binding RecordSessions}" Content="Record my sessions, to play back later without the car"
-                      ToolTip.Tip="Saves everything Klemme15 asks and the car answers to a .k15log file on this computer (the newest 20 are kept). It includes the VIN, so share a recording only with people you trust. In EDIABAS mode it plays back with the same BMW files." />
-            <CheckBox IsChecked="{Binding UseEdiabas}" IsEnabled="{Binding EdiabasAvailable}" Content="Use my own BMW files (EDIABAS mode): every module's faults, readings and service functions"
-                      ToolTip.Tip="Runs the BMW files you already have from an ISTA, INPA or EDIABAS install. Found automatically on Windows; on a Mac or Linux, copy the Ecu folder over from the Windows PC and choose it with Browse. Confirmed on a car on Windows so far." />
+            <CheckBox IsChecked="{Binding Elm327}" Content="{l:T garage.elm327}"
+                      ToolTip.Tip="{l:T garage.elm327Tip}" />
+            <CheckBox IsChecked="{Binding TrustDsr}" Content="{l:T garage.trustDsr}" />
+            <CheckBox IsChecked="{Binding RecordSessions}" Content="{l:T garage.recordSessions}"
+                      ToolTip.Tip="{l:T garage.recordSessionsTip}" />
+            <CheckBox IsChecked="{Binding UseEdiabas}" IsEnabled="{Binding EdiabasAvailable}" Content="{l:T garage.useEdiabas}"
+                      ToolTip.Tip="{l:T garage.useEdiabasTip}" />
             <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding UseEdiabas}">
-              <TextBox Text="{Binding EdiabasPath}" Watermark="Folder with your .prg files, e.g. C:\EDIABAS\Ecu" MinWidth="320" />
-              <Button Content="Browse" Command="{Binding BrowseEdiabasCommand}" />
+              <TextBox Text="{Binding EdiabasPath}" Watermark="{l:T garage.ediabasWatermark}" MinWidth="320" />
+              <Button Content="{l:T garage.browse}" Command="{Binding BrowseEdiabasCommand}" />
             </StackPanel>
             <TextBlock Classes="muted small" Text="{Binding EdiabasStatus}" TextWrapping="Wrap" IsVisible="{Binding EdiabasAvailable}" />
-            <Button Classes="primary" Content="Connect" Command="{Binding ConnectCarCommand}" HorizontalAlignment="Left" />
+            <Button Classes="primary" Content="{l:T garage.connect}" Command="{Binding ConnectCarCommand}" HorizontalAlignment="Left" />
             <SelectableTextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding ShowConnectHelp}" TextWrapping="Wrap" />
             <!-- The car didn't answer: what to check, in order -->
             <Border Classes="warn" IsVisible="{Binding ShowConnectHelp}">
               <StackPanel Spacing="4">
-                <TextBlock Text="Can't connect? Check these in order" FontWeight="SemiBold" />
+                <TextBlock Text="{l:T garage.connectHelpHeading}" FontWeight="SemiBold" />
                 <ItemsControl ItemsSource="{Binding ConnectHelp}">
                   <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="sys:String">
@@ -325,7 +334,7 @@
                     </DataTemplate>
                   </ItemsControl.ItemTemplate>
                 </ItemsControl>
-                <Button Classes="quiet" Content="Open the cable guide" Command="{Binding OpenCableGuideCommand}" HorizontalAlignment="Left" Padding="0,2" />
+                <Button Classes="quiet" Content="{l:T garage.openCableGuide}" Command="{Binding OpenCableGuideCommand}" HorizontalAlignment="Left" Padding="0,2" />
               </StackPanel>
             </Border>
           </StackPanel>

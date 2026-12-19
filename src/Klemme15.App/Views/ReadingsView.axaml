@@ -13,6 +13,7 @@
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Klemme15.App.Services"
              xmlns:vm="using:Klemme15.App.ViewModels"
              x:Class="Klemme15.App.Views.ReadingsView"
              x:DataType="vm:ReadingsViewModel">
@@ -33,9 +34,9 @@
   <Grid ColumnDefinitions="280,*" Margin="36,26,36,0">
     <!-- Not connected / no module scripts available -->
     <StackPanel Grid.ColumnSpan="2" Spacing="12" MaxWidth="720" HorizontalAlignment="Left" IsVisible="{Binding !Available}">
-      <TextBlock Classes="title" Text="Readings" />
+      <TextBlock Classes="title" Text="{l:T readings.title}" />
       <TextBlock TextWrapping="Wrap" IsVisible="{Binding NotConnected}"
-                 Text="Connect to your car (or open a demo car) in the Garage, run the quick test, then come back here to see every value each module reports: sensor readings, switch states and learned values." />
+                 Text="{l:T readings.notConnected}" />
       <StackPanel Spacing="10" IsVisible="{Binding NotAvailable}">
         <TextBlock TextWrapping="Wrap" Text="{Binding NotAvailableText}" />
       </StackPanel>
@@ -43,9 +44,9 @@
 
     <!-- Module list -->
     <DockPanel Grid.Column="0" Margin="0,0,24,0" IsVisible="{Binding Available}">
-      <TextBlock DockPanel.Dock="Top" Classes="title" Text="Readings" Margin="0,0,0,14" />
+      <TextBlock DockPanel.Dock="Top" Classes="title" Text="{l:T readings.title}" Margin="0,0,0,14" />
       <TextBlock DockPanel.Dock="Top" Classes="muted" TextWrapping="Wrap" IsVisible="{Binding NoModules}" Margin="0,0,0,12"
-                 Text="None of the modules that answered has a readings table yet. Engine values are on the Live data page." />
+                 Text="{l:T readings.noModules}" />
       <ScrollViewer Classes="page">
         <ItemsControl ItemsSource="{Binding Modules}" Margin="0,0,0,24">
           <ItemsControl.ItemTemplate>
@@ -69,12 +70,12 @@
         <TextBlock Classes="muted small" Text="{Binding VariantText}" />
         <DockPanel>
           <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
-            <CheckBox Content="Auto-refresh" IsChecked="{Binding AutoRefresh}" VerticalAlignment="Center" Margin="0,0,6,0"
-                      ToolTip.Tip="Re-read the readings you ticked Watch on (or all you've read) every second" />
-            <Button Content="Stop" Command="{Binding StopCommand}" />
-            <Button Classes="primary" Content="Read all" Command="{Binding ReadAllCommand}" />
+            <CheckBox Content="{l:T readings.autoRefresh}" IsChecked="{Binding AutoRefresh}" VerticalAlignment="Center" Margin="0,0,6,0"
+                      ToolTip.Tip="{l:T readings.autoRefreshTip}" />
+            <Button Content="{l:T readings.stop}" Command="{Binding StopCommand}" />
+            <Button Classes="primary" Content="{l:T readings.readAll}" Command="{Binding ReadAllCommand}" />
           </StackPanel>
-          <TextBox Text="{Binding Filter}" Watermark="Search readings" ToolTip.Tip="For example lambda, VANOS or temperature" MaxWidth="420" HorizontalAlignment="Left" />
+          <TextBox Text="{Binding Filter}" Watermark="{l:T readings.search}" ToolTip.Tip="{l:T readings.searchTip}" MaxWidth="420" HorizontalAlignment="Left" />
         </DockPanel>
         <SelectableTextBlock Classes="muted small" Text="{Binding Status}" TextWrapping="Wrap" />
         <SelectableTextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" TextWrapping="Wrap" />
@@ -97,8 +98,8 @@
                           <DockPanel>
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                               <TextBlock Classes="muted small" Text="{Binding Updated}" VerticalAlignment="Center" />
-                              <CheckBox Content="Watch" IsChecked="{Binding Watch}" />
-                              <Button Content="Read" Command="{Binding ReadCommand}" />
+                              <CheckBox Content="{l:T readings.watch}" IsChecked="{Binding Watch}" />
+                              <Button Content="{l:T readings.read}" Command="{Binding ReadCommand}" />
                             </StackPanel>
                             <StackPanel Spacing="2" ToolTip.Tip="{Binding Tooltip}">
                               <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
@@ -113,7 +114,7 @@
                                   <TextBlock Grid.Column="0" Text="{Binding Label}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0" />
                                   <SelectableTextBlock Grid.Column="1" Classes="mono" Text="{Binding Text}" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Right" TextWrapping="Wrap" />
                                   <TextBlock Grid.Column="2" Classes="muted" Text="{Binding Unit}" Margin="8,0,0,0" VerticalAlignment="Center" />
-                                  <Button Grid.Column="3" Classes="quiet" Content="Add to Live data" Command="{Binding PinCommand}"
+                                  <Button Grid.Column="3" Classes="quiet" Content="{l:T readings.addToLive}" Command="{Binding PinCommand}"
                                           IsVisible="{Binding CanPin}" FontSize="12" Padding="4,0" />
                                 </Grid>
                               </DataTemplate>

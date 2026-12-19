@@ -79,20 +79,20 @@ public sealed partial class CodingViewModel
         {
             var ready = HasPresets || Toggles.Any(t => t.CanTurnOn || t.CanTurnOff);
             if (_shared is not null && _module is null)
-                SetupHeadline = ready ? "Quick codes are ready: a verified map for your exact module is on this computer." : "A verified map for your module is here. Read the coding to use it.";
+                SetupHeadline = ready ? Tr.Get("coding.setup.readyShared") : Tr.Get("coding.setup.sharedNeedsRead");
             else
             {
-                SetupHeadline = ready ? "Quick codes are ready." : "Set up quick codes for this module (once)";
+                SetupHeadline = ready ? Tr.Get("coding.setup.ready") : Tr.Get("coding.setup.headline");
                 var trace = LatestTrace();
-                SetupSteps.Add(new(_blocks is not null, "Read this module's coding", _blocks is null ? "Press Read coding (or Back up now) below." : ""));
-                SetupSteps.Add(new(_library is not null, "Find your NCS Expert data",
-                    _library is not null ? $"Found: {_library.Folder}"
-                    : "Klemme15 looks in C:\\NCSEXPER automatically. No NCS Expert? Use \"Teach Klemme15 from another coding tool\" below instead."));
-                SetupSteps.Add(new(trace is { } t && DateTime.Now - t.Written < TimeSpan.FromHours(12), "Read the module once in NCS Expert",
-                    trace is { } tr ? $"Latest reading: {tr.Written:yyyy-MM-dd HH:mm}. If that's older than this session, read it again."
-                    : $"In NCS Expert: load the Expert mode profile, F1 VIN/ZCS/FA, F3 ZCS/FA f. ECU, chassis {NcsChassis}, read the order from CAS, F6 Back; then F4 Process ECU, pick {CodingProtocol.ShortName(m.Ecu)}, F2 Change job: CODIERDATEN_LESEN (read only), F3 Execute job. The guide walks through it."));
-                SetupSteps.Add(new(IsVerified, "Verify with NCS Expert's reading", IsVerified ? "" : "Press \"Verify with NCS Expert's latest reading\". Klemme15 must decode every setting exactly as NCS Expert did."));
-                SetupSteps.Add(new(ready, "Use the one-click presets", ready ? "" : (Experimental ? "" : "Also switch on experimental functions on the Service page.")));
+                SetupSteps.Add(new(_blocks is not null, Tr.Get("coding.setup.step.read"), _blocks is null ? Tr.Get("coding.setup.step.readHint") : ""));
+                SetupSteps.Add(new(_library is not null, Tr.Get("coding.setup.step.find"),
+                    _library is not null ? Tr.F("coding.setup.step.found", _library.Folder)
+                    : Tr.Get("coding.setup.step.findHint")));
+                SetupSteps.Add(new(trace is { } t && DateTime.Now - t.Written < TimeSpan.FromHours(12), Tr.Get("coding.setup.step.ncsRead"),
+                    trace is { } tr ? Tr.F("coding.setup.step.latest", tr.Written)
+                    : Tr.F("coding.setup.step.ncsHowTo", NcsChassis, CodingProtocol.ShortName(m.Ecu))));
+                SetupSteps.Add(new(IsVerified, Tr.Get("coding.setup.step.verify"), IsVerified ? "" : Tr.Get("coding.setup.step.verifyHint")));
+                SetupSteps.Add(new(ready, Tr.Get("coding.setup.step.use"), ready ? "" : (Experimental ? "" : Tr.Get("coding.setup.step.useHint"))));
             }
         }
         Raise(nameof(SetupSteps));
@@ -122,8 +122,8 @@ public sealed partial class CodingViewModel
         if (LatestTrace() is not { } t) return;
         string text;
         try { text = await File.ReadAllTextAsync(t.Path); }
-        catch (IOException e) { Verification = $"Couldn't read {t.Path}: {e.Message}"; return; }
-        Verification = $"Using NCS Expert's reading from {t.Written:HH:mm}...";
+        catch (IOException e) { Verification = Tr.F("coding.verify.cantRead", t.Path, e.Message); return; }
+        Verification = Tr.F("coding.verify.using", t.Written);
         await VerifyWithTraceAsync(text);
         UpdateSetup();
     }
@@ -168,12 +168,12 @@ public sealed partial class CodingViewModel
         if (_selected is not { } m || _learnOption is null) return;
         await Busy(async () =>
         {
-            LearnStatus = "Reading the module before the change...";
+            LearnStatus = Tr.Get("coding.learn.readingBefore");
             _learnBefore = await CodingProtocol.DiscoverAsync(Raw, m.Ecu, new Progress<string>(x => LearnStatus = x));
             _learned = null;
             LearnChanges = "";
-            LearnStatus = $"Got {_learnBefore.Count} blocks. Now, with your coding tool, change ONLY \"{_learnOption.Title}\" " +
-                          $"({(LearnTurnedOn ? "switch it on" : "switch it off")}), then press Read after.";
+            LearnStatus = LearnTurnedOn ? Tr.F("coding.learn.nowTurnOn", _learnBefore.Count, _learnOption.Title)
+                : Tr.F("coding.learn.nowTurnOff", _learnBefore.Count, _learnOption.Title);
             _session.Log.Note($"Coding learn ({m.Name}): before reading, {_learnBefore.Count} blocks");
             return 0;
         });
@@ -185,12 +185,12 @@ public sealed partial class CodingViewModel
         if (_selected is not { } m || _learnOption is null || _learnBefore is null) return;
         await Busy(async () =>
         {
-            LearnStatus = "Reading the module after the change...";
+            LearnStatus = Tr.Get("coding.learn.readingAfter");
             var after = await CodingProtocol.DiscoverAsync(Raw, m.Ecu, new Progress<string>(x => LearnStatus = x));
             _learned = CodingLearner.Learn(m.Ecu, m.Identity, _session.Vehicle?.Id ?? "", _learnOption, LearnTurnedOn, _learnBefore, after);
             LearnChanges = string.Join("\n", _learned.Changes.Select(c => c.ToString()));
             LearnStatus = _learned.Entry is null ? _learned.Message
-                : _learned.Message + " If those are the only bytes your tool changed for this option, press Save.";
+                : Tr.F("coding.learn.confirm", _learned.Message);
             _session.Log.Note($"Coding learn ({m.Name}): {_learned.Message}");
             return 0;
         });
@@ -202,7 +202,7 @@ public sealed partial class CodingViewModel
         if (_learned?.Entry is not { } entry || _selected is not { } m) return Task.CompletedTask;
         var path = _session.Database.SaveUserCoding(entry);
         _shared = _session.Database.VerifiedCoding.For(m.Ecu, m.Identity);
-        LearnStatus = $"Saved to {path}. This option now works from Klemme15 on this module, with backup and read-back. Share the map so others with part {entry.PartNumber} get it too.";
+        LearnStatus = Tr.F("coding.learn.saved", path, entry.PartNumber);
         _learned = null;
         _learnBefore = null;
         FillToggles();
@@ -227,6 +227,6 @@ public sealed partial class CodingViewModel
         var json = VerifiedCodingExport.ToJson(entry);
         await _dialogs.CopyTextAsync(json);
         await _dialogs.OpenUrlAsync(Links.ShareCodingMap($"Coding map: {entry.Module} part {entry.PartNumber} CI {entry.CodingIndex}", json));
-        Status = "The map is copied and a pre-filled GitHub issue is open in your browser: press Submit to share it. It holds only the module's part number, coding index and the option bits, nothing about you or your car.";
+        Status = Tr.Get("coding.shared");
     }
 }

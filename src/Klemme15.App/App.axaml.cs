@@ -32,6 +32,7 @@ public partial class App : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             var settings = AppSettings.Load();
+            Tr.Use(settings.Language);
             var splash = TryShowSplash();
             if (splash is null)
             {
@@ -73,7 +74,7 @@ public partial class App : Application
             {
                 // Each step is real work the app would otherwise do after opening; doing it here means the
                 // Garage opens ready. A step that fails is left for the Garage to retry, as before.
-                progress.Report(("Loading vehicle database", 0.05));
+                progress.Report((Tr.Get("main.splash.database"), 0.05));
                 database = await Task.Run(() => VehicleDatabase.Load());
 
                 SgbdFolder? found = null;
@@ -81,22 +82,22 @@ public partial class App : Application
                 var folder = settings.EcuFolder ?? settings.EdiabasPath;
                 if (folder is null || EdiabasLocator.CountPrg(folder) == 0)
                 {
-                    progress.Report(("Looking for EDIABAS, INPA or ISTA files", 0.30));
+                    progress.Report((Tr.Get("main.splash.bmwFiles"), 0.30));
                     try { found = await Task.Run(EdiabasLocator.Find); searched = true; }
                     catch (Exception e) { Trace.TraceError($"BMW file search failed: {e}"); }
                 }
 
-                progress.Report(("Loading official fault texts", 0.55));
+                progress.Report((Tr.Get("main.splash.faultTexts"), 0.55));
                 OfficialStatus? official = null;
                 try { official = await Task.Run(() => OfficialSetup.Apply(database, folder ?? found?.Path, autoDetect: !searched)); }
                 catch (Exception e) { Trace.TraceError($"Fault text setup failed: {e}"); }
 
-                progress.Report(("Checking cable ports", 0.75));
+                progress.Report((Tr.Get("main.splash.ports"), 0.75));
                 IReadOnlyList<Klemme15.Serial.PortInfo>? ports = null;
                 try { ports = await Task.Run(Klemme15.Serial.PortDiscovery.List); }
                 catch (Exception e) { Trace.TraceError($"Port listing failed: {e}"); }
 
-                progress.Report(("Building the interface", 0.90));
+                progress.Report((Tr.Get("main.splash.interface"), 0.90));
                 await Task.Delay(40); // let the status line paint before the UI thread gets busy
                 OpenMainWindow(desktop, settings, database, show: false,
                     new StartupInfo { Official = official, EdiabasSearched = searched, Ediabas = found, Ports = ports });
@@ -128,7 +129,7 @@ public partial class App : Application
         if (Klemme15.Core.CrashReport.Unseen(Klemme15.Core.CrashReport.DefaultFolder) is { } crash)
         {
             Klemme15.Core.CrashReport.MarkSeen(crash);
-            main.ShowNotice($"Klemme15 closed unexpectedly last time. What went wrong is saved in {crash}. Please attach that file to a bug report on GitHub: it holds the error, not your car's data.");
+            main.ShowNotice(Tr.F("main.crashed", crash));
         }
         main.ApplyTheme();
         main.ShowNotices = () => new NoticesWindow().ShowDialog(window);
@@ -153,7 +154,7 @@ public partial class App : Application
             Dispatcher.UIThread.Post(async () =>
             {
                 try { await main.Garage.OpenSnapshotAsync(await File.ReadAllBytesAsync(path)); }
-                catch (IOException e) { main.Garage.Error = $"Couldn't open {Path.GetFileName(path)}: {e.Message}"; }
+                catch (IOException e) { main.Garage.Error = Tr.F("main.couldntOpen", Path.GetFileName(path), e.Message); }
             });
     }
 }

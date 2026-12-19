@@ -10,6 +10,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+using Klemme15.App.Services;
 using Klemme15.Core;
 
 namespace Klemme15.App.ViewModels;
@@ -35,7 +36,9 @@ public sealed class CarCardViewModel : ViewModelBase
     public HealthSnapshot Latest { get; }
     public int Scans { get; }
     public string Name => Latest.ModelName ?? Latest.Chassis ?? "BMW";
-    public string LastScan => $"Last quick test {Latest.Time.LocalDateTime:d MMM yyyy}" + (Latest.Km is { } km ? $" at ~{DisplayUnits.Distance(km)}" : "") + $", {Scans} quick test{(Scans == 1 ? "" : "s")}";
+    public string LastScan => Tr.F("garage.carLastScan", Latest.Time.LocalDateTime)
+        + (Latest.Km is { } km ? " " + Tr.F("garage.carAtKm", DisplayUnits.Distance(km)) : "")
+        + ", " + (Scans == 1 ? Tr.Get("garage.carOneScan") : Tr.F("garage.carScans", Scans));
 
     public string Status
     {
@@ -43,7 +46,7 @@ public sealed class CarCardViewModel : ViewModelBase
         {
             var parts = new List<string>();
             if (Latest.Voltage is { } v) parts.Add($"{v:0.0} V");
-            parts.Add(Latest.FixNow > 0 ? $"{Latest.FixNow} to fix now" : Latest.CheckIt > 0 ? $"{Latest.CheckIt} worth checking" : "no faults to fix");
+            parts.Add(Latest.FixNow > 0 ? Tr.F("garage.carFixNow", Latest.FixNow) : Latest.CheckIt > 0 ? Tr.F("garage.carCheckIt", Latest.CheckIt) : Tr.Get("garage.carNoFaults"));
             return string.Join(", ", parts);
         }
     }

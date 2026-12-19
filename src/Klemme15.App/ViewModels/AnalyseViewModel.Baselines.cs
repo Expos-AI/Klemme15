@@ -10,6 +10,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+using Klemme15.App.Services;
 using System.Collections.ObjectModel;
 using System.Text;
 using Klemme15.Core;
@@ -21,7 +22,7 @@ public sealed class BaselineChoice(BaselineProfile? profile, BaselineCurve? curv
 {
     public BaselineProfile? Profile { get; } = profile;
     public BaselineCurve? Curve { get; } = curve;
-    public string Label => Profile is null || Curve is null ? "No baseline" : $"{Curve.Title} ({Profile.Title})";
+    public string Label => Profile is null || Curve is null ? Tr.Get("analyse.noBaseline") : $"{Curve.Title} ({Profile.Title})";
     public override string ToString() => Label;
 }
 
@@ -62,14 +63,13 @@ public sealed partial class AnalyseViewModel
     {
         var engine = ShareEngine;
         var problems = BaselineContribution.Check(_log, engine);
-        if (problems.Count > 0) { BaselineStatus = "Not ready to share yet: " + string.Join(" ", problems); return; }
+        if (problems.Count > 0) { BaselineStatus = Tr.F("analyse.shareNotReady", string.Join(" ", problems)); return; }
         var version = typeof(AnalyseViewModel).Assembly.GetName().Version?.ToString(3) ?? "";
         var csv = BaselineContribution.ToCsv(_log, engine, ChassisName(), ModelName(), version);
-        var saved = await _dialogs.SaveTextAsync("Save your baseline to share", $"baseline-{engine.ToLowerInvariant()}", "csv", csv);
+        var saved = await _dialogs.SaveTextAsync(Tr.Get("analyse.shareSaveDialog"), $"baseline-{engine.ToLowerInvariant()}", "csv", csv);
         if (!saved) return;
         await _dialogs.OpenUrlAsync(BaselineContribution.IssueUrl(engine));
-        BaselineStatus = "Saved. On the GitHub page that just opened, attach the file and send it: a check runs on it straight away and prepares " +
-                         $"the {engine} baseline for the next release. Thank you!";
+        BaselineStatus = Tr.F("analyse.shareSaved", engine);
     }
 
     /// <summary>The connected car's chassis and model, for the contribution's comment lines (set by the main window).</summary>
@@ -104,8 +104,8 @@ public sealed partial class AnalyseViewModel
         get
         {
             if (_baseline?.Curve is not { } curve) return "";
-            if (!OnBaselineAxes(curve)) return "Switch the scatter back to the baseline's axes to see the healthy range.";
-            if (BaselineAligner.Compare(_log, curve) is not { } compared) return "This log doesn't have the values this baseline needs.";
+            if (!OnBaselineAxes(curve)) return Tr.Get("analyse.offAxes");
+            if (BaselineAligner.Compare(_log, curve) is not { } compared) return Tr.Get("analyse.missingValues");
             // Share inside the band says how often; drift says whether it stayed out, and from when.
             return compared.Samples > 0 && BaselineDrift.Run(_log, curve) is { } drift ? $"{compared.Summary} {drift.Summary}" : compared.Summary;
         }
@@ -165,12 +165,12 @@ public sealed partial class AnalyseViewModel
 
     private async Task ImportBaselineAsync()
     {
-        var text = await _dialogs.OpenTextAsync("Open a baseline", "Klemme15 baseline (JSON)", ["*.json"]);
+        var text = await _dialogs.OpenTextAsync(Tr.Get("analyse.openBaselineDialog"), Tr.Get("analyse.baselineFilter"), ["*.json"]);
         if (text is null) return;
-        if (BaselineProfile.Parse(text) is not { } profile) { BaselineStatus = "That file isn't a Klemme15 baseline (or its numbers don't add up)."; return; }
-        if (Store is null) { BaselineStatus = "Baselines can't be saved here."; return; }
+        if (BaselineProfile.Parse(text) is not { } profile) { BaselineStatus = Tr.Get("analyse.notBaseline"); return; }
+        if (Store is null) { BaselineStatus = Tr.Get("analyse.cantSave"); return; }
         Store.Save(profile);
-        BaselineStatus = $"Added \"{profile.Title}\". {profile.Trust}.";
+        BaselineStatus = Tr.F("analyse.baselineAdded", profile.Title, profile.Trust);
         RefreshBaselines();
     }
 
@@ -182,12 +182,11 @@ public sealed partial class AnalyseViewModel
         var id = $"mine-{(engine ?? "car").ToLowerInvariant()}-{stamp:yyyyMMdd-HHmm}";
         var title = $"My {(engine ?? "car")} on {stamp:d MMM yyyy}";
         var profile = BaselineStore.FromLog(_log, id, title, engine, "Made from one of your own logs. Warm engine where the log had coolant temperature.");
-        if (profile is null) { BaselineStatus = "This log needs engine speed and one of air mass, load, fuel trims, ignition timing or battery voltage to make a baseline, with at least five readings at two engine speeds."; return; }
+        if (profile is null) { BaselineStatus = Tr.Get("analyse.cantMake"); return; }
         Store?.Save(profile);
-        var saved = await _dialogs.SaveTextAsync("Save the baseline to share", id, "json", profile.ToJson());
-        BaselineStatus = $"Made \"{title}\" with {profile.Curves.Count} curve{(profile.Curves.Count == 1 ? "" : "s")}" +
-                         (saved ? ". A copy is saved where you chose, ready to share." : ".") +
-                         " One car is a hint, not an answer key: baselines get better as more healthy cars add to them.";
+        var saved = await _dialogs.SaveTextAsync(Tr.Get("analyse.makeSaveDialog"), id, "json", profile.ToJson());
+        var made = profile.Curves.Count == 1 ? Tr.F("analyse.madeOne", title) : Tr.F("analyse.madeMany", title, profile.Curves.Count);
+        BaselineStatus = saved ? $"{made} {Tr.Get("analyse.madeSaved")} {Tr.Get("analyse.madeHint")}" : $"{made} {Tr.Get("analyse.madeHint")}";
         RefreshBaselines();
     }
 }

@@ -10,6 +10,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+using Klemme15.App.Services;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
@@ -130,14 +131,14 @@ public static class Problems
 {
     public static string Describe(Exception e) => e switch
     {
-        UnauthorizedAccessException => $"Klemme15 isn't allowed to use that file or folder. Pick another place (your Documents folder works). ({e.Message})",
+        UnauthorizedAccessException => Tr.F("main.error.notAllowed", e.Message),
         IOException io when io.Message.Contains("being used", StringComparison.OrdinalIgnoreCase) || io.HResult is unchecked((int)0x80070020) or unchecked((int)0x80070021) =>
-            "That file is open in another program. Close it there and try again.",
-        FileNotFoundException or DirectoryNotFoundException => "That file or folder isn't there any more. It may have been moved or deleted.",
-        IOException => $"The file couldn't be read or saved: {e.Message}",
-        System.Text.Json.JsonException => "That file isn't one Klemme15 can read: it's damaged or from another program.",
-        TimeoutException => "The car didn't answer in time. Check the cable is plugged in and the ignition is on, then try again.",
+            Tr.Get("main.error.fileInUse"),
+        FileNotFoundException or DirectoryNotFoundException => Tr.Get("main.error.fileGone"),
+        IOException => Tr.F("main.error.io", e.Message),
+        System.Text.Json.JsonException => Tr.Get("main.error.fileUnreadable"),
+        TimeoutException => Tr.Get("main.error.timeout"),
         Klemme15.Core.DiagnosticException => e.Message,
-        _ => $"Something went wrong: {e.Message}",
+        _ => Tr.F("main.error.other", e.Message),
     };
 }

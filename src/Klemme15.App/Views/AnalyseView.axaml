@@ -13,6 +13,7 @@
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Klemme15.App.Services"
              xmlns:vm="using:Klemme15.App.ViewModels"
              xmlns:c="using:Klemme15.App.Controls"
              x:Class="Klemme15.App.Views.AnalyseView"
@@ -21,11 +22,11 @@
     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
         <TextBlock Classes="muted small" Text="{Binding FileTitle}" VerticalAlignment="Center" Margin="0,0,8,0" IsVisible="{Binding HasFile}" />
-        <Button Classes="primary" Content="Open a datalog..." Command="{Binding OpenCommand}" />
+        <Button Classes="primary" Content="{l:T analyse.openLog}" Command="{Binding OpenCommand}" />
       </StackPanel>
       <StackPanel>
-        <TextBlock Classes="title" Text="Analyse" />
-        <TextBlock Classes="muted small" TextWrapping="Wrap" Text="Values over time, scatter plots, a tuning-style map and synchronised playback of a recorded CSV, with a second recording to compare. Nothing is sent to the car." />
+        <TextBlock Classes="title" Text="{l:T analyse.title}" />
+        <TextBlock Classes="muted small" TextWrapping="Wrap" Text="{l:T analyse.intro}" />
       </StackPanel>
     </DockPanel>
 
@@ -66,12 +67,12 @@
           <StackPanel Spacing="10">
             <DockPanel>
               <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
-                <Button Content="Compare with another recording..." Command="{Binding CompareCommand}" />
-                <Button Classes="quiet" Content="Stop comparing" Command="{Binding ClearCompareCommand}" IsVisible="{Binding HasCompare}" />
+                <Button Content="{l:T analyse.compare}" Command="{Binding CompareCommand}" />
+                <Button Classes="quiet" Content="{l:T analyse.stopCompare}" Command="{Binding ClearCompareCommand}" IsVisible="{Binding HasCompare}" />
               </StackPanel>
               <StackPanel>
-                <TextBlock Classes="section" FontSize="16" Text="Over time" />
-                <TextBlock Classes="muted small" TextWrapping="Wrap" Text="Tick up to four values. Scroll to zoom, drag to move along, click to move the cursor, double-click to see it all." />
+                <TextBlock Classes="section" FontSize="16" Text="{l:T analyse.overTime}" />
+                <TextBlock Classes="muted small" TextWrapping="Wrap" Text="{l:T analyse.overTimeHelp}" />
               </StackPanel>
             </DockPanel>
             <ItemsControl ItemsSource="{Binding ChartChannels}">
@@ -94,10 +95,10 @@
           <!-- Scatter -->
           <Border Grid.Column="0" Classes="panel" Padding="18,14" Margin="0,0,8,0">
             <StackPanel Spacing="10">
-              <TextBlock Classes="section" FontSize="16" Text="Scatter" />
+              <TextBlock Classes="section" FontSize="16" Text="{l:T analyse.scatter}" />
               <WrapPanel Orientation="Horizontal">
                 <StackPanel Margin="0,0,10,6" IsVisible="{Binding HasBaselines}">
-                  <TextBlock Classes="muted small" Text="Compare with a healthy baseline" />
+                  <TextBlock Classes="muted small" Text="{l:T analyse.baselinePick}" />
                   <ComboBox ItemsSource="{Binding Baselines}" SelectedItem="{Binding Baseline}" MinWidth="260" MaxWidth="420">
                     <ComboBox.ItemTemplate>
                       <DataTemplate x:DataType="vm:BaselineChoice">
@@ -107,11 +108,11 @@
                   </ComboBox>
                 </StackPanel>
                 <StackPanel Margin="0,0,10,6">
-                  <TextBlock Classes="muted small" Text="Y (up)" />
+                  <TextBlock Classes="muted small" Text="{l:T analyse.yAxis}" />
                   <ComboBox ItemsSource="{Binding Channels}" SelectedItem="{Binding ScatterY}" MinWidth="180" />
                 </StackPanel>
                 <StackPanel Margin="0,0,10,6">
-                  <TextBlock Classes="muted small" Text="X (across)" />
+                  <TextBlock Classes="muted small" Text="{l:T analyse.xAxis}" />
                   <ComboBox ItemsSource="{Binding Channels}" SelectedItem="{Binding ScatterX}" MinWidth="180" />
                 </StackPanel>
               </WrapPanel>
@@ -125,23 +126,23 @@
                   <TextBlock Text="{Binding BaselineSummary}" TextWrapping="Wrap" FontWeight="SemiBold" />
                   <TextBlock Classes="muted small" Text="{Binding BaselineTrust}" TextWrapping="Wrap" />
                   <TextBlock Classes="muted small" TextWrapping="Wrap"
-                             Text="The shaded band is where 80 % of healthy readings fall; the dashed line is their middle. Outside the band is a clue, not a verdict." />
+                             Text="{l:T analyse.bandHelp}" />
                 </StackPanel>
               </Border>
               <TextBlock Classes="muted small" Text="{Binding BaselineSummary}" TextWrapping="Wrap"
                          IsVisible="{Binding !HasBand}" />
               <TextBlock Classes="muted small" Text="{Binding ScatterCaption}" />
-              <TextBlock Classes="muted small" Text="Points run blue (start) to orange (end), so drift over the log shows. The ringed point is where playback is." TextWrapping="Wrap" />
+              <TextBlock Classes="muted small" Text="{l:T analyse.pointsHelp}" TextWrapping="Wrap" />
               <WrapPanel Orientation="Horizontal">
-                <Button Content="Make a baseline from this log" Command="{Binding MakeBaselineCommand}" Margin="0,4,8,0"
-                        ToolTip.Tip="For when you know the car runs well: save its curves to compare later drives against, or to share." />
-                <Button Content="Add a baseline file..." Command="{Binding ImportBaselineCommand}" Margin="0,4,8,0" />
+                <Button Content="{l:T analyse.makeBaseline}" Command="{Binding MakeBaselineCommand}" Margin="0,4,8,0"
+                        ToolTip.Tip="{l:T analyse.makeBaselineTip}" />
+                <Button Content="{l:T analyse.addBaseline}" Command="{Binding ImportBaselineCommand}" Margin="0,4,8,0" />
               </WrapPanel>
               <WrapPanel Orientation="Horizontal">
-                <TextBox Text="{Binding ShareEngine}" Watermark="Engine, e.g. N52B30" Width="170" Margin="0,4,8,0"
-                         ToolTip.Tip="The engine code with fuel and size: N52B30 is the 3.0 L N52, N52B25 the 2.5 L, M57D30 the 3.0 L diesel" />
-                <Button Content="Share as a healthy baseline..." Command="{Binding ShareBaselineCommand}" Margin="0,4,8,0"
-                        ToolTip.Tip="Car running well? Share this log (engine values only: no VIN, no date, no location) so owners of the same engine get a known good baseline" />
+                <TextBox Text="{Binding ShareEngine}" Watermark="{l:T analyse.engineWatermark}" Width="170" Margin="0,4,8,0"
+                         ToolTip.Tip="{l:T analyse.engineTip}" />
+                <Button Content="{l:T analyse.shareBaseline}" Command="{Binding ShareBaselineCommand}" Margin="0,4,8,0"
+                        ToolTip.Tip="{l:T analyse.shareBaselineTip}" />
               </WrapPanel>
               <TextBlock Classes="muted small" Text="{Binding BaselineStatus}" TextWrapping="Wrap" />
             </StackPanel>
@@ -150,18 +151,18 @@
           <!-- Map -->
           <Border Grid.Column="1" Classes="panel" Padding="18,14" Margin="8,0,0,0">
             <StackPanel Spacing="10">
-              <TextBlock Classes="section" FontSize="16" Text="Map" />
+              <TextBlock Classes="section" FontSize="16" Text="{l:T analyse.map}" />
               <WrapPanel Orientation="Horizontal">
                 <StackPanel Margin="0,0,10,6">
-                  <TextBlock Classes="muted small" Text="Value" />
+                  <TextBlock Classes="muted small" Text="{l:T analyse.value}" />
                   <ComboBox ItemsSource="{Binding Channels}" SelectedItem="{Binding MapValue}" MinWidth="150" />
                 </StackPanel>
                 <StackPanel Margin="0,0,10,6">
-                  <TextBlock Classes="muted small" Text="Up" />
+                  <TextBlock Classes="muted small" Text="{l:T analyse.up}" />
                   <ComboBox ItemsSource="{Binding Channels}" SelectedItem="{Binding MapY}" MinWidth="120" />
                 </StackPanel>
                 <StackPanel Margin="0,0,10,6">
-                  <TextBlock Classes="muted small" Text="Across" />
+                  <TextBlock Classes="muted small" Text="{l:T analyse.across}" />
                   <ComboBox ItemsSource="{Binding Channels}" SelectedItem="{Binding MapX}" MinWidth="120" />
                 </StackPanel>
               </WrapPanel>

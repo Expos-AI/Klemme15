@@ -13,6 +13,7 @@
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Klemme15.App.Services"
              xmlns:vm="using:Klemme15.App.ViewModels"
              xmlns:c="using:Klemme15.App.Controls"
              xmlns:sys="using:System"
@@ -43,8 +44,8 @@
   <Grid ColumnDefinitions="300,*" Margin="36,26,36,0">
     <ScrollViewer Classes="page" Grid.Column="0" Margin="0,0,12,0">
     <StackPanel Margin="0,0,12,24" Spacing="10">
-      <TextBlock Classes="title" Text="Start from a symptom" FontSize="18" />
-      <TextBlock Classes="muted small" TextWrapping="Wrap" Text="Don't have a code, or don't know where to begin? Pick what the car does." />
+      <TextBlock Classes="title" Text="{l:T tests.symptomsTitle}" FontSize="18" />
+      <TextBlock Classes="muted small" TextWrapping="Wrap" Text="{l:T tests.symptomsIntro}" />
       <ItemsControl ItemsSource="{Binding Symptoms}">
         <ItemsControl.ItemTemplate>
           <DataTemplate x:DataType="vm:SymptomItemViewModel">
@@ -54,35 +55,35 @@
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>
-      <TextBlock Classes="title" Text="Tests" FontSize="18" Margin="0,14,0,0" />
-      <TextBlock Classes="muted small" TextWrapping="Wrap" Text="Only tests marked &quot;drives a part&quot; switch anything on." />
+      <TextBlock Classes="title" Text="{l:T tests.title}" FontSize="18" Margin="0,14,0,0" />
+      <TextBlock Classes="muted small" TextWrapping="Wrap" Text="{l:T tests.drivesNote}" />
       <ToggleButton Classes="help" x:Name="helpTests1" HorizontalAlignment="Left">
         <StackPanel Orientation="Horizontal" Spacing="6">
-          <TextBlock Text="How tests work" />
+          <TextBlock Text="{l:T tests.howTitle}" />
           <Path Classes="chevron" Data="M0,0 L5,5 L10,0" VerticalAlignment="Center" />
         </StackPanel>
       </ToggleButton>
       <TextBlock Classes="muted small" TextWrapping="Wrap" IsVisible="{Binding #helpTests1.IsChecked}"
-                 Text="Klemme15 measures the engine while it tells you what to do, then explains what the numbers mean." />
+                 Text="{l:T tests.howText}" />
       <ItemsControl ItemsSource="{Binding Tests}">
         <ItemsControl.ItemTemplate>
           <DataTemplate x:DataType="vm:GuidedTestViewModel">
             <Button Classes="test" Classes.selected="{Binding IsSelected}" Command="{Binding SelectCommand}">
               <StackPanel Spacing="2">
                 <TextBlock Text="{Binding Title}" TextWrapping="Wrap" />
-                <TextBlock Classes="small" Foreground="{DynamicResource AmberBrush}" Text="Drives a part (experimental)" IsVisible="{Binding DrivesParts}" />
-                <TextBlock Classes="muted small" TextWrapping="Wrap" Text="Needs EDIABAS mode on this car" IsVisible="{Binding NeedsEdiabas}"
-                           ToolTip.Tip="This test reads BMW's own engine values. On E46-era cars the standard OBD-II connection doesn't carry them: connect in EDIABAS mode with your BMW files." />
-                <TextBlock Classes="muted small" TextWrapping="Wrap" Text="Not for this engine" IsVisible="{Binding HasNotForEngine}" ToolTip.Tip="{Binding NotForEngine}" />
+                <TextBlock Classes="small" Foreground="{DynamicResource AmberBrush}" Text="{l:T tests.drivesPart}" IsVisible="{Binding DrivesParts}" />
+                <TextBlock Classes="muted small" TextWrapping="Wrap" Text="{l:T tests.needsEdiabas}" IsVisible="{Binding NeedsEdiabas}"
+                           ToolTip.Tip="{l:T tests.needsEdiabasTip}" />
+                <TextBlock Classes="muted small" TextWrapping="Wrap" Text="{l:T tests.notForEngine}" IsVisible="{Binding HasNotForEngine}" ToolTip.Tip="{Binding NotForEngine}" />
               </StackPanel>
             </Button>
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>
       <TextBlock Classes="muted small" TextWrapping="Wrap" IsVisible="{Binding NotConnected}"
-                 Text="Connect to your car (or open a demo car) in the Garage first." />
-      <TextBlock Classes="title" FontSize="18" Text="Diagnostic chains" Margin="0,14,0,0" />
-      <TextBlock Classes="muted small" TextWrapping="Wrap" Text="A mechanic's reasoning, written by the community: measure, ask, compare, conclude. Read-only." />
+                 Text="{l:T tests.notConnected}" />
+      <TextBlock Classes="title" FontSize="18" Text="{l:T tests.chainsTitle}" Margin="0,14,0,0" />
+      <TextBlock Classes="muted small" TextWrapping="Wrap" Text="{l:T tests.chainsIntro}" />
       <ItemsControl ItemsSource="{Binding Chains}">
         <ItemsControl.ItemTemplate>
           <DataTemplate x:DataType="vm:GuidedTestViewModel">
@@ -92,8 +93,8 @@
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>
-      <TextBlock Classes="title" FontSize="18" Text="How-to guides" Margin="0,14,0,0" />
-      <TextBlock Classes="muted small" TextWrapping="Wrap" Text="Where things are, wiring notes and common fixes, in plain words with sources." />
+      <TextBlock Classes="title" FontSize="18" Text="{l:T tests.guidesTitle}" Margin="0,14,0,0" />
+      <TextBlock Classes="muted small" TextWrapping="Wrap" Text="{l:T tests.guidesIntro}" />
       <ItemsControl ItemsSource="{Binding Guides}">
         <ItemsControl.ItemTemplate>
           <DataTemplate x:DataType="vm:GuideItemViewModel">
@@ -116,7 +117,7 @@
         <SelectableTextBlock Classes="muted" Text="{Binding Summary}" TextWrapping="Wrap" />
         <Border Classes="panel" Padding="14,10" IsVisible="{Binding HasReported}">
           <StackPanel Spacing="4">
-            <TextBlock Classes="small" FontWeight="SemiBold" Text="Your car already reports" />
+            <TextBlock Classes="small" FontWeight="SemiBold" Text="{l:T tests.reported}" />
             <ItemsControl ItemsSource="{Binding Reported}">
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="sys:String">
@@ -126,7 +127,7 @@
             </ItemsControl>
           </StackPanel>
         </Border>
-        <TextBlock Classes="small" FontWeight="SemiBold" Text="What to do, in order" />
+        <TextBlock Classes="small" FontWeight="SemiBold" Text="{l:T tests.inOrder}" />
         <ItemsControl ItemsSource="{Binding Steps}">
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="vm:SymptomStepViewModel">
@@ -165,7 +166,7 @@
             </DataTemplate>
           </ItemsControl.ItemTemplate>
         </ItemsControl>
-        <TextBlock Classes="muted small" Text="Sources" IsVisible="{Binding HasSources}" Margin="0,6,0,0" />
+        <TextBlock Classes="muted small" Text="{l:T tests.sources}" IsVisible="{Binding HasSources}" Margin="0,6,0,0" />
         <ItemsControl ItemsSource="{Binding Sources}" IsVisible="{Binding HasSources}">
           <ItemsControl.ItemsPanel>
             <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
@@ -177,26 +178,26 @@
           </ItemsControl.ItemTemplate>
         </ItemsControl>
         <TextBlock Classes="muted small" TextWrapping="Wrap"
-                   Text="Guides are written by Klemme15 contributors as a starting point. If you're unsure, or a step needs tools you don't have, ask a mechanic." />
+                   Text="{l:T tests.guidesNote}" />
       </StackPanel>
       </Border>
       <StackPanel Spacing="14" MaxWidth="760" HorizontalAlignment="Left" Margin="0,4,0,32" IsVisible="{Binding ShowingTest}">
         <TextBlock Classes="section" Text="{Binding TestTitle}" TextWrapping="Wrap" />
         <SelectableTextBlock Text="{Binding Summary}" TextWrapping="Wrap" />
         <StackPanel Spacing="2">
-          <TextBlock Classes="muted small" Text="Before you start" FontWeight="SemiBold" />
+          <TextBlock Classes="muted small" Text="{l:T tests.before}" FontWeight="SemiBold" />
           <TextBlock Text="{Binding Requirements}" TextWrapping="Wrap" />
           <TextBlock Classes="muted small" Text="{Binding Duration}" />
         </StackPanel>
         <Border Classes="panel" Padding="14,10" IsVisible="{Binding DrivesParts}" BorderBrush="{DynamicResource AmberBrush}">
-          <TextBlock TextWrapping="Wrap" Text="This test switches a part on through the engine computer and is pending field validation. Stay with the car and press Stop if anything sounds wrong. Klemme15 switches the part off when the test ends or is stopped." />
+          <TextBlock TextWrapping="Wrap" Text="{l:T tests.drivesWarning}" />
         </Border>
 
         <Border Classes="panel" Padding="18,14">
           <StackPanel Spacing="10">
             <StackPanel Orientation="Horizontal" Spacing="10">
-              <Button Classes="primary" Content="Start" Command="{Binding StartCommand}" />
-              <Button Content="Stop" Command="{Binding StopCommand}" />
+              <Button Classes="primary" Content="{l:T tests.start}" Command="{Binding StartCommand}" />
+              <Button Content="{l:T tests.stop}" Command="{Binding StopCommand}" />
             </StackPanel>
             <TextBlock Text="{Binding Instruction}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
             <SelectableTextBlock Classes="mono muted" Text="{Binding Status}" />
@@ -235,7 +236,7 @@
         </ItemsControl>
 
         <StackPanel Spacing="8" IsVisible="{Binding HasResult}">
-          <TextBlock Classes="section" FontSize="16" Text="What it means" />
+          <TextBlock Classes="section" FontSize="16" Text="{l:T tests.meaning}" />
           <TextBlock Classes="muted small" Text="{Binding SavedNote}" TextWrapping="Wrap" IsVisible="{Binding HasSavedNote}" />
           <ItemsControl ItemsSource="{Binding Findings}">
             <ItemsControl.ItemTemplate>
@@ -251,13 +252,13 @@
           </ItemsControl>
           <WrapPanel IsVisible="{Binding HasTip}">
             <TextBlock Classes="muted small" VerticalAlignment="Center" TextWrapping="Wrap"
-                       Text="Klemme15 is free and stays free. If this saved you a trip to the shop, you can leave a tip." />
-            <Button Classes="quiet" Content="Support Klemme15" Command="{Binding TipCommand}" FontSize="12" Padding="6,0" />
+                       Text="{l:T tests.tipText}" />
+            <Button Classes="quiet" Content="{l:T tests.tip}" Command="{Binding TipCommand}" FontSize="12" Padding="6,0" />
           </WrapPanel>
         </StackPanel>
 
         <StackPanel Spacing="6" IsVisible="{Binding HasValues}">
-          <TextBlock Classes="section" FontSize="16" Text="Measured" />
+          <TextBlock Classes="section" FontSize="16" Text="{l:T tests.measured}" />
           <ItemsControl ItemsSource="{Binding Values}">
             <ItemsControl.ItemTemplate>
               <DataTemplate x:DataType="vm:TestValueViewModel">

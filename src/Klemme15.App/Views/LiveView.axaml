@@ -13,6 +13,7 @@
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Klemme15.App.Services"
              xmlns:vm="using:Klemme15.App.ViewModels"
              xmlns:c="using:Klemme15.App.Controls"
              x:Class="Klemme15.App.Views.LiveView"
@@ -39,14 +40,14 @@
       <DockPanel>
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
           <TextBlock Classes="muted small" Text="{Binding Rate}" VerticalAlignment="Center" Margin="0,0,8,0" />
-          <TextBlock Classes="red small" Text="Recording" VerticalAlignment="Center" IsVisible="{Binding IsRecording}" Margin="0,0,4,0" />
-          <Button Content="Record" Command="{Binding RecordCommand}" />
-          <Button Content="Save recording" Command="{Binding SaveRecordingCommand}" />
-          <Button Content="Analyse" Command="{Binding AnalyseCommand}" />
-          <Button Content="Stop" Command="{Binding StopCommand}" />
-          <Button Classes="primary" Content="Start" Command="{Binding StartCommand}" />
+          <TextBlock Classes="red small" Text="{l:T live.recordingNow}" VerticalAlignment="Center" IsVisible="{Binding IsRecording}" Margin="0,0,4,0" />
+          <Button Content="{l:T live.record}" Command="{Binding RecordCommand}" />
+          <Button Content="{l:T live.saveRecording}" Command="{Binding SaveRecordingCommand}" />
+          <Button Content="{l:T live.analyse}" Command="{Binding AnalyseCommand}" />
+          <Button Content="{l:T live.stop}" Command="{Binding StopCommand}" />
+          <Button Classes="primary" Content="{l:T live.start}" Command="{Binding StartCommand}" />
         </StackPanel>
-        <TextBlock Classes="title" Text="Live data" />
+        <TextBlock Classes="title" Text="{l:T live.title}" />
       </DockPanel>
       <SelectableTextBlock Classes="muted" Text="{Binding EmptyText}" TextWrapping="Wrap" IsVisible="{Binding !HasParameters}" />
       <SelectableTextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" />
@@ -57,8 +58,8 @@
       <Border Classes="panel" Padding="14,10" IsVisible="{Binding HasRecovered}">
         <DockPanel>
           <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Margin="12,0,0,0">
-            <Button Content="Open in Analyse" Command="{Binding OpenRecoveredCommand}" />
-            <Button Content="Delete it" Command="{Binding DiscardRecoveredCommand}" />
+            <Button Content="{l:T live.openInAnalyse}" Command="{Binding OpenRecoveredCommand}" />
+            <Button Content="{l:T live.deleteRecovered}" Command="{Binding DiscardRecoveredCommand}" />
           </StackPanel>
           <TextBlock Classes="small" Text="{Binding RecoveredText}" TextWrapping="Wrap" VerticalAlignment="Center" />
         </DockPanel>
@@ -74,7 +75,7 @@
         </ItemsControl.ItemTemplate>
       </ItemsControl>
       <StackPanel Spacing="8" IsVisible="{Binding HasParameters}">
-        <TextBox Text="{Binding FindText}" Watermark="Add a value: knock, VANOS, oil temperature..." IsVisible="{Binding CanFind}"
+        <TextBox Text="{Binding FindText}" Watermark="{l:T live.findWatermark}" IsVisible="{Binding CanFind}"
                  MaxWidth="520" HorizontalAlignment="Left" Width="520" />
         <TextBlock Classes="muted small" Text="{Binding FindHint}" TextWrapping="Wrap" MaxWidth="720" HorizontalAlignment="Left" />
         <TextBlock Classes="small" Text="{Binding FindStatus}" TextWrapping="Wrap"
@@ -89,8 +90,8 @@
                     <TextBlock Classes="muted small" Text="{Binding Group}" />
                   </StackPanel>
                   <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="12,0,0,0">
-                    <Button Content="Add" Command="{Binding AddCommand}" IsVisible="{Binding !IsAdded}" />
-                    <Button Classes="quiet" Content="Remove" Command="{Binding RemoveCommand}" IsVisible="{Binding IsAdded}" />
+                    <Button Content="{l:T live.add}" Command="{Binding AddCommand}" IsVisible="{Binding !IsAdded}" />
+                    <Button Classes="quiet" Content="{l:T live.remove}" Command="{Binding RemoveCommand}" IsVisible="{Binding IsAdded}" />
                   </StackPanel>
                 </Grid>
               </DataTemplate>
@@ -99,47 +100,47 @@
         </ScrollViewer>
       </StackPanel>
 
-      <Expander Header="Presets, formulas and a wideband" IsVisible="{Binding HasParameters}" HorizontalAlignment="Left" MaxWidth="980">
+      <Expander Header="{l:T live.toolsHeader}" IsVisible="{Binding HasParameters}" HorizontalAlignment="Left" MaxWidth="980">
         <StackPanel Spacing="16" Margin="0,4,0,4">
           <TextBlock Classes="small" Text="{Binding ToolsStatus}" TextWrapping="Wrap"
                      IsVisible="{Binding ToolsStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
 
           <StackPanel Spacing="6">
-            <TextBlock Text="Presets" FontWeight="SemiBold" />
-            <TextBlock Classes="muted small" TextWrapping="Wrap" Text="Save the values that are ticked now under a name, and tick them all again with one click next time." />
+            <TextBlock Text="{l:T live.presets}" FontWeight="SemiBold" />
+            <TextBlock Classes="muted small" TextWrapping="Wrap" Text="{l:T live.presetsHelp}" />
             <WrapPanel Orientation="Horizontal">
-              <ComboBox ItemsSource="{Binding PresetNames}" SelectedItem="{Binding Preset}" PlaceholderText="Load a preset" MinWidth="200" Margin="0,0,8,6" />
-              <TextBox Text="{Binding PresetName}" Watermark="Name, like N52 VANOS" Width="200" Margin="0,0,8,6" />
-              <Button Content="Save ticked values" Command="{Binding SavePresetCommand}" Margin="0,0,8,6" />
-              <Button Classes="quiet" Content="Delete preset" Command="{Binding DeletePresetCommand}" Margin="0,0,8,6" />
+              <ComboBox ItemsSource="{Binding PresetNames}" SelectedItem="{Binding Preset}" PlaceholderText="{l:T live.loadPreset}" MinWidth="200" Margin="0,0,8,6" />
+              <TextBox Text="{Binding PresetName}" Watermark="{l:T live.presetNameWatermark}" Width="200" Margin="0,0,8,6" />
+              <Button Content="{l:T live.saveTicked}" Command="{Binding SavePresetCommand}" Margin="0,0,8,6" />
+              <Button Classes="quiet" Content="{l:T live.deletePreset}" Command="{Binding DeletePresetCommand}" Margin="0,0,8,6" />
             </WrapPanel>
           </StackPanel>
 
           <StackPanel Spacing="6">
-            <TextBlock Text="Formulas" FontWeight="SemiBold" />
+            <TextBlock Text="{l:T live.formulas}" FontWeight="SemiBold" />
             <TextBlock Classes="muted small" TextWrapping="Wrap"
-                       Text="Work a value out from others. Put their names in braces exactly as shown above; they're in the car's own units (°C, kPa). For example {Wideband lambda} * 14.7, or {Intake manifold pressure} - {Barometric pressure}. abs, min, max, round, sqrt and avg work too." />
+                       Text="{l:T live.formulasHelp}" />
             <WrapPanel Orientation="Horizontal">
-              <TextBox Text="{Binding FormulaName}" Watermark="Name, like Boost" Width="170" Margin="0,0,8,6" />
-              <TextBox Text="{Binding FormulaUnit}" Watermark="Unit" Width="80" Margin="0,0,8,6" />
+              <TextBox Text="{Binding FormulaName}" Watermark="{l:T live.formulaNameWatermark}" Width="170" Margin="0,0,8,6" />
+              <TextBox Text="{Binding FormulaUnit}" Watermark="{l:T live.unit}" Width="80" Margin="0,0,8,6" />
               <TextBox Text="{Binding FormulaText}" Watermark="{}{Intake manifold pressure} - {Barometric pressure}" Width="420" Margin="0,0,8,6" />
-              <Button Content="Add formula" Command="{Binding AddFormulaCommand}" Margin="0,0,8,6" />
+              <Button Content="{l:T live.addFormula}" Command="{Binding AddFormulaCommand}" Margin="0,0,8,6" />
             </WrapPanel>
           </StackPanel>
 
           <StackPanel Spacing="6">
-            <TextBlock Text="Wideband" FontWeight="SemiBold" />
+            <TextBlock Text="{l:T live.wideband}" FontWeight="SemiBold" />
             <TextBlock Classes="muted small" TextWrapping="Wrap"
-                       Text="A wideband controller that prints its reading over USB or serial (an AEM X-Series gauge, a 14Point7 Spartan 3) is logged on the same timeline as the car. Plug it into its own port. Innovate and PLX controllers aren't supported yet." />
+                       Text="{l:T live.widebandHelp}" />
             <WrapPanel Orientation="Horizontal">
-              <ComboBox ItemsSource="{Binding WidebandPorts}" SelectedItem="{Binding WidebandPort}" PlaceholderText="Wideband's port" MinWidth="150" Margin="0,0,8,6" />
-              <Button Classes="quiet" Content="Refresh" Command="{Binding RefreshWidebandPortsCommand}" Margin="0,0,8,6" />
-              <TextBox Text="{Binding WidebandBaud}" Watermark="9600" Width="90" Margin="0,0,8,6" ToolTip.Tip="Baud rate: 9600 for AEM X-Series gauges" />
-              <ComboBox ItemsSource="{Binding WidebandShowsChoices}" SelectedIndex="{Binding WidebandShowsIndex}" MinWidth="190" Margin="0,0,8,6" ToolTip.Tip="What the controller prints" />
-              <TextBox Text="{Binding WidebandPoll}" Watermark="Send first (G for a Spartan 3)" Width="210" Margin="0,0,8,6" />
-              <TextBox Text="{Binding Stoichiometric}" Watermark="14.7" Width="70" Margin="0,0,8,6" ToolTip.Tip="The fuel's stoichiometric ratio: 14.7 for petrol, 14.5 for diesel" />
-              <Button Content="Connect wideband" Command="{Binding ConnectWidebandCommand}" Margin="0,0,8,6" />
-              <Button Classes="quiet" Content="Disconnect" Command="{Binding DisconnectWidebandCommand}" Margin="0,0,8,6" />
+              <ComboBox ItemsSource="{Binding WidebandPorts}" SelectedItem="{Binding WidebandPort}" PlaceholderText="{l:T live.widebandPort}" MinWidth="150" Margin="0,0,8,6" />
+              <Button Classes="quiet" Content="{l:T live.refreshPorts}" Command="{Binding RefreshWidebandPortsCommand}" Margin="0,0,8,6" />
+              <TextBox Text="{Binding WidebandBaud}" Watermark="9600" Width="90" Margin="0,0,8,6" ToolTip.Tip="{l:T live.baudTip}" />
+              <ComboBox ItemsSource="{Binding WidebandShowsChoices}" SelectedIndex="{Binding WidebandShowsIndex}" MinWidth="190" Margin="0,0,8,6" ToolTip.Tip="{l:T live.showsTip}" />
+              <TextBox Text="{Binding WidebandPoll}" Watermark="{l:T live.pollWatermark}" Width="210" Margin="0,0,8,6" />
+              <TextBox Text="{Binding Stoichiometric}" Watermark="14.7" Width="70" Margin="0,0,8,6" ToolTip.Tip="{l:T live.stoichTip}" />
+              <Button Content="{l:T live.connectWideband}" Command="{Binding ConnectWidebandCommand}" Margin="0,0,8,6" />
+              <Button Classes="quiet" Content="{l:T live.disconnectWideband}" Command="{Binding DisconnectWidebandCommand}" Margin="0,0,8,6" />
             </WrapPanel>
             <TextBlock Classes="small" Text="{Binding WidebandStatus}" TextWrapping="Wrap"
                        IsVisible="{Binding WidebandStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
@@ -165,7 +166,7 @@
                 <c:Sparkline Values="{Binding Points}" Height="38" Stroke="{DynamicResource LitBrush}" Margin="0,4,0,4" />
                 <TextBlock Classes="muted small" Text="{Binding Range}" />
                 <TextBlock Classes="muted small" Text="{Binding Note}" IsVisible="{Binding HasNote}" TextWrapping="Wrap" />
-                <Button Classes="quiet" Content="Remove" Command="{Binding RemoveCommand}" IsVisible="{Binding IsAdded}"
+                <Button Classes="quiet" Content="{l:T live.remove}" Command="{Binding RemoveCommand}" IsVisible="{Binding IsAdded}"
                         FontSize="12" Padding="4,0" HorizontalAlignment="Left" />
               </StackPanel>
             </Border>

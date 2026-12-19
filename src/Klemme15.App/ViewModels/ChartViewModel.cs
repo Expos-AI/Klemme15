@@ -10,6 +10,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+using Klemme15.App.Services;
 using Klemme15.Core;
 
 namespace Klemme15.App.ViewModels;
@@ -22,14 +23,14 @@ public sealed class ChartViewModel(string unit, IReadOnlyList<TestTrace> traces)
 
     public string Title => Unit switch
     {
-        "rpm" => "Engine speed (rpm)",
-        "%" => Traces.Any(t => t.Name.Contains("trim", StringComparison.OrdinalIgnoreCase)) ? "Fuel trim (%)" : "Command (%)",
-        "°" => "Camshaft position (°)",
-        "V" => "Battery voltage (V)",
-        "pump" => "Water pump speed (as the engine computer reports it)",
-        "g/s" => "Air mass (g/s)",
-        "kPa" => "Pressure (kPa)",
-        "°C" => "Temperature (°C)",
+        "rpm" => Tr.Get("tests.chart.rpm"),
+        "%" => Traces.Any(t => t.Name.Contains("trim", StringComparison.OrdinalIgnoreCase)) ? Tr.Get("tests.chart.trim") : Tr.Get("tests.chart.command"),
+        "°" => Tr.Get("tests.chart.cam"),
+        "V" => Tr.Get("tests.chart.voltage"),
+        "pump" => Tr.Get("tests.chart.pump"),
+        "g/s" => Tr.Get("tests.chart.air"),
+        "kPa" => Tr.Get("tests.chart.pressure"),
+        "°C" => Tr.Get("tests.chart.temp"),
         _ => Unit,
     };
 

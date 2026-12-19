@@ -36,7 +36,7 @@ public sealed class LogViewModel : PageViewModel
         ClearCommand = new RelayCommand(Lines.Clear);
     }
 
-    public override string Title => "Log";
+    public override string Title => Tr.Get("main.page.log");
     public override Geometry Icon => Icons.Log;
 
     public ObservableCollection<string> Lines { get; } = [];
@@ -71,5 +71,5 @@ public sealed class LogViewModel : PageViewModel
     }
 
     private Task SaveAsync() =>
-        _dialogs.SaveTextAsync("Save traffic log", $"klemme15-traffic-{DateTime.Now:yyyyMMdd-HHmm}.txt", "txt", _session.Log.Export());
+        _dialogs.SaveTextAsync(Tr.Get("log.saveTitle"), $"klemme15-traffic-{DateTime.Now:yyyyMMdd-HHmm}.txt", "txt", _session.Log.Export());
 }

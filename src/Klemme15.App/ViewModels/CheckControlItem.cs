@@ -10,6 +10,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+using Klemme15.App.Services;
 using Klemme15.Core;
 
 namespace Klemme15.App.ViewModels;
@@ -24,13 +25,13 @@ public sealed class CheckControlItem(CheckControlMessage message)
     public bool IsYellow => !IsRed && Message.Active;
     public bool IsHistory => !Message.Active;
     public string StateText => Message.Active
-        ? Message.Severity switch { CcSeverity.Critical => "Red", CcSeverity.Warning => "Yellow", _ => "Advisory" }
-        : Message.MileageKm is { } km ? $"~{DisplayUnits.Distance(km)}" : "earlier";
+        ? Message.Severity switch { CcSeverity.Critical => Tr.Get("vehicle.cc.red"), CcSeverity.Warning => Tr.Get("vehicle.cc.yellow"), _ => Tr.Get("vehicle.cc.advisory") }
+        : Message.MileageKm is { } km ? $"~{DisplayUnits.Distance(km)}" : Tr.Get("vehicle.cc.earlier");
     public string? Description => Message.Active ? Message.Description : null;
     public bool HasDescription => !string.IsNullOrWhiteSpace(Description);
-    public string? Hint => Message.Active && Message.Hint is { } h ? $"Tip: {h}" : null;
+    public string? Hint => Message.Active && Message.Hint is { } h ? Tr.F("vehicle.cc.tip", h) : null;
     public bool HasHint => Hint is not null;
-    public string? ModuleText => Message.Active && Message.Module is { } m ? $"Usually raised by the {m}" : null;
+    public string? ModuleText => Message.Active && Message.Module is { } m ? Tr.F("vehicle.cc.module", m) : null;
     public bool HasModule => ModuleText is not null;
     public string? Official => Message.OfficialText is { } t && t != Message.Title ? $"BMW: {t}" : null;
     public bool HasOfficial => Official is not null;

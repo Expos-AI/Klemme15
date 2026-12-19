@@ -32,14 +32,14 @@ public sealed class PurchaseItemViewModel(PurchaseItem item)
 public sealed class MileageRowViewModel(MileageRecord record, bool miles, long? odometerKm)
 {
     public string Module => record.Module;
-    public string What => record.What + (record.Kind == MileageKind.Reference ? " (shown only, pending validation)" : "");
+    public string What => record.What + (record.Kind == MileageKind.Reference ? Tr.Get("faults.buy.referenceOnly") : "");
     public string Figure => miles ? $"{record.Km / 1.609344:N0} mi" : $"{record.Km:N0} km";
     public string Kind => record.Kind switch
     {
-        MileageKind.Current => "Running count",
-        MileageKind.Programmed => "At programming",
-        MileageKind.Event => "Record",
-        _ => "Reference",
+        MileageKind.Current => Tr.Get("faults.buy.kindCurrent"),
+        MileageKind.Programmed => Tr.Get("faults.buy.kindProgrammed"),
+        MileageKind.Event => Tr.Get("faults.buy.kindEvent"),
+        _ => Tr.Get("faults.buy.kindReference"),
     };
     public bool AboveOdometer => record.CountsForVerdict && odometerKm is { } o && record.Km > o + MileageAnalysis.Tolerance;
 }
@@ -59,7 +59,7 @@ public sealed class PurchaseCheckViewModel : ViewModelBase
         SaveCommand = new AsyncCommand(SaveAsync, () => _session.LastScan is not null);
         ReadMileageCommand = new AsyncCommand(ReadMileageAsync,
             () => _session.LastScan is not null && _session.IsConnected && !_session.IsSnapshot && _session.BusyWith is null && !_reading,
-            e => MileageStatus = $"Couldn't read the mileage: {e.Message}");
+            e => MileageStatus = Tr.F("faults.buy.readFailed", e.Message));
         _session.ScanUpdated += () => OnUi(() =>
         {
             _stored = null;
@@ -74,7 +74,7 @@ public sealed class PurchaseCheckViewModel : ViewModelBase
     }
 
     public bool IsOpen { get => _open; set { if (Set(ref _open, value)) { Raise(nameof(ToggleText)); if (value) Refresh(); } } }
-    public string ToggleText => _open ? "Close" : "Buying this car?";
+    public string ToggleText => _open ? Tr.Get("faults.close") : Tr.Get("faults.buy.toggle");
     public string Odometer { get => _odometer; set { if (Set(ref _odometer, value)) Refresh(); } }
     public bool Miles { get => _miles; set { if (Set(ref _miles, value)) Refresh(); } }
     public string Headline { get => _headline; private set => Set(ref _headline, value); }
@@ -111,8 +111,8 @@ public sealed class PurchaseCheckViewModel : ViewModelBase
             }
             var counts = _stored.Count(r => r.Kind == MileageKind.Current);
             MileageStatus = _stored.Count == 0
-                ? (_session.Backend is IJobRunner ? "No module reported a mileage figure." : "Without your BMW files only some engine computers report their mileage, and this one didn't. Connect in EDIABAS mode for every module's figures.")
-                : $"Read {_stored.Count} figure{(_stored.Count == 1 ? "" : "s")} from the modules, including {counts} running count{(counts == 1 ? "" : "s")}." + (_session.IsDemo ? " Demo car: the figures are made up." : "");
+                ? (_session.Backend is IJobRunner ? Tr.Get("faults.buy.noneReported") : Tr.Get("faults.buy.noneWithoutFiles"))
+                : (_stored.Count == 1 ? Tr.F("faults.buy.readOne", counts) : Tr.F("faults.buy.read", _stored.Count, counts)) + (_session.IsDemo ? Tr.Get("faults.buy.demo") : "");
             Refresh();
         }
         finally
@@ -157,6 +157,6 @@ public sealed class PurchaseCheckViewModel : ViewModelBase
     private async Task SaveAsync()
     {
         if (_session.LastScan is not { } scan || Report() is not { } report) return;
-        await _dialogs.SaveTextAsync("Save buyer's report", $"klemme15-buyers-report-{scan.Started:yyyyMMdd-HHmm}.html", "html", ReportWriter.ToHtml(scan with { Vin = null }, report));
+        await _dialogs.SaveTextAsync(Tr.Get("faults.buy.saveTitle"), $"klemme15-buyers-report-{scan.Started:yyyyMMdd-HHmm}.html", "html", ReportWriter.ToHtml(scan with { Vin = null }, report));
     }
 }

@@ -14,6 +14,7 @@ using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using Avalonia.Threading;
+using Klemme15.App.Services;
 using Klemme15.Core;
 using Klemme15.Core.GhostHunter;
 
@@ -73,12 +74,12 @@ public sealed class TopologyOverlayViewModel : ViewModelBase
         // Positions are on the 1000 x 460 car drawing: front at left, driver's side at the bottom.
         Tiles =
         [
-            new("coolant", "Coolant", 112, 112, v => v >= 120 ? TileLevel.Bad : v >= 113 ? TileLevel.Warn : TileLevel.Normal, "0"),
-            new("rpm", "Engine", 112, 286, _ => TileLevel.Normal, "0"),
-            new("oiltemp", "Oil", 228, 286, v => v >= 150 ? TileLevel.Bad : v >= 135 ? TileLevel.Warn : TileLevel.Normal, "0"),
-            new("iat", "Intake air", 228, 112, v => v >= 70 ? TileLevel.Warn : TileLevel.Normal, "0"),
-            new("speed", "Road speed", 600, 120, _ => TileLevel.Normal, "0"),
-            new("voltage", "Battery", 812, 140, v => v < 11.8 || v > 15.2 ? TileLevel.Bad : v < 12.2 || v > 14.9 ? TileLevel.Warn : TileLevel.Normal, "0.0"),
+            new("coolant", Tr.Get("vehicle.tile.coolant"), 112, 112, v => v >= 120 ? TileLevel.Bad : v >= 113 ? TileLevel.Warn : TileLevel.Normal, "0"),
+            new("rpm", Tr.Get("vehicle.tile.engine"), 112, 286, _ => TileLevel.Normal, "0"),
+            new("oiltemp", Tr.Get("vehicle.tile.oil"), 228, 286, v => v >= 150 ? TileLevel.Bad : v >= 135 ? TileLevel.Warn : TileLevel.Normal, "0"),
+            new("iat", Tr.Get("vehicle.tile.intake"), 228, 112, v => v >= 70 ? TileLevel.Warn : TileLevel.Normal, "0"),
+            new("speed", Tr.Get("vehicle.tile.speed"), 600, 120, _ => TileLevel.Normal, "0"),
+            new("voltage", Tr.Get("vehicle.tile.battery"), 812, 140, v => v < 11.8 || v > 15.2 ? TileLevel.Bad : v < 12.2 || v > 14.9 ? TileLevel.Warn : TileLevel.Normal, "0.0"),
         ];
         _timer = new DispatcherTimer { Interval = UiInterval };
         _timer.Tick += (_, _) => Push();
@@ -98,7 +99,7 @@ public sealed class TopologyOverlayViewModel : ViewModelBase
 
     public bool CanRun => _session.IsConnected && !_session.IsSnapshot && !_session.IsWatching && _session.BusyWith is null && !PageBusy();
     public bool IsOn { get => _isOn; private set { if (Set(ref _isOn, value)) Raise(nameof(ToggleLabel)); } }
-    public string ToggleLabel => _isOn ? "Hide live values" : "Show live values";
+    public string ToggleLabel => _isOn ? Tr.Get("vehicle.live.hide") : Tr.Get("vehicle.live.show");
     public string Status { get => _status; private set => Set(ref _status, value); }
 
     public void RaiseCanRun() { ToggleCommand.RaiseCanExecuteChanged(); Raise(nameof(CanRun)); }
@@ -107,7 +108,7 @@ public sealed class TopologyOverlayViewModel : ViewModelBase
 
     public void Start()
     {
-        if (_isOn || !CanRun || _session.EngineSignalSource() is not { } source) { if (_session.EngineSignalSource() is null) Status = "No engine computer to read."; return; }
+        if (_isOn || !CanRun || _session.EngineSignalSource() is not { } source) { if (_session.EngineSignalSource() is null) Status = Tr.Get("vehicle.live.noEngine"); return; }
         _latest.Clear();
         foreach (var t in Tiles) t.Show(null);
         _cts = new CancellationTokenSource();
@@ -116,7 +117,7 @@ public sealed class TopologyOverlayViewModel : ViewModelBase
         _loop = Task.Run(() => ReadLoop(source, ids, ct), ct);
         _timer.Start();
         IsOn = true;
-        Status = "Reading...";
+        Status = Tr.Get("vehicle.live.reading");
     }
 
     public void Stop()
@@ -172,8 +173,8 @@ public sealed class TopologyOverlayViewModel : ViewModelBase
         var stale = _lastRead != default && DateTime.UtcNow - _lastRead > TimeSpan.FromSeconds(5);
         if (stale) _latest.Clear();
         foreach (var t in Tiles) t.Show(_latest.TryGetValue(t.Id, out var v) ? v : null);
-        Status = _lastRead == default ? "Reading..."
-            : stale ? "The car isn't answering. Check the cable and the ignition."
-            : $"Live, updated {DateTime.UtcNow - _lastRead:s\\.f} s ago";
+        Status = _lastRead == default ? Tr.Get("vehicle.live.reading")
+            : stale ? Tr.Get("vehicle.live.stale")
+            : Tr.F("vehicle.live.updated", $"{DateTime.UtcNow - _lastRead:s\\.f}");
     }
 }

@@ -23,11 +23,11 @@ public sealed class FamilyOption(VehicleFamily family) : ViewModelBase
 {
     private bool _isSelected;
     public VehicleFamily Family { get; } = family;
-    public string Name => Family.Id == "E9x" ? "E90 / E91 / E92 / E93" : Family.IsBeta ? Family.Id + " beta" : Family.Id;
+    public string Name => Family.Id == "E9x" ? "E90 / E91 / E92 / E93" : Family.IsBeta ? Tr.F("garage.familyBeta", Family.Id) : Family.Id;
     public string Years => Family.Years;
 
     /// <summary>The short label on the family's chip; 13 full-width rows pushed the model list off small screens.</summary>
-    public string ChipName => Family.Id == "E9x" ? "E90–E93" : Family.IsBeta ? Family.Id + " beta" : Family.Id;
+    public string ChipName => Family.Id == "E9x" ? "E90–E93" : Family.IsBeta ? Tr.F("garage.familyBeta", Family.Id) : Family.Id;
     public string Tip => $"{Family.Name}, {Family.Years}";
     public bool IsSelected { get => _isSelected; set => Set(ref _isSelected, value); }
     public RelayCommand? SelectCommand { get; set; }
@@ -68,7 +68,7 @@ public sealed class GarageViewModel : PageViewModel
     private string? _error;
     private bool _busy;
     private string _ediabasStatus = "";
-    private string _faultDataStatus = "Checking for official BMW fault texts...";
+    private string _faultDataStatus = Tr.Get("garage.checkingFaultData");
     private string? _downloadText;
     private bool _downloading;
     private StartupInfo? _startup;
@@ -103,12 +103,12 @@ public sealed class GarageViewModel : PageViewModel
         RefreshPortsCommand = new RelayCommand(RefreshPorts);
         CheckCableCommand = new RelayCommand(() => _ = CheckCableAsync(tryOpen: !_session.IsConnected, pressed: true), () => _port is not null && !UsesNetwork && !_busy);
         BrowseEdiabasCommand = new AsyncCommand(BrowseEdiabasAsync);
-        DownloadFaultDataCommand = new AsyncCommand(DownloadFaultDataAsync, () => !_downloading, e => { _downloading = false; DownloadText = null; FaultDataStatus = $"Download failed ({e.Message}). Check your internet connection and try again."; DownloadFaultDataCommand?.RaiseCanExecuteChanged(); });
+        DownloadFaultDataCommand = new AsyncCommand(DownloadFaultDataAsync, () => !_downloading, e => { _downloading = false; DownloadText = null; FaultDataStatus = Tr.F("garage.downloadFailed", e.Message); DownloadFaultDataCommand?.RaiseCanExecuteChanged(); });
         OpenFaultDataPageCommand = new AsyncCommand(() => _dialogs.OpenUrlAsync(FaultDataDownload.ProjectUrl));
         OpenFaultDataLicenseCommand = new AsyncCommand(() => _dialogs.OpenUrlAsync(FaultDataDownload.LicenseUrl));
         ChooseEcuFolderCommand = new AsyncCommand(ChooseEcuFolderAsync);
         DownloadReadingsCommand = new AsyncCommand(DownloadReadingsAsync, () => !_downloading,
-            e => { _downloading = false; DownloadText = null; FaultDataStatus = $"Download failed ({e.Message}). Check your internet connection and try again."; DownloadReadingsCommand?.RaiseCanExecuteChanged(); DownloadFaultDataCommand.RaiseCanExecuteChanged(); });
+            e => { _downloading = false; DownloadText = null; FaultDataStatus = Tr.F("garage.downloadFailed", e.Message); DownloadReadingsCommand?.RaiseCanExecuteChanged(); DownloadFaultDataCommand.RaiseCanExecuteChanged(); });
 
         _session.PropertyChanged += (_, e) =>
         {
@@ -147,7 +147,7 @@ public sealed class GarageViewModel : PageViewModel
     /// <summary>Download progress text, or null when not downloading.</summary>
     public string? DownloadText { get => _downloadText; private set { Set(ref _downloadText, value); Raise(nameof(IsDownloading)); } }
     public bool IsDownloading => _downloadText is not null;
-    public string DownloadButtonText => FaultDataDownload.ReadManifest() is null ? $"Download fault database ({FaultDataDownload.ApproxSize})" : "Update fault database";
+    public string DownloadButtonText => FaultDataDownload.ReadManifest() is null ? Tr.F("garage.downloadFaultDb", FaultDataDownload.ApproxSize) : Tr.Get("garage.updateFaultDb");
     public string FaultDataProject => FaultDataDownload.ProjectUrl.Replace("https://", "");
 
     public AsyncCommand DownloadFaultDataCommand { get; }
@@ -156,7 +156,7 @@ public sealed class GarageViewModel : PageViewModel
     public AsyncCommand ChooseEcuFolderCommand { get; }
     public AsyncCommand DownloadReadingsCommand { get; }
     public string DownloadReadingsText => _session.Database.Measurements is null
-        ? $"Add engine readings ({Klemme15.DataImport.FullDatabaseImport.ApproxSize})" : "Update engine readings";
+        ? Tr.F("garage.addReadings", Klemme15.DataImport.FullDatabaseImport.ApproxSize) : Tr.Get("garage.updateReadings");
 
     /// <summary>
     /// Downloads the full database once and keeps only the engine measurement tables, so the Readings page works
@@ -169,7 +169,7 @@ public sealed class GarageViewModel : PageViewModel
     private async Task<bool> AcceptFaultDataAsync()
     {
         if (_settings.AcceptedFaultDataNotice) return true;
-        if (!await _dialogs.ConfirmAsync("Third-party BMW data", FaultDataDownload.Notice, "Download it")) return false;
+        if (!await _dialogs.ConfirmAsync(Tr.Get("garage.noticeTitle"), FaultDataDownload.Notice, Tr.Get("garage.noticeAccept"))) return false;
         _settings.AcceptedFaultDataNotice = true;
         _settings.Save();
         return true;
@@ -186,18 +186,18 @@ public sealed class GarageViewModel : PageViewModel
         {
             if (FaultDataDownload.ReadManifest() is null)
             {
-                DownloadText = "Downloading fault database first...";
+                DownloadText = Tr.Get("garage.downloadingFaultDbFirst");
                 await FaultDataDownload.DownloadAsync(_session.Database);
             }
             var progress = new Progress<double>(p =>
             {
-                if (!finished) DownloadText = p < 1 ? $"Downloading full database... {p:P0}" : "Checking and extracting engine tables (this takes a minute)...";
+                if (!finished) DownloadText = p < 1 ? Tr.F("garage.downloadingFull", p) : Tr.Get("garage.extractingReadings");
             });
             var count = await Klemme15.DataImport.FullDatabaseImport.DownloadAsync(_session.Database, progress: progress);
             finished = true;
             DownloadText = null;
             await RefreshFaultDataAsync();
-            FaultDataStatus += $" Added readings for {count} engine computers; the large download was deleted again.";
+            FaultDataStatus += " " + Tr.F("garage.readingsAdded", count);
         }
         finally
         {
@@ -228,13 +228,13 @@ public sealed class GarageViewModel : PageViewModel
         if (!await AcceptFaultDataAsync()) return;
         _downloading = true;
         DownloadFaultDataCommand.RaiseCanExecuteChanged();
-        DownloadText = "Starting download...";
+        DownloadText = Tr.Get("garage.downloadStarting");
         // Progress updates are posted to the UI thread and can arrive after the download has finished;
         // once it's done they're ignored, so the status can't get stuck on "Checking and unpacking...".
         var finished = false;
         var progress = new Progress<double>(p =>
         {
-            if (!finished) DownloadText = p < 1 ? $"Downloading... {p:P0}" : "Checking and unpacking...";
+            if (!finished) DownloadText = p < 1 ? Tr.F("garage.downloading", p) : Tr.Get("garage.unpacking");
         });
         FaultDataDownload.Manifest manifest;
         try
@@ -249,12 +249,12 @@ public sealed class GarageViewModel : PageViewModel
         _downloading = false;
         DownloadFaultDataCommand.RaiseCanExecuteChanged();
         await RefreshFaultDataAsync();
-        FaultDataStatus += $" Installed {manifest.Variants} module dictionaries (checksum verified). Rescan to see the new meanings.";
+        FaultDataStatus += " " + Tr.F("garage.faultDbInstalled", manifest.Variants);
     }
 
     private async Task ChooseEcuFolderAsync()
     {
-        var folder = await _dialogs.PickFolderAsync("Choose your BMW Ecu folder (from ISTA, INPA or EDIABAS: the one with .prg files)");
+        var folder = await _dialogs.PickFolderAsync(Tr.Get("garage.pickEcuFolder"));
         if (folder is null) return;
         _settings.EcuFolder = folder;
         _settings.Save();
@@ -269,27 +269,27 @@ public sealed class GarageViewModel : PageViewModel
     {
         if (!string.IsNullOrWhiteSpace(_ediabasPath) && EdiabasLocator.CountPrg(_ediabasPath) > 0)
         {
-            EdiabasStatus = $"Using {EdiabasLocator.CountPrg(_ediabasPath)} SGBD files in {_ediabasPath}.";
+            EdiabasStatus = Tr.F("garage.ediabasUsing", EdiabasLocator.CountPrg(_ediabasPath), _ediabasPath);
             return;
         }
-        EdiabasStatus = "Looking for EDIABAS, INPA or ISTA files on this computer...";
+        EdiabasStatus = Tr.Get("garage.ediabasLooking");
         var found = _startup is { EdiabasSearched: true } done ? done.Ediabas : await Task.Run(EdiabasLocator.Find);
         if (found is null)
         {
-            EdiabasStatus = "No EDIABAS files found. Klemme15 will use its own built-in connection; choose a folder if you have them elsewhere.";
+            EdiabasStatus = Tr.Get("garage.ediabasNone");
             return;
         }
         EdiabasPath = found.Path;
         UseEdiabas = true;
-        EdiabasStatus = $"Found {found.PrgCount} SGBD files from {found.Origin} in {found.Path}. Fault texts will match ISTA's for your exact modules.";
+        EdiabasStatus = Tr.F("garage.ediabasFound", found.PrgCount, found.Origin, found.Path);
     }
 
-    public override string Title => "Garage";
+    public override string Title => Tr.Get("main.page.garage");
     public override Geometry Icon => Icons.Garage;
 
     public IReadOnlyList<FamilyOption> Families { get; }
     public IReadOnlyList<VehicleModel> Models => _family.Family.Models;
-    public string ModelsHeading => $"{_family.Family.Name}: pick your model ({Models.Count})";
+    public string ModelsHeading => Tr.F("garage.modelsHeading", _family.Family.Name, Models.Count);
     public ObservableCollection<MarkerViewModel> PreviewMarkers { get; } = [];
     public ObservableCollection<PortInfo> Ports { get; } = [];
 
@@ -329,12 +329,37 @@ public sealed class GarageViewModel : PageViewModel
     }
     public bool MetricUnits { get => !UsUnits; set { if (value) UsUnits = false; } }
 
+    /// <summary>"Like the computer" first, then every language Klemme15 has. The choice is saved in the settings.</summary>
+    public IReadOnlyList<LanguageOption> LanguageOptions { get; } =
+        [new("auto", Tr.F("garage.languageAuto", Tr.Languages.First(l => l.Code == Tr.SystemLanguage).Name)),
+         .. Tr.Languages.Select(l => new LanguageOption(l.Code, l.Name))];
+
+    private LanguageOption? _language;
+    public LanguageOption? Language
+    {
+        get => _language ??= LanguageOptions.FirstOrDefault(o => o.Code == (_settings.Language ?? "auto")) ?? LanguageOptions[0];
+        set
+        {
+            if (value is null || value == Language) return;
+            _language = value;
+            _settings.Language = value.Code == "auto" ? null : value.Code;
+            _settings.Save();
+            Raise(nameof(Language));
+            var next = value.Code == "auto" ? Tr.SystemLanguage : value.Code;
+            LanguageNote = next == Tr.Language ? "" : Tr.Get("garage.languageRestart");
+            Raise(nameof(LanguageNote));
+            Raise(nameof(HasLanguageNote));
+        }
+    }
+    public string LanguageNote { get; private set; } = "";
+    public bool HasLanguageNote => LanguageNote.Length > 0;
+
     public string? FamilyNote => _family.Family.Note;
     public bool HasFamilyNote => _family.Family.Note is not null;
 
     public string CableHint => _family.Family.Cable == "KLine"
-        ? "Set the cable switch to K-line. Ignition on (key position 2)."
-        : "Set the cable switch to D-CAN. Ignition on (key position 2).";
+        ? Tr.Get("garage.cableHintKLine")
+        : Tr.Get("garage.cableHintDCan");
 
     public string DemoSummary
     {
@@ -342,7 +367,7 @@ public sealed class GarageViewModel : PageViewModel
         {
             if (_model is null) return "";
             var n = _model.DemoFaults.Count;
-            return $"The demo {_model.Name} has {_model.ModuleIds.Count} modules and {(n == 1 ? "1 fault" : $"{n} faults")} waiting to be found.";
+            return n == 1 ? Tr.F("garage.demoSummaryOne", _model.Name, _model.ModuleIds.Count) : Tr.F("garage.demoSummaryOther", _model.Name, _model.ModuleIds.Count, n);
         }
     }
 
@@ -381,8 +406,8 @@ public sealed class GarageViewModel : PageViewModel
     public bool UsesNetwork => Klemme15.Protocols.Transport.NetworkTransport.IsNetworkAddress(_networkAddress);
 
     public string NetworkHint => _networkAddress.Length == 0 ? ""
-        : UsesNetwork ? "Klemme15 will connect over the network instead of USB."
-        : "Use rfc2217://address:port (or tcp://address:port), e.g. rfc2217://192.168.4.1:2217";
+        : UsesNetwork ? Tr.Get("garage.networkUsed")
+        : Tr.Get("garage.networkFormat");
 
     private string? PortName => UsesNetwork ? _networkAddress : _port?.Name;
     public bool EdiabasAvailable => BackendFactory.EdiabasAvailable;
@@ -417,15 +442,15 @@ public sealed class GarageViewModel : PageViewModel
     private async Task PlayRecordingAsync()
     {
         Error = null;
-        if (await _dialogs.OpenBytesAsync("Play back a session recording", "Klemme15 session recording", ["*.k15log"]) is not { } file) return;
+        if (await _dialogs.OpenBytesAsync(Tr.Get("garage.pickRecording"), Tr.Get("garage.recordingFileType"), ["*.k15log"]) is not { } file) return;
         Klemme15.Protocols.Recording.K15Log recording;
         try { recording = Klemme15.Protocols.Recording.K15Log.Read(file.Data); }
         catch (DiagnosticException e) { Error = e.Message; return; }
-        if (recording.Exchanges.Count == 0) { Error = "That recording is empty: it was stopped before anything was read from the car."; return; }
+        if (recording.Exchanges.Count == 0) { Error = Tr.Get("garage.recordingEmpty"); return; }
         if (recording.Info.Model is { } id) SelectModel(id);
         if (_family is null || _model is null || !_family.Family.Id.Equals(recording.Info.Vehicle, StringComparison.OrdinalIgnoreCase))
         {
-            Error = $"That recording is from a {recording.Info.Vehicle}, which this version of Klemme15 doesn't know. Update Klemme15 to play it.";
+            Error = Tr.F("garage.recordingUnknownCar", recording.Info.Vehicle);
             return;
         }
         // A recording made in EDIABAS mode plays back through EDIABAS with the BMW files chosen here.
@@ -437,9 +462,9 @@ public sealed class GarageViewModel : PageViewModel
         using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
         try { await _session.ConnectAsync(settings, _family.Family, _model, cts.Token); }
         catch (DiagnosticException e) { Error = e.Message; return; }
-        catch (OperationCanceledException) { Error = "The recording didn't get as far as connecting to the car, so there is nothing to play back."; return; }
-        RecordingNote = $"Playing {file.Name}: {recording.Duration:h\\:mm\\:ss} recorded on {recording.Info.Started:d MMM yyyy}."
-                        + (recording.Complete ? "" : " The file stops early (the recording wasn't closed); everything before that plays.");
+        catch (OperationCanceledException) { Error = Tr.Get("garage.recordingNoConnect"); return; }
+        RecordingNote = Tr.F("garage.playing", file.Name, recording.Duration, recording.Info.Started)
+                        + (recording.Complete ? "" : " " + Tr.Get("garage.recordingIncomplete"));
         _onConnected();
     }
 
@@ -456,7 +481,7 @@ public sealed class GarageViewModel : PageViewModel
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
     }
     public bool IsConnected => _session.IsConnected;
-    public string ConnectedText => _session.IsConnected ? $"Connected: {_session.Status}" : "";
+    public string ConnectedText => _session.IsConnected ? Tr.F("garage.connected", _session.Status) : "";
 
     public string? Error
     {
@@ -480,7 +505,7 @@ public sealed class GarageViewModel : PageViewModel
             var (matches, note) = VehicleSearch.Find(Families.Select(f => f.Family), _search);
             SearchResults.Clear();
             foreach (var m in matches.Take(12)) SearchResults.Add(new CarSearchResult(m, id => { SelectModel(id); Search = ""; }));
-            SearchNote = note ?? (matches.Count > 12 ? $"{matches.Count - 12} more: add the year or model to narrow it down." : "");
+            SearchNote = note ?? (matches.Count > 12 ? Tr.F("garage.searchMore", matches.Count - 12) : "");
             foreach (var p in new[] { nameof(IsSearching), nameof(NotSearching), nameof(SearchNote), nameof(HasSearchNote) }) Raise(p);
         }
     }
@@ -495,7 +520,7 @@ public sealed class GarageViewModel : PageViewModel
 
     /// <summary>Three steps for someone new, until they've scanned a real car or closed it.</summary>
     public bool ShowStartHere => !_settings.HideStartHere && !HasCars && !_session.IsConnected;
-    public string StartCableStep => $"Plug the K+DCAN cable into the port under the dashboard and your laptop. Set its switch to {(_family.Family.Cable == "KLine" ? "K-line" : "D-CAN")} for this car, turn the ignition on (engine off), then press Connect to my car.";
+    public string StartCableStep => _family.Family.Cable == "KLine" ? Tr.Get("garage.startStep2KLine") : Tr.Get("garage.startStep2DCan");
     public RelayCommand HideStartHereCommand => _hideStartHere ??= new RelayCommand(() =>
     {
         _settings.HideStartHere = true;
@@ -507,14 +532,14 @@ public sealed class GarageViewModel : PageViewModel
     /// <summary>What to check, in order, when the car didn't answer.</summary>
     public IReadOnlyList<string> ConnectHelp =>
     [
-        "Ignition on: key in position 2, or press Start without the brake. The dash lights should be on.",
+        Tr.Get("garage.helpIgnition"),
         _family.Family.Cable == "KLine"
-            ? "Cable switch on K-line for this car. Unplug the cable, move the switch, plug it back in."
-            : "Cable switch on D-CAN for this car. Unplug the cable, move the switch, plug it back in.",
-        "Press Check cable above. It tells you if the port is busy, the cable is a clone, or its latency setting is too high.",
-        "Close other diagnostic programs (INPA, ISTA, NCS Expert): only one program can use the cable.",
-        "Right car? A 2006 or early 2007 car can need the other switch position: try it once.",
-        "Try another USB port, plugged straight into the laptop rather than through a hub.",
+            ? Tr.Get("garage.helpSwitchKLine")
+            : Tr.Get("garage.helpSwitchDCan"),
+        Tr.Get("garage.helpCheckCable"),
+        Tr.Get("garage.helpOtherPrograms"),
+        Tr.Get("garage.helpRightCar"),
+        Tr.Get("garage.helpUsbPort"),
     ];
     public bool ShowConnectHelp => HasError && ShowCable && !_session.IsConnected;
     public AsyncCommand OpenCableGuideCommand => _openCableGuide ??= new AsyncCommand(() => _dialogs.OpenUrlAsync(Services.Links.CableGuide));
@@ -533,19 +558,19 @@ public sealed class GarageViewModel : PageViewModel
     {
         Error = null;
         CompareResult = "";
-        if (await _dialogs.OpenBytesAsync("Compare: pick the first (earlier) snapshot", "Klemme15 snapshot", ["*.k15"]) is not { } first) return;
-        if (await _dialogs.OpenBytesAsync("Compare: pick the second (later) snapshot", "Klemme15 snapshot", ["*.k15"]) is not { } second) return;
+        if (await _dialogs.OpenBytesAsync(Tr.Get("garage.pickFirstSnapshot"), Tr.Get("garage.snapshotFileType"), ["*.k15"]) is not { } first) return;
+        if (await _dialogs.OpenBytesAsync(Tr.Get("garage.pickSecondSnapshot"), Tr.Get("garage.snapshotFileType"), ["*.k15"]) is not { } second) return;
         Klemme15.Core.SnapshotComparison result;
         try { result = Klemme15.Core.SnapshotDiff.Compare(Klemme15.Core.SnapshotFile.Read(first.Data), Klemme15.Core.SnapshotFile.Read(second.Data)); }
         catch (Klemme15.Core.SnapshotException e) { Error = e.Message; return; }
-        CompareResult = $"{first.Name} compared with {second.Name}: {result.Headline}";
-        await _dialogs.SaveTextAsync("Save the comparison", $"klemme15-comparison-{DateTime.Now:yyyyMMdd-HHmm}.html", "html", Klemme15.Core.SnapshotDiff.ToHtml(result));
+        CompareResult = Tr.F("garage.compareResult", first.Name, second.Name, result.Headline);
+        await _dialogs.SaveTextAsync(Tr.Get("garage.saveComparison"), $"klemme15-comparison-{DateTime.Now:yyyyMMdd-HHmm}.html", "html", Klemme15.Core.SnapshotDiff.ToHtml(result));
     }
 
     private async Task OpenSnapshotAsync()
     {
         Error = null;
-        var file = await _dialogs.OpenBytesAsync("Open a snapshot", "Klemme15 snapshot", ["*.k15"]);
+        var file = await _dialogs.OpenBytesAsync(Tr.Get("garage.pickSnapshot"), Tr.Get("garage.snapshotFileType"), ["*.k15"]);
         if (file is not { } f) return;
         await OpenSnapshotAsync(f.Data);
     }
@@ -593,7 +618,7 @@ public sealed class GarageViewModel : PageViewModel
     private async Task<IReadOnlyList<CableFinding>> CheckCableAsync(bool tryOpen, bool pressed = false)
     {
         var mine = ++_cableCheck;
-        if (pressed) CableCheckNote = "Checking the cable...";
+        if (pressed) CableCheckNote = Tr.Get("garage.checkingCable");
         IReadOnlyList<CableFinding> findings = [];
         if (_port is { } port && !UsesNetwork)
         {
@@ -629,7 +654,7 @@ public sealed class GarageViewModel : PageViewModel
     /// <summary>Every real car scanned on this computer, newest first (from the local health history).</summary>
     public System.Collections.ObjectModel.ObservableCollection<CarCardViewModel> Cars { get; } = [];
     public bool HasCars => Cars.Count > 0;
-    public string CarsNote => "Saved on this computer after every quick test, never uploaded. Pick a car to select its model; its trends are on the Faults page after the next quick test.";
+    public string CarsNote => Tr.Get("garage.carsNote");
 
     private void RebuildCars()
     {
@@ -665,7 +690,7 @@ public sealed class GarageViewModel : PageViewModel
             {
                 Ecu = ecu,
                 State = fitted ? MarkerState.Idle : MarkerState.Absent,
-                Detail = fitted ? ModuleGlossary.Describe(ecu) : $"{ModuleGlossary.Describe(ecu)}\n(Not fitted to this model's demo car.)",
+                Detail = fitted ? ModuleGlossary.Describe(ecu) : ModuleGlossary.Describe(ecu) + "\n" + Tr.Get("garage.notFitted"),
             });
         }
         MarkerLayout.SpreadModules(preview);
@@ -681,7 +706,7 @@ public sealed class GarageViewModel : PageViewModel
         }
         catch (Exception e)
         {
-            Error = $"Couldn't list serial ports ({e.Message}). Unplug the cable, plug it back in and press Refresh.";
+            Error = Tr.F("garage.portsFailed", e.Message);
         }
         if (Klemme15.Protocols.Transport.NetworkTransport.IsNetworkAddress(_settings.Port)) NetworkAddress = _settings.Port!;
         Port = Ports.FirstOrDefault(p => p.Name == _settings.Port) ?? Ports.FirstOrDefault(p => p.LikelyKDCan) ?? Ports.FirstOrDefault();
@@ -690,7 +715,7 @@ public sealed class GarageViewModel : PageViewModel
 
     private async Task BrowseEdiabasAsync()
     {
-        var folder = await _dialogs.PickFolderAsync("Choose your EDIABAS Ecu folder (the one with .prg files)");
+        var folder = await _dialogs.PickFolderAsync(Tr.Get("garage.pickEdiabasFolder"));
         if (folder is not null) EdiabasPath = folder;
     }
 
@@ -733,7 +758,7 @@ public sealed class GarageViewModel : PageViewModel
         }
         catch (OperationCanceledException)
         {
-            Error = "Connecting took longer than 30 seconds, so Klemme15 stopped. Check the ignition and the cable, then try again.";
+            Error = Tr.Get("garage.connectTimeout");
             return;
         }
         finally
@@ -753,8 +778,14 @@ public sealed class GarageViewModel : PageViewModel
         _settings.TrustDsr = _trustDsr;
         _settings.Save();
         RecordingNote = settings.RecordTo is { } recordingFile
-            ? $"Recording this session to {Path.GetFileName(recordingFile)} in {SessionRecordingsFolder}. It holds what the car answers, which includes the VIN: share it only with people you trust."
+            ? Tr.F("garage.recordingTo", Path.GetFileName(recordingFile), SessionRecordingsFolder)
             : "";
         _onConnected();
     }
+}
+
+/// <summary>One entry in the Garage's language list.</summary>
+public sealed record LanguageOption(string Code, string Name)
+{
+    public override string ToString() => Name;
 }

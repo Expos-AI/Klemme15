@@ -19,6 +19,10 @@ Field validation on owners' cars is the most valuable contribution right now. Th
 - Dash messages: if Klemme15 shows a dash message as unknown, tell us the text your dash showed.
 - Fault meanings: see [docs/CONTRIBUTING-DATA.md](docs/CONTRIBUTING-DATA.md). Never paste text from BMW software or documents.
 
+## Translate it
+
+The app is in English and German. Every text on its screens is in a small JSON file per page under `src/Klemme15.App/Strings`, so you can fix a German wording or add a language without touching the code. [docs/TRANSLATING.md](docs/TRANSLATING.md) says how.
+
 ## Code
 
 Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download).
@@ -43,6 +47,7 @@ For EDIABAS mode on Windows, run `scripts\get-ediabaslib.ps1` once (it downloads
 | Folder | What's in it |
 |---|---|
 | `src/` | The app, the command-line tool, protocols, data and the phone dashboard server ([architecture](docs/ARCHITECTURE.md)) |
+| `src/Klemme15.App/Strings/` | The app's texts, one folder per language ([translating](docs/TRANSLATING.md)) |
 | `tests/` | Unit and simulator tests |
 | `docs/` | Guides, and the website (`index.html`, served by GitHub Pages) |
 | `data/baselines/` | Healthy-engine logs shared by owners |

@@ -1,0 +1,16 @@
+{
+  "expert.title": "Expert: run any job",
+  "expert.intro": "Run any job from your SGBD files, like Tool32. Pin numeric results to the Live data page.",
+  "expert.needsEdiabas": "Expert mode needs EDIABAS mode: connect with 'Use my own BMW files (EDIABAS mode)' ticked.",
+  "expert.sgbdHint": "e.g. D_0012",
+  "expert.listJobs": "List jobs",
+  "expert.jobHint": "e.g. IDENT",
+  "expert.args": "Args",
+  "expert.argsHint": "optional, ; separated",
+  "expert.runJob": "Run job",
+  "expert.addToLive": "Add to Live data",
+  "expert.jobCount": "{0} jobs in {1}",
+  "expert.ranOne": "{0}: 1 result set in {1:0} ms",
+  "expert.ranMany": "{0}: {1} result sets in {2:0} ms",
+  "expert.added": "Added {0} to the Live data page."
+}

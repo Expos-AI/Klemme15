@@ -10,6 +10,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+using Klemme15.App.Services;
 using System.Collections.ObjectModel;
 using Avalonia.Media;
 using Klemme15.Core;
@@ -155,7 +156,7 @@ public sealed class TestsViewModel : PageViewModel, IChainPrompt
             Chains.Add(vm);
         }
         StartCommand = new AsyncCommand(RunAsync, () => !_running && _selected is not null && _session.IsConnected && !_session.IsSnapshot && !_session.IsWatching && (_session.BusyWith is null || _running) && Engine is not null
-            && !(_selected.NeedsEdiabas) && !_selected.HasNotForEngine, e => Instruction = $"Couldn't finish: {e.Message}");
+            && !(_selected.NeedsEdiabas) && !_selected.HasNotForEngine, e => Instruction = Tr.F("tests.couldntFinish", e.Message));
         StopCommand = new RelayCommand(() => _cts?.Cancel(), () => _running);
         _session.PropertyChanged += (_, e) =>
         {
@@ -176,7 +177,7 @@ public sealed class TestsViewModel : PageViewModel, IChainPrompt
         }
     }
 
-    public override string Title => "Tests";
+    public override string Title => Tr.Get("main.page.tests");
     public override Geometry Icon => Icons.Tests;
 
     public ObservableCollection<GuidedTestViewModel> Tests { get; } = [];
@@ -271,16 +272,16 @@ public sealed class TestsViewModel : PageViewModel, IChainPrompt
             switch (step.Kind)
             {
                 case "test" or "chain" when Tests.Concat(Chains).FirstOrDefault(t => t.Info.Id == step.Id) is { } test:
-                    label = "Run: " + test.Title;
-                    note = test.NotForEngine is not null ? "Not for this car's engine." : test.NeedsEdiabas ? "Needs EDIABAS mode on this car." : null;
+                    label = Tr.F("tests.step.run", test.Title);
+                    note = test.NotForEngine is not null ? Tr.Get("tests.notForThisEngine") : test.NeedsEdiabas ? Tr.Get("tests.needsEdiabasStep") : null;
                     go = new RelayCommand(() => { ClearSymptom(); Select(test); });
                     break;
                 case "guide" or "check" when Guides.FirstOrDefault(g => g.Guide.Id == step.Id) is { } guide:
-                    label = (step.Kind == "check" ? "Check: " : "Read: ") + guide.Title;
+                    label = step.Kind == "check" ? Tr.F("tests.step.check", guide.Title) : Tr.F("tests.step.read", guide.Title);
                     go = new RelayCommand(() => { ClearSymptom(); SelectGuide(guide); });
                     break;
                 case "page":
-                    label = step.Id switch { "quick-test" => "Open: Quick test", "drain-finder" => "Open: Battery going flat?", "ghost-hunter" => "Open: Ghost Hunter", _ => null };
+                    label = step.Id switch { "quick-test" => Tr.Get("tests.open.quickTest"), "drain-finder" => Tr.Get("tests.open.drain"), "ghost-hunter" => Tr.Get("tests.open.ghost"), _ => null };
                     go = new RelayCommand(() => OpenPage?.Invoke(step.Id));
                     break;
             }
@@ -323,7 +324,7 @@ public sealed class TestsViewModel : PageViewModel, IChainPrompt
     public string TestTitle => _selected?.Title ?? "";
     public string Summary => _selected?.Info.Summary ?? "";
     public string Requirements => _selected?.Info.Requirements ?? "";
-    public string Duration => _selected is null ? "" : $"Takes: {_selected.Info.Duration}";
+    public string Duration => _selected is null ? "" : Tr.F("tests.takes", _selected.Info.Duration);
 
     public bool IsRunning { get => _running; private set { Set(ref _running, value); Changed(); } }
     public string Instruction { get => _instruction; private set => Set(ref _instruction, value); }
@@ -385,8 +386,8 @@ public sealed class TestsViewModel : PageViewModel, IChainPrompt
         Instruction = Status = "";
         Fraction = 0;
         // Viewing a snapshot: show the owner's own run of this test, graphs and all.
-        if (_session.Snapshot?.Tests.LastOrDefault(t => t.TestId == test.Info.Id) is { } recorded) ShowReport(recorded.Report, $"From the snapshot: the owner ran this test on {recorded.Time.LocalDateTime:d MMM yyyy HH:mm}.");
-        else if (_session.IsSnapshot) Instruction = "The snapshot has no result for this test.";
+        if (_session.Snapshot?.Tests.LastOrDefault(t => t.TestId == test.Info.Id) is { } recorded) ShowReport(recorded.Report, Tr.F("tests.fromSnapshot", recorded.Time.LocalDateTime.ToString("d MMM yyyy HH:mm")));
+        else if (_session.IsSnapshot) Instruction = Tr.Get("tests.snapshotNoResult");
         else if (test.NotForEngine is { } why) Instruction = why;
         foreach (var p in new[] { nameof(TestTitle), nameof(Summary), nameof(Requirements), nameof(Duration), nameof(HasResult), nameof(HasValues), nameof(HasCharts), nameof(DrivesParts) })
             Raise(p);
@@ -423,7 +424,7 @@ public sealed class TestsViewModel : PageViewModel, IChainPrompt
         // Driving a part follows the same rule as service functions: experimental until confirmed on a real car.
         if (test.Info.DrivesParts && !_session.IsDemo && !ExperimentalOn())
         {
-            Instruction = "This test switches a part on, which is still experimental. Turn on experimental functions on the Service page first.";
+            Instruction = Tr.Get("tests.experimentalOff");
             return;
         }
         var demoSignals = _session.IsDemo && _session.Measurements is { } demo ? new Klemme15.Protocols.Simulation.DemoSignals(demo, engine) { IdleCheck = test.Info.Id == "idle-ac" } : null;
@@ -463,18 +464,18 @@ public sealed class TestsViewModel : PageViewModel, IChainPrompt
             foreach (var f in report.Findings) Findings.Add(new TestFindingViewModel(f));
             if (report.Traces.Count > 0) ShowTraces(report.Traces);
             SavedNote = report.Verdict == TestSeverity.Unknown ? ""
-                : _session.RecordTest(test.Info, report) ? "Saved to this car's health history: the Faults page shows if it gets worse over time."
-                : _session.IsDemo ? "" : "Not saved to the health history: run a quick test first so Klemme15 knows which car this is.";
+                : _session.RecordTest(test.Info, report) ? Tr.Get("tests.saved")
+                : _session.IsDemo ? "" : Tr.Get("tests.notSaved");
             var max = report.Values.Count == 0 ? 0 : report.Values.Max(v => Math.Abs(v.Value));
             foreach (var v in report.Values) Values.Add(new TestValueViewModel(v.Key, v.Value, report.Unit, max));
-            Instruction = "Finished.";
+            Instruction = Tr.Get("tests.finished");
             Status = "";
             _session.Log.Note($"Guided test '{test.Title}': {string.Join("; ", report.Findings.Select(f => f.Title))}");
         }
-        catch (OperationCanceledException) { Instruction = "Stopped."; Status = ""; }
+        catch (OperationCanceledException) { Instruction = Tr.Get("tests.stopped"); Status = ""; }
         catch (Exception e) when (e is DiagnosticException or TimeoutException)
         {
-            Instruction = $"Couldn't finish: {e.Message}";
+            Instruction = Tr.F("tests.couldntFinish", e.Message);
             cutOff = actuator is not null && Klemme15.Data.ServiceOutcome.IsCutOff(e);
         }
         finally

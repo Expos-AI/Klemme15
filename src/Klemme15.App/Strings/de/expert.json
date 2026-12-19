@@ -1,0 +1,16 @@
+{
+  "expert.title": "Experte: beliebigen Job ausführen",
+  "expert.intro": "Führen Sie wie mit Tool32 jeden Job aus Ihren SGBD-Dateien aus. Zahlenwerte können Sie auf die Seite Live-Daten übernehmen.",
+  "expert.needsEdiabas": "Der Expertenmodus braucht den EDIABAS-Modus: Verbinden Sie mit gesetztem Haken bei „Meine eigenen BMW-Dateien nutzen (EDIABAS-Modus)“.",
+  "expert.sgbdHint": "z. B. D_0012",
+  "expert.listJobs": "Jobs auflisten",
+  "expert.jobHint": "z. B. IDENT",
+  "expert.args": "Argumente",
+  "expert.argsHint": "optional, mit ; getrennt",
+  "expert.runJob": "Job ausführen",
+  "expert.addToLive": "Zu Live-Daten hinzufügen",
+  "expert.jobCount": "{0} Jobs in {1}",
+  "expert.ranOne": "{0}: 1 Ergebnissatz in {1:0} ms",
+  "expert.ranMany": "{0}: {1} Ergebnissätze in {2:0} ms",
+  "expert.added": "{0} zur Seite Live-Daten hinzugefügt."
+}

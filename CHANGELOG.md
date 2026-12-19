@@ -2,6 +2,12 @@
 
 Every Klemme15 release, newest first. The downloads are on the [Releases page](https://github.com/Expos-AI/Klemme15/releases).
 
+## 0.99.63
+
+- Klemme15 now speaks German. On a computer set to German it starts in German; anywhere else it starts in English. "Language" in the Garage, next to Units, switches between English and Deutsch from the next start. Every page, button and tip is translated, and the messages Klemme15 writes itself, with the words German owners use: Fehlerspeicher, Steuergerät, Kurztest, Zündung an. Asked for in #40.
+- Fault meanings, module notes, troubleshooting guides, service-function and test descriptions and other text from the module database are still in English, as are the safety notice, saved reports and the command-line tool. In German some lines mix the two, for example a German sentence around an English fault meaning. They're next on the roadmap.
+- Anyone can correct a German wording or add a language. The app's own texts are in a small file per page, and docs/TRANSLATING.md explains how.
+
 ## 0.99.62
 
 - On an E46 with the early airbag module (MRS3), the Faults page now says whether each stored circuit fault is active right now or only stored. That covers codes 01 to 10: the airbags, the belt tensioners and the battery safety terminal. Klemme15 reads it from the module's circuit status, the way DS2PlusPlus describes it, and marks it "unconfirmed" until it's been checked on a car. Codes from 11 on, like the supply voltage and the warning light, still say "not known yet". Asked for in #40.

@@ -13,6 +13,7 @@
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Klemme15.App.Services"
              xmlns:vm="using:Klemme15.App.ViewModels"
              xmlns:sys="using:System"
              xmlns:data="using:Klemme15.Data"
@@ -60,25 +61,25 @@
     <!-- Function list -->
     <DockPanel Grid.Column="0" Margin="0,0,24,0">
       <StackPanel DockPanel.Dock="Top" Spacing="10" Margin="0,0,0,14">
-        <TextBlock Classes="title" Text="Service" />
-        <Button Content="What's due for service?" Command="{Binding DueCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
-                ToolTip.Tip="Reads the service list from the instrument cluster and the modules that keep the other items. Read-only: nothing is changed." />
-        <TextBox Text="{Binding Filter}" Watermark="Search (oil, brakes, window, injector...)" />
+        <TextBlock Classes="title" Text="{l:T service.title}" />
+        <Button Content="{l:T service.due}" Command="{Binding DueCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                ToolTip.Tip="{l:T service.dueTip}" />
+        <TextBox Text="{Binding Filter}" Watermark="{l:T service.search}" />
         <DockPanel>
-          <CheckBox DockPanel.Dock="Right" Content="Only my car" IsChecked="{Binding OnlyMine}" IsVisible="{Binding !NotConnected}" />
+          <CheckBox DockPanel.Dock="Right" Content="{l:T service.onlyMine}" IsChecked="{Binding OnlyMine}" IsVisible="{Binding !NotConnected}" />
           <TextBlock Classes="muted small" Text="{Binding CountText}" VerticalAlignment="Center" TextWrapping="Wrap" />
         </DockPanel>
         <TextBlock Classes="muted small" Text="{Binding NothingText}" IsVisible="{Binding NothingShown}" TextWrapping="Wrap" />
         <TextBlock Classes="muted small" TextWrapping="Wrap" IsVisible="{Binding NotConnected}"
-                   Text="Connect to your car in the Garage and run the quick test to see which functions your car supports." />
+                   Text="{l:T service.notConnected}" />
         <TextBlock Classes="muted small" TextWrapping="Wrap" IsVisible="{Binding NeedsScan}"
-                   Text="Run the quick test first, so Klemme15 knows each module's version." />
+                   Text="{l:T service.needsScan}" />
       </StackPanel>
       <Border DockPanel.Dock="Bottom" Classes="panel" Padding="14,12" Margin="0,8,0,24">
         <StackPanel Spacing="6">
-          <ToggleSwitch IsChecked="{Binding Experimental}" OnContent="Experimental functions on" OffContent="Experimental functions off" />
+          <ToggleSwitch IsChecked="{Binding Experimental}" OnContent="{l:T service.experimentalOn}" OffContent="{l:T service.experimentalOff}" />
           <TextBlock Classes="muted small" TextWrapping="Wrap"
-                     Text="Experimental functions follow BMW's documented procedures and are pending field validation. Enable them at your own risk; a test report helps move a function to validated." />
+                     Text="{l:T service.experimentalNote}" />
         </StackPanel>
       </Border>
       <ScrollViewer Classes="page">
@@ -111,10 +112,10 @@
     <ScrollViewer Classes="page" Grid.Column="1" IsVisible="{Binding ShowingDue}">
       <StackPanel Spacing="12" MaxWidth="760" HorizontalAlignment="Left" Margin="0,4,0,32">
         <DockPanel>
-          <Button DockPanel.Dock="Right" Content="Close" Command="{Binding CloseDueCommand}" VerticalAlignment="Top" Margin="12,0,0,0" />
+          <Button DockPanel.Dock="Right" Content="{l:T service.close}" Command="{Binding CloseDueCommand}" VerticalAlignment="Top" Margin="12,0,0,0" />
           <StackPanel Spacing="4">
-            <TextBlock Classes="section" Text="What's due for service" TextWrapping="Wrap" />
-            <TextBlock Classes="muted small" Text="Modules: instrument cluster, engine, stability control, climate control. Read-only." />
+            <TextBlock Classes="section" Text="{l:T service.dueTitle}" TextWrapping="Wrap" />
+            <TextBlock Classes="muted small" Text="{l:T service.dueModules}" />
           </StackPanel>
         </DockPanel>
         <TextBlock Text="{Binding DueHeadline}" TextWrapping="Wrap" FontWeight="SemiBold" />
@@ -146,7 +147,7 @@
         </StackPanel>
         <SelectableTextBlock Text="{Binding Summary}" TextWrapping="Wrap" />
         <StackPanel Spacing="2">
-          <TextBlock Classes="muted small" Text="When to use it" FontWeight="SemiBold" />
+          <TextBlock Classes="muted small" Text="{l:T service.whenToUse}" FontWeight="SemiBold" />
           <TextBlock Text="{Binding When}" TextWrapping="Wrap" />
         </StackPanel>
 
@@ -165,7 +166,7 @@
         </Border>
 
         <StackPanel Spacing="6" IsVisible="{Binding HasBefore}">
-          <TextBlock Classes="section" FontSize="16" Text="Before you start" />
+          <TextBlock Classes="section" FontSize="16" Text="{l:T service.before}" />
           <ItemsControl ItemsSource="{Binding Before}">
             <ItemsControl.ItemTemplate>
               <DataTemplate x:DataType="sys:String">
@@ -177,10 +178,10 @@
 
         <Border Classes="panel" Padding="18,14">
           <StackPanel Spacing="12">
-            <TextBlock Classes="section" FontSize="16" Text="Run it on your car" />
+            <TextBlock Classes="section" FontSize="16" Text="{l:T service.runOnCar}" />
             <TextBlock Text="{Binding AvailabilityText}" TextWrapping="Wrap" Classes="small" Classes.muted="{Binding IsAvailable}" Classes.amber="{Binding !IsAvailable}" />
             <TextBlock Classes="amber small" TextWrapping="Wrap" IsVisible="{Binding Blocked}"
-                       Text="This function is experimental. Switch on experimental functions (bottom left) to run it." />
+                       Text="{l:T service.blocked}" />
 
             <TextBlock Classes="muted small" Text="{Binding Duration}" IsVisible="{Binding HasDuration}" />
 
@@ -205,7 +206,7 @@
             <TextBlock Classes="amber small" Text="{Binding InputProblem}" IsVisible="{Binding HasInputProblem}" TextWrapping="Wrap" />
 
             <StackPanel Orientation="Horizontal" Spacing="10">
-              <Button Content="1. Check the car" Command="{Binding CheckCommand}" />
+              <Button Content="{l:T service.check}" Command="{Binding CheckCommand}" />
               <SelectableTextBlock Classes="muted small" Text="{Binding Status}" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="520" />
             </StackPanel>
 
@@ -218,7 +219,7 @@
                     <StackPanel Grid.Column="1" Spacing="2">
                       <TextBlock Text="{Binding Text}" />
                       <TextBlock Classes="muted small" Text="{Binding Detail}" IsVisible="{Binding HasDetail}" TextWrapping="Wrap" />
-                      <CheckBox Content="I've checked this myself" IsChecked="{Binding Confirmed}" IsVisible="{Binding Unknown}" />
+                      <CheckBox Content="{l:T service.checkedMyself}" IsChecked="{Binding Confirmed}" IsVisible="{Binding Unknown}" />
                     </StackPanel>
                   </Grid>
                 </DataTemplate>
@@ -236,8 +237,8 @@
             </ItemsControl>
 
             <StackPanel Orientation="Horizontal" Spacing="10">
-              <Button Classes="primary" Content="2. Run" Command="{Binding RunCommand}" />
-              <Button Content="Stop" Command="{Binding CancelCommand}" ToolTip.Tip="Stop now: Klemme15 hands the part back to the module" />
+              <Button Classes="primary" Content="{l:T service.run}" Command="{Binding RunCommand}" />
+              <Button Content="{l:T service.stop}" Command="{Binding CancelCommand}" ToolTip.Tip="{l:T service.stopTip}" />
             </StackPanel>
 
             <Border Classes.good="{Binding ResultOk}" Classes.bad="{Binding ResultFailed}" IsVisible="{Binding HasResult}">
@@ -255,13 +256,13 @@
 
             <StackPanel Spacing="6" IsVisible="{Binding HasCapture}">
               <TextBlock Classes="small" Text="{Binding CaptureText}" TextWrapping="Wrap" />
-              <Button Content="Save what it sent" Command="{Binding SaveCaptureCommand}" HorizontalAlignment="Left" />
+              <Button Content="{l:T service.saveCapture}" Command="{Binding SaveCaptureCommand}" HorizontalAlignment="Left" />
             </StackPanel>
           </StackPanel>
         </Border>
 
         <StackPanel Spacing="6" IsVisible="{Binding HasAfter}">
-          <TextBlock Classes="section" FontSize="16" Text="Afterwards" />
+          <TextBlock Classes="section" FontSize="16" Text="{l:T service.afterwards}" />
           <ItemsControl ItemsSource="{Binding After}">
             <ItemsControl.ItemTemplate>
               <DataTemplate x:DataType="sys:String">

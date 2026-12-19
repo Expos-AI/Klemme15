@@ -13,6 +13,7 @@
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Klemme15.App.Services"
              xmlns:vm="using:Klemme15.App.ViewModels"
              xmlns:c="using:Klemme15.App.Controls"
              x:Class="Klemme15.App.Views.VehicleView"
@@ -59,28 +60,28 @@
     <Border Grid.ColumnSpan="2" Padding="28,16" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1">
       <DockPanel>
         <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Spacing="10">
-          <Button Classes="primary" Content="Run quick test" Command="{Binding RunCommand}" />
-          <Button Content="Stop" Command="{Binding CancelCommand}" IsVisible="{Binding IsScanning}" />
-          <Button Content="Clear all faults" Command="{Binding AskClearAllCommand}" IsVisible="{Binding NotConfirmClearAll}" />
-          <Button Content="Find other modules" Command="{Binding DiscoverCommand}"
-                  ToolTip.Tip="Asks every address the database doesn't list (read-only). Takes about a minute." />
+          <Button Classes="primary" Content="{l:T vehicle.runQuickTest}" Command="{Binding RunCommand}" />
+          <Button Content="{l:T vehicle.stop}" Command="{Binding CancelCommand}" IsVisible="{Binding IsScanning}" />
+          <Button Content="{l:T vehicle.clearAllFaults}" Command="{Binding AskClearAllCommand}" IsVisible="{Binding NotConfirmClearAll}" />
+          <Button Content="{l:T vehicle.findModules}" Command="{Binding DiscoverCommand}"
+                  ToolTip.Tip="{l:T vehicle.findModulesTip}" />
         </StackPanel>
         <StackPanel Margin="18,0,0,0" VerticalAlignment="Center" Spacing="5">
           <SelectableTextBlock Text="{Binding Summary}" IsVisible="{Binding HasScan}" TextWrapping="Wrap" />
           <!-- Report links sit under the summary, so a long summary never gets squeezed into a narrow column -->
           <WrapPanel IsVisible="{Binding HasScan}">
-            <TextBlock Classes="muted small" Text="Save report" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <TextBlock Classes="muted small" Text="{l:T vehicle.saveReport}" VerticalAlignment="Center" Margin="0,0,6,0" />
             <Button Classes="quiet" Content="HTML" Command="{Binding ExportHtmlCommand}" Padding="6,2" />
             <Button Classes="quiet" Content="Markdown" Command="{Binding ExportMarkdownCommand}" Padding="6,2" />
             <Button Classes="quiet" Content="JSON" Command="{Binding ExportJsonCommand}" Padding="6,2" />
-            <Button Classes="quiet" Content="Copy for a forum post" Command="{Binding CopyForumCommand}" Padding="6,2"
-                    ToolTip.Tip="A short summary with the VIN removed, ready to paste into E90Post, Reddit or Bimmerforums" />
+            <Button Classes="quiet" Content="{l:T vehicle.copyForum}" Command="{Binding CopyForumCommand}" Padding="6,2"
+                    ToolTip.Tip="{l:T vehicle.copyForumTip}" />
             <TextBlock Classes="muted small" Text="{Binding CopiedText}" VerticalAlignment="Center" Margin="6,0,0,0" />
           </WrapPanel>
           <TextBlock Text="{Binding ProgressText}" Classes="muted" IsVisible="{Binding IsScanning}" />
           <ProgressBar Value="{Binding Progress, Mode=OneWay}" Maximum="100" Height="3" MinHeight="3" IsVisible="{Binding IsScanning}" MaxWidth="360" HorizontalAlignment="Left" />
-          <TextBlock Classes="muted" Text="Connect a car in the garage first." IsVisible="{Binding NotConnected}" />
-          <TextBlock Classes="muted" Text="Run a quick test to ask every module for its faults." IsVisible="{Binding BeforeScan}" />
+          <TextBlock Classes="muted" Text="{l:T vehicle.connectFirst}" IsVisible="{Binding NotConnected}" />
+          <TextBlock Classes="muted" Text="{l:T vehicle.beforeScan}" IsVisible="{Binding BeforeScan}" />
         </StackPanel>
       </DockPanel>
     </Border>
@@ -96,7 +97,7 @@
           <DockPanel>
             <ToggleButton DockPanel.Dock="Right" Classes="help" x:Name="helpFrmFragile" VerticalAlignment="Center" Margin="12,0,0,0">
               <StackPanel Orientation="Horizontal" Spacing="6">
-                <TextBlock Text="Details" />
+                <TextBlock Text="{l:T vehicle.details}" />
                 <Path Classes="chevron" Data="M0,0 L5,5 L10,0" VerticalAlignment="Center" />
               </StackPanel>
             </ToggleButton>
@@ -110,7 +111,7 @@
           <DockPanel>
             <ToggleButton DockPanel.Dock="Right" Classes="help" x:Name="helpFrmSafe" VerticalAlignment="Center" Margin="12,0,0,0">
               <StackPanel Orientation="Horizontal" Spacing="6">
-                <TextBlock Text="Details" />
+                <TextBlock Text="{l:T vehicle.details}" />
                 <Path Classes="chevron" Data="M0,0 L5,5 L10,0" VerticalAlignment="Center" />
               </StackPanel>
             </ToggleButton>
@@ -122,8 +123,8 @@
       <Border Classes="panel" Padding="14,10" IsVisible="{Binding ConfirmClearAll}">
         <DockPanel>
           <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" Margin="12,0,0,0">
-            <Button Classes="primary" Content="Clear all" Command="{Binding ClearAllCommand}" Padding="14,6" />
-            <Button Content="Keep" Command="{Binding CancelClearAllCommand}" Padding="12,6" />
+            <Button Classes="primary" Content="{l:T vehicle.clearAll}" Command="{Binding ClearAllCommand}" Padding="14,6" />
+            <Button Content="{l:T vehicle.keep}" Command="{Binding CancelClearAllCommand}" Padding="12,6" />
           </StackPanel>
           <TextBlock Text="{Binding ClearAllQuestion}" TextWrapping="Wrap" VerticalAlignment="Center" />
         </DockPanel>
@@ -177,26 +178,26 @@
       <WrapPanel Grid.Row="1" HorizontalAlignment="Center" Margin="0,14,0,0">
         <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,22,4">
           <Button Content="{Binding Topology.ToggleLabel}" Command="{Binding Topology.ToggleCommand}" Padding="10,4"
-                  ToolTip.Tip="Coolant, battery voltage, oil, intake air, engine and road speed, live on the drawing. Reads the engine computer only." />
+                  ToolTip.Tip="{l:T vehicle.liveTip}" />
           <TextBlock Classes="muted small" Text="{Binding Topology.Status}" VerticalAlignment="Center" />
         </StackPanel>
         <StackPanel Orientation="Horizontal" Spacing="7" Margin="0,0,22,4">
           <Border Width="11" Height="11" CornerRadius="3" Background="{DynamicResource LitBrush}" VerticalAlignment="Center" />
-          <TextBlock Classes="muted small" Text="Module answered" />
+          <TextBlock Classes="muted small" Text="{l:T vehicle.legend.answered}" />
         </StackPanel>
         <StackPanel Orientation="Horizontal" Spacing="7" Margin="0,0,22,4">
           <Border Width="11" Height="11" CornerRadius="3" BorderThickness="1.5" BorderBrush="{DynamicResource SteelFaintBrush}" VerticalAlignment="Center" />
-          <TextBlock Classes="muted small" Text="No answer" />
+          <TextBlock Classes="muted small" Text="{l:T vehicle.legend.noAnswer}" />
         </StackPanel>
         <StackPanel Orientation="Horizontal" Spacing="7" Margin="0,0,22,4">
           <Ellipse Width="11" Height="11" Fill="{DynamicResource AmberBrush}" VerticalAlignment="Center" />
-          <TextBlock Classes="muted small" Text="Stored fault" />
+          <TextBlock Classes="muted small" Text="{l:T vehicle.legend.stored}" />
         </StackPanel>
         <StackPanel Orientation="Horizontal" Spacing="7" Margin="0,0,22,4">
           <Ellipse Width="11" Height="11" Fill="{DynamicResource RedBrush}" VerticalAlignment="Center" />
-          <TextBlock Classes="muted small" Text="Fault active now" />
+          <TextBlock Classes="muted small" Text="{l:T vehicle.legend.active}" />
         </StackPanel>
-        <TextBlock Classes="muted small" Text="Locations are approximate. Click a marker for details." Margin="0,0,0,4" />
+        <TextBlock Classes="muted small" Text="{l:T vehicle.legend.approximate}" Margin="0,0,0,4" />
       </WrapPanel>
     </Grid>
     </DockPanel>
@@ -221,7 +222,7 @@
                 <TextBlock Classes="section" Text="{Binding DashHeading}" VerticalAlignment="Center" />
               </StackPanel>
               <TextBlock Classes="muted small" TextWrapping="Wrap" IsVisible="{Binding DashExplainsTriangle}"
-                         Text="This is why the warning triangle is on. Dash messages aren't fault codes, so the fault memory can be empty." />
+                         Text="{l:T vehicle.dash.explainsTriangle}" />
               <ItemsControl ItemsSource="{Binding DashMessages}">
                 <ItemsControl.ItemTemplate>
                   <DataTemplate DataType="vm:CheckControlItem">
@@ -234,7 +235,7 @@
                         <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" Margin="10,2,0,0" VerticalAlignment="Top">
                           <TextBlock Classes="code muted small" Text="{Binding Code}" />
                           <TextBlock Classes="muted small" Text="{Binding StateText}" />
-                          <ToggleButton Classes="help" x:Name="ccMore" IsVisible="{Binding HasMore}" Padding="2,0" ToolTip.Tip="What it means and what to do">
+                          <ToggleButton Classes="help" x:Name="ccMore" IsVisible="{Binding HasMore}" Padding="2,0" ToolTip.Tip="{l:T vehicle.dash.moreTip}">
                             <Path Classes="chevron" Data="M0,0 L5,5 L10,0" VerticalAlignment="Center" />
                           </ToggleButton>
                         </StackPanel>
@@ -252,12 +253,12 @@
             </StackPanel>
           </Border>
           <TextBlock Classes="muted small" TextWrapping="Wrap" Margin="6,0,0,10" Text="{Binding DashNote}" IsVisible="{Binding HasDashNote}" />
-          <TextBlock Classes="section" Text="Faults" Margin="6,0,0,10" />
+          <TextBlock Classes="section" Text="{l:T vehicle.faults}" Margin="6,0,0,10" />
           <SelectableTextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" Margin="6,0,0,10" />
           <TextBlock Classes="muted" TextWrapping="Wrap" Text="{Binding ClearResult}" IsVisible="{Binding HasClearResult}" Margin="6,0,0,10" />
           <TextBlock Classes="muted" TextWrapping="Wrap" Margin="6,0"
                      IsVisible="{Binding !HasScan}"
-                     Text="Faults appear here after a quick test, each pinned to the part of the car it points at." />
+                     Text="{l:T vehicle.faultsEmpty}" />
           <SelectableTextBlock Classes="muted" TextWrapping="Wrap" Margin="6,0"
                      IsVisible="{Binding NoFaultsAfterScan}" Text="{Binding NoFaultsText}" />
           <ItemsControl ItemsSource="{Binding Faults}" />
@@ -267,7 +268,7 @@
         <!-- A marker selected -->
         <ScrollViewer Classes="page" IsVisible="{Binding HasSelection}" HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="18,16,8,16">
-          <Button Classes="quiet" Content="All faults" Command="{Binding ClearSelectionCommand}" HorizontalAlignment="Left" Margin="0,0,0,10" />
+          <Button Classes="quiet" Content="{l:T vehicle.allFaults}" Command="{Binding ClearSelectionCommand}" HorizontalAlignment="Left" Margin="0,0,0,10" />
           <StackPanel Spacing="6" Margin="6,0,6,12">
             <TextBlock Classes="muted small" Text="{Binding SelectedKind}" />
             <TextBlock Classes="section" FontSize="22" Text="{Binding SelectedTitle}" TextWrapping="Wrap" />

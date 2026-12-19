@@ -1,0 +1,16 @@
+{
+  "session.notConnected": "Not connected",
+  "session.snapshotBanner": "Viewing a snapshot from {0}, {1}. Nothing is connected and nothing can be changed.",
+  "session.fingerprint": "Fingerprint {0}.",
+  "session.snapshotConnection": "Snapshot {0}",
+  "session.needQuickTest": "Run a quick test first: the snapshot is built around it.",
+  "session.cableLost": "The cable stopped responding, so Klemme15 disconnected. Check the plug at both ends, then connect again in the Garage.",
+  "session.playback": "Recording (playback)",
+  "session.demoCar": "Demo car",
+  "session.networkCable": "Network cable {0}",
+  "session.cableOn": "Cable on {0}",
+  "session.playingBack": "Playing back a {0} {1} recording from {2}: nothing is sent to a car. Pages that weren't used while recording have nothing to show.",
+  "session.demoStatus": "{0} {1} demo car: nothing is sent to a real car",
+  "session.connectedVia": "{0} {1} via {2}",
+  "session.disconnected": "Disconnected. Switch the ignition off (Start/Stop) so the car can go to sleep."
+}

@@ -51,7 +51,7 @@ public sealed partial class AnalyseViewModel : PageViewModel
 {
     private readonly IDialogService _dialogs;
     private DataLog _log = new([], []);
-    private string _status = "Open a CSV recorded on the Live data page, or any datalog with a header row and time in the first column.";
+    private string _status = Tr.Get("analyse.openHint");
     private string? _fileName;
     private DispatcherTimer? _timer;
     private int _position;
@@ -71,7 +71,7 @@ public sealed partial class AnalyseViewModel : PageViewModel
         InitChart();
     }
 
-    public override string Title => "Analyse";
+    public override string Title => Tr.Get("main.page.analyse");
     public override Geometry Icon => Icons.Analyse;
 
     public AsyncCommand OpenCommand { get; }
@@ -84,7 +84,7 @@ public sealed partial class AnalyseViewModel : PageViewModel
     public bool HasData => _log.Count > 0;
     public bool NoData => !HasData;
     public string Status { get => _status; private set => Set(ref _status, value); }
-    public string FileTitle => _fileName is null ? "" : $"{_fileName}: {_log.Count} samples, {_log.Duration.TotalSeconds:0.#} s";
+    public string FileTitle => _fileName is null ? "" : Tr.F("analyse.fileTitle", _fileName, _log.Count, _log.Duration.TotalSeconds.ToString("0.#", CultureInfo.CurrentCulture));
     public bool HasFile => _fileName is not null;
 
     private ChannelChoice? _scatterX, _scatterY, _mapX, _mapY, _mapValue;
@@ -101,9 +101,9 @@ public sealed partial class AnalyseViewModel : PageViewModel
     public Bin[,]? MapBins =>
         _mapX is { } x && _mapY is { } y && _mapValue is { } v ? _log.Map(x.Channel, y.Channel, v.Channel) : null;
 
-    public string ScatterCaption => _scatterX is { } x && _scatterY is { } y ? $"{y.Channel.Name} vs {x.Channel.Name}" : "";
+    public string ScatterCaption => _scatterX is { } x && _scatterY is { } y ? Tr.F("analyse.scatterCaption", y.Channel.Name, x.Channel.Name) : "";
     public string MapCaption => _mapX is { } x && _mapY is { } y && _mapValue is { } v
-        ? $"{v.Channel.Name}: average across {x.Channel.Name} (→) and {y.Channel.Name} (↑)" : "";
+        ? Tr.F("analyse.mapCaption", v.Channel.Name, x.Channel.Name, y.Channel.Name) : "";
     public string MapAxes => _mapX is { } x && _mapY is { } y ? $"→ {x.Label}      ↑ {y.Label}" : "";
 
     /// <summary>Whether the map's value is a fuel trim, so the colours centre on zero.</summary>
@@ -126,7 +126,7 @@ public sealed partial class AnalyseViewModel : PageViewModel
     public int Highlight => _position;
     public string PositionTime => _log.Count == 0 ? "0.0 s" : $"{_log.Times[Math.Clamp(_position, 0, _log.Count - 1)].TotalSeconds:0.0} s";
     public bool Playing { get => _playing; private set { if (Set(ref _playing, value)) Raise(nameof(PlayLabel)); } }
-    public string PlayLabel => _playing ? "Pause" : "Play";
+    public string PlayLabel => _playing ? Tr.Get("analyse.pause") : Tr.Get("analyse.play");
     public double Speed { get => _speed; private set { if (Set(ref _speed, value)) Raise(nameof(SpeedLabel)); } }
     public string SpeedLabel => $"{Speed:0.#}×";
 
@@ -137,10 +137,10 @@ public sealed partial class AnalyseViewModel : PageViewModel
 
     private async Task OpenAsync()
     {
-        var text = await _dialogs.OpenTextAsync("Open a datalog (CSV)", "CSV datalog", ["*.csv", "*.txt"]);
+        var text = await _dialogs.OpenTextAsync(Tr.Get("analyse.openLogDialog"), Tr.Get("analyse.csvFilter"), ["*.csv", "*.txt"]);
         if (text is null) return;
         var log = DataLog.Parse(text);
-        if (log.Count == 0) { Status = "That file has no rows Klemme15 could read. It needs a header row and time in the first column."; return; }
+        if (log.Count == 0) { Status = Tr.Get("analyse.noRows"); return; }
         Load(log, "datalog.csv");
     }
 

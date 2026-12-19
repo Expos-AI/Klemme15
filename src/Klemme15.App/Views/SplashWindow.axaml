@@ -13,6 +13,7 @@
 -->
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Klemme15.App.Services"
         x:Class="Klemme15.App.Views.SplashWindow"
         Title="Klemme15"
         Width="760" Height="360"
@@ -92,7 +93,7 @@
   <!-- footer: version, what it is, and who it isn't -->
   <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="22,0,22,16"
         TextElement.FontSize="11" TextElement.Foreground="#4A5361">
-    <TextBlock x:Name="Footer" Text="Open-source BMW diagnostics. Not affiliated with BMW AG." />
+    <TextBlock x:Name="Footer" Text="{l:T main.splash.footer}" />
     <TextBlock x:Name="VersionText" Grid.Column="1" />
   </Grid>
   </Grid>

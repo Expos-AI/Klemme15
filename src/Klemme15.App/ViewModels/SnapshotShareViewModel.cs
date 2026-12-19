@@ -33,7 +33,7 @@ public sealed class SnapshotShareViewModel : ViewModelBase
         _dialogs = dialogs;
         _version = version;
         ToggleCommand = new RelayCommand(() => IsOpen = !IsOpen, () => CanShare);
-        SaveCommand = new AsyncCommand(SaveAsync, () => CanShare, e => Status = $"Couldn't save: {e.Message}");
+        SaveCommand = new AsyncCommand(SaveAsync, () => CanShare, e => Status = Tr.F("faults.share.saveFailed", e.Message));
         _session.ScanUpdated += () => OnUi(Refresh);
         _session.PropertyChanged += (_, e) => { if (e.PropertyName is nameof(SessionState.Backend)) OnUi(Refresh); };
     }
@@ -42,7 +42,7 @@ public sealed class SnapshotShareViewModel : ViewModelBase
     public bool CanShare => _session.LastScan is not null && !_session.IsSnapshot;
 
     public bool IsOpen { get => _open; set { if (Set(ref _open, value)) { Raise(nameof(ToggleText)); Refresh(); } } }
-    public string ToggleText => _open ? "Close" : "Share snapshot";
+    public string ToggleText => _open ? Tr.Get("faults.close") : Tr.Get("faults.share.toggle");
     public string Note { get => _note; set => Set(ref _note, value); }
     public bool IncludeLive { get => _live; set { if (Set(ref _live, value)) Refresh(); } }
     public bool IncludeTests { get => _tests; set { if (Set(ref _tests, value)) Refresh(); } }
@@ -52,13 +52,14 @@ public sealed class SnapshotShareViewModel : ViewModelBase
     public bool HasStatus => _status.Length > 0;
 
     public string LiveText => _session.LiveBuffer.Count > 0
-        ? $"Last {Math.Min(60, _session.LiveBuffer.Count / 2):0}+ seconds of live data ({_session.LiveBuffer.Count} readings)"
-        : "Live data: none recorded yet (run Live data for a minute first)";
-    public string TestsText => _session.TestResults.Count > 0 ? $"{_session.TestResults.Count} test result{(_session.TestResults.Count == 1 ? "" : "s")} with graphs" : "Tests: none run in this session";
-    public string CodingText => _session.CodingReads.Count > 0 ? $"Coding of {string.Join(", ", _session.CodingReads.Keys)} (to view and compare; it can't be written to a car from a snapshot)" : "Coding: none read in this session";
+        ? Tr.F("faults.share.live", Math.Min(60, _session.LiveBuffer.Count / 2), _session.LiveBuffer.Count)
+        : Tr.Get("faults.share.liveNone");
+    public string TestsText => _session.TestResults.Count == 1 ? Tr.Get("faults.share.testsOne")
+        : _session.TestResults.Count > 1 ? Tr.F("faults.share.tests", _session.TestResults.Count) : Tr.Get("faults.share.testsNone");
+    public string CodingText => _session.CodingReads.Count > 0 ? Tr.F("faults.share.coding", string.Join(", ", _session.CodingReads.Keys)) : Tr.Get("faults.share.codingNone");
     public string Contents => _session.LastScan is { } scan
-        ? $"Always in it: {scan.RespondingEcus} modules with part numbers, {scan.TotalFaults} faults with their details, dash messages, the car's story" +
-          (scan.Health is not null ? ", health trends" : "") + ", battery voltage. Never in it: the VIN (removed everywhere)."
+        ? Tr.F("faults.share.contents", scan.RespondingEcus, scan.TotalFaults) +
+          (scan.Health is not null ? Tr.Get("faults.share.contentsHealth") : "") + Tr.Get("faults.share.contentsEnd")
         : "";
 
     public RelayCommand ToggleCommand { get; }
@@ -77,10 +78,10 @@ public sealed class SnapshotShareViewModel : ViewModelBase
         var snapshot = _session.BuildSnapshot(Note, IncludeLive, IncludeTests, IncludeCoding, IncludeLog, _version);
         var bytes = SnapshotFile.Write(snapshot);
         var name = $"klemme15-{(_session.Model?.Name ?? snapshot.Manifest.Chassis ?? "car").Replace(' ', '-')}-{DateTime.Now:yyyyMMdd-HHmm}{SnapshotFile.Extension}";
-        var saved = await _dialogs.SaveBytesAsync("Save snapshot", name, "k15", "Klemme15 snapshot", bytes);
+        var saved = await _dialogs.SaveBytesAsync(Tr.Get("faults.share.saveTitle"), name, "k15", Tr.Get("faults.share.fileType"), bytes);
         if (saved is null) return;
-        Status = $"Saved {saved} ({bytes.Length / 1024 + 1} KB). Attach it to your forum post or GitHub issue: anyone with Klemme15 can open it in the Garage and explore your car as it was, read-only." +
-                 $" Its fingerprint is {SnapshotFile.Fingerprint(bytes)}: post it next to the file, and whoever opens the file can see it's the same, unchanged one." +
-                 (IncludeLog ? " The traffic log is scrubbed of the VIN, but a VIN split across two messages can slip through: skim it if that matters to you." : "");
+        Status = Tr.F("faults.share.saved", saved, bytes.Length / 1024 + 1) +
+                 Tr.F("faults.share.fingerprint", SnapshotFile.Fingerprint(bytes)) +
+                 (IncludeLog ? Tr.Get("faults.share.logWarning") : "");
     }
 }

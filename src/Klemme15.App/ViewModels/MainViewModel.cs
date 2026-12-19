@@ -169,8 +169,8 @@ public sealed class MainViewModel : ViewModelBase
     }
 
     public bool HasCar => Session.Model is not null && Session.IsConnected;
-    public string CarTitle => Session.Model is { } m && Session.IsConnected ? $"{Session.Vehicle?.Id} {m.Name}" : "No car connected";
-    public string CarSubtitle => Session.Model is { } m && Session.IsConnected ? m.Engine : "Pick your car in the garage";
+    public string CarTitle => Session.Model is { } m && Session.IsConnected ? $"{Session.Vehicle?.Id} {m.Name}" : Tr.Get("main.noCar");
+    public string CarSubtitle => Session.Model is { } m && Session.IsConnected ? m.Engine : Tr.Get("main.pickCar");
     public string Connection => Session.VoltageText.Length > 0 ? $"{Session.Connection}, {Session.VoltageText}" : Session.Connection;
     public bool IsConnected => Session.IsConnected;
     public bool IsSnapshot => Session.IsSnapshot;
@@ -224,7 +224,7 @@ public sealed class MainViewModel : ViewModelBase
 
     /// <summary>Shows the "newer version" banner for an update found elsewhere (the screenshot tool uses it).</summary>
     public void ShowAvailableUpdate(Klemme15.Data.AvailableUpdate update) =>
-        SetUpdate(update, $"Klemme15 {update.Tag} is available. You have v{CurrentVersion.ToString(3)}.");
+        SetUpdate(update, Tr.F("main.updateAvailable", update.Tag, CurrentVersion.ToString(3)));
 
     /// <summary>Raised once the first-launch notice is accepted, so the update question can appear.</summary>
     public void NoticeAccepted() => Raise(nameof(AskUpdateChecks));
@@ -234,7 +234,7 @@ public sealed class MainViewModel : ViewModelBase
         if (_checkingUpdate) return;
         _checkingUpdate = true;
         OnUi(CheckUpdatesCommand.RaiseCanExecuteChanged);
-        if (manual) OnUi(() => SetUpdate(null, "Checking for a newer version..."));
+        if (manual) OnUi(() => SetUpdate(null, Tr.Get("main.checking")));
         try
         {
             var update = await Klemme15.Data.UpdateCheck.CheckAsync(CurrentVersion);
@@ -244,15 +244,15 @@ public sealed class MainViewModel : ViewModelBase
             OnUi(() =>
             {
                 if (update is not null && (manual || update.Tag != _settings.SkippedUpdate))
-                    SetUpdate(update, $"Klemme15 {update.Tag} is available. You have v{current}.");
+                    SetUpdate(update, Tr.F("main.updateAvailable", update.Tag, current));
                 else
-                    SetUpdate(null, manual ? $"You have the latest version (v{current})." : "");
+                    SetUpdate(null, manual ? Tr.F("main.upToDate", current) : "");
             });
         }
         catch (Exception) when (!manual) { /* a quiet check on start never bothers anyone */ }
         catch (Exception)
         {
-            OnUi(() => SetUpdate(null, "Couldn't reach the Klemme15 website to check. Try again later, or see the Releases page on GitHub."));
+            OnUi(() => SetUpdate(null, Tr.Get("main.checkFailed")));
         }
         finally
         {
@@ -277,12 +277,15 @@ public sealed class MainViewModel : ViewModelBase
     {
         get
         {
-            var what = Session.IsWatching ? "The Ghost Hunter is watching the car"
-                : Session.BusyWith == "Live data" ? "Live data is reading the car"
-                : Session.BusyWith == "coding" ? "Coding is talking to the car"
-                : Session.BusyWith is { } b ? $"\"{b}\" is running" : null;
+            var what = Session.IsWatching ? Tr.Get("main.busyGhost")
+                : Session.BusyWith == "Live data" ? Tr.Get("main.busyLive")
+                : Session.BusyWith == "coding" ? Tr.Get("main.busyCoding")
+                : Session.BusyWith == "The quick test" ? Tr.Get("main.busyQuickTest")
+                : Session.BusyWith == "Clearing faults" ? Tr.Get("main.busyClearing")
+                : Session.BusyWith == "Reading the mileage" ? Tr.Get("main.busyMileage")
+                : Session.BusyWith is { } b ? Tr.F("main.busyOther", b) : null;
             if (what is null || BusyPage is { } page && page == _currentPage) return null;
-            return $"{what}. Buttons that talk to the car wait until it stops: one cable carries one conversation at a time.";
+            return Tr.F("main.busyWait", what);
         }
     }
 
@@ -314,7 +317,7 @@ public sealed class MainViewModel : ViewModelBase
     }
     public AsyncCommand CloseSnapshotCommand { get; }
     public string SnapshotBanner => Session.SnapshotBanner;
-    public string SnapshotNote => Session.Snapshot?.Manifest.Note is { Length: > 0 } n ? $"The owner says: \u201c{n}\u201d" : "";
+    public string SnapshotNote => Session.Snapshot?.Manifest.Note is { Length: > 0 } n ? Tr.F("main.ownerSays", n) : "";
     public bool HasSnapshotNote => SnapshotNote.Length > 0;
 
     /// <summary>"Dark", "Light" or "Garage" (high contrast, for daylight).</summary>
@@ -336,9 +339,9 @@ public sealed class MainViewModel : ViewModelBase
 
     public string ThemeTip => _theme switch
     {
-        "Dark" => "Theme: dark. Click for light",
-        "Light" => "Theme: light. Click for Garage mode (high contrast, for daylight)",
-        _ => "Theme: Garage mode (high contrast). Click for dark",
+        "Dark" => Tr.Get("main.themeDark"),
+        "Light" => Tr.Get("main.themeLight"),
+        _ => Tr.Get("main.themeGarage"),
     };
 
     public RelayCommand ToggleThemeCommand { get; }

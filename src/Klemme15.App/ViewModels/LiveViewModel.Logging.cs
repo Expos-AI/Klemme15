@@ -40,7 +40,7 @@ public sealed partial class LiveViewModel
             foreach (var p in Parameters) p.IsSelected = wanted.Contains(p.Parameter.Source);
             var missing = wanted.Count(s => Parameters.All(p => p.Parameter.Source != s));
             PresetName = value;
-            ToolsStatus = missing == 0 ? $"Loaded \"{value}\"." : $"Loaded \"{value}\". {missing} of its values aren't available on this connection.";
+            ToolsStatus = missing == 0 ? Tr.F("live.preset.loaded", value) : Tr.F("live.preset.loadedMissing", value, missing);
             DeletePresetCommand.RaiseCanExecuteChanged();
         }
     }
@@ -78,7 +78,7 @@ public sealed partial class LiveViewModel
         _preset = name;
         Raise(nameof(Preset));
         DeletePresetCommand.RaiseCanExecuteChanged();
-        ToolsStatus = $"Saved \"{name}\" with {sources.Count} values.";
+        ToolsStatus = Tr.F("live.preset.saved", name, sources.Count);
     }
 
     private void DeletePreset()
@@ -90,7 +90,7 @@ public sealed partial class LiveViewModel
         _preset = null;
         Raise(nameof(Preset));
         DeletePresetCommand.RaiseCanExecuteChanged();
-        ToolsStatus = $"Deleted \"{name}\".";
+        ToolsStatus = Tr.F("live.preset.deleted", name);
     }
 
     // ------------------------------------------------------------------ formulas
@@ -111,13 +111,13 @@ public sealed partial class LiveViewModel
         catch (FormatException e) { ToolsStatus = e.Message; return; }
         if (Parameters.Any(p => p.Name.Equals(name, StringComparison.OrdinalIgnoreCase) && !p.Parameter.Source.StartsWith("calc:", StringComparison.Ordinal)))
         {
-            ToolsStatus = $"\"{name}\" is already the name of a value. Give the formula its own name.";
+            ToolsStatus = Tr.F("live.formula.nameTaken", name);
             return;
         }
         var unknown = formula.References.Where(r => Parameters.All(p => !p.Name.Equals(r, StringComparison.OrdinalIgnoreCase))).ToList();
         if (unknown.Count > 0)
         {
-            ToolsStatus = $"There's no value called {string.Join(" or ", unknown.Select(u => $"{{{u}}}"))} on this connection. Use the names exactly as they're shown above.";
+            ToolsStatus = Tr.F("live.formula.unknown", string.Join(" " + Tr.Get("live.formula.or") + " ", unknown.Select(u => $"{{{u}}}")));
             return;
         }
         _settings.LiveFormulas.RemoveAll(f => f.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
@@ -128,7 +128,7 @@ public sealed partial class LiveViewModel
         _formulas[saved.Source] = formula;
         TrackFormula(saved, selected: true);
         FormulaName = FormulaUnit = FormulaText = "";
-        ToolsStatus = $"Added {name}. It's worked out from the other values on every update and recorded with them.";
+        ToolsStatus = Tr.F("live.formula.added", name);
     }
 
     private void TrackFormula(AppSettings.LiveFormula f, bool selected)
@@ -177,7 +177,7 @@ public sealed partial class LiveViewModel
             if (_formulas.TryGetValue(p.Parameter.Source, out var formula))
             {
                 var value = formula.Evaluate(ValueOf);
-                yield return new LiveValue(p.Parameter, value, value is null ? "waiting for its values" : null, DateTimeOffset.Now);
+                yield return new LiveValue(p.Parameter, value, value is null ? Tr.Get("live.formula.waiting") : null, DateTimeOffset.Now);
             }
     }
 
@@ -190,7 +190,7 @@ public sealed partial class LiveViewModel
 
     public ObservableCollection<string> WidebandPorts { get; } = [];
     /// <summary>In the order of <see cref="WidebandShows"/>.</summary>
-    public IReadOnlyList<string> WidebandShowsChoices { get; } = ["Work it out from the line", "Air-fuel ratio", "Lambda"];
+    public IReadOnlyList<string> WidebandShowsChoices { get; } = [Tr.Get("live.wb.showsDetect"), Tr.Get("live.wb.showsAfr"), Tr.Get("live.wb.showsLambda")];
     public int WidebandShowsIndex { get => (int)_widebandShows; set { if (value >= 0) WidebandShows = (WidebandShows)value; } }
     public string? WidebandPort { get => _widebandPort; set { if (Set(ref _widebandPort, value)) ConnectWidebandCommand.RaiseCanExecuteChanged(); } }
     public string WidebandBaud { get => _widebandBaud; set => Set(ref _widebandBaud, value ?? ""); }
@@ -220,17 +220,17 @@ public sealed partial class LiveViewModel
         if (_widebandPort is not { } port) return;
         if (_session.Port is { } carPort && carPort.Equals(port, StringComparison.OrdinalIgnoreCase))
         {
-            WidebandStatus = "That's the car's cable. Pick the port the wideband controller is plugged into.";
+            WidebandStatus = Tr.Get("live.wb.carCable");
             return;
         }
         if (!int.TryParse(_widebandBaud, NumberStyles.Integer, CultureInfo.InvariantCulture, out var baud) || baud is < 300 or > 1_000_000)
         {
-            WidebandStatus = "The baud rate should be a number, like 9600 (AEM X-Series) or 115200.";
+            WidebandStatus = Tr.Get("live.wb.badBaud");
             return;
         }
         if (!double.TryParse(_stoich.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var stoich) || stoich is < 5 or > 20)
         {
-            WidebandStatus = "The fuel's stoichiometric ratio should be a number like 14.7 (petrol) or 14.5 (diesel).";
+            WidebandStatus = Tr.Get("live.wb.badStoich");
             return;
         }
         var setup = new WidebandSetup { Port = port, BaudRate = baud, Poll = _widebandPoll.Trim(), Shows = _widebandShows, Stoichiometric = stoich };
@@ -242,7 +242,7 @@ public sealed partial class LiveViewModel
         _settings.WidebandStoichiometric = stoich;
         _settings.Save();
         AddWideband();
-        WidebandStatus = $"Listening on {port}. Wideband lambda and AFR are ticked below and recorded with the car's values.";
+        WidebandStatus = Tr.F("live.wb.listening", port);
         RaiseWideband();
     }
 
@@ -253,7 +253,7 @@ public sealed partial class LiveViewModel
         await reader.DisposeAsync();
         RemoveSource(WidebandLine.LambdaParameter.Source);
         RemoveSource(WidebandLine.AfrParameter.Source);
-        WidebandStatus = "Stopped listening to the wideband.";
+        WidebandStatus = Tr.Get("live.wb.stopped");
         RaiseWideband();
     }
 
@@ -278,7 +278,7 @@ public sealed partial class LiveViewModel
         foreach (var p in selected.Where(p => WidebandLine.IsWidebandSource(p.Parameter.Source)))
         {
             double? value = latest is { } r ? p.Parameter.Source == WidebandLine.LambdaParameter.Source ? r.Lambda : r.AirFuelRatio : null;
-            yield return new LiveValue(p.Parameter, value, value is null ? "no reading from the wideband" : null, DateTimeOffset.Now);
+            yield return new LiveValue(p.Parameter, value, value is null ? Tr.Get("live.wb.noReading") : null, DateTimeOffset.Now);
         }
     }
 
