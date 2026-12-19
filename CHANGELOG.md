@@ -2,6 +2,10 @@
 
 Every Klemme15 release, newest first. The downloads are on the [Releases page](https://github.com/Expos-AI/Klemme15/releases).
 
+## 0.99.65
+
+- In German, the splash screen now says "Bereit" when it has finished loading, instead of "Ready".
+
 ## 0.99.64
 
 - Active or stored on every module: after you clear faults, Klemme15 reads the fault memory again straight away, and each fault that comes right back is marked "Active now: it came straight back after clearing". Its cause is still there. A fault that doesn't come back may still return while driving, because some are only checked with the engine running or the car moving. This works on any car, including E46-era modules whose fault memory doesn't say on its own whether a fault is active. Asked for in #40.
