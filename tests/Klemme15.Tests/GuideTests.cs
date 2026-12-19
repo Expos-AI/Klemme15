@@ -52,6 +52,25 @@ public class GuideTests
     }
 
     [Fact]
+    public void The_issue_40_E46s_faults_each_get_their_own_guide()
+    {
+        string? For(string ecu, string code, string text, string? variant = null) => Db.Guides.For(new Fault
+        {
+            EcuId = ecu, Code = code, Source = FaultSource.Bmw, Description = text,
+            Details = variant is null ? new Dictionary<string, string>() : new Dictionary<string, string> { ["variant"] = variant },
+        }, M(ecu))?.Id;
+
+        Assert.Equal("e46-seat-occupancy", For("E46.MRS", "1A", "Airbag module reports a fault with seat occupancy detection, sensor 1.", "MRS3"));
+        Assert.Equal("e46-airbag-supply", For("E46.MRS", "11", "Airbag module reports a problem with its own supply voltage.", "MRS3"));
+        Assert.Equal("e46-door-airbag", For("E46.MRS", "05", "Airbag module reports a fault in the circuit of the front left side airbag.", "MRS3"));
+        Assert.Equal("e46-trunk-release", For("E46.GM5", "3D", "Tailgate release actuator"));
+        // An MRS4 numbers its faults differently: its 11 is a rear belt tensioner, so it gets the general airbag guide.
+        Assert.Equal("airbag", For("E46.MRS", "11", "Ignition circuit belt tensioner rear left", "MRS4"));
+        // Every exact-fault guide says where its facts come from.
+        Assert.All(Db.Guides.All.Where(g => g.FaultList.Count > 0), g => Assert.NotEmpty(g.SourceList));
+    }
+
+    [Fact]
     public void Reference_guides_have_sources_and_never_attach_to_faults()
     {
         var reference = Db.Guides.All.Where(g => g.ReferenceOnly).ToList();

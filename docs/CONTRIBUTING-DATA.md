@@ -71,6 +71,8 @@ and in the guide list on the Tests page. It has the same shape as a guide in `gu
 - A pin number or a resistance value goes in only if you measured it on your own car or a linked source states it; say which.
 - Not comfortable editing JSON? Open a **Share a check or pin note** issue and a maintainer will add it.
 
+A guide can also name exact faults in `faults`: `"E46.GM5/3D"` (module id and code), or `"E46.MRS/MRS3/1A"` when the module's variants number their faults differently. An exact fault wins over keywords, so a guide for one fault on one module isn't pushed aside by a general one.
+
 A step in a guide or a check can carry shortcuts: `module` with `readings` (opens that module's readings filtered to the text), `live: true` (opens Live data) and `service` with a function's `id` from `service.json` (opens it in Service functions). A test fails if a `service` id doesn't exist. Say in the step's text when the function is still experimental.
 
 ## OBD-II codes (`obd-codes.json`)

@@ -35,13 +35,33 @@ public sealed record Guide(
     IReadOnlyList<string> ObdCodes,
     IReadOnlyList<string> Keywords,
     IReadOnlyList<string> Modules,
-    IReadOnlyList<string>? Sources = null)
+    IReadOnlyList<string>? Sources = null,
+    IReadOnlyList<string>? Faults = null)
 {
+    /// <summary>
+    /// Exact faults this guide is for, as "module id/code" ("E46.GM5/3D"), or "module id/variant/code" when the
+    /// module's variants number their faults differently ("E46.MRS/MRS3/1A"). An exact fault wins over keywords.
+    /// </summary>
+    public IReadOnlyList<string> FaultList => Faults ?? [];
+
+    /// <summary>True when this guide names this exact fault.</summary>
+    public bool IsFor(Fault fault)
+    {
+        var variant = fault.Details.TryGetValue("variant", out var v) ? v : null;
+        return FaultList.Any(f => f.Split('/') switch
+        {
+            [var ecu, var code] => ecu.Equals(fault.EcuId, StringComparison.OrdinalIgnoreCase) && code.Equals(fault.Code, StringComparison.OrdinalIgnoreCase),
+            [var ecu, var vr, var code] => ecu.Equals(fault.EcuId, StringComparison.OrdinalIgnoreCase) && code.Equals(fault.Code, StringComparison.OrdinalIgnoreCase)
+                                           && vr.Equals(variant, StringComparison.OrdinalIgnoreCase),
+            _ => false,
+        });
+    }
+
     /// <summary>Where the guide's facts come from.</summary>
     public IReadOnlyList<string> SourceList => Sources ?? [];
 
     /// <summary>A reference guide (no codes or keywords): only listed in the guide library, never attached to a fault.</summary>
-    public bool ReferenceOnly => ObdCodes.Count == 0 && Keywords.Count == 0;
+    public bool ReferenceOnly => ObdCodes.Count == 0 && Keywords.Count == 0 && FaultList.Count == 0;
 
     /// <summary>Steps that apply to this engine (all steps when the engine is unknown).</summary>
     public IReadOnlyList<GuideStep> StepsFor(string? engine) =>
@@ -88,7 +108,8 @@ public sealed class GuideLibrary
             List(g, "obd").Select(c => c.ToUpperInvariant()).ToList(),
             List(g, "keywords").Select(k => k.ToLowerInvariant()).ToList(),
             List(g, "modules"),
-            List(g, "sources"))).ToList();
+            List(g, "sources"),
+            List(g, "faults"))).ToList();
         return new GuideLibrary(guides);
     }
 
@@ -114,6 +135,7 @@ public sealed class GuideLibrary
 
         if (fault.Source == FaultSource.Obd2)
             if (_guides.FirstOrDefault(g => g.ObdCodes.Contains(fault.Code.ToUpperInvariant())) is { } byCode) return byCode;
+        if (_guides.FirstOrDefault(g => g.IsFor(fault)) is { } exact) return exact;
 
         var text = string.Join(" | ", new[] { fault.Description, fault.OfficialText }.Where(t => t is not null)).ToLowerInvariant();
         if (text.Length == 0) return null;

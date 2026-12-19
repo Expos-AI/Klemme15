@@ -1,5 +1,5 @@
 {
- "$comment": "Klemme15 troubleshooting guides, written by contributors in their own words (GPLv3 like the rest of the project). A guide is offered for a fault when its OBD-II code is in 'obd', or when the fault's text contains one of the 'keywords' (lower case; English and German both work). A keyword matches whole words; '*' at either end allows more letters there, for German compounds ('*raddrehzahl*'). 'modules' limits keyword matches to those modules. Step fields: 'module' + 'readings' open that module on the Readings page filtered by that text; 'live' points to the Live data page; 'engines' shows a step only for those engines. 'sources' lists where the facts come from (shown as links). A guide with no keywords and no codes is only listed in the guide library (Tests page). Keep steps factual and safe; say 'usually' or 'common cause' when it is a likelihood, and never tell people to probe airbag circuits.",
+ "$comment": "Klemme15 troubleshooting guides, written by contributors in their own words (GPLv3 like the rest of the project). A guide is offered for a fault when its OBD-II code is in 'obd', when the exact fault is in 'faults' ('E46.GM5/3D', or 'E46.MRS/MRS3/1A' for one variant of a module), or when the fault's text contains one of the 'keywords' (lower case; English and German both work). A keyword matches whole words; '*' at either end allows more letters there, for German compounds ('*raddrehzahl*'). 'modules' limits keyword matches to those modules. Step fields: 'module' + 'readings' open that module on the Readings page filtered by that text; 'live' points to the Live data page; 'engines' shows a step only for those engines. 'sources' lists where the facts come from (shown as links). A guide with no keywords and no codes is only listed in the guide library (Tests page). Keep steps factual and safe; say 'usually' or 'common cause' when it is a likelihood, and never tell people to probe airbag circuits.",
  "guides": [
   {
    "id": "mixture",
@@ -566,6 +566,167 @@
     {
      "text": "Carbon can clog the air passages into the cylinder head over time; that needs a workshop to clean."
     }
+   ]
+  },
+  {
+   "id": "e46-seat-occupancy",
+   "title": "E46 airbag: passenger seat occupancy mat",
+   "summary": "The airbag module checks the mat in the passenger seat cushion that tells it whether someone is sitting there. On the E46 the usual cause of this fault is the mat itself or its plug under the seat.",
+   "faults": [
+    "E46.MRS/MRS3/1A"
+   ],
+   "keywords": [],
+   "modules": [
+    "MRS"
+   ],
+   "safety": [
+    "Switch the ignition off and disconnect the battery before unplugging anything under a seat or in a door. BMW's E46 training material says to disconnect the battery before any work on the airbag system.",
+    "Never measure an airbag circuit or its wiring with a multimeter: the meter's current can set an airbag off. Shops use BMW's test adapter for that.",
+    "Until it's fixed, the module can't tell whether the seat is taken. BMW says that with a faulty mat signal the MRS3 fires as if the seat were occupied."
+   ],
+   "steps": [
+    {
+     "text": "Clear the airbag faults and read them again (Klemme15 marks a fault that comes straight back as active now). The module tests the mat every time the ignition is switched on, so a fault that stays away was probably a one-off."
+    },
+    {
+     "text": "With the ignition off and the battery disconnected, find the mat's small plug under the passenger seat. Check that it's fully pushed home and not corroded, especially if the seat has been out or moved."
+    },
+    {
+     "text": "If the plug is fine and the fault comes back, the mat is the usual cause: it's a known wear part, and kneeling on the seat cracks it. It sits under the seat cover, which is held on with clips (hog rings), so replacing it is an hour or more of upholstery work."
+    },
+    {
+     "text": "Buy the mat for your car's VIN; check the part number with a BMW parts counter."
+    },
+    {
+     "text": "Bypass emulators sold for this fault make the module believe the seat is always occupied. Klemme15 doesn't recommend them: the light goes out, but the module no longer knows whether anyone is in the seat."
+    },
+    {
+     "text": "After the repair, reconnect the battery, clear the fault memory and switch the ignition on: the airbag light should go out after its self-test."
+    }
+   ],
+   "sources": [
+    "https://ia800902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST034%20E46%20Complete%20Vehicle/7%20Passive%20Safety%20Systems.pdf",
+    "https://www.bmwgm5.com/E46_MRS_Connections.htm",
+    "https://www.youcanic.com/bmw-airbag-light-problem/"
+   ]
+  },
+  {
+   "id": "e46-airbag-supply",
+   "title": "E46 airbag: module supply voltage",
+   "summary": "The airbag module saw its own supply voltage go too low or too high. That's often a weak battery or a jump start, not the airbag system itself.",
+   "faults": [
+    "E46.MRS/MRS3/11"
+   ],
+   "keywords": [],
+   "modules": [
+    "MRS"
+   ],
+   "safety": [
+    "Switch the ignition off and disconnect the battery before unplugging anything under a seat or in a door. BMW's E46 training material says to disconnect the battery before any work on the airbag system.",
+    "Never measure an airbag circuit or its wiring with a multimeter: the meter's current can set an airbag off. Shops use BMW's test adapter for that."
+   ],
+   "steps": [
+    {
+     "text": "Think back: a flat battery, a jump start, or the battery disconnected with the ignition on can all leave this fault stored."
+    },
+    {
+     "text": "Check the battery: after the car has stood a few hours it should read 12.45 V or more (12.65 V is fully charged). Charge it, and have it tested if it won't hold its charge.",
+     "live": true
+    },
+    {
+     "text": "Check the battery clamps are clean and tight, and the body grounds."
+    },
+    {
+     "text": "Check the airbag module's fuse in the glovebox fuse panel. On the E46 it's usually fuse 11 (5 A), but use the fuse card in your own car, because the layout changed over the years."
+    },
+    {
+     "text": "Clear the fault and read again. If it comes straight back with a good battery and a sound fuse, the module's power or ground wiring or the module itself needs a specialist."
+    }
+   ],
+   "sources": [
+    "https://ia800902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST034%20E46%20Complete%20Vehicle/7%20Passive%20Safety%20Systems.pdf",
+    "https://www.bmwgm5.com/E46_MRS_Connections.htm",
+    "https://www.startmycar.com/bmw/3-series/info/fusebox/1999/e46",
+    "https://archive.org/download/BMWTechnicalTrainingDocuments/ST051%20Body%20Electronics%20I%20(Archive%201)/07%20The%20Battery.pdf"
+   ]
+  },
+  {
+   "id": "e46-door-airbag",
+   "title": "E46 airbag: side airbag circuit in a front door",
+   "summary": "The airbag module found a fault in the circuit of a front door's side airbag. 'Front left' is the driver's door on a left-hand-drive car. On the E46 the usual cause is the airbag's plug inside the door, often after the door panel has been off.",
+   "faults": [
+    "E46.MRS/MRS3/05",
+    "E46.MRS/06"
+   ],
+   "keywords": [],
+   "modules": [
+    "MRS"
+   ],
+   "safety": [
+    "Switch the ignition off and disconnect the battery before unplugging anything under a seat or in a door. BMW's E46 training material says to disconnect the battery before any work on the airbag system.",
+    "Never measure an airbag circuit or its wiring with a multimeter: the meter's current can set an airbag off. Shops use BMW's test adapter for that.",
+    "With this fault the side airbag in that door may not fire in a crash. Have it fixed soon."
+   ],
+   "steps": [
+    {
+     "text": "Has the door panel been off recently, for a window regulator or a speaker? That's when this plug is most often left half-latched or its locking tab breaks."
+    },
+    {
+     "text": "With the ignition off and the battery disconnected, take off the door panel and look at the side airbag's plug. Its locking tab must click home; a broken or half-latched tab reads as a fault in the circuit."
+    },
+    {
+     "text": "Check the wiring between the door and the body, inside the rubber sleeve, for chafed or broken wires. Don't measure it with a meter."
+    },
+    {
+     "text": "A broken plug or damaged wiring is best replaced with the proper part or by a specialist, not taped up: this circuit fires an airbag."
+    },
+    {
+     "text": "Reconnect the battery, clear the airbag fault memory and switch the ignition on. If the fault comes straight back, have a specialist check the circuit with BMW's test adapter."
+    }
+   ],
+   "sources": [
+    "https://ia800902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST034%20E46%20Complete%20Vehicle/7%20Passive%20Safety%20Systems.pdf",
+    "https://www.bmwgm5.com/E46_MRS_Connections.htm"
+   ]
+  },
+  {
+   "id": "e46-trunk-release",
+   "title": "E46 trunk release",
+   "summary": "The body module (GM5) found a fault in the trunk lid release motor's circuit. On the E46 the usual cause is broken wires where the harness runs from the body into the lid.",
+   "faults": [
+    "E46.GM5/3D"
+   ],
+   "keywords": [],
+   "modules": [
+    "GM5"
+   ],
+   "safety": [
+    "Disconnect the battery before splicing wires. On the E46 the battery is in the trunk, so cover the posts."
+   ],
+   "steps": [
+    {
+     "text": "Does the key open the lid by hand? Then the latch itself works and the fault is on the electrical side."
+    },
+    {
+     "text": "Check it isn't locked out on purpose: with the key turned to the valet position in the trunk lock, the body module ignores the inside release button, and the remote button in the driver's footwell doesn't work above walking pace."
+    },
+    {
+     "text": "Open the lid and look at the harness in the rubber sleeve at the hinge. Flex it gently while someone presses the release: these wires break from years of bending, and that's a known weak point on the E46."
+    },
+    {
+     "text": "Repair a broken wire with a short piece of wire of the same size and sealed crimp connectors, then wrap and refit the sleeve."
+    },
+    {
+     "text": "If the wiring is sound and the motor still doesn't run, the release motor itself is worn. It only turns one way to release the latch, and it also holds the lid-closed switch."
+    },
+    {
+     "text": "After the repair, check everything that runs through the lid: release button, number plate lights and the trunk-open warning. Then clear the body module's faults."
+    }
+   ],
+   "sources": [
+    "https://ia800902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST034%20E46%20Complete%20Vehicle/4%20Central%20Body%20Electronics%20Internet.pdf",
+    "https://www.bmwgm5.com/E46_Trunk_Wiring.htm",
+    "https://www.bmwgm5.com/GM5_Connections.htm"
    ]
   },
   {

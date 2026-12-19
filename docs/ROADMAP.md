@@ -52,7 +52,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - More service functions without BMW files, from owners' service captures: one successful capture per module version, confirmed by a second car ([how](CAPTURES.md)). The xDrive transfer case relearn is the first one wanted.
 - Confirm ELM327 adapters on a car (D-CAN), with and without BMW files.
 - Validate the water pump tests, VANOS test and more service functions from field reports.
-- Deeper E46, E39 and E53 support without BMW files: each module's confirmed fault layout and meanings, module readings, and BMW's own engine values (VANOS, cylinder roughness), once they can be validated on vehicles. Health history and the OBD-based tests already work.
+- Deeper E46, E39 and E53 support without BMW files: each module's confirmed fault layout and meanings, module readings, and BMW's own engine values (VANOS, cylinder roughness), once they can be validated on vehicles. Health history, the OBD-based tests and fix guides for the first E46 airbag and trunk faults already work; more guides for common E46 faults next.
 - The first community coding maps, checks and chains in the library, and the first real baselines (three or more healthy cars per engine, starting with the N52).
 - The first community reading maps.
 - Drift on live data while you drive, and the electric water pump's requested and actual speed against your own car's baseline, once the value names are validated on vehicles. A failure forecast needs logs from parts that later failed; until those exist Klemme15 reports drift, not a prediction.
