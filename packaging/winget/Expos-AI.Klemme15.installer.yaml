@@ -1,16 +1,16 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
 PackageIdentifier: Expos-AI.Klemme15
-PackageVersion: 0.99.64
+PackageVersion: 0.99.65
 InstallerType: zip
 NestedInstallerType: portable
 NestedInstallerFiles:
-  - RelativeFilePath: Klemme15-v0.99.64-win-x64\Klemme15.exe
+  - RelativeFilePath: Klemme15-v0.99.65-win-x64\Klemme15.exe
     PortableCommandAlias: klemme15-gui
-  - RelativeFilePath: Klemme15-v0.99.64-win-x64\cli\klemme15.exe
+  - RelativeFilePath: Klemme15-v0.99.65-win-x64\cli\klemme15.exe
     PortableCommandAlias: klemme15
 Installers:
   - Architecture: x64
-    InstallerUrl: https://github.com/Expos-AI/Klemme15/releases/download/v0.99.64/Klemme15-v0.99.64-win-x64.zip
-    InstallerSha256: EA53B6754A799CE89EF0BCC4CD7831C6903B9FE7DF872C02E2ECEE5268376071
+    InstallerUrl: https://github.com/Expos-AI/Klemme15/releases/download/v0.99.65/Klemme15-v0.99.65-win-x64.zip
+    InstallerSha256: 5BDB3EB1AE902DE71F5BD0C4351FAF7CD699EB3B7BF1C8623209DE184AE28077
 ManifestType: installer
 ManifestVersion: 1.6.0
