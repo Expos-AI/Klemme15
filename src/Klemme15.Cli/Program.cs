@@ -728,6 +728,7 @@ internal static class Cli
 
         Console.WriteLine();
         Console.WriteLine($"VIN {scan.Vin ?? "not read"} | {scan.RespondingEcus}/{scan.Ecus.Count} modules answered | {scan.TotalFaults} fault(s) | {scan.Elapsed.TotalSeconds:0.0}s");
+        if (scan.SilentExtrasNote is { } extras) Console.WriteLine(extras);
         if (scan.UnreadNote is { } unread) Console.WriteLine($"[?] {unread}");
         foreach (var e in scan.Ecus.Where(e => e.Faults.Count > 0))
         {
@@ -1119,6 +1120,7 @@ internal static class Cli
         }
         if (!yes)
         {
+            if (ecu.IsEngine) Console.WriteLine(ClearAdvice.EngineOff);
             Console.Write($"Clear all faults and the Shadow / Info memory in {ecu.Name}? Readiness monitors reset too. Type YES: ");
             if (Console.ReadLine()?.Trim() != "YES") { Console.WriteLine("Cancelled."); return 0; }
         }
@@ -1130,6 +1132,7 @@ internal static class Cli
     /// <summary>Clears every module that answers, fault memory and Shadow / Info memory, with the same voltage guards.</summary>
     private static async Task<int> ClearAll(IDiagnosticBackend backend, VehicleFamily vehicle, bool yes, CancellationToken ct)
     {
+        Console.WriteLine(ClearAdvice.EngineOff);
         if (!yes)
         {
             Console.Write($"Clear the fault memory and Shadow / Info memory of every {vehicle.Id} module that answers? Type YES: ");

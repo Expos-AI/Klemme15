@@ -101,6 +101,14 @@
       "verified": false,
       "variants": [
         "mrs4"
+      ],
+      "variantParts": {
+        "mrs3": ["6900727", "6905491", "6912123"],
+        "mrs4": ["6912755", "6919789", "6920848", "6933238", "6962530"]
+      },
+      "note": "Early E46s have the MRS3, later ones the MRS4. They number their faults differently, so the part number decides which meanings apply.",
+      "sources": [
+        "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/mrs"
       ]
     },
     {
@@ -219,6 +227,8 @@
         340
       ],
       "verified": false,
+      "optional": true,
+      "note": "Only with park distance control.",
       "variants": [
         "pdcact"
       ]
@@ -237,7 +247,9 @@
         418,
         300
       ],
-      "verified": false
+      "verified": false,
+      "optional": true,
+      "note": "Only with a multi-function steering wheel."
     },
     {
       "id": "E46.RAD",

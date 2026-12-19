@@ -46,6 +46,17 @@ public sealed record EcuDefinition
     /// </summary>
     public IReadOnlyList<string> Variants { get; init; } = [];
 
+    /// <summary>
+    /// BMW part numbers (last 7 digits) known to belong to a variant, from a cited source, for modules whose variants
+    /// number their faults differently (the E46 airbag module: MRS3 and MRS4). A variant listed here but missing from
+    /// the user's fault dictionaries gets no official texts rather than another variant's.
+    /// </summary>
+    public IReadOnlyDictionary<string, IReadOnlyList<string>> VariantParts { get; init; } = new Dictionary<string, IReadOnlyList<string>>();
+
+    /// <summary>The variant this part number belongs to, per <see cref="VariantParts"/>.</summary>
+    public string? VariantOfPart(string? part) =>
+        part is null ? null : VariantParts.FirstOrDefault(kv => kv.Value.Contains(part)).Key;
+
     /// <summary>True once someone has confirmed this entry on a real car.</summary>
     public bool Verified { get; init; }
 
@@ -234,6 +245,24 @@ public sealed record VehicleScanResult
 
     public int RespondingEcus => Ecus.Count(e => e.Status is EcuScanStatus.Ok or EcuScanStatus.Faults);
 
+    /// <summary>
+    /// Says how many of the modules that didn't answer are extras not every car has (navigation, phone, park distance
+    /// control), so an owner isn't left wondering what's wrong with them. Null when none of them are.
+    /// </summary>
+    public string? SilentExtrasNote
+    {
+        get
+        {
+            var silent = Ecus.Where(e => e.Status == EcuScanStatus.NoResponse).ToList();
+            var extras = silent.Count(e => e.Ecu.Optional);
+            if (extras == 0) return null;
+            if (extras == silent.Count)
+                return silent.Count == 1 ? "The one that didn't answer is an extra not every car has." : $"The {silent.Count} that didn't answer are all extras not every car has.";
+            var others = silent.Where(e => !e.Ecu.Optional).Select(e => e.Ecu.Name).ToList();
+            return $"{extras} of the {silent.Count} that didn't answer are extras not every car has; {(others.Count == 1 ? "the other is" : "the others are")} {string.Join(", ", others)}.";
+        }
+    }
+
     /// <summary>Modules that answered but whose fault memory couldn't be read.</summary>
     public int UnreadEcus => Ecus.Count(e => e.FaultsUnread && e.Status is EcuScanStatus.Ok or EcuScanStatus.Faults);
 
@@ -345,4 +374,15 @@ public sealed record VehicleFamily(string Id, string Name, string Years, string 
 
     /// <summary>In beta: not yet tested on a real car.</summary>
     public bool IsBeta => Note is not null;
+}
+
+/// <summary>What to tell an owner before clearing faults.</summary>
+public static class ClearAdvice
+{
+    /// <summary>
+    /// Shown before an engine computer's faults are cleared. The owner in issue #40 reported the engine stopping when
+    /// faults were cleared with it running.
+    /// </summary>
+    public const string EngineOff =
+        "Switch the engine off and leave the ignition on first: an E46 owner's engine stopped when its faults were cleared with it running.";
 }

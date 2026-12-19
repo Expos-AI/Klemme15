@@ -317,6 +317,9 @@
                   <TextBlock Classes="muted small" Text="{Binding CountText}" VerticalAlignment="Center" />
                 </StackPanel>
               </DockPanel>
+              <Border IsVisible="{Binding ShowEngineOffAdvice}" BorderBrush="{DynamicResource AmberBrush}" BorderThickness="3,0,0,0" Padding="12,3" Margin="0,0,0,6" MaxWidth="760" HorizontalAlignment="Left">
+                <SelectableTextBlock Text="{Binding EngineOffAdvice}" TextWrapping="Wrap" />
+              </Border>
               <SelectableTextBlock Classes="muted" Text="{Binding Message}" IsVisible="{Binding HasMessage}" TextWrapping="Wrap" Margin="0,0,0,6" />
 
               <ItemsControl ItemsSource="{Binding Faults}">

@@ -188,6 +188,28 @@ public class NativeBackendTests
     }
 
     [Fact]
+    public void Modules_that_did_not_answer_are_explained_when_they_are_extras()
+    {
+        // The quick test on the E46 in issue #40: 12 of 23 answered. Park distance control, the steering wheel buttons
+        // and eight more are extras; the ABS module isn't.
+        var e46 = Db.FindVehicle("E46")!.Modules;
+        var answered = new HashSet<string> { "E46.DME", "E46.EGS", "E46.MRS", "E46.IKE", "E46.GM5", "E46.LCM", "E46.IHKA", "E46.EWS", "E46.RAD", "E46.RLS", "E46.SHD", "E46.BMBT" };
+        VehicleScanResult Scan(Func<EcuDefinition, bool> silent) => new()
+        {
+            Started = DateTimeOffset.UnixEpoch, Backend = "native",
+            Ecus = e46.Select(m => new EcuScanResult { Ecu = m, Status = silent(m) ? EcuScanStatus.NoResponse : EcuScanStatus.Ok }).ToList(),
+        };
+
+        var issue40 = Scan(m => !answered.Contains(m.Id));
+        Assert.Equal(12, issue40.RespondingEcus);
+        Assert.Equal("10 of the 11 that didn't answer are extras not every car has; the other is ABS / ASC / DSC.", issue40.SilentExtrasNote);
+
+        Assert.Equal("The one that didn't answer is an extra not every car has.", Scan(m => m.Id == "E46.NAV").SilentExtrasNote);
+        Assert.Null(Scan(m => m.Id == "E46.DSC").SilentExtrasNote);
+        Assert.Null(Scan(_ => false).SilentExtrasNote);
+    }
+
+    [Fact]
     public async Task IgnitionOffGivesClearError()
     {
         var car = VirtualCar.E90_325i();
@@ -295,6 +317,81 @@ public class NativeBackendTests
         // Climate: one ten-byte fault.
         var ihka = await Read(0x5B, "E46.IHKA", new() { ["0400"] = Convert.FromHexString("A001"), ["0401"] = Convert.FromHexString("A0011C04033C0096081103 87".Replace(" ", "")) });
         Assert.Equal("1C", Assert.Single(ihka).Code);
+    }
+
+    [Fact]
+    public async Task The_issue_40_airbag_module_is_an_MRS3_and_its_codes_get_the_MRS3_meanings()
+    {
+        // The car's real ident (traffic log of 2026-12-19): packed digits 86 90 54 91, part 6905491, an MRS3.
+        static VirtualCar Car(string identHex) => new("E46 in #40", [new VirtualEcu
+        {
+            Address = 0xA4,
+            Ident = "",
+            Ds2Replies = new()
+            {
+                ["00"] = Convert.FromHexString(identHex),
+                ["0400"] = Convert.FromHexString("A004"),
+                ["0401"] = Convert.FromHexString("A004" + "11A001774320821E2C"),
+                ["0402"] = Convert.FromHexString("A004" + "1288018202508202FC"),
+                ["0403"] = Convert.FromHexString("A004" + "05C004856E6A8571DE"),
+                ["0404"] = Convert.FromHexString("A004" + "1AA01C8A1D5C8B6003"),
+            },
+        }]);
+
+        await using var backend = new NativeBackend(Car("A0869054910131080032990804"), new NativeBackendOptions { Mode = CableMode.KLine, ProbeTimeout = TimeSpan.FromMilliseconds(80) });
+        await backend.ConnectAsync();
+        var airbag = Module("E46.MRS");
+        Assert.Equal("6905491", (await backend.IdentifyAsync(airbag))!.PartNumber);
+
+        // Faults read straight away, without the quick test's ident first: the module is asked who it is.
+        var faults = await backend.ReadFaultsAsync(airbag);
+        string Text(string code) => faults.Single(f => f.Code == code).Description!;
+        Assert.Contains("supply voltage", Text("11"));
+        Assert.Contains("warning light", Text("12"));
+        Assert.Contains("seat occupancy", Text("1A"));
+        Assert.Contains("front left side airbag", Text("05"));
+        Assert.All(faults, f => Assert.Equal("MRS3", f.Details["variant"]));
+
+        // An MRS4 numbers 11 onwards differently, so those codes get no meaning there; 05 is the same on both.
+        await using var mrs4 = new NativeBackend(Car("A0869127550337"), new NativeBackendOptions { Mode = CableMode.KLine, ProbeTimeout = TimeSpan.FromMilliseconds(80) });
+        await mrs4.ConnectAsync();
+        var other = await mrs4.ReadFaultsAsync(airbag);
+        Assert.Null(other.Single(f => f.Code == "11").Description);
+        Assert.Null(other.Single(f => f.Code == "1A").Description);
+        Assert.NotNull(other.Single(f => f.Code == "05").Description);
+    }
+
+    [Fact]
+    public async Task The_issue_40_engines_real_status_replies_decode_to_believable_values()
+    {
+        // Two replies the MS42 in issue #40 gave (traffic log of 2026-12-19): just after a cold start and at warm idle
+        // three minutes later. Over the whole log the speed falls from about 1,030 to 760 rpm while the coolant climbs
+        // steadily, and the voltage reads about 14.2 V running and 12.7 to 12.9 V with the engine off.
+        static async Task<Dictionary<string, double?>> Values(string status)
+        {
+            var car = new VirtualCar("E46 in #40", [new VirtualEcu
+            {
+                Address = 0x12, IsEngine = true, AnswersObd = false, Ident = "7500255 MS42",
+                Ds2Replies = new() { ["0B03"] = Convert.FromHexString(status) },
+            }]);
+            await using var backend = new NativeBackend(car, new NativeBackendOptions { Mode = CableMode.KLine, ProbeTimeout = TimeSpan.FromMilliseconds(80) });
+            await backend.ConnectAsync();
+            var dme = Module("E46.DME");
+            await backend.IdentifyAsync(dme);
+            var ds2 = backend.GetLiveParameters(dme).Where(Ds2EngineValues.IsDs2).ToList();
+            return (await backend.ReadLiveAsync(dme, ds2)).ToDictionary(v => v.Parameter.Id, v => v.Value);
+        }
+
+        var cold = await Values("A0040700000000A05D5C5553D605D80A1EA9A178568B8000800099990000" + "27BA050500");
+        Assert.Equal(1031, cold["ds2-rpm"]);
+        Assert.Equal(21, cold["ds2-coolant"]);
+        Assert.Equal(14.17, cold["ds2-voltage"]);
+
+        var warm = await Values("A00309000000003D5A795E53B70292F7406099867A8C86118701FEFE33331419050500");
+        Assert.Equal(777, warm["ds2-rpm"]);
+        Assert.Equal(0, warm["ds2-speed"]);
+        Assert.Equal(42.75, warm["ds2-coolant"]);
+        Assert.Equal(14.27, warm["ds2-voltage"]);
     }
 
     /// <summary>An MS42 engine computer like the one in issue #40: answers DS2, never OBD-II.</summary>

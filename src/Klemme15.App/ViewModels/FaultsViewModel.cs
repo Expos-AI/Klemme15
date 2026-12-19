@@ -68,10 +68,14 @@ public sealed class FaultGroupViewModel : ViewModelBase
     public bool Confirming
     {
         get => _confirming;
-        set { if (Set(ref _confirming, value)) Raise(nameof(NotConfirming)); }
+        set { if (Set(ref _confirming, value)) { Raise(nameof(NotConfirming)); Raise(nameof(ShowEngineOffAdvice)); } }
     }
 
     public bool NotConfirming => !_confirming;
+
+    /// <summary>Shown under the clear question for an engine computer.</summary>
+    public string EngineOffAdvice => ClearAdvice.EngineOff;
+    public bool ShowEngineOffAdvice => _confirming && Ecu.IsEngine;
 
     public string? Message
     {

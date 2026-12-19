@@ -88,6 +88,21 @@ public class OfficialFaultTests
         Assert.DoesNotContain(m.Alternatives, a => a.StartsWith("DME_DIESEL", StringComparison.Ordinal));
     }
 
+    [Fact]
+    public void An_E46_MRS3_airbag_module_never_gets_the_MRS4_texts()
+    {
+        // The user's data has only the MRS4 table; the car in issue #40 has an MRS3 (part 6905491), whose 11 means
+        // something else. Its part number rules the MRS4 table out; an MRS4 part still gets it, confirmed.
+        var mrs = VehicleDatabase.Load(Path.Combine(Path.GetTempPath(), "klemme15-no-overrides")).Modules.Single(m => m.Id == "E46.MRS");
+        var s = new FakeSource();
+        s.Codes["mrs4"] = new() { [0x11] = new("Text MRS4", null) };
+        Assert.Null(OfficialLookup.Find([s], mrs, new EcuIdentity { PartNumber = "6905491" }, null, "11"));
+        var mrs4 = OfficialLookup.Find([s], mrs, new EcuIdentity { PartNumber = "6912755" }, null, "11")!;
+        Assert.Equal("MRS4", mrs4.Variant);
+        Assert.True(mrs4.VariantConfirmed);
+        Assert.NotNull(OfficialLookup.Find([s], mrs, null, null, "11"));   // unknown part: as before
+    }
+
     [Theory]
     [InlineData("2A82 Einlass-VANOS", "2A82", "Einlass-VANOS")]
     [InlineData("5E1A - CAN DME/DDE Signal Fehler.", "5E1A", "CAN DME/DDE Signal Fehler")]

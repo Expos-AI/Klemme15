@@ -697,6 +697,9 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
             Category = Str("category") ?? "Other",
             Sgbd = m.TryGetProperty("sgbd", out var s) ? s.EnumerateArray().Select(x => x.GetString()!).ToList() : [],
             Variants = m.TryGetProperty("variants", out var vs) ? vs.EnumerateArray().Select(x => x.GetString()!).ToList() : [],
+            VariantParts = m.TryGetProperty("variantParts", out var vp)
+                ? vp.EnumerateObject().ToDictionary(p => p.Name.ToLowerInvariant(), p => (IReadOnlyList<string>)p.Value.EnumerateArray().Select(x => x.GetString()!).ToList())
+                : new Dictionary<string, IReadOnlyList<string>>(),
             Chassis = [id.Split('.')[0]],
             IsEngine = Bool("engine"),
             Verified = Bool("verified"),

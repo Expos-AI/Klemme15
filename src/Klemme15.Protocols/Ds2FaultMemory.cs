@@ -83,7 +83,8 @@ public static class Ds2FaultMemory
     /// Returns null when the module refuses the paged request (most modules then answer the plain one), except for the
     /// airbag module, which only answers paged: its refusal throws with advice instead.
     /// </summary>
-    public static IReadOnlyList<Fault>? Read(EcuDefinition ecu, Func<byte[], Ds2Frame?> request)
+    /// <param name="part">The module's part number from its ident, which decides the airbag module's variant.</param>
+    public static IReadOnlyList<Fault>? Read(EcuDefinition ecu, Func<byte[], Ds2Frame?> request, string? part = null)
     {
         var airbag = ecu.Address == Airbag;
         var first = request([Ds2.ReadFaultMemory, 0x00]);
@@ -140,7 +141,8 @@ public static class Ds2FaultMemory
 
         var partial = entries.Count < count ? $"The module says it has {count} faults; Klemme15 decoded {entries.Count}." : null;
         var confirmed = ConfirmedLayouts.ContainsKey(ecu.Address);
-        return entries.Select(e => ToFault(ecu, e, partial, confirmed)).DistinctBy(f => f.Code).ToList();
+        var variant = ecu.VariantOfPart(part);
+        return entries.Select(e => ToFault(ecu, e, partial, confirmed, variant)).DistinctBy(f => f.Code).ToList();
     }
 
     private static bool IsOk(Ds2Frame? f) => f is { Data.Length: > 0 } && f.Data[0] == Ds2Frame.StatusOk;
@@ -171,13 +173,14 @@ public static class Ds2FaultMemory
         return data[..end].ToArray();
     }
 
-    private static Fault ToFault(EcuDefinition ecu, byte[] entry, string? partial, bool confirmed)
+    private static Fault ToFault(EcuDefinition ecu, byte[] entry, string? partial, bool confirmed, string? variant)
     {
         var details = new Dictionary<string, string> { ["bytes"] = Convert.ToHexString(entry) };
         if (!confirmed) details["layout"] = UnconfirmedNote;
         if (partial is not null) details["note"] = partial;
+        if (variant is not null) details["variant"] = variant.ToUpperInvariant();
         var code = entry[0];
-        var (known, sources) = Meaning(ecu, code);
+        var (known, sources) = Meaning(ecu, code, variant);
         return new Fault
         {
             EcuId = ecu.Id,
@@ -195,12 +198,22 @@ public static class Ds2FaultMemory
     /// <summary>
     /// Meanings two sources agree on for this module: anything else gets the general text, because a wrong meaning sends
     /// someone to the wrong part. 06: DS2PlusPlus's list and a shop tool on a real E46. 05: DS2PlusPlus's list and the
-    /// car in issue #40, whose owner knew of a fault on the driver's (left) door side airbag before reading it.
+    /// car in issue #40, whose owner knew of a fault on the driver's (left) door side airbag before reading it; a shop
+    /// report for that car agrees.
     /// </summary>
-    private static (string? Text, IReadOnlyList<string> Sources) Meaning(EcuDefinition ecu, byte code) => (ecu.Id, code) switch
+    /// <remarks>
+    /// The E46's two airbag modules number their faults differently from 11 on: on the MRS3 11 is the supply voltage,
+    /// on the MRS4 a rear belt tensioner (bmw-unified-db's MRS4 table). Those codes only get a meaning when the module's part number says which one it
+    /// is. The MRS3 meanings of 11, 12 and 1A are DS2PlusPlus's MRS3 list (dpp-json/mrs/mrs-3, which names part 6905491)
+    /// and a shop's report for the MRS3 car in issue #40, which gave the same three.
+    /// </remarks>
+    private static (string? Text, IReadOnlyList<string> Sources) Meaning(EcuDefinition ecu, byte code, string? variant) => (ecu.Id, variant, code) switch
     {
-        ("E46.MRS", 0x05) => ("Airbag module reports a fault in the circuit of the front left side airbag (in the front left door).", [SourceDpp, SourceIssue40]),
-        ("E46.MRS", 0x06) => ("Airbag module reports a fault in the circuit of the front right side airbag (in the front right door).", [SourceLogs, SourceDpp]),
+        ("E46.MRS", _, 0x05) => ("Airbag module reports a fault in the circuit of the front left side airbag (in the front left door).", [SourceDpp, SourceIssue40]),
+        ("E46.MRS", _, 0x06) => ("Airbag module reports a fault in the circuit of the front right side airbag (in the front right door).", [SourceLogs, SourceDpp]),
+        ("E46.MRS", "mrs3", 0x11) => ("Airbag module reports a problem with its own supply voltage. Check the battery and charging first, then the module's power and ground.", [SourceDpp, SourceIssue40]),
+        ("E46.MRS", "mrs3", 0x12) => ("Airbag module reports a fault in the circuit of the airbag warning light in the instrument cluster.", [SourceDpp, SourceIssue40]),
+        ("E46.MRS", "mrs3", 0x1A) => ("Airbag module reports a fault with seat occupancy detection, sensor 1 (SBE 1, the seat's occupancy mat).", [SourceDpp, SourceIssue40]),
         _ => (null, []),
     };
 }

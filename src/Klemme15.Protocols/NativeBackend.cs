@@ -81,8 +81,9 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
     /// </summary>
     private readonly HashSet<byte> _noObd = [];
 
-    /// <summary>DS2 engine computers' part numbers, asked once, to know whether their DS2 values can be read.</summary>
-    private readonly System.Collections.Concurrent.ConcurrentDictionary<byte, string?> _ds2EngineParts = new();
+    /// <summary>DS2 modules' part numbers from their ident, asked once: which engine computers' DS2 values can be read, and
+    /// which airbag module variant's fault meanings apply.</summary>
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<byte, string?> _ds2Parts = new();
     private readonly Dictionary<byte, int> _bitmapTries = [];
 
     /// <summary>
@@ -192,8 +193,8 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                 UseDs2();
                 var r = _ds2.Request(ecu.Address, [Ds2.Identify], _options.ProbeTimeout, ct);
                 if (r is null) return null;
-                var identity = ParseIdent(r.Data.Length > 1 ? r.Data[1..] : []);
-                if (ecu.IsEngine) _ds2EngineParts[ecu.Address] = identity.PartNumber;
+                var identity = ParseDs2Ident(r.Data.Length > 1 ? r.Data[1..] : []);
+                _ds2Parts[ecu.Address] = identity.PartNumber;
                 return identity;
             }
             default:
@@ -279,7 +280,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                 // plain way; its answer is kept in the traffic log, so an owner who shares a snapshot with the log gives
                 // what's needed to write that module's decoder.
                 UseDs2();
-                var paged = Ds2FaultMemory.Read(ecu, request => _ds2.Request(ecu.Address, request, ct: ct));
+                var paged = Ds2FaultMemory.Read(ecu, request => _ds2.Request(ecu.Address, request, ct: ct), Ds2Part(ecu, ct));
                 if (paged is not null) { faults.AddRange(paged); break; }
                 var raw = _ds2.Request(ecu.Address, [Ds2.ReadFaultMemory], ct: ct);
                 var answered = raw is { Data.Length: > 0 } && raw.Data[0] == Ds2Frame.StatusOk;
@@ -368,7 +369,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
     public IReadOnlyList<LiveParameter> GetLiveParameters(EcuDefinition ecu) =>
         // DS2 values for an engine computer whose layout is known, or that hasn't identified itself yet (they then say so).
         ecu.IsEngine && ProtocolFor(ecu) == BusProtocol.Ds2
-            && (!_ds2EngineParts.TryGetValue(ecu.Address, out var part) || part is not null && Ds2EngineValues.KnownParts.Contains(part))
+            && (!_ds2Parts.TryGetValue(ecu.Address, out var part) || part is not null && Ds2EngineValues.KnownParts.Contains(part))
             ? [.. Obd2.AllParameters, .. Ds2EngineValues.Parameters]
         : ecu.IsEngine || ecu.Protocol == BusProtocol.Obd2 ? Obd2.AllParameters : [];
 
@@ -416,15 +417,29 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
             return values;
         }, ct);
 
+    /// <summary>
+    /// The part number of a DS2 module whose fault meanings depend on it (the airbag module), asking its ident when the
+    /// quick test hasn't. Null for other modules, so no extra request is sent to them.
+    /// </summary>
+    private string? Ds2Part(EcuDefinition ecu, CancellationToken ct)
+    {
+        if (ecu.VariantParts.Count == 0) return null;
+        if (_ds2Parts.TryGetValue(ecu.Address, out var known)) return known;
+        var ident = _ds2.Request(ecu.Address, [Ds2.Identify], ct: ct);
+        var part = ident is { Data.Length: > 1 } && ident.Data[0] == Ds2Frame.StatusOk ? ParseDs2Ident(ident.Data[1..]).PartNumber : null;
+        if (ident is not null) _ds2Parts[ecu.Address] = part;
+        return part;
+    }
+
     /// <summary>Reads the DS2 engine values with one status request (see <see cref="Ds2EngineValues"/>).</summary>
     private List<LiveValue> ReadDs2Engine(EcuDefinition ecu, IReadOnlyList<LiveParameter> parameters, CancellationToken ct)
     {
         UseDs2();
-        if (!_ds2EngineParts.TryGetValue(ecu.Address, out var part))
+        if (!_ds2Parts.TryGetValue(ecu.Address, out var part))
         {
             var ident = _ds2.Request(ecu.Address, [Ds2.Identify], ct: ct);
-            part = ident is { Data.Length: > 1 } && ident.Data[0] == Ds2Frame.StatusOk ? ParseIdent(ident.Data[1..]).PartNumber : null;
-            if (ident is not null) _ds2EngineParts[ecu.Address] = part;
+            part = ident is { Data.Length: > 1 } && ident.Data[0] == Ds2Frame.StatusOk ? ParseDs2Ident(ident.Data[1..]).PartNumber : null;
+            if (ident is not null) _ds2Parts[ecu.Address] = part;
         }
         if (part is null || !Ds2EngineValues.KnownParts.Contains(part))
             return parameters.Select(p => new LiveValue(p, null, part is null ? "the engine computer didn't identify itself" : Ds2EngineValues.UnknownEngine, DateTimeOffset.Now)).ToList();
@@ -497,7 +512,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                 }
                 UseDs2();
                 var d = _ds2.Request(address, [Ds2.Identify], timeout, ct);
-                return d is null ? null : ParseIdent(d.Data.Length > 1 ? d.Data[1..] : []);
+                return d is null ? null : ParseDs2Ident(d.Data.Length > 1 ? d.Data[1..] : []);
             }, ct);
             if (identity is not null) found.Add(new DiscoveredModule(address, identity));
             progress?.Report(i + 1);
@@ -584,6 +599,19 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
             Supplier = data[16].ToString("X2"),
             Raw = raw,
         };
+    }
+
+    /// <summary>
+    /// A DS2 module's ident. Engine and gearbox computers give their part number as text; most other E46-era modules
+    /// give it as packed digits in the first four bytes, a flag digit and then the seven digits (the airbag module in
+    /// issue #40 answers 86 90 54 91 for part 6905491, the part number DS2PlusPlus lists for the MRS3).
+    /// </summary>
+    internal static EcuIdentity ParseDs2Ident(byte[] data)
+    {
+        var identity = ParseIdent(data);
+        if (identity.PartNumber is not null || data.Length < 4) return identity;
+        var digits = Convert.ToHexString(data, 0, 4)[1..];
+        return digits.All(char.IsAsciiDigit) ? identity with { PartNumber = digits } : identity;
     }
 
     /// <summary>

@@ -46,7 +46,7 @@ Open a recording on the Analyse page and tick up to four values under **Over tim
 
 - D-CAN cars (2006 on, E60 and E87 families from March 2007): the engine computer's list of values. Press **Add engine readings** in the Garage once (a free download, no BMW files needed) and connect again. Run the quick test first if Klemme15 asks for it, so it knows which version your engine computer is.
 - EDIABAS mode (your own BMW files): every module's values, from your files.
-- K-line cars (E46 and older) without BMW files: the standard OBD-II values. The MS42 engine computer (part 7500255, early M52TU engines), which doesn't answer OBD-II, also gives eight of its own values over DS2, marked "(DS2)" (positions from DS2PlusPlus, still to be confirmed on a running car). Other engine computers' own values need EDIABAS mode.
+- K-line cars (E46 and older) without BMW files: the standard OBD-II values. The MS42 engine computer (part 7500255, early M52TU engines), which doesn't answer OBD-II, also gives eight of its own values over DS2, marked "(DS2)". The positions come from DS2PlusPlus. In a log from a running engine (issue #40) they behave as they should: about 1,030 rpm after a cold start settling to 760 rpm, the coolant warming steadily, about 14.2 V running. They still need comparing with the rev counter and temperature gauge. Other engine computers' own values need EDIABAS mode.
 - The demo cars have a few made-up values to try it with.
 
 ## Status

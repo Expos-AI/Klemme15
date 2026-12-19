@@ -123,7 +123,8 @@ public sealed class VehicleViewModel : PageViewModel
                 ? " Very few modules answered. In EDIABAS mode that is often the cable's latency timer: set it to 1 ms (Garage, Check cable), then run the quick test again."
                 : "";
             var unread = s.UnreadNote is { } u ? " " + u : "";
-            return $"{s.RespondingEcus} of {s.Ecus.Count} modules answered in {s.Elapsed.TotalSeconds:0.0} s. {faults}.{dash}{battery}{few}{unread}";
+            var extras = s.SilentExtrasNote is { } x ? " " + x : "";
+            return $"{s.RespondingEcus} of {s.Ecus.Count} modules answered in {s.Elapsed.TotalSeconds:0.0} s.{extras} {faults}.{dash}{battery}{few}{unread}";
         }
     }
 
@@ -273,7 +274,8 @@ public sealed class VehicleViewModel : PageViewModel
     public bool NotConfirmClearAll => !_confirmClearAll;
 
     public string ClearAllQuestion =>
-        $"Clear the fault memory, and the background entries where the module allows it, of {(_session.LastScan?.Ecus.Count(e => e.Faults.Count > 0) ?? 0)} modules? Read them again after a drive to see what returns. Dash messages clear by themselves once their cause is fixed.";
+        $"Clear the fault memory, and the background entries where the module allows it, of {(_session.LastScan?.Ecus.Count(e => e.Faults.Count > 0) ?? 0)} modules? Read them again after a drive to see what returns. Dash messages clear by themselves once their cause is fixed." +
+        (_session.LastScan?.Ecus.Any(e => e.Ecu.IsEngine && e.Faults.Count > 0) == true ? " " + ClearAdvice.EngineOff : "");
 
     /// <summary>Clears every module that reported faults, then runs the quick test again.</summary>
     private async Task ClearAllAsync()

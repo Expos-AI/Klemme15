@@ -72,9 +72,13 @@ public static class OfficialLookup
 
         var candidates = ecu.Variants.Select(v => v.ToLowerInvariant()).Where(Has).ToList();
 
-        // 2. The module's BMW part number belongs to exactly one known variant.
+        // 2. The module's BMW part number belongs to exactly one known variant. A variant our own data ties the part to
+        //    wins; when that variant's dictionary isn't available, there are no texts rather than another variant's
+        //    (an E46 MRS3 airbag module numbers its faults differently from the MRS4, issue #40).
         if (PartDigits(identity?.PartNumber) is { } part)
         {
+            if (ecu.VariantOfPart(part) is { } ours)
+                return Has(ours) ? ([ours], true) : ([], true);
             var byPart = candidates.Where(v => sources.Any(s => s.PartNumbersOf(v).Contains(part))).ToList();
             if (byPart.Count == 1) return (byPart, true);
         }
