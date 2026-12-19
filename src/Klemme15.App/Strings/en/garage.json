@@ -129,5 +129,8 @@
   "garage.carScans": "{0} quick tests",
   "garage.carFixNow": "{0} to fix now",
   "garage.carCheckIt": "{0} worth checking",
-  "garage.carNoFaults": "no faults to fix"
+  "garage.carNoFaults": "no faults to fix",
+  "garage.closeSnapshot": "Close snapshot",
+  "garage.waitFor": "Wait for {0} to finish, then open the snapshot again.",
+  "garage.waitForConnect": "Wait for the connection that's being set up to finish, then open the snapshot again."
 }

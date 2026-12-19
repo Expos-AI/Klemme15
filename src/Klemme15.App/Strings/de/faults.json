@@ -132,5 +132,9 @@
   "faults.share.fileType": "Klemme15-Momentaufnahme",
   "faults.share.saved": "{0} gespeichert ({1} KB). Hängen Sie die Datei an Ihren Forenbeitrag oder Ihr GitHub-Issue: Wer Klemme15 hat, kann sie in der Garage öffnen und Ihr Auto so ansehen, wie es war, nur lesend.",
   "faults.share.fingerprint": " Ihr Fingerabdruck ist {0}: Posten Sie ihn neben der Datei, dann kann jeder, der sie öffnet, sehen, dass es dieselbe, unveränderte Datei ist.",
-  "faults.share.logWarning": " Aus dem Kommunikationsprotokoll ist die FIN entfernt, aber eine FIN, die über zwei Nachrichten verteilt ist, kann durchrutschen: Überfliegen Sie es, wenn Ihnen das wichtig ist."
+  "faults.share.logWarning": " Aus dem Kommunikationsprotokoll ist die FIN entfernt, aber eine FIN, die über zwei Nachrichten verteilt ist, kann durchrutschen: Überfliegen Sie es, wenn Ihnen das wichtig ist.",
+  "faults.clear.engineOff": "Stellen Sie vorher den Motor ab und lassen Sie die Zündung an: Bei einem E46-Besitzer ging der Motor aus, als der Fehlerspeicher bei laufendem Motor gelöscht wurde.",
+  "faults.buy.demoEngine": "Eigener Kilometerzähler des Motorsteuergeräts",
+  "faults.buy.demoCluster": "Im Kombiinstrument gespeicherter Kilometerstand",
+  "faults.buy.demoProgrammed": "Kilometerstand bei der letzten Programmierung"
 }

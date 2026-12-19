@@ -379,8 +379,12 @@ public sealed class FaultItemViewModel(Fault fault, EcuDefinition ecu, string? o
         : originIsComponent ? origin
         : Tr.F("fault.noPart", origin);
 
-    public string Details => string.Join("   ", Fault.Details.Select(kv => $"{kv.Key}: {kv.Value}"));
-    public bool HasDetails => Fault.Details.Count > 0;
+    // "cameBack" and "state" are flags for StateText above, not something the module stored.
+    private IEnumerable<KeyValuePair<string, string>> StoredDetails =>
+        Fault.Details.Where(kv => kv.Key is not (ClearCheck.CameBack or "state"));
+
+    public string Details => string.Join("   ", StoredDetails.Select(kv => $"{kv.Key}: {kv.Value}"));
+    public bool HasDetails => StoredDetails.Any();
 
     public MarkerViewModel? Marker { get; set; }
     public RelayCommand? ShowCommand { get; set; }

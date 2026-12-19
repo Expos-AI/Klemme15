@@ -134,7 +134,23 @@ public partial class App : Application
         main.ApplyTheme();
         main.ShowNotices = () => new NoticesWindow().ShowDialog(window);
         window.DataContext = main;
-        window.Closing += (_, _) => main.Shutdown();
+        // A job still changing or driving something on the car is never cut off without asking.
+        var closeConfirmed = false;
+        var askingToClose = false;
+        window.Closing += async (_, e) =>
+        {
+            if (!closeConfirmed && main.Session.JobRunning)
+            {
+                e.Cancel = true;
+                if (askingToClose) return;
+                askingToClose = true;
+                try { closeConfirmed = await main.ConfirmCloseAsync(); }
+                finally { askingToClose = false; }
+                if (closeConfirmed) window.Close();
+                return;
+            }
+            main.Shutdown();
+        };
         desktop.MainWindow = window;
         // The first time (and after the notice changes): the short safety and legal notice, confirmed once.
         window.Opened += async (_, _) =>

@@ -95,5 +95,15 @@
   "vehicle.silent.someExtrasOne": "{0} der {1}, die nicht geantwortet haben, sind Sonderausstattungen, die nicht jedes Auto hat; das andere ist {2}.",
   "vehicle.silent.someExtrasMany": "{0} der {1}, die nicht geantwortet haben, sind Sonderausstattungen, die nicht jedes Auto hat; die anderen sind {2}.",
   "vehicle.unread.one": "1 Steuergerät hat geantwortet, aber sein Fehlerspeicher ließ sich nicht lesen, deshalb werden seine Fehler nicht angezeigt: Ohne BMW-Dateien kann Klemme15 ihn noch nicht auswerten, im EDIABAS-Modus wird er vollständig gelesen. Eine Warnleuchte dafür kann trotzdem einen gespeicherten Fehler bedeuten.",
-  "vehicle.unread.many": "{0} Steuergeräte haben geantwortet, aber ihr Fehlerspeicher ließ sich nicht lesen, deshalb werden ihre Fehler nicht angezeigt: Ohne BMW-Dateien kann Klemme15 sie noch nicht auswerten, im EDIABAS-Modus werden sie vollständig gelesen. Eine Warnleuchte für eines davon kann trotzdem einen gespeicherten Fehler bedeuten."
+  "vehicle.unread.many": "{0} Steuergeräte haben geantwortet, aber ihr Fehlerspeicher ließ sich nicht lesen, deshalb werden ihre Fehler nicht angezeigt: Ohne BMW-Dateien kann Klemme15 sie noch nicht auswerten, im EDIABAS-Modus werden sie vollständig gelesen. Eine Warnleuchte für eines davon kann trotzdem einen gespeicherten Fehler bedeuten.",
+  "vehicle.clear.engineOff": "Stellen Sie vorher den Motor ab und lassen Sie die Zündung an: Bei einem E46-Besitzer ging der Motor aus, als der Fehlerspeicher bei laufendem Motor gelöscht wurde.",
+  "vehicle.clear.checkStopped": "Gelöscht. Der Kurztest danach wurde gestoppt, daher lässt sich noch nicht sagen, welche Fehler sofort zurückgekommen sind. Starten Sie ihn erneut, um das zu prüfen.",
+  "vehicle.progress.probe": "Verbaute Steuergeräte werden gesucht",
+  "vehicle.progress.vin": "FIN wird gelesen",
+  "vehicle.progress.asking": "{0} wird abgefragt",
+  "vehicle.progress.dash": "Check-Control-Meldungen werden gelesen",
+  "vehicle.progress.ok": "{0}: keine Fehler",
+  "vehicle.progress.faults": "{0}: Fehler gespeichert",
+  "vehicle.progress.noResponse": "{0}: keine Antwort",
+  "vehicle.progress.error": "{0}: konnte nicht gelesen werden"
 }

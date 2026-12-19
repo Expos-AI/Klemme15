@@ -12,6 +12,7 @@
 
 using Klemme15.App.Services;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Text;
 using Klemme15.Core;
 
@@ -180,7 +181,8 @@ public sealed partial class AnalyseViewModel
         var engine = EngineCode();
         var stamp = DateTime.Now;
         var id = $"mine-{(engine ?? "car").ToLowerInvariant()}-{stamp:yyyyMMdd-HHmm}";
-        var title = $"My {(engine ?? "car")} on {stamp:d MMM yyyy}";
+        // Written into the baseline file, which owners share, so it stays in English like the conditions.
+        var title = string.Create(CultureInfo.InvariantCulture, $"My {(engine ?? "car")} on {stamp:d MMM yyyy}");
         var profile = BaselineStore.FromLog(_log, id, title, engine, "Made from one of your own logs. Warm engine where the log had coolant temperature.");
         if (profile is null) { BaselineStatus = Tr.Get("analyse.cantMake"); return; }
         Store?.Save(profile);

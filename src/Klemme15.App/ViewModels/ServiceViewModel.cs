@@ -131,16 +131,18 @@ public sealed class ServiceViewModel : PageViewModel
         foreach (var item in _items) item.SelectCommand = new RelayCommand(() => Select(item));
         RebuildGroups();
 
-        CheckCommand = new AsyncCommand(CheckAsync, () => _selected is { IsAvailable: true } && !_checking && !_running);
+        // Checking and reading what's due talk to the car, so they wait while anything else holds the cable.
+        CheckCommand = new AsyncCommand(CheckAsync, () => _selected is { IsAvailable: true } && !_checking && !_running && CableFree);
         RunCommand = new AsyncCommand(RunAsync, CanRun, e => { Result = Tr.F("service.didntWork", Problems.Describe(e)); ResultOk = false; Status = Tr.Get("service.nothingRunning"); });
         CancelCommand = new RelayCommand(() => _cts?.Cancel(), () => _running);
         _session.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName is nameof(SessionState.Backend)) OnUi(Refresh);
-            if (e.PropertyName is nameof(SessionState.BusyWith) or nameof(SessionState.IsWatching)) OnUi(RunCommand.RaiseCanExecuteChanged);
+            if (e.PropertyName is nameof(SessionState.BusyWith) or nameof(SessionState.IsWatching))
+                OnUi(() => { RunCommand.RaiseCanExecuteChanged(); CheckCommand.RaiseCanExecuteChanged(); DueCommand.RaiseCanExecuteChanged(); });
         };
         _session.ScanUpdated += () => OnUi(Refresh);
-        DueCommand = new AsyncCommand(ReadDueAsync, () => !_readingDue && !_running,
+        DueCommand = new AsyncCommand(ReadDueAsync, () => !_readingDue && !_running && CableFree,
             e => { DueHeadline = Tr.Get("service.dueFailed"); DueStatus = Problems.Describe(e); });
         CloseDueCommand = new RelayCommand(() => ShowingDue = false);
         Select(_items.FirstOrDefault());
@@ -472,6 +474,8 @@ public sealed class ServiceViewModel : PageViewModel
         CancelCommand.RaiseCanExecuteChanged();
     }
 
+    private bool CableFree => _session.BusyWith is null && !_session.IsWatching;
+
     private bool CanRun() =>
         _selected is { IsAvailable: true } item && !_running && !_checking && _checked && !_session.IsWatching && _session.BusyWith is null
         && ServiceRunner.Allowed(item.Function, Experimental)
@@ -485,6 +489,7 @@ public sealed class ServiceViewModel : PageViewModel
         Status = Tr.Get("service.checking");
         try
         {
+            using var bus = _session.IsDemo ? null : _session.ClaimBus(Tr.Get("service.checkBusy"));
             var state = _session.IsDemo
                 ? ServiceRunner.DemoState(item.Function.Checks)
                 : await ServiceRunner.ReadStateAsync(backend, _session.Vehicle?.Modules.FirstOrDefault(m => m.IsEngine), _session.Measurements);

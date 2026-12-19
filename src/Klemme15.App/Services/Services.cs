@@ -55,7 +55,7 @@ public sealed class DialogService(Window owner) : IDialogService
             Title = title,
             SuggestedFileName = suggestedName,
             DefaultExtension = extension,
-            FileTypeChoices = [new FilePickerFileType(extension.ToUpperInvariant() + " file") { Patterns = [$"*.{extension}"] }],
+            FileTypeChoices = [new FilePickerFileType(Tr.F("main.fileType", extension.ToUpperInvariant())) { Patterns = [$"*.{extension}"] }],
         });
         if (file is null) return false;
         await using var stream = await file.OpenWriteAsync();
@@ -238,11 +238,28 @@ public sealed class AppSettings
         MigrateFromOpenHood();
         try
         {
-            if (File.Exists(FilePath))
-                return JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath)) ?? new AppSettings();
+            if (File.Exists(FilePath) && JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath)) is { } loaded)
+                return loaded.WithDefaults();
         }
         catch (Exception) { /* corrupt settings: start fresh */ }
         return new AppSettings();
+    }
+
+    /// <summary>A hand-edited or damaged file can say null where a list or text belongs; those fall back to the defaults.</summary>
+    private AppSettings WithDefaults()
+    {
+        var fresh = new AppSettings();
+        LiveFavorites ??= [];
+        LivePresets ??= [];
+        LiveFormulas ??= [];
+        LiveFavorites.RemoveAll(f => f is null);
+        LivePresets.RemoveAll(p => p is null);
+        LiveFormulas.RemoveAll(f => f is null);
+        Theme ??= fresh.Theme;
+        VehicleId ??= fresh.VehicleId;
+        WidebandPoll ??= fresh.WidebandPoll;
+        WidebandShows ??= fresh.WidebandShows;
+        return this;
     }
 
     /// <summary>Carries settings and database overrides over from the old OpenHood folder, once.</summary>

@@ -430,6 +430,21 @@ public sealed class TestsViewModel : PageViewModel, IChainPrompt
             Instruction = Tr.Get("tests.experimentalOff");
             return;
         }
+        // On a real car it also needs a yes from the owner who can see the car, and a battery that holds up while the
+        // pump runs (the same check as a service function).
+        if (test.Info.DrivesParts && !_session.IsDemo)
+        {
+            if (Dialogs is null) { Instruction = Tr.Get("tests.drives.cantConfirm"); return; }
+            if (!await Dialogs.ConfirmAsync(Tr.F("tests.drives.confirmTitle", test.Title),
+                    Tr.F("tests.drives.confirmText", test.Info.Duration, test.Info.Requirements), Tr.Get("tests.drives.confirmButton")))
+                return;
+            if (_session.IsWatching || _session.BusyWith is not null) { Instruction = Tr.F("tests.drives.busy", _session.BusyName ?? ""); return; }
+            var guard = await WriteGuard.CheckAsync(backend, engine, _session.LastScan?.Ecus.FirstOrDefault(e => e.Ecu.Id == engine.Id)?.Identity,
+                WriteKind.ServiceFunction, engine, _session.Measurements);
+            if (!guard.Allowed) { Instruction = Tr.F("tests.drives.notStarted", guard.Reason); return; }
+            // The battery check talked to the car without holding the cable: make sure nothing started meanwhile.
+            if (_session.IsWatching || _session.BusyWith is not null) { Instruction = Tr.F("tests.drives.busy", _session.BusyName ?? ""); return; }
+        }
         var demoSignals = _session.IsDemo && _session.Measurements is { } demo ? new Klemme15.Protocols.Simulation.DemoSignals(demo, engine) { IdleCheck = test.Info.Id == "idle-ac" } : null;
         ISignalSource signals = demoSignals is not null ? demoSignals : new EngineSignals(backend, engine, _session.Measurements);
         IActuator? actuator = !test.Info.DrivesParts ? null

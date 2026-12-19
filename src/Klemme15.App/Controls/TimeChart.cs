@@ -16,6 +16,7 @@ using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Media;
+using Klemme15.App.Services;
 
 namespace Klemme15.App.Controls;
 
@@ -207,7 +208,7 @@ public sealed class TimeChart : Control
         foreach (var s in series)
         {
             var v = ValueAt(s, Cursor);
-            var text = $"{s.Name}{(s.Compare ? " (compared)" : "")} {(v is { } d ? d.ToString(Math.Abs(d) >= 100 ? "0" : "0.##", CultureInfo.CurrentCulture) : "--")} {s.Unit}".TrimEnd();
+            var text = $"{s.Name}{(s.Compare ? " " + Tr.Get("analyse.compared") : "")} {(v is { } d ? d.ToString(Math.Abs(d) >= 100 ? "0" : "0.##", CultureInfo.CurrentCulture) : "--")} {s.Unit}".TrimEnd();
             var label = Text(text, Label);
             if (lx + 24 + label.Width > b.Width) break;
             var pen = new Pen(ColourOf(s.Colour), 2, s.Compare ? new DashStyle([4, 3], 0) : null);

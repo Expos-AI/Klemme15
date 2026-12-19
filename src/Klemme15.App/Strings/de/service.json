@@ -76,5 +76,6 @@
   "service.checkFailed": "Das Auto konnte nicht geprüft werden: {0}",
   "service.running": "„{0}“ läuft. Schalten Sie die Zündung nicht aus und ziehen Sie das Kabel nicht ab.",
   "service.notStarted": "Nicht gestartet: {0}",
-  "service.cutOff": "Verbindung abgerissen: {0}"
+  "service.cutOff": "Verbindung abgerissen: {0}",
+  "service.checkBusy": "die Prüfung vor einer Servicefunktion"
 }

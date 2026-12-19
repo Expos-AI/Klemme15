@@ -18,5 +18,7 @@
   "session.busy.clearing": "das Löschen des Fehlerspeichers",
   "session.busy.mileage": "das Lesen des Kilometerstands",
   "session.busy.live": "das Lesen der Live-Daten",
-  "session.busy.coding": "die Codierung"
+  "session.busy.coding": "die Codierung",
+  "session.connecting": "Verbindung wird aufgebaut...",
+  "session.busy.readings": "das Lesen der Messwerte"
 }

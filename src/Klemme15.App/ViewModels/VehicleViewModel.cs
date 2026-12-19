@@ -48,7 +48,7 @@ public sealed class VehicleViewModel : PageViewModel
         ClearSelectionCommand = new RelayCommand(() => Select(null));
         AskClearAllCommand = new RelayCommand(() => ConfirmClearAll = true, () => HasAnythingToClear && !_session.IsSnapshot);
         CancelClearAllCommand = new RelayCommand(() => ConfirmClearAll = false);
-        ClearAllCommand = new AsyncCommand(ClearAllAsync, () => _session.IsConnected && !_session.IsSnapshot && !_session.IsWatching && _session.BusyWith is null && !_isScanning, e => Error = Problems.Describe(e));
+        ClearAllCommand = new AsyncCommand(ClearAllAsync, () => _session.IsConnected && !_session.IsSnapshot && !_session.IsWatching && _session.BusyWith is null && !_isScanning && !_isDiscovering, e => Error = Problems.Describe(e));
         DiscoverCommand = new AsyncCommand(DiscoverAsync, () => _session.Backend is IModuleDiscovery && !_session.IsWatching && _session.BusyWith is null && !_isScanning && !_isDiscovering, e => Error = Problems.Describe(e));
         ExportHtmlCommand = new AsyncCommand(() => ExportAsync("html"), () => _session.LastScan is not null);
         ExportMarkdownCommand = new AsyncCommand(() => ExportAsync("md"), () => _session.LastScan is not null);
@@ -62,10 +62,21 @@ public sealed class VehicleViewModel : PageViewModel
             {
                 RunCommand.RaiseCanExecuteChanged();
                 DiscoverCommand.RaiseCanExecuteChanged();
-                Discovery = null;
                 Raise(nameof(IsConnected));
                 Raise(nameof(NotConnected));
-                OnUi(Rebuild);
+                OnUi(() =>
+                {
+                    // A scan running against the old cable or car stops; nothing said about that car stays up.
+                    _cts?.Cancel();
+                    Discovery = null;
+                    ConfirmClearAll = false;
+                    Warning = null;
+                    FrmNotice = null;
+                    ClearResult = null;
+                    Error = null;
+                    CopiedText = "";
+                    Rebuild();
+                });
             }
         };
         _session.ScanUpdated += () => OnUi(Rebuild);
@@ -296,7 +307,7 @@ public sealed class VehicleViewModel : PageViewModel
 
     public string ClearAllQuestion =>
         Tr.F("vehicle.clear.question", _session.LastScan?.Ecus.Count(e => e.Faults.Count > 0) ?? 0) +
-        (_session.LastScan?.Ecus.Any(e => e.Ecu.IsEngine && e.Faults.Count > 0) == true ? " " + ClearAdvice.EngineOff : "");
+        (_session.LastScan?.Ecus.Any(e => e.Ecu.IsEngine && e.Faults.Count > 0) == true ? " " + Tr.Get("vehicle.clear.engineOff") : "");
 
     /// <summary>Clears every module that reported faults, then runs the quick test again.</summary>
     private async Task ClearAllAsync()
@@ -306,11 +317,13 @@ public sealed class VehicleViewModel : PageViewModel
         await Topology.StopAndWaitAsync();
         var failed = new List<string>();
         var skipped = new List<string>();
+        var cleared = new HashSet<string>();
         var clearing = _session.ClaimBus("Clearing faults");
         try
         {
             foreach (var e in scan.Ecus.Where(e => e.Faults.Count > 0))
             {
+                if (!ReferenceEquals(_session.Backend, backend)) return;   // the cable dropped or another car was chosen
                 try
                 {
                     if (!_session.IsDemo)
@@ -320,16 +333,25 @@ public sealed class VehicleViewModel : PageViewModel
                         if (!guard.Allowed) { skipped.Add($"{e.Ecu.Name} ({guard.Reason})"); continue; }
                     }
                     await backend.ClearFaultsAsync(e.Ecu);
+                    cleared.Add(e.Ecu.Id);
                 }
                 catch (Exception ex) when (ex is DiagnosticException or NotSupportedException or TimeoutException) { failed.Add(e.Ecu.Name); }
             }
         }
         finally { clearing.Dispose(); }
-        var before = scan.Ecus.SelectMany(e => e.Faults.Where(f => !f.IsInfo).Select(f => (e.Ecu.Id, f.Code))).ToHashSet();
-        await RunAsync();
-        // Faults that came straight back are active now: say so on each of them, not only in the summary.
-        if (_session.LastScan is { } after) _session.PublishScan(ClearCheck.Mark(after, before));
-        ClearResult = AfterClear(before, _session.LastScan);
+        // Only modules that were actually cleared: faults of a module left alone or that refused are still the old ones,
+        // not faults that came back.
+        var before = scan.Ecus.Where(e => cleared.Contains(e.Ecu.Id))
+            .SelectMany(e => e.Faults.Where(f => !f.IsInfo).Select(f => (e.Ecu.Id, f.Code))).ToHashSet();
+        if (await ScanAsync())
+        {
+            // Faults that came straight back are active now: say so on each of them, not only in the summary.
+            if (_session.LastScan is { } after) _session.PublishScan(ClearCheck.Mark(after, before));
+            ClearResult = AfterClear(before, _session.LastScan);
+        }
+        else if (ReferenceEquals(_session.Backend, backend))
+            ClearResult = Tr.Get("vehicle.clear.checkStopped");
+        else return;
         var problems = new List<string>();
         if (failed.Count > 0) problems.Add(Tr.F("vehicle.clear.failed", string.Join(", ", failed)));
         if (skipped.Count > 0) problems.Add(Tr.F("vehicle.clear.skipped", string.Join("; ", skipped)));
@@ -419,7 +441,11 @@ public sealed class VehicleViewModel : PageViewModel
         _isDiscovering = true;
         DiscoverCommand.RaiseCanExecuteChanged();
         RunCommand.RaiseCanExecuteChanged();
+        ClearAllCommand.RaiseCanExecuteChanged();
         Discovery = Tr.F("vehicle.discover.asking", addresses.Count);
+        // Discovery talks on the cable like the quick test does, so other pages wait for it the same way.
+        var bus = _session.ClaimBus("The quick test");
+        var done = false;
         try
         {
             var progress = new Progress<int>(n => Discovery = Tr.F("vehicle.discover.progress", n, addresses.Count));
@@ -430,13 +456,18 @@ public sealed class VehicleViewModel : PageViewModel
                   + string.Join("\n", found.Select(m => $"{m.AddressHex}  {m.Identity.Summary}"))
                   + "\n" + Tr.Get("vehicle.discover.report");
             foreach (var m in found) _session.Log.Note($"Discovered module at {m.AddressHex}: {m.Identity.Summary}");
+            done = true;
         }
         finally
         {
+            bus.Dispose();
+            // A failed search mustn't leave "Asking N other addresses..." behind; the error says what happened.
+            if (!done) Discovery = null;
             _isDiscovering = false;
             Topology.RaiseCanRun();
             DiscoverCommand.RaiseCanExecuteChanged();
             RunCommand.RaiseCanExecuteChanged();
+            ClearAllCommand.RaiseCanExecuteChanged();
         }
     }
     public RelayCommand CancelCommand { get; }
@@ -455,11 +486,14 @@ public sealed class VehicleViewModel : PageViewModel
         if (Markers.Count == 0) Rebuild();
     }
 
-    private async Task RunAsync()
+    private Task RunAsync() => ScanAsync();
+
+    /// <summary>Runs the quick test; true when it went all the way through on the same cable and car.</summary>
+    private async Task<bool> ScanAsync()
     {
         var backend = _session.Backend;
         var vehicle = _session.Vehicle;
-        if (backend is null || vehicle is null) return;
+        if (backend is null || vehicle is null) return false;
         await Topology.StopAndWaitAsync();
 
         Error = null;
@@ -476,7 +510,7 @@ public sealed class VehicleViewModel : PageViewModel
         var progress = new Progress<ScanProgress>(p =>
         {
             Progress = p.Total == 0 ? 0 : 100.0 * p.Done / p.Total;
-            ProgressText = p.Message;
+            ProgressText = ProgressMessage(p);
             if (p.Current is { } cur && _moduleMarkers.TryGetValue(cur.Id, out var asking)) asking.State = MarkerState.Asking;
             if (p.Latest is { } r && _moduleMarkers.TryGetValue(r.Ecu.Id, out var done)) done.State = StateOf(r);
         });
@@ -485,6 +519,8 @@ public sealed class VehicleViewModel : PageViewModel
         {
             var scan = await new VehicleScanner(backend, _session.Codes).ScanAsync(
                 vehicle.Modules, $"{vehicle.Id} {_session.Model?.Name}".Trim(), progress, _cts.Token);
+            // The cable dropped or another car was chosen mid-scan: this result belongs to nothing on screen now.
+            if (!ReferenceEquals(_session.Backend, backend)) { ProgressText = ""; return false; }
             Progress = 100;
             ProgressText = scan.Cancelled ? Tr.Get("vehicle.progress.stopped") : "";
             var final = scan with { BatteryVoltage = battery };
@@ -500,6 +536,7 @@ public sealed class VehicleViewModel : PageViewModel
             _session.RecordHealth(final, _engineReadings);
             _session.PublishScan(_session.WithHealth(final));
             UpdateFrmNotice(scan);
+            return !scan.Cancelled;
         }
         finally
         {
@@ -518,6 +555,22 @@ public sealed class VehicleViewModel : PageViewModel
         EcuScanStatus.Error => MarkerState.Stored,
         _ => MarkerState.Idle,
     };
+
+    /// <summary>The scanner's progress in the app's language (its own Message is English, for the log).</summary>
+    private static string ProgressMessage(ScanProgress p)
+    {
+        if (p.Latest is { } r)
+            return r.Status switch
+            {
+                EcuScanStatus.Ok => Tr.F("vehicle.progress.ok", r.Ecu.Name),
+                EcuScanStatus.Faults => Tr.F("vehicle.progress.faults", r.Ecu.Name),
+                EcuScanStatus.NoResponse => Tr.F("vehicle.progress.noResponse", r.Ecu.Name),
+                _ => Tr.F("vehicle.progress.error", r.Ecu.Name),
+            };
+        // Every module asked: what's left is the cluster's dash messages.
+        if (p.Current is { } cur) return p.Done >= p.Total ? Tr.Get("vehicle.progress.dash") : Tr.F("vehicle.progress.asking", cur.Name);
+        return p.Message == "Reading VIN" ? Tr.Get("vehicle.progress.vin") : Tr.Get("vehicle.progress.probe");
+    }
 
     /// <summary>Rebuilds every marker and the fault list from the vehicle and the latest scan.</summary>
     private void Rebuild()

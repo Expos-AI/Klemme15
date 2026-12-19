@@ -66,8 +66,8 @@ public sealed class BinMap : Control
                     context.DrawRectangle(new SolidColorBrush(Heat(bin.Average)), null, rect);
                     if (small)
                     {
-                        var text = new FormattedText(bin.Average.ToString("0.#", CultureInfo.InvariantCulture),
-                            CultureInfo.InvariantCulture, FlowDirection.LeftToRight, new Typeface("Barlow"), 11, TextBrush ?? Brushes.White);
+                        var text = new FormattedText(bin.Average.ToString("0.#", CultureInfo.CurrentCulture),
+                            CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface("Barlow"), 11, TextBrush ?? Brushes.White);
                         context.DrawText(text, new Point(rect.X + (cw - text.Width) / 2, rect.Y + (ch - text.Height) / 2));
                     }
                 }

@@ -132,5 +132,9 @@
   "faults.share.fileType": "Klemme15 snapshot",
   "faults.share.saved": "Saved {0} ({1} KB). Attach it to your forum post or GitHub issue: anyone with Klemme15 can open it in the Garage and explore your car as it was, read-only.",
   "faults.share.fingerprint": " Its fingerprint is {0}: post it next to the file, and whoever opens the file can see it's the same, unchanged one.",
-  "faults.share.logWarning": " The traffic log is scrubbed of the VIN, but a VIN split across two messages can slip through: skim it if that matters to you."
+  "faults.share.logWarning": " The traffic log is scrubbed of the VIN, but a VIN split across two messages can slip through: skim it if that matters to you.",
+  "faults.clear.engineOff": "Switch the engine off and leave the ignition on first: an E46 owner's engine stopped when its faults were cleared with it running.",
+  "faults.buy.demoEngine": "Engine computer's own mileage count",
+  "faults.buy.demoCluster": "Cluster's stored mileage",
+  "faults.buy.demoProgrammed": "Mileage when last programmed"
 }

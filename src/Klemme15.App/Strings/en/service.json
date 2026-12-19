@@ -76,5 +76,6 @@
   "service.checkFailed": "Couldn't check the car: {0}",
   "service.running": "Running '{0}'. Don't switch off the ignition or unplug the cable.",
   "service.notStarted": "Not started: {0}",
-  "service.cutOff": "Cut off: {0}"
+  "service.cutOff": "Cut off: {0}",
+  "service.checkBusy": "the check before a service function"
 }

@@ -74,7 +74,7 @@ public sealed class FaultGroupViewModel : ViewModelBase
     public bool NotConfirming => !_confirming;
 
     /// <summary>Shown under the clear question for an engine computer.</summary>
-    public string EngineOffAdvice => ClearAdvice.EngineOff;
+    public string EngineOffAdvice => Tr.Get("faults.clear.engineOff");
     public bool ShowEngineOffAdvice => _confirming && Ecu.IsEngine;
 
     public string? Message
@@ -144,6 +144,8 @@ public sealed class FaultGroupViewModel : ViewModelBase
     {
         Confirming = false;
         if (_session.Backend is not { } backend) return;
+        // Clearing holds the cable: other pages wait until the module has been read again.
+        using var bus = _session.ClaimBus("Clearing faults", page: "faults");
         var identity = _session.LastScan?.Ecus.FirstOrDefault(e => e.Ecu.Id == Ecu.Id)?.Identity;
         if (!_session.IsDemo)
         {
@@ -154,6 +156,7 @@ public sealed class FaultGroupViewModel : ViewModelBase
         var before = All.Where(f => !f.IsInfo).Select(f => f.Code).ToList();
         await backend.ClearFaultsAsync(Ecu);
         var remaining = ClearCheck.Mark(new VehicleScanner(backend, _session.Codes).Describe(await backend.ReadFaultsAsync(Ecu), Ecu, identity), before);
+        if (!ReferenceEquals(_session.Backend, backend)) return;   // another car was chosen meanwhile
         Fill(remaining);
         var real = remaining.Count(f => !f.IsInfo);
         Message = real == 0
@@ -180,6 +183,13 @@ public sealed class FaultsViewModel : PageViewModel
         _session.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName is nameof(SessionState.Backend) or nameof(SessionState.LastScan)) RefreshCommand.RaiseCanExecuteChanged();
+            // Something else took or gave back the cable: the re-read and every Clear button follow.
+            if (e.PropertyName is nameof(SessionState.BusyWith) or nameof(SessionState.IsWatching))
+                OnUi(() =>
+                {
+                    RefreshCommand.RaiseCanExecuteChanged();
+                    foreach (var g in Groups) g.ClearCommand.RaiseCanExecuteChanged();
+                });
         };
     }
 
@@ -306,7 +316,7 @@ public sealed class FaultsViewModel : PageViewModel
     {
         if (_session.LastScan is not { } scan) return;
         _clearNote = (ecu.Id, message, scan.Started);
-        var ecus = scan.Ecus.Select(e => e.Ecu.Id == ecu.Id ? e with { Faults = remaining, Status = remaining.Count > 0 ? EcuScanStatus.Faults : EcuScanStatus.Ok } : e).ToList();
+        var ecus = scan.Ecus.Select(e => e.Ecu.Id == ecu.Id ? e with { Faults = remaining, Status = remaining.Any(f => !f.IsInfo) ? EcuScanStatus.Faults : EcuScanStatus.Ok } : e).ToList();
         _session.PublishScan(scan with { Ecus = ecus });
         if (!Groups.Any(g => g.Ecu.Id == ecu.Id)) Notice = $"{ecu.Name}: {message}";
     }
@@ -319,6 +329,8 @@ public sealed class FaultsViewModel : PageViewModel
 
     private void Rebuild()
     {
+        // A notice belongs to the scan it was about; a new quick test or another car drops it.
+        if (_clearNote is not { } current || current.Scan != _session.LastScan?.Started) Notice = null;
         Groups.Clear();
         if (_session.LastScan is { } scan)
             foreach (var e in scan.Ecus.Where(e => e.Faults.Count > 0).OrderByDescending(e => e.Faults.Any(f => f.State == FaultState.Present)))
@@ -401,18 +413,22 @@ public sealed class FaultsViewModel : PageViewModel
         Notice = null;
         _clearNote = null;
         if (_session.Backend is not { } backend || _session.LastScan is not { } scan) return;
+        // A re-read is a short quick test: it holds the cable the same way, so other pages wait and point here.
+        using var bus = _session.ClaimBus("The quick test", page: "faults");
         var scanner = new VehicleScanner(backend, _session.Codes);
         var updated = new List<EcuScanResult>();
         var silent = new List<string>();
         foreach (var e in scan.Ecus)
         {
+            // The cable dropped or another car was chosen: stop, and don't publish this car's faults onto it.
+            if (!ReferenceEquals(_session.Backend, backend)) return;
             if (e.Status is EcuScanStatus.Ok or EcuScanStatus.Faults && e.Note is null)
             {
                 // One module that stops answering mustn't stop the others: keep its last result and say so.
                 try
                 {
                     var faults = scanner.Describe(await backend.ReadFaultsAsync(e.Ecu), e.Ecu, e.Identity);
-                    updated.Add(e with { Faults = faults, Status = faults.Count > 0 ? EcuScanStatus.Faults : EcuScanStatus.Ok });
+                    updated.Add(e with { Faults = faults, Status = faults.Any(f => !f.IsInfo) ? EcuScanStatus.Faults : EcuScanStatus.Ok });
                 }
                 catch (Exception ex) when (ex is DiagnosticException or TimeoutException)
                 {
@@ -422,6 +438,7 @@ public sealed class FaultsViewModel : PageViewModel
             }
             else updated.Add(e);
         }
+        if (!ReferenceEquals(_session.Backend, backend)) return;
         _session.PublishScan(scan with { Ecus = updated });
         if (silent.Count > 0)
             Error = silent.Count == 1 ? Tr.F("faults.silentOne", silent[0]) : Tr.F("faults.silent", string.Join(", ", silent));

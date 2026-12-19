@@ -95,5 +95,15 @@
   "vehicle.silent.someExtrasOne": "{0} of the {1} that didn't answer are extras not every car has; the other is {2}.",
   "vehicle.silent.someExtrasMany": "{0} of the {1} that didn't answer are extras not every car has; the others are {2}.",
   "vehicle.unread.one": "1 module answered but its fault memory couldn't be read, so its faults aren't shown: without BMW files Klemme15 can't decode it yet, and EDIABAS mode reads it in full. A warning light for it can still mean a stored fault.",
-  "vehicle.unread.many": "{0} modules answered but their fault memory couldn't be read, so their faults aren't shown: without BMW files Klemme15 can't decode them yet, and EDIABAS mode reads them in full. A warning light for one of them can still mean a stored fault."
+  "vehicle.unread.many": "{0} modules answered but their fault memory couldn't be read, so their faults aren't shown: without BMW files Klemme15 can't decode them yet, and EDIABAS mode reads them in full. A warning light for one of them can still mean a stored fault.",
+  "vehicle.clear.engineOff": "Switch the engine off and leave the ignition on first: an E46 owner's engine stopped when its faults were cleared with it running.",
+  "vehicle.clear.checkStopped": "Cleared. The quick test afterwards was stopped, so it can't say yet which faults came straight back. Run it again to check.",
+  "vehicle.progress.probe": "Finding the fitted modules",
+  "vehicle.progress.vin": "Reading the VIN",
+  "vehicle.progress.asking": "Asking {0}",
+  "vehicle.progress.dash": "Reading the dash messages",
+  "vehicle.progress.ok": "{0}: no faults",
+  "vehicle.progress.faults": "{0}: faults stored",
+  "vehicle.progress.noResponse": "{0}: no answer",
+  "vehicle.progress.error": "{0}: couldn't be read"
 }

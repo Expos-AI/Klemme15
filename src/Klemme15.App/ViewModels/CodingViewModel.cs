@@ -481,19 +481,24 @@ public sealed partial class CodingViewModel : PageViewModel
     private async Task RestoreAsync(CodingBackupItem item)
     {
         if (_selected is not { } m) return;
+        if (!Experimental) { Status = Tr.Get("coding.restore.needsExperimental"); return; }
+        if (CodingProtocol.Mismatch(item.Backup, m.Ecu, m.Identity) is { } why) { Status = why; return; }
+        // Restoring rewrites the module's coding: ask first, naming the module and which backup.
+        if (!await _dialogs.ConfirmAsync(Tr.Get("coding.restore.confirmTitle"),
+                Tr.F("coding.restore.confirmText", m.Name, item.Backup.Taken.LocalDateTime.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture)),
+                Tr.Get("coding.restore.confirmButton")))
+            return;
         await Busy(async () =>
         {
-            if (!Experimental) { Status = Tr.Get("coding.restore.needsExperimental"); return 0; }
-            if (CodingProtocol.Mismatch(item.Backup, m.Ecu, m.Identity) is { } why) { Status = why; return 0; }
             if (!await GuardAsync()) return 0;
             _blocks = null;
-            var before = await TakeBackupAsync("before restoring"); // so a wrong restore can be undone too
+            var before = await TakeBackupAsync(Tr.Get("coding.backup.noteBeforeRestore")); // so a wrong restore can be undone too
             if (!await GuardAsync()) return 0;   // again, right before writing: reading the backup takes a while
             var cutOff = false;
             int written;
             using (_session.BeginOperation(new RunningOperation
             {
-                Kind = OperationKind.CodingWrite, Title = $"Restore coding ({item.Title})", ModuleId = m.Ecu.Id, ModuleName = m.Name,
+                Kind = OperationKind.CodingWrite, Title = Tr.F("coding.restore.operation", item.Title), ModuleId = m.Ecu.Id, ModuleName = m.Name,
                 Car = $"{_session.Vehicle?.Id} {_session.Model?.Name}".Trim(), Started = DateTimeOffset.Now, BackupTaken = before.Taken,
             }))
             {
@@ -623,7 +628,7 @@ public sealed partial class CodingViewModel : PageViewModel
         {
             if (!await GuardAsync()) return 0;
             _blocks = null; // the safety backup is always a fresh read
-            var backup = await TakeBackupAsync($"before: {p.Item.Title} {(p.On ? "on" : "off")}");
+            var backup = await TakeBackupAsync(p.On ? Tr.F("coding.backup.noteBeforeOn", p.Item.Title) : Tr.F("coding.backup.noteBeforeOff", p.Item.Title));
             if (!await GuardAsync()) return 0;   // again, right before writing: reading the backup takes a while
             CodingResult result;
             // Journaled while it writes: if the cable or computer stops mid-write, Klemme15 says to restore this backup.
@@ -663,7 +668,17 @@ public sealed partial class CodingViewModel : PageViewModel
             }
             _session.Log.Note($"  -> {result.Message}");
             Status = result.Message;
-            _blocks = await ReadBlocksAsync();
+            // The write's result matters more than the read-back after it: if reading again fails, keep the result visible.
+            try { _blocks = await ReadBlocksAsync(); }
+            catch (Exception ex) when (ex is DiagnosticException or TimeoutException)
+            {
+                _blocks = null;
+                Status = Tr.F("coding.readBackFailed", result.Message, Problems.Describe(ex));
+                FillSettings();
+                FillToggles();
+                return 0;
+            }
+            Status = result.Message; // the read-back's progress texts replaced it
             FillSettings();
             FillToggles();
             return 0;

@@ -53,12 +53,19 @@ public sealed class SessionState : ViewModelBase
     public string InterruptedHeadline => _interrupted is { } op ? OperationJournal.Headline(op) : "";
 
     /// <summary>Starts a job that changes the car: written to disk, and the computer kept awake, until it's ended.</summary>
-    public IDisposable BeginOperation(RunningOperation op)
+    /// <param name="page">The page running it (see <see cref="BusyPageKey"/>); null: worked out from the kind of job.</param>
+    public IDisposable BeginOperation(RunningOperation op, string? page = null)
     {
         if (!_isDemo && !IsReplay) Journal.Begin(op);
         OnUiThread(() => { _jobs++; Raise(nameof(JobRunning)); });
         var done = new Release(() => OnUiThread(() => { _jobs = Math.Max(0, _jobs - 1); Raise(nameof(JobRunning)); }));
-        return new Both(new Both(Klemme15.App.Services.SleepGuard.Hold(op.Title), ClaimBus(op.Title)), done);
+        return new Both(new Both(Klemme15.App.Services.SleepGuard.Hold(op.Title), ClaimBus(op.Title, page ?? op.Kind switch
+        {
+            OperationKind.ServiceFunction => "service",
+            OperationKind.PartTest => "tests",
+            OperationKind.CodingWrite => "coding",
+            _ => null,
+        })), done);
     }
 
     private int _jobs;
@@ -94,14 +101,39 @@ public sealed class SessionState : ViewModelBase
         "Reading the mileage" => Tr.Get("session.busy.mileage"),
         "Live data" => Tr.Get("session.busy.live"),
         "coding" => Tr.Get("session.busy.coding"),
+        "Readings" => Tr.Get("session.busy.readings"),
+        "Ghost Hunter" => Tr.Get("session.busy.ghost"),
         var other => other,
     };
 
-    public IDisposable ClaimBus(string what)
+    private string? _busyPage;
+
+    /// <summary>
+    /// The page that runs what holds the cable ("vehicle", "faults", "readings", "live", "tests", "service", "coding", "expert", "ghost"), so the
+    /// "wait, the cable is in use" banner isn't shown on that very page. Null when nothing holds it or it isn't known.
+    /// </summary>
+    public string? BusyPageKey => _busyPage;
+
+    /// <param name="page">The page running it (see <see cref="BusyPageKey"/>); null: looked up from the known ids.</param>
+    public IDisposable ClaimBus(string what, string? page = null)
     {
-        OnUiThread(() => BusyWith = what);
-        return new Release(() => OnUiThread(() => { if (BusyWith == what) BusyWith = null; }));
+        // The page is set first, so whoever reacts to BusyWith changing already sees where it runs.
+        OnUiThread(() => { _busyPage = page ?? PageFor(what); BusyWith = what; });
+        return new Release(() => OnUiThread(() => { if (BusyWith == what) { _busyPage = null; BusyWith = null; } }));
     }
+
+    private static string? PageFor(string what) => what switch
+    {
+        "The quick test" or "Clearing faults" => "vehicle",
+        "Reading the mileage" => "faults",
+        "Live data" => "live",
+        "coding" => "coding",
+        "Readings" => "readings",
+        "Ghost Hunter" => "ghost",
+        _ when what == Tr.Get("service.dueBusy") || what == Tr.Get("service.checkBusy") => "service",
+        _ when what == Tr.Get("expert.busyName") => "expert",
+        _ => null,
+    };
 
     private static void OnUiThread(Action a)
     {
@@ -376,7 +408,7 @@ public sealed class SessionState : ViewModelBase
     public async Task ConnectAsync(ConnectionSettings settings, VehicleFamily vehicle, VehicleModel? model, CancellationToken ct)
     {
         await DisconnectAsync();
-        Status = "Connecting...";
+        Status = Tr.Get("session.connecting");
         var backend = BackendFactory.Create(settings, vehicle, Log, model);
         try
         {
@@ -393,7 +425,6 @@ public sealed class SessionState : ViewModelBase
         Port = settings.Port;
         IsDemo = settings.Demo;
         IsReplay = settings.Replay is not null;
-        Backend = backend;
         if (backend is IConnectionWatch watch)
             watch.ConnectionLost += message => OnUiThread(async () =>
             {
@@ -408,6 +439,8 @@ public sealed class SessionState : ViewModelBase
         Status = settings.Replay is { } played ? Tr.F("session.playingBack", vehicle.Id, model?.Name, played.Info.Started.ToString("d MMM yyyy")).Replace("  ", " ")
             : settings.Demo ? Tr.F("session.demoStatus", vehicle.Id, model?.Name).Replace("  ", " ")
             : Tr.F("session.connectedVia", vehicle.Id, model?.Name, backend.Name).Replace("  ", " ");
+        // Set after the status, so nothing shows "Connected: Connecting..." in between.
+        Backend = backend;
         // The engine computer's part number pins down its exact version (MSV70 vs MSV80 on an N52), which the
         // readings and guided tests need before any quick test has run.
         _engineIdentity = null;
@@ -425,8 +458,9 @@ public sealed class SessionState : ViewModelBase
                 await pump.StopAsync(ct);
                 Log.Note("Recovery: sent the water pump switch-off again after an interrupted test");
                 var done = cut with { StopAction = null };
+                // Kept as cut off (shown until dismissed), not as a job still running.
                 Journal.Begin(done);
-                Interrupted = done;
+                Interrupted = Journal.CutOff();
             }
             catch (Exception e) when (e is DiagnosticException or TimeoutException or NotSupportedException or OperationCanceledException) { }
         }

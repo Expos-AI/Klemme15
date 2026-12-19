@@ -161,12 +161,26 @@ public sealed partial class LiveViewModel
         }
     }
 
-    /// <summary>Values the ticked formulas need, so they're read even when they aren't ticked themselves.</summary>
-    private IEnumerable<LiveParameterViewModel> FormulaInputs(IReadOnlyCollection<LiveParameterViewModel> selected)
+    /// <summary>
+    /// Values the ticked formulas need, so they're read even when they aren't ticked themselves: car values, the wideband
+    /// and other formulas (with what those need in turn), in the order found.
+    /// </summary>
+    private List<LiveParameterViewModel> FormulaInputs(IReadOnlyCollection<LiveParameterViewModel> selected)
     {
-        var names = selected.Where(p => _formulas.ContainsKey(p.Parameter.Source))
-            .SelectMany(p => _formulas[p.Parameter.Source].References).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        return Parameters.Where(p => names.Contains(p.Name) && !p.IsSelected && !_formulas.ContainsKey(p.Parameter.Source));
+        var found = new List<LiveParameterViewModel>();
+        var seen = new HashSet<LiveParameterViewModel>(selected);
+        var pending = new Queue<LiveParameterViewModel>(selected);
+        while (pending.Count > 0)
+        {
+            if (!_formulas.TryGetValue(pending.Dequeue().Parameter.Source, out var formula)) continue;
+            var names = formula.References.ToHashSet(StringComparer.OrdinalIgnoreCase);
+            foreach (var p in Parameters.Where(p => names.Contains(p.Name) && seen.Add(p)))
+            {
+                found.Add(p);
+                pending.Enqueue(p);
+            }
+        }
+        return found;
     }
 
     /// <summary>Works out every ticked formula from the latest values (in the car's own units).</summary>

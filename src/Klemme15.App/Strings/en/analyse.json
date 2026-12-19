@@ -52,5 +52,6 @@
   "analyse.madeMany": "Made \"{0}\" with {1} curves.",
   "analyse.madeSaved": "A copy is saved where you chose, ready to share.",
   "analyse.madeHint": "One car is a hint, not an answer key: baselines get better as more healthy cars add to them.",
-  "analyse.compareTitle": "Compared with the second recording (dashed), lined up at the start."
+  "analyse.compareTitle": "Compared with the second recording (dashed), lined up at the start.",
+  "analyse.compared": "(compared)"
 }

@@ -86,11 +86,10 @@ public sealed class ScatterPlot : Control
             context.DrawEllipse(new SolidColorBrush(color, 0.55), null, p, 2.2, 2.2);
         }
 
-        if (Highlight >= 0 && points.FirstOrDefault(p => p.Sample == Highlight) is { Sample: >= 0 } hit)
-        {
-            var p = Map(hit.X, hit.Y);
-            context.DrawEllipse(null, new Pen(Brushes.White, 2), p, 5, 5);
-        }
+        // A blank row has no point: the projection to a nullable keeps a missing match from drawing a ring at (0, 0).
+        var highlight = Highlight;
+        if (highlight >= 0 && points.Where(p => p.Sample == highlight).Select(p => (Point?)Map(p.X, p.Y)).FirstOrDefault() is { } hit)
+            context.DrawEllipse(null, new Pen(Brushes.White, 2), hit, 5, 5);
     }
 
     private void DrawBand(DrawingContext context, IReadOnlyList<BaselinePoint> band, Func<double, double, Point> map)

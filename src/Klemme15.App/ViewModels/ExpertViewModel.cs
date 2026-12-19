@@ -14,6 +14,7 @@ using System.Collections.ObjectModel;
 using Avalonia.Media;
 using Klemme15.App.Services;
 using Klemme15.Core;
+using Klemme15.Data;
 
 namespace Klemme15.App.ViewModels;
 
@@ -47,10 +48,17 @@ public sealed class ExpertViewModel : PageViewModel
         _dialogs = dialogs;
         _session = session;
         _settings = settings;
-        ListJobsCommand = new AsyncCommand(ListJobsAsync, () => Runner is not null && !string.IsNullOrWhiteSpace(_sgbd), e => Error = e.Message);
-        RunCommand = new AsyncCommand(RunAsync, () => Runner is not null && !string.IsNullOrWhiteSpace(_sgbd) && !string.IsNullOrWhiteSpace(_job), e => Error = e.Message);
+        // Both commands talk to the car, so they wait while anything else holds the cable or the Ghost Hunter records.
+        ListJobsCommand = new AsyncCommand(ListJobsAsync, () => Runner is not null && !string.IsNullOrWhiteSpace(_sgbd) && CableFree, e => Error = e.Message);
+        RunCommand = new AsyncCommand(RunAsync, () => Runner is not null && !string.IsNullOrWhiteSpace(_sgbd) && !string.IsNullOrWhiteSpace(_job) && CableFree, e => Error = e.Message);
         _session.PropertyChanged += (_, e) =>
         {
+            if (e.PropertyName is nameof(SessionState.BusyWith) or nameof(SessionState.IsWatching))
+            {
+                ListJobsCommand.RaiseCanExecuteChanged();
+                RunCommand.RaiseCanExecuteChanged();
+                return;
+            }
             if (e.PropertyName != nameof(SessionState.Backend)) return;
             Raise(nameof(Available));
             Raise(nameof(NotAvailable));
@@ -63,6 +71,7 @@ public sealed class ExpertViewModel : PageViewModel
     public override Geometry Icon => Icons.Expert;
 
     private IJobRunner? Runner => _session.Backend as IJobRunner;
+    private bool CableFree => _session.BusyWith is null && !_session.IsWatching;
     public bool Available => Runner is not null;
     public bool NotAvailable => Runner is null;
 
@@ -114,7 +123,8 @@ public sealed class ExpertViewModel : PageViewModel
     {
         Error = null;
         Jobs.Clear();
-        foreach (var j in await Runner!.ListJobsAsync(_sgbd.Trim())) Jobs.Add(j);
+        using (_session.ClaimBus(Tr.Get("expert.busyName")))
+            foreach (var j in await Runner!.ListJobsAsync(_sgbd.Trim())) Jobs.Add(j);
         Status = Tr.F("expert.jobCount", Jobs.Count, _sgbd);
         Job ??= Jobs.FirstOrDefault(j => j.Equals("IDENT", StringComparison.OrdinalIgnoreCase));
     }
@@ -123,14 +133,64 @@ public sealed class ExpertViewModel : PageViewModel
     {
         Error = null;
         Results.Clear();
+        var sgbd = _sgbd.Trim();
+        var job = _job!.Trim();
+        var args = _arguments;
+        if (!CableFree) { Error = Tr.F("expert.busy", _session.BusyName ?? ""); return; }
+        IReadOnlyList<IReadOnlyDictionary<string, string>> sets;
         var started = DateTime.UtcNow;
-        var sets = await Runner!.RunJobAsync(_sgbd.Trim(), _job!.Trim(), _arguments);
+        if (JobPolicy.IsRead(job))
+        {
+            // Reading jobs stay one click.
+            using (_session.ClaimBus(Tr.Get("expert.busyName")))
+                sets = await Runner!.RunJobAsync(sgbd, job, args);
+        }
+        else
+        {
+            // A job that writes, resets or drives something gets the same gates as a service function: the experimental
+            // switch, a confirmation naming the job and module, the battery check, and the journal while it runs.
+            if (JobPolicy.Refusal(sgbd, job) is { } refusal) { Error = refusal; return; }
+            if (!_settings.ExperimentalService) { Error = Tr.F("expert.write.needsExperimental", job); return; }
+            if (_dialogs is null) { Error = Tr.F("expert.write.cantConfirm", job); return; }
+            if (ModuleFor(sgbd) is not { } module) { Error = Tr.F("expert.write.unknownModule", job, sgbd); return; }
+            if (!await _dialogs.ConfirmAsync(Tr.Get("expert.write.confirmTitle"), Tr.F("expert.write.confirmText", job, module.Name, sgbd), Tr.Get("expert.write.confirmButton")))
+                return;
+            if (!CableFree) { Error = Tr.F("expert.busy", _session.BusyName ?? ""); return; }
+            using var bus = _session.ClaimBus(Tr.Get("expert.busyName"));
+            if (!_session.IsDemo)
+            {
+                var guard = await WriteGuard.CheckAsync(_session.Backend!, module, IdentityOf(module), WriteKind.ServiceFunction,
+                    _session.Vehicle?.Modules.FirstOrDefault(m => m.IsEngine), _session.Measurements);
+                if (!guard.Allowed) { Error = Tr.F("expert.write.notSent", guard.Reason); return; }
+            }
+            started = DateTime.UtcNow;
+            var cutOff = false;
+            using (_session.BeginOperation(new RunningOperation
+            {
+                Kind = OperationKind.ServiceFunction, Title = Tr.F("expert.write.operation", job), ModuleId = module.Id, ModuleName = module.Name,
+                Car = $"{_session.Vehicle?.Id} {_session.Model?.Name}".Trim(), Started = DateTimeOffset.Now,
+            }, page: "expert"))
+            {
+                try { sets = await Runner!.RunJobAsync(sgbd, job, args); }
+                catch (Exception ex) when (ex is DiagnosticException or TimeoutException && ServiceOutcome.IsCutOff(ex)) { cutOff = true; throw; }
+                finally { if (cutOff) _session.OperationCutOff(); else _session.EndOperation(); }
+            }
+        }
         for (var i = 0; i < sets.Count; i++)
             foreach (var kv in sets[i])
                 Results.Add(new JobResultRowViewModel(i, kv.Key, kv.Value, AddToLive));
         var ms = (DateTime.UtcNow - started).TotalMilliseconds;
         Status = sets.Count == 1 ? Tr.F("expert.ranOne", _job, ms) : Tr.F("expert.ranMany", _job, sets.Count, ms);
     }
+
+    /// <summary>The car's module this SGBD belongs to (by its group file or the version it reported), or null.</summary>
+    private EcuDefinition? ModuleFor(string sgbd) =>
+        _session.Vehicle?.Modules.FirstOrDefault(m =>
+            m.Sgbd.Any(s => s.Equals(sgbd, StringComparison.OrdinalIgnoreCase))
+            || string.Equals(_session.Readings?.VariantOf(m), sgbd, StringComparison.OrdinalIgnoreCase)
+            || string.Equals(_session.LastScan?.Ecus.FirstOrDefault(e => e.Ecu.Id == m.Id)?.Identity?.Variant, sgbd, StringComparison.OrdinalIgnoreCase));
+
+    private EcuIdentity? IdentityOf(EcuDefinition ecu) => _session.LastScan?.Ecus.FirstOrDefault(e => e.Ecu.Id == ecu.Id)?.Identity;
 
     /// <summary>Adds a numeric job result to the Live data page, which picks it up the next time it's shown.</summary>
     private void AddToLive(JobResultRowViewModel row)

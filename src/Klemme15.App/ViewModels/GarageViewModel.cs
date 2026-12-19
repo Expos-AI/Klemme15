@@ -92,14 +92,15 @@ public sealed class GarageViewModel : PageViewModel
         _trustDsr = settings.TrustDsr;
         _recordSessions = settings.RecordSessions;
 
-        // While a job is changing the car, switching cars or disconnecting would cut it off: these wait.
-        OpenDemoCommand = new AsyncCommand(() => ConnectAsync(demo: true), () => !_busy && !_session.JobRunning && _model is not null, e => Error = Problems.Describe(e));
-        OpenSnapshotCommand = new AsyncCommand(OpenSnapshotAsync, () => !_busy && !_session.JobRunning, e => Error = Problems.Describe(e));
+        // While a job is changing the car, or anything else holds the cable, switching cars or disconnecting would cut
+        // it off (or publish its result onto the next car): these wait.
+        OpenDemoCommand = new AsyncCommand(() => ConnectAsync(demo: true), () => Idle && _model is not null, e => Error = Problems.Describe(e));
+        OpenSnapshotCommand = new AsyncCommand(OpenSnapshotAsync, () => Idle, e => Error = Problems.Describe(e));
         CompareSnapshotsCommand = new AsyncCommand(CompareSnapshotsAsync, null, e => Error = Problems.Describe(e));
-        PlayRecordingCommand = new AsyncCommand(PlayRecordingAsync, () => !_busy && !_session.JobRunning, e => Error = Problems.Describe(e));
-        ConnectCarCommand = new AsyncCommand(() => ConnectAsync(demo: false), () => !_busy && !_session.JobRunning && _model is not null && (_port is not null || UsesNetwork), e => Error = Problems.Describe(e));
+        PlayRecordingCommand = new AsyncCommand(PlayRecordingAsync, () => Idle, e => Error = Problems.Describe(e));
+        ConnectCarCommand = new AsyncCommand(() => ConnectAsync(demo: false), () => Idle && _model is not null && (_port is not null || UsesNetwork), e => Error = Problems.Describe(e));
         ShowCableCommand = new RelayCommand(() => ShowCable = true);
-        DisconnectCommand = new AsyncCommand(_session.DisconnectAsync, () => _session.IsConnected && !_session.JobRunning);
+        DisconnectCommand = new AsyncCommand(_session.DisconnectAsync, () => _session.IsConnected && Idle);
         RefreshPortsCommand = new RelayCommand(RefreshPorts);
         CheckCableCommand = new RelayCommand(() => _ = CheckCableAsync(tryOpen: !_session.IsConnected, pressed: true), () => _port is not null && !UsesNetwork && !_busy);
         BrowseEdiabasCommand = new AsyncCommand(BrowseEdiabasAsync);
@@ -112,17 +113,26 @@ public sealed class GarageViewModel : PageViewModel
 
         _session.PropertyChanged += (_, e) =>
         {
-            if (e.PropertyName is nameof(SessionState.JobRunning))
+            if (e.PropertyName is nameof(SessionState.JobRunning) or nameof(SessionState.BusyWith) or nameof(SessionState.IsWatching))
             {
-                foreach (var c in new[] { OpenDemoCommand, OpenSnapshotCommand, PlayRecordingCommand, ConnectCarCommand, DisconnectCommand }) c.RaiseCanExecuteChanged();
+                OnUi(RaiseCommands);
+                return;
+            }
+            if (e.PropertyName is nameof(SessionState.Status))
+            {
+                OnUi(RaiseStatus);
                 return;
             }
             if (e.PropertyName is not nameof(SessionState.Backend)) return;
-            DisconnectCommand.RaiseCanExecuteChanged();
+            // The note about the last recording belongs to that session only.
+            if (!_session.IsConnected || _session.IsSnapshot) RecordingNote = "";
+            RaiseCommands();
             Raise(nameof(IsConnected));
             Raise(nameof(ShowStartHere));
             Raise(nameof(ShowConnectHelp));
-            Raise(nameof(ConnectedText));
+            Raise(nameof(ShowErrorAbove));
+            Raise(nameof(DisconnectText));
+            RaiseStatus();
         };
         _session.HistoryChanged += () => OnUi(RebuildCars);
         RebuildCars();
@@ -325,6 +335,7 @@ public sealed class GarageViewModel : PageViewModel
             Raise(nameof(UsUnits));
             Raise(nameof(MetricUnits));
             _session.RefreshViews();
+            RebuildCars();   // the cards show mileage
         }
     }
     public bool MetricUnits { get => !UsUnits; set { if (value) UsUnits = false; } }
@@ -371,7 +382,7 @@ public sealed class GarageViewModel : PageViewModel
         }
     }
 
-    public bool ShowCable { get => _showCable; set { if (Set(ref _showCable, value)) Raise(nameof(ShowConnectHelp)); } }
+    public bool ShowCable { get => _showCable; set { if (Set(ref _showCable, value)) { Raise(nameof(ShowConnectHelp)); Raise(nameof(ShowErrorAbove)); } } }
 
     public PortInfo? Port
     {
@@ -441,6 +452,13 @@ public sealed class GarageViewModel : PageViewModel
     /// <summary>Opens a session recording and plays it back as if the car were connected. Nothing is sent anywhere.</summary>
     private async Task PlayRecordingAsync()
     {
+        Busy = true;
+        try { await PlayRecordingCoreAsync(); }
+        finally { Busy = false; }
+    }
+
+    private async Task PlayRecordingCoreAsync()
+    {
         Error = null;
         if (await _dialogs.OpenBytesAsync(Tr.Get("garage.pickRecording"), Tr.Get("garage.recordingFileType"), ["*.k15log"]) is not { } file) return;
         Klemme15.Protocols.Recording.K15Log recording;
@@ -481,15 +499,53 @@ public sealed class GarageViewModel : PageViewModel
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
     }
     public bool IsConnected => _session.IsConnected;
-    public string ConnectedText => _session.IsConnected ? Tr.F("garage.connected", _session.Status) : "";
+
+    /// <summary>What is open now. A snapshot's own line already says nothing is connected, so it isn't called "Connected".</summary>
+    public string ConnectedText => !_session.IsConnected ? "" : _session.IsSnapshot ? _session.Status : Tr.F("garage.connected", _session.Status);
+
+    /// <summary>Why the last connection ended (the cable stopped answering, or the ignition reminder), or "Connecting...".</summary>
+    public string StatusNote => !_session.IsConnected && _session.Status != Tr.Get("session.notConnected") ? _session.Status : "";
+    public bool HasStatusNote => StatusNote.Length > 0;
+
+    public string DisconnectText => _session.IsSnapshot ? Tr.Get("garage.closeSnapshot") : Tr.Get("garage.disconnect");
+
+    private void RaiseStatus()
+    {
+        Raise(nameof(ConnectedText));
+        Raise(nameof(StatusNote));
+        Raise(nameof(HasStatusNote));
+    }
+
+    /// <summary>Nothing else holds the cable or is changing the car, so switching cars or disconnecting can't cut anything off.</summary>
+    private bool Idle => !_busy && !_session.JobRunning && _session.BusyWith is null && !_session.IsWatching;
+
+    /// <summary>A connect, recording or snapshot is being opened here: every other way to switch cars waits for it.</summary>
+    private bool Busy
+    {
+        get => _busy;
+        set { _busy = value; RaiseCommands(); }
+    }
+
+    private void RaiseCommands()
+    {
+        OpenDemoCommand.RaiseCanExecuteChanged();
+        OpenSnapshotCommand.RaiseCanExecuteChanged();
+        PlayRecordingCommand.RaiseCanExecuteChanged();
+        ConnectCarCommand.RaiseCanExecuteChanged();
+        DisconnectCommand.RaiseCanExecuteChanged();
+        CheckCableCommand.RaiseCanExecuteChanged();
+    }
 
     public string? Error
     {
         get => _error;
-        set { if (Set(ref _error, value)) { Raise(nameof(HasError)); Raise(nameof(ShowConnectHelp)); } }
+        set { if (Set(ref _error, value)) { Raise(nameof(HasError)); Raise(nameof(ShowConnectHelp)); Raise(nameof(ShowErrorAbove)); } }
     }
 
     public bool HasError => !string.IsNullOrEmpty(_error);
+
+    /// <summary>The error under the buttons; with the cable panel's own error and help showing, it's shown there only.</summary>
+    public bool ShowErrorAbove => HasError && !ShowConnectHelp;
 
     // ---------------------------------------------------------------- find my car
 
@@ -580,6 +636,9 @@ public sealed class GarageViewModel : PageViewModel
     public async Task<string?> OpenSnapshotAsync(byte[] data)
     {
         Error = null;
+        // Also reached from the Ghost Hunter and a file the app was started with, not only the button.
+        if (!Idle) return Error = _session.BusyName is { } name ? Tr.F("garage.waitFor", name) : Tr.Get("garage.waitForConnect");
+        Busy = true;
         try
         {
             var snapshot = Klemme15.Core.SnapshotFile.Read(data);
@@ -588,6 +647,7 @@ public sealed class GarageViewModel : PageViewModel
             return null;
         }
         catch (Klemme15.Core.SnapshotException e) { return Error = e.Message; }
+        finally { Busy = false; }
     }
     public AsyncCommand ConnectCarCommand { get; }
     public RelayCommand ShowCableCommand { get; }
@@ -723,49 +783,50 @@ public sealed class GarageViewModel : PageViewModel
     {
         if (_model is null) return;
         Error = null;
-        // Pre-flight: a port another program holds can't work, so say so instead of timing out against the car.
-        // Klemme15's own connection holds the port: let go of it first, or the check would blame "another program".
-        if (!demo && !UsesNetwork) await _session.DisconnectAsync();
-        if (!demo && !UsesNetwork && !_elm327 && (await CheckCableAsync(tryOpen: true)).FirstOrDefault(f => f.Title.Contains("in use", StringComparison.Ordinal)) is { } busy)
-        {
-            Error = $"{busy.Title}. {busy.Detail}";
-            return;
-        }
-        _busy = true;
-        OpenDemoCommand.RaiseCanExecuteChanged();
-        ConnectCarCommand.RaiseCanExecuteChanged();
-        var settings = new ConnectionSettings
-        {
-            VehicleId = _family.Family.Id,
-            ModelId = _model.Id,
-            Port = demo ? null : PortName,
-            Demo = demo,
-            EdiabasPath = !demo && _useEdiabas ? _ediabasPath : null,
-            Elm327 = !demo && _elm327,
-            TrustDsr = _trustDsr,
-            RecordTo = !demo && _recordSessions ? NewSessionRecording() : null,
-            LiveFavorites = _settings.LiveFavorites.Select(f => f.ToParameter()).ToList(),
-        };
-        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        // Busy from the start: the pre-flight below already lets go of the cable.
+        Busy = true;
+        ConnectionSettings settings;
         try
         {
-            await _session.ConnectAsync(settings, _family.Family, _model, cts.Token);
-        }
-        catch (DiagnosticException e)
-        {
-            Error = e.Message;
-            return;
-        }
-        catch (OperationCanceledException)
-        {
-            Error = Tr.Get("garage.connectTimeout");
-            return;
+            // Pre-flight: a port another program holds can't work, so say so instead of timing out against the car.
+            // Klemme15's own connection holds the port: let go of it first, or the check would blame "another program".
+            if (!demo && !UsesNetwork) await _session.DisconnectAsync();
+            if (!demo && !UsesNetwork && !_elm327 && (await CheckCableAsync(tryOpen: true)).FirstOrDefault(f => f.Title.Contains("in use", StringComparison.Ordinal)) is { } busy)
+            {
+                Error = $"{busy.Title}. {busy.Detail}";
+                return;
+            }
+            settings = new ConnectionSettings
+            {
+                VehicleId = _family.Family.Id,
+                ModelId = _model.Id,
+                Port = demo ? null : PortName,
+                Demo = demo,
+                EdiabasPath = !demo && _useEdiabas ? _ediabasPath : null,
+                Elm327 = !demo && _elm327,
+                TrustDsr = _trustDsr,
+                RecordTo = !demo && _recordSessions ? NewSessionRecording() : null,
+                LiveFavorites = _settings.LiveFavorites.Select(f => f.ToParameter()).ToList(),
+            };
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+            try
+            {
+                await _session.ConnectAsync(settings, _family.Family, _model, cts.Token);
+            }
+            catch (DiagnosticException e)
+            {
+                Error = e.Message;
+                return;
+            }
+            catch (OperationCanceledException)
+            {
+                Error = Tr.Get("garage.connectTimeout");
+                return;
+            }
         }
         finally
         {
-            _busy = false;
-            OpenDemoCommand.RaiseCanExecuteChanged();
-            ConnectCarCommand.RaiseCanExecuteChanged();
+            Busy = false;
         }
 
         _settings.VehicleId = _family.Family.Id;

@@ -52,5 +52,6 @@
   "analyse.madeMany": "„{0}“ mit {1} Kurven erstellt.",
   "analyse.madeSaved": "Eine Kopie liegt am gewählten Ort, bereit zum Teilen.",
   "analyse.madeHint": "Ein Auto ist ein Hinweis, kein Maßstab: Referenzen werden besser, je mehr intakte Autos dazukommen.",
-  "analyse.compareTitle": "Verglichen mit der zweiten Aufzeichnung (gestrichelt), am Anfang ausgerichtet."
+  "analyse.compareTitle": "Verglichen mit der zweiten Aufzeichnung (gestrichelt), am Anfang ausgerichtet.",
+  "analyse.compared": "(Vergleich)"
 }

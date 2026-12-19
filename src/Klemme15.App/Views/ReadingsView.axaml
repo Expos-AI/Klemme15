@@ -78,6 +78,7 @@
           <TextBox Text="{Binding Filter}" Watermark="{l:T readings.search}" ToolTip.Tip="{l:T readings.searchTip}" MaxWidth="420" HorizontalAlignment="Left" />
         </DockPanel>
         <SelectableTextBlock Classes="muted small" Text="{Binding Status}" TextWrapping="Wrap" />
+        <TextBlock Classes="muted small" Text="{Binding BusyText}" IsVisible="{Binding IsBusElsewhere}" TextWrapping="Wrap" />
         <SelectableTextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" TextWrapping="Wrap" />
       </StackPanel>
 

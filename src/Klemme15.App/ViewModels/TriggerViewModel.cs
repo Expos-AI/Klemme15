@@ -209,7 +209,7 @@ public sealed class TriggerViewModel : PageViewModel
         SaveRuleCommand = new RelayCommand(SaveRule);
         StartCommand = new AsyncCommand(StartAsync, () => CanStart, e => Status = e.Message);
         StopCommand = new RelayCommand(Stop, () => _watching);
-        ProbeCommand = new AsyncCommand(ProbeAsync, () => _session.IsConnected && !_session.IsSnapshot && !_watching && !_probing, e => SignalsText = e.Message);
+        ProbeCommand = new AsyncCommand(ProbeAsync, () => _session.IsConnected && !_session.IsSnapshot && !_watching && !_probing && _session.BusyWith is null, e => SignalsText = e.Message);
         AddCondition();
         LoadCaptures();
         _session.PropertyChanged += (_, e) =>
@@ -288,7 +288,7 @@ public sealed class TriggerViewModel : PageViewModel
         foreach (var r in Rules) r.PropertyChanged += OnRuleChanged;
         LoadCaptures();
         Changed();
-        if (_available is null && _session.IsConnected && !_session.IsSnapshot && !_watching) ProbeCommand.Execute(null);
+        if (_available is null && _session.IsConnected && !_session.IsSnapshot && !_watching && _session.BusyWith is null) ProbeCommand.Execute(null);
     }
 
     // Watching carries on when the page is hidden: that's the point.
@@ -309,6 +309,8 @@ public sealed class TriggerViewModel : PageViewModel
         _probing = true;
         Changed();
         SignalsText = Tr.Get("trigger.probing");
+        // Hold the cable while asking, so the quick test or live data doesn't start talking over the probe.
+        using var bus = _session.ClaimBus("Ghost Hunter");
         try
         {
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
@@ -357,11 +359,13 @@ public sealed class TriggerViewModel : PageViewModel
         var rule = new TriggerRule
         {
             Id = "custom-" + Guid.NewGuid().ToString("N")[..8],
-            Title = string.IsNullOrWhiteSpace(_newTitle) ? string.Join(" and ", conditions.Select(c => c.ToString())) : _newTitle.Trim(),
+            Title = (_newTitle ?? "").Trim(),
             Conditions = conditions,
             Before = TimeSpan.FromSeconds(before),
             After = TimeSpan.FromSeconds(after),
         };
+        // No name given: the conditions in words, in the owner's language.
+        if (rule.Title.Length == 0) rule = rule with { Title = Plain(rule) };
         var problems = rule.Validate(_available);
         if (problems.Count > 0) { BuilderError = string.Join(" ", problems); return; }
         var item = new RuleItem(rule, preset: false, DeleteRule) { IsArmed = true };

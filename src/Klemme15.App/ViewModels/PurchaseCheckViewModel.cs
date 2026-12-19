@@ -58,18 +58,23 @@ public sealed class PurchaseCheckViewModel : ViewModelBase
         ToggleCommand = new RelayCommand(() => IsOpen = !IsOpen, () => _session.LastScan is not null);
         SaveCommand = new AsyncCommand(SaveAsync, () => _session.LastScan is not null);
         ReadMileageCommand = new AsyncCommand(ReadMileageAsync,
-            () => _session.LastScan is not null && _session.IsConnected && !_session.IsSnapshot && _session.BusyWith is null && !_reading,
-            e => MileageStatus = Tr.F("faults.buy.readFailed", e.Message));
+            () => _session.LastScan is not null && _session.IsConnected && !_session.IsSnapshot && !_session.IsWatching && _session.BusyWith is null && !_reading,
+            e => MileageStatus = Tr.F("faults.buy.readFailed", Problems.Describe(e)));
         _session.ScanUpdated += () => OnUi(() =>
         {
-            _stored = null;
-            MileageStatus = "";
+            // ScanUpdated also fires when a module is cleared or read again: the mileage read stays with its scan.
+            if (_session.LastScan is null || _session.LastScan.Started != _storedFor)
+            {
+                _stored = null;
+                _storedFor = null;
+                MileageStatus = "";
+            }
             ToggleCommand.RaiseCanExecuteChanged(); SaveCommand.RaiseCanExecuteChanged(); ReadMileageCommand.RaiseCanExecuteChanged();
             if (_open) Refresh();
         });
         _session.PropertyChanged += (_, e) =>
         {
-            if (e.PropertyName is nameof(SessionState.BusyWith) or nameof(SessionState.IsConnected)) OnUi(ReadMileageCommand.RaiseCanExecuteChanged);
+            if (e.PropertyName is nameof(SessionState.BusyWith) or nameof(SessionState.IsConnected) or nameof(SessionState.IsWatching)) OnUi(ReadMileageCommand.RaiseCanExecuteChanged);
         };
     }
 
@@ -91,6 +96,7 @@ public sealed class PurchaseCheckViewModel : ViewModelBase
     public bool HasMileageStatus => _mileageStatus.Length > 0;
     private string _mileageStatus = "";
     private IReadOnlyList<MileageRecord>? _stored;
+    private DateTimeOffset? _storedFor;
     private bool _reading;
 
     private async Task ReadMileageAsync()
@@ -109,6 +115,7 @@ public sealed class PurchaseCheckViewModel : ViewModelBase
                 var progress = new Progress<string>(t => MileageStatus = t);
                 _stored = await MileageReader.ReadAsync(_session.Backend, _session.Readings, answered, progress);
             }
+            _storedFor = scan.Started;
             var counts = _stored.Count(r => r.Kind == MileageKind.Current);
             MileageStatus = _stored.Count == 0
                 ? (_session.Backend is IJobRunner ? Tr.Get("faults.buy.noneReported") : Tr.Get("faults.buy.noneWithoutFiles"))
@@ -127,11 +134,11 @@ public sealed class PurchaseCheckViewModel : ViewModelBase
     {
         var top = MileageAnalysis.FromScan(scan).Select(r => r.Km).DefaultIfEmpty(148_000).Max();
         var list = new List<MileageRecord>();
-        if (answered.FirstOrDefault(e => e.IsEngine) is { } dme) list.Add(new(dme.Name, "Engine computer's own mileage count", MileageKind.Current, top + 1_240));
+        if (answered.FirstOrDefault(e => e.IsEngine) is { } dme) list.Add(new(dme.Name, Tr.Get("faults.buy.demoEngine"), MileageKind.Current, top + 1_240));
         if (answered.FirstOrDefault(e => e.Id.EndsWith(".KOMBI", StringComparison.Ordinal) || e.Id.EndsWith(".IKE", StringComparison.Ordinal)) is { } kombi)
-            list.Add(new(kombi.Name, "Cluster's stored mileage", MileageKind.Current, top + 1_220));
+            list.Add(new(kombi.Name, Tr.Get("faults.buy.demoCluster"), MileageKind.Current, top + 1_220));
         var step = 0;
-        foreach (var e in answered.Take(6)) list.Add(new(e.Name, "Mileage when last programmed", MileageKind.Programmed, Math.Max(1_000, top - 60_000 + 7_300 * step++)));
+        foreach (var e in answered.Take(6)) list.Add(new(e.Name, Tr.Get("faults.buy.demoProgrammed"), MileageKind.Programmed, Math.Max(1_000, top - 60_000 + 7_300 * step++)));
         return list;
     }
 

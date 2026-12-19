@@ -51,5 +51,11 @@
   "tests.chart.pump": "Drehzahl der Wasserpumpe (wie vom Motorsteuergerät gemeldet)",
   "tests.chart.air": "Luftmasse (g/s)",
   "tests.chart.pressure": "Druck (kPa)",
-  "tests.chart.temp": "Temperatur (°C)"
+  "tests.chart.temp": "Temperatur (°C)",
+  "tests.drives.cantConfirm": "Dieser Test schaltet ein Bauteil ein, und Klemme15 kann Sie hier nicht um Bestätigung bitten. Er wurde nicht gestartet.",
+  "tests.drives.confirmTitle": "{0} starten?",
+  "tests.drives.confirmText": "Klemme15 lässt das Bauteil vom Motorsteuergerät einschalten, insgesamt etwa {0}. Vor dem Start: {1} Bleiben Sie beim Auto und drücken Sie Stopp, wenn etwas falsch klingt.",
+  "tests.drives.confirmButton": "Test starten",
+  "tests.drives.busy": "Warten Sie, bis {0} fertig ist, und starten Sie den Test dann.",
+  "tests.drives.notStarted": "Nicht gestartet: {0}"
 }

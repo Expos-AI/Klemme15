@@ -74,5 +74,11 @@
   "main.busyQuickTest": "The quick test is running",
   "main.busyClearing": "Faults are being cleared",
   "main.busyMileage": "The mileage is being read",
-  "main.splash.ready": "Ready"
+  "main.splash.ready": "Ready",
+  "main.closeJobTitle": "A job is still running on the car",
+  "main.closeJobText": "\"{0}\" is still running. Closing Klemme15 now cuts it off: a module can be left half-written, or a part the test switched on can keep running. Wait for it to finish, or stop it on its page first.",
+  "main.closeJobConfirm": "Close anyway",
+  "main.analyseRecording": "This recording",
+  "main.analyseSnapshotLive": "The snapshot's live data",
+  "main.fileType": "{0} file"
 }

@@ -129,5 +129,8 @@
   "garage.carScans": "{0} Kurztests",
   "garage.carFixNow": "{0} jetzt zu beheben",
   "garage.carCheckIt": "{0} prüfenswert",
-  "garage.carNoFaults": "keine Fehler zu beheben"
+  "garage.carNoFaults": "keine Fehler zu beheben",
+  "garage.closeSnapshot": "Momentaufnahme schließen",
+  "garage.waitFor": "Warten Sie, bis {0} fertig ist, und öffnen Sie die Momentaufnahme dann erneut.",
+  "garage.waitForConnect": "Warten Sie, bis der laufende Verbindungsaufbau fertig ist, und öffnen Sie die Momentaufnahme dann erneut."
 }

@@ -147,8 +147,16 @@ public sealed partial class LiveViewModel : PageViewModel
     /// <summary>The recording's columns, fixed when it starts, so every row lines up with the header.</summary>
     private List<LiveParameterViewModel> _columns = [];
 
+    /// <summary>When the recording started: its time column counts seconds from here, so a drive past midnight doesn't jump back.</summary>
+    private DateTime _recordingStarted;
+
+    /// <summary>
+    /// Writes the header once per recording. Stopping and starting again keeps the same columns (blank for values no longer
+    /// ticked): a second header in the same file would label the later rows wrongly on the Analyse page.
+    /// </summary>
     private void StartColumns()
     {
+        if (_recording is not { Length: 0 }) return;
         _columns = Selected.ToList();
         Row("time," + string.Join(",", _columns.Select(p => $"\"{p.Name} ({p.Parameter.Unit})\"")));
     }
@@ -197,6 +205,7 @@ public sealed partial class LiveViewModel : PageViewModel
         RecordCommand = new RelayCommand(() =>
         {
             _recording = new StringBuilder();
+            _recordingStarted = DateTime.UtcNow;
             try { _autosave = new RecordingAutosave(RecordingAutosave.DefaultFolder); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { _autosave = null; }   // record in memory only
             if (_running) StartColumns();
@@ -215,6 +224,7 @@ public sealed partial class LiveViewModel : PageViewModel
         DiscardRecoveredCommand = new RelayCommand(() => ForgetRecovered(delete: true));
         _session.PropertyChanged += (_, e) =>
         {
+            // A new car or a lost cable: LoadParameters stops a running live session first, as the Ghost Hunter does.
             if (e.PropertyName == nameof(SessionState.Backend)) OnUi(() => { _catalog = null; Found.Clear(); FindStatus = ""; LoadParameters(); });
             if (e.PropertyName is nameof(SessionState.IsWatching) or nameof(SessionState.BusyWith)) OnUi(StartCommand.RaiseCanExecuteChanged);
         };
@@ -455,6 +465,7 @@ public sealed partial class LiveViewModel : PageViewModel
         if (e.PropertyName != nameof(LiveParameterViewModel.IsSelected)) return;
         Raise(nameof(Selected));
         StartCommand.RaiseCanExecuteChanged();
+        SavePresetCommand.RaiseCanExecuteChanged();
     }
 
     private string? _linkProblem;
@@ -505,12 +516,19 @@ public sealed partial class LiveViewModel : PageViewModel
             {
                 // Values ticked or unticked while running take effect on the next update.
                 selected = Selected.ToList();
-                if (selected.Count == 0) { await Task.Delay(200, _cts.Token); continue; }
+                if (selected.Count == 0)
+                {
+                    // Nothing to read is not the car going quiet: keep the watch fresh so no false warning shows.
+                    watch.Start(DateTimeOffset.Now);
+                    await Task.Delay(200, _cts.Token);
+                    continue;
+                }
                 var byId = selected.DistinctBy(p => p.Parameter.Id).ToDictionary(p => p.Parameter.Id);
                 var tick = System.Diagnostics.Stopwatch.GetTimestamp();
                 // Ticked values, plus any value a ticked formula needs (read, but not shown as ticked or recorded).
-                var toRead = selected.Concat(FormulaInputs(selected)).Where(p => !ReadHere(p.Parameter.Source)).ToList();
-                foreach (var p in toRead) byId.TryAdd(p.Parameter.Id, p);
+                var inputs = FormulaInputs(selected);
+                foreach (var p in inputs) byId.TryAdd(p.Parameter.Id, p);
+                var toRead = selected.Concat(inputs).Where(p => !ReadHere(p.Parameter.Source)).ToList();
                 var fromBackend = toRead.Where(p => !PinnedReadings.IsReadingSource(p.Parameter.Source)).Select(p => p.Parameter).ToList();
                 var fromReadings = toRead.Where(p => PinnedReadings.IsReadingSource(p.Parameter.Source)).Select(p => p.Parameter).ToList();
                 IReadOnlyList<LiveValue> values = fromBackend.Count > 0 ? await backend.ReadLiveAsync(engine, fromBackend, _cts.Token) : [];
@@ -520,14 +538,20 @@ public sealed partial class LiveViewModel : PageViewModel
                     if (byId.TryGetValue(v.Parameter.Id, out var vm)) vm.Update(v);
                 watch.Completed(values, DateTimeOffset.Now);
                 // The wideband and the formulas last, so a formula sees this update's values.
-                foreach (var v in ReadWideband(selected).ToList())
+                foreach (var v in ReadWideband(selected.Concat(inputs)).ToList())
                     if (byId.TryGetValue(v.Parameter.Id, out var vm)) vm.Update(v);
-                foreach (var v in EvaluateFormulas(selected).ToList())
+                // A formula another one needs is worked out first (the deepest found last, so in reverse), and each
+                // result is stored before the next is worked out, so a formula of a formula sees this update's value.
+                foreach (var v in EvaluateFormulas(Enumerable.Reverse(inputs).Concat(selected)))
                     if (byId.TryGetValue(v.Parameter.Id, out var vm)) vm.Update(v);
                 LinkProblem = watch.Problem(DateTimeOffset.Now);
-                _session.LiveBuffer.Add(DateTimeOffset.Now, selected.ToDictionary(p => string.IsNullOrEmpty(p.Parameter.Unit) ? p.Name : $"{p.Name} ({p.Parameter.Unit})", p => p.Latest));
+                // Two modules can both report "Battery voltage (V)": the first one ticked keeps the column.
+                var shown = new Dictionary<string, double?>();
+                foreach (var p in selected)
+                    shown.TryAdd(string.IsNullOrEmpty(p.Parameter.Unit) ? p.Name : $"{p.Name} ({p.Parameter.Unit})", p.Latest);
+                _session.LiveBuffer.Add(DateTimeOffset.Now, shown);
                 if (_recording is not null)
-                    Row(DateTime.Now.ToString("HH:mm:ss.fff", CultureInfo.InvariantCulture) + "," +
+                    Row((DateTime.UtcNow - _recordingStarted).TotalSeconds.ToString("0.000", CultureInfo.InvariantCulture) + "," +
                         string.Join(",", _columns.Select(p => byId.ContainsKey(p.Parameter.Id) ? p.Latest?.ToString(CultureInfo.InvariantCulture) ?? "" : "")));
                 frames++;
                 var seconds = (DateTime.UtcNow - started).TotalSeconds;
@@ -543,6 +567,7 @@ public sealed partial class LiveViewModel : PageViewModel
         {
             LinkProblem = null;
             IsRunning = false;
+            _cts.Cancel();   // a failed read ends here too: stop the link watch, or it shows a false warning later
             _cts.Dispose();
             _cts = null;
         }

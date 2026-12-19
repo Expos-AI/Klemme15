@@ -223,13 +223,17 @@
                     ToolTip.Tip="{l:T garage.compareSnapshotsTip}" />
             <Button Content="{l:T garage.playRecording}" Command="{Binding PlayRecordingCommand}" Margin="0,0,10,8"
                     ToolTip.Tip="{l:T garage.playRecordingTip}" />
-            <Button Content="{l:T garage.disconnect}" Command="{Binding DisconnectCommand}" IsVisible="{Binding IsConnected}" Margin="0,0,10,8" />
+            <Button Content="{Binding DisconnectText}" Command="{Binding DisconnectCommand}" IsVisible="{Binding IsConnected}" Margin="0,0,10,8" />
           </WrapPanel>
           <TextBlock Classes="muted small" TextWrapping="Wrap" Text="{Binding RecordingNote}" IsVisible="{Binding HasRecordingNote}" />
           <TextBlock Text="{Binding DemoSummary}" Classes="muted" TextWrapping="Wrap" />
           <TextBlock Text="{Binding ConnectedText}" Classes="lit" IsVisible="{Binding IsConnected}" TextWrapping="Wrap" />
+          <!-- Why the last connection ended (cable lost, or switch the ignition off), so it isn't missed after leaving the car -->
+          <Border IsVisible="{Binding HasStatusNote}" BorderBrush="{DynamicResource AmberBrush}" BorderThickness="3,0,0,0" Padding="12,3">
+            <TextBlock Text="{Binding StatusNote}" TextWrapping="Wrap" />
+          </Border>
           <TextBlock Text="{Binding CompareResult}" IsVisible="{Binding HasCompareResult}" TextWrapping="Wrap" />
-          <SelectableTextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" />
+          <SelectableTextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding ShowErrorAbove}" TextWrapping="Wrap" />
         </StackPanel>
 
         <!-- Official BMW fault texts: the user's own BMW files and/or the optional third-party download -->

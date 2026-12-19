@@ -29,6 +29,7 @@ public sealed class MainViewModel : ViewModelBase
     public MainViewModel(IDialogService dialogs, AppSettings settings, VehicleDatabase? database = null, StartupInfo? startup = null)
     {
         Settings = settings;
+        _dialogs = dialogs;
         Session = new SessionState(database ?? VehicleDatabase.Load());
         Garage = new GarageViewModel(Session, dialogs, settings, () => CurrentPage = Vehicle!, startup);
         Vehicle = new VehicleViewModel(Session, dialogs);
@@ -76,7 +77,7 @@ public sealed class MainViewModel : ViewModelBase
         };
         Live.AnalyseRecording = csv =>
         {
-            Analyse.Load(Klemme15.Core.DataLog.Parse(csv), "this recording");
+            Analyse.Load(Klemme15.Core.DataLog.Parse(csv), Tr.Get("main.analyseRecording"));
             CurrentPage = Analyse;
         };
         Tests = new TestsViewModel(Session, url => _ = dialogs.OpenUrlAsync(url)) { ExperimentalOn = () => settings.ExperimentalService, Dialogs = dialogs };
@@ -97,7 +98,7 @@ public sealed class MainViewModel : ViewModelBase
         Log = new LogViewModel(Session, dialogs);
         Session.SnapshotOpened += snapshot =>
         {
-            if (snapshot.HasLive) Analyse.Load(Klemme15.Core.DataLog.Parse(snapshot.LiveCsv), "the snapshot's live data");
+            if (snapshot.HasLive) Analyse.Load(Klemme15.Core.DataLog.Parse(snapshot.LiveCsv), Tr.Get("main.analyseSnapshotLive"));
             CurrentPage = Faults;
         };
         Pages = [Garage, Vehicle, Faults, Readings, Tests, Live, Ghost, Service, Coding, Analyse, Expert, Log];
@@ -182,6 +183,7 @@ public sealed class MainViewModel : ViewModelBase
     // ---------------------------------------------------------------- updates
 
     private readonly AppSettings _settings;
+    private readonly IDialogService _dialogs;
     private Klemme15.Data.AvailableUpdate? _update;
     private string _updateMessage = "";
     private bool _checkingUpdate;
@@ -264,9 +266,12 @@ public sealed class MainViewModel : ViewModelBase
     // ---------------------------------------------------------------- who is using the cable
 
     /// <summary>The page running what holds the cable, when it isn't the page on screen.</summary>
-    private PageViewModel? BusyPage => Session.IsWatching ? Ghost : Session.BusyWith switch
+    private PageViewModel? BusyPage => Session.IsWatching ? Ghost : Session.BusyWith is null ? null : Session.BusyPageKey switch
     {
-        "Live data" => Live, "coding" => Coding, "The quick test" or "Clearing faults" => Vehicle, _ => null,
+        "vehicle" => Vehicle, "faults" => Faults, "readings" => Readings, "live" => Live, "tests" => Tests,
+        "service" => Service, "coding" => Coding, "expert" => Expert, "ghost" => Ghost,
+        // A guided test that doesn't drive a part claims the cable under its own title.
+        _ => Tests.IsRunning ? Tests : null,
     };
 
     /// <summary>
@@ -283,7 +288,7 @@ public sealed class MainViewModel : ViewModelBase
                 : Session.BusyWith == "The quick test" ? Tr.Get("main.busyQuickTest")
                 : Session.BusyWith == "Clearing faults" ? Tr.Get("main.busyClearing")
                 : Session.BusyWith == "Reading the mileage" ? Tr.Get("main.busyMileage")
-                : Session.BusyWith is { } b ? Tr.F("main.busyOther", b) : null;
+                : Session.BusyName is { } b ? Tr.F("main.busyOther", b) : null;
             if (what is null || BusyPage is { } page && page == _currentPage) return null;
             return Tr.F("main.busyWait", what);
         }
@@ -361,6 +366,16 @@ public sealed class MainViewModel : ViewModelBase
     }
 
     public string Version => $"Klemme15 {typeof(MainViewModel).Assembly.GetName().Version?.ToString(3)}";
+
+    /// <summary>
+    /// Closing the window while a job changes or drives something on the car would cut it off: ask first.
+    /// True when it's fine to close.
+    /// </summary>
+    public async Task<bool> ConfirmCloseAsync()
+    {
+        if (!Session.JobRunning) return true;
+        return await _dialogs.ConfirmAsync(Tr.Get("main.closeJobTitle"), Tr.F("main.closeJobText", Session.BusyName ?? ""), Tr.Get("main.closeJobConfirm"));
+    }
 
     public void Shutdown()
     {

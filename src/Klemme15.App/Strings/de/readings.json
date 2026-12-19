@@ -33,5 +33,6 @@
   "readings.stopped": "Nach {0} Messwerten angehalten.",
   "readings.readFirst": "Lesen Sie zuerst etwas, oder setzen Sie bei den Messwerten, die aktualisiert werden sollen, den Haken „Beobachten“.",
   "readings.refreshingOne": "1 Messwert wird aktualisiert, zuletzt um {0:HH:mm:ss}.",
-  "readings.refreshingMany": "{0} Messwerte werden aktualisiert, zuletzt um {1:HH:mm:ss}."
+  "readings.refreshingMany": "{0} Messwerte werden aktualisiert, zuletzt um {1:HH:mm:ss}.",
+  "readings.busy": "Warten Sie, bis {0} fertig ist, bevor Sie lesen: Zwei Abfragen gleichzeitig bremsen sich gegenseitig aus."
 }

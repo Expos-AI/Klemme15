@@ -33,5 +33,6 @@
   "readings.stopped": "Stopped after {0} readings.",
   "readings.readFirst": "Read something first, or tick Watch on the readings to refresh.",
   "readings.refreshingOne": "Refreshing 1 reading, last at {0:HH:mm:ss}.",
-  "readings.refreshingMany": "Refreshing {0} readings, last at {1:HH:mm:ss}."
+  "readings.refreshingMany": "Refreshing {0} readings, last at {1:HH:mm:ss}.",
+  "readings.busy": "Wait for {0} to finish before reading: two things talking to the car at once slow each other down."
 }

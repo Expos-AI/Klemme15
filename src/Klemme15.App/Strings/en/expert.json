@@ -12,5 +12,15 @@
   "expert.jobCount": "{0} jobs in {1}",
   "expert.ranOne": "{0}: 1 result set in {1:0} ms",
   "expert.ranMany": "{0}: {1} result sets in {2:0} ms",
-  "expert.added": "Added {0} to the Live data page."
+  "expert.added": "Added {0} to the Live data page.",
+  "expert.busyName": "the Expert page",
+  "expert.busy": "Wait for {0} to finish, then run the job.",
+  "expert.write.needsExperimental": "{0} doesn't only read: it can change or drive something in the car. Switch on experimental functions on the Service page (bottom left) to run it.",
+  "expert.write.cantConfirm": "{0} can change or drive something in the car, and Klemme15 can't ask you to confirm it here, so nothing was sent.",
+  "expert.write.unknownModule": "{0} can change or drive something in the car, and {1} isn't the SGBD of any module in this car's quick test, so Klemme15 can't check the battery for it. Pick an SGBD from the list, or run the quick test first.",
+  "expert.write.confirmTitle": "Run a job that changes the car?",
+  "expert.write.confirmText": "{0} on {1} ({2}) doesn't only read: it can change settings, reset values or drive a part. Klemme15 can't tell what it does, and there is no undo. Run it only if you know what the job does.",
+  "expert.write.confirmButton": "Run the job",
+  "expert.write.notSent": "Not sent: {0}",
+  "expert.write.operation": "Expert job {0}"
 }

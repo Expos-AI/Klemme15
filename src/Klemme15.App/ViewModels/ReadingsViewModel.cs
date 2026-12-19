@@ -77,13 +77,13 @@ public sealed class ReadingItemViewModel : ViewModelBase
     private string? _error;
     private string _updated = "";
 
-    public ReadingItemViewModel(ModuleReading reading, Func<ReadingItemViewModel, Task> read)
+    public ReadingItemViewModel(ModuleReading reading, Func<ReadingItemViewModel, Task> read, Func<bool>? busFree = null)
     {
         Reading = reading;
         _read = read;
         Title = ReadingLabels.JobTitle(reading.Job, reading.Comment);
         Group = ReadingLabels.GroupOf(reading.Job, reading.Comment);
-        ReadCommand = new AsyncCommand(() => _read(this), () => !_busy);
+        ReadCommand = new AsyncCommand(() => _read(this), () => !_busy && (busFree?.Invoke() ?? true));
         Values.CollectionChanged += (_, _) => Raise(nameof(HasValues));
     }
 
@@ -136,17 +136,19 @@ public sealed class ReadingsViewModel : PageViewModel
     private string _status = "";
     private string? _error;
     private bool _loading, _autoRefresh;
+    private Task _refreshLoop = Task.CompletedTask;
     private CancellationTokenSource? _cts;
 
     public ReadingsViewModel(SessionState session, AppSettings settings)
     {
         _session = session;
         _settings = settings;
-        ReadAllCommand = new AsyncCommand(ReadAllAsync, () => _session.Readings is not null && _all.Count > 0 && !_loading);
+        ReadAllCommand = new AsyncCommand(ReadAllAsync, () => _session.Readings is not null && _all.Count > 0 && !_loading && CanRead);
         StopCommand = new RelayCommand(() => { _cts?.Cancel(); AutoRefresh = false; }, () => _cts is not null);
         _session.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName is nameof(SessionState.Backend) or nameof(SessionState.Readings)) OnUi(Reload);
+            if (e.PropertyName is nameof(SessionState.BusyWith) or nameof(SessionState.IsWatching)) OnUi(BusChanged);
         };
         _session.ScanUpdated += () => OnUi(RebuildModules);
     }
@@ -196,14 +198,48 @@ public sealed class ReadingsViewModel : PageViewModel
         get => _autoRefresh;
         set
         {
+            // Unticking always works; ticking waits until nothing else is using the cable.
+            if (value && !_autoRefresh && !BusFree) { Raise(nameof(AutoRefresh)); return; }
             if (!Set(ref _autoRefresh, value)) return;
-            if (value) _ = RefreshLoopAsync();
+            if (value) _refreshLoop = RefreshLoopAsync();
             else _cts?.Cancel();
         }
     }
 
     public AsyncCommand ReadAllCommand { get; }
     public RelayCommand StopCommand { get; }
+
+    /// <summary>What this page holds the cable as, so live data, the quick test and the Ghost Hunter wait for it.</summary>
+    private const string BusId = "Readings";
+
+    /// <summary>Nothing else (live data, the quick test, the Ghost Hunter, this page's own reading) is using the cable.</summary>
+    private bool BusFree => !_session.IsWatching && _session.BusyWith is null;
+
+    /// <summary>A read can start: the cable is free, or only this page's own auto-refresh holds it (a read stops it first).</summary>
+    private bool CanRead => BusFree || _autoRefresh && !_session.IsWatching && _session.BusyWith == BusId;
+
+    /// <summary>Stops auto-refresh and waits until its loop has let go of the cable; true when the cable is then free.</summary>
+    private async Task<bool> StopRefreshAsync()
+    {
+        if (_autoRefresh)
+        {
+            AutoRefresh = false;
+            try { await _refreshLoop; } catch (Exception) { /* the loop reports its own errors */ }
+        }
+        return BusFree;
+    }
+
+    /// <summary>Something other than this page holds the cable: reading now would talk over it.</summary>
+    public bool IsBusElsewhere => _session.IsWatching || _session.BusyWith is { } busy && busy != BusId;
+    public string BusyText => _session.BusyName is { } name ? Tr.F("readings.busy", name) : "";
+
+    private void BusChanged()
+    {
+        ReadAllCommand.RaiseCanExecuteChanged();
+        foreach (var item in _all) item.ReadCommand.RaiseCanExecuteChanged();
+        Raise(nameof(IsBusElsewhere));
+        Raise(nameof(BusyText));
+    }
 
     /// <summary>Stop talking to the module when the user leaves the page, so other pages have the bus.</summary>
     public override void OnHidden()
@@ -279,7 +315,7 @@ public sealed class ReadingsViewModel : PageViewModel
         {
             var list = await readings.ListReadingsAsync(module.Ecu);
             if (_module != module) return;
-            _all = list.Select(r => new ReadingItemViewModel(r, item => ReadOneAsync(module.Ecu, item))).ToList();
+            _all = list.Select(r => new ReadingItemViewModel(r, item => ReadAloneAsync(module.Ecu, item), () => CanRead)).ToList();
             Regroup();
             Raise(nameof(VariantText));
             Status = _all.Count == 0
@@ -306,6 +342,14 @@ public sealed class ReadingsViewModel : PageViewModel
             var items = visible.Where(i => i.Group == name).OrderBy(i => i.Title, StringComparer.CurrentCultureIgnoreCase).ToList();
             if (items.Count > 0) Groups.Add(new ReadingGroupViewModel(name, items));
         }
+    }
+
+    /// <summary>One reading on its own (its Read button), holding the cable while it runs.</summary>
+    private async Task ReadAloneAsync(EcuDefinition ecu, ReadingItemViewModel item)
+    {
+        if (!await StopRefreshAsync()) return;
+        using var bus = _session.ClaimBus(BusId);
+        await ReadOneAsync(ecu, item);
     }
 
     private async Task ReadOneAsync(EcuDefinition ecu, ReadingItemViewModel item, CancellationToken ct = default)
@@ -366,12 +410,15 @@ public sealed class ReadingsViewModel : PageViewModel
 
     private async Task ReadAllAsync()
     {
-        if (_module is not { } module) return;
+        if (_module is not { } module || !await StopRefreshAsync()) return;
+        // Read all replaces auto-refresh rather than running beside it, so the box mustn't stay ticked.
+        AutoRefresh = false;
         _cts?.Cancel();
         var cts = _cts = new CancellationTokenSource();
         StopCommand.RaiseCanExecuteChanged();
         var items = Groups.SelectMany(g => g.Items).ToList();
         var done = 0;
+        using var bus = _session.ClaimBus(BusId);
         try
         {
             if (_session.Readings is IBatchReadings batch)
@@ -380,14 +427,14 @@ public sealed class ReadingsViewModel : PageViewModel
                 foreach (var chunk in items.Chunk(40))
                 {
                     cts.Token.ThrowIfCancellationRequested();
-                    done += chunk.Length;
-                    Status = Tr.F("readings.readingBatch", done, items.Count);
+                    Status = Tr.F("readings.readingBatch", done + chunk.Length, items.Count);
                     foreach (var i in chunk) i.IsBusy = true;
                     IReadOnlyDictionary<string, IReadOnlyList<ReadingValue>> values;
                     try { values = await batch.ReadManyAsync(module.Ecu, chunk.Select(i => i.Job).ToList(), cts.Token); }
                     finally { foreach (var i in chunk) i.IsBusy = false; }
                     foreach (var item in chunk)
                         ShowValues(module.Ecu, item, values.TryGetValue(item.Job, out var v) ? v : []);
+                    done += chunk.Length;   // counted once read, so "Stopped after" says what really arrived
                 }
                 Status = Tr.F("readings.readDone", items.Count, DateTime.Now);
                 return;
@@ -395,12 +442,13 @@ public sealed class ReadingsViewModel : PageViewModel
             foreach (var item in items)
             {
                 cts.Token.ThrowIfCancellationRequested();
-                Status = Tr.F("readings.readingOne", ++done, items.Count, item.Title);
+                Status = Tr.F("readings.readingOne", done + 1, items.Count, item.Title);
                 await ReadOneAsync(module.Ecu, item, cts.Token);
+                if (!cts.IsCancellationRequested) done++;
             }
             Status = Tr.F("readings.readDone", items.Count, DateTime.Now);
         }
-        catch (OperationCanceledException) { Status = Tr.F("readings.stopped", done - 1); }
+        catch (OperationCanceledException) { Status = Tr.F("readings.stopped", done); }
         finally
         {
             if (_cts == cts) _cts = null;
@@ -414,6 +462,7 @@ public sealed class ReadingsViewModel : PageViewModel
         _cts?.Cancel();
         var cts = _cts = new CancellationTokenSource();
         StopCommand.RaiseCanExecuteChanged();
+        using var bus = _session.ClaimBus(BusId);
         try
         {
             while (!cts.IsCancellationRequested && _module == module)

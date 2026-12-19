@@ -173,5 +173,13 @@
   "coding.library.importedMany": "Imported {0} maps. As always, Klemme15 backs up the module before using one and puts the original back if anything reads back wrong.",
   "coding.retrofit.noScan": "Run a quick test after fitting, then check again.",
   "coding.retrofit.done": "Looks finished: the last quick test ({0:t}) shows none of the dash messages or faults that would say otherwise. Drive it, then run a quick test again to be sure.",
-  "coding.retrofit.notDone": "Not finished yet. The last quick test still shows:"
+  "coding.retrofit.notDone": "Not finished yet. The last quick test still shows:",
+  "coding.restore.confirmTitle": "Restore this coding backup?",
+  "coding.restore.confirmText": "Klemme15 will write the coding saved on {1} back to {0}, replacing every block that differs. A fresh backup of the coding as it is now is taken first.",
+  "coding.restore.confirmButton": "Restore",
+  "coding.restore.operation": "Restore coding ({0})",
+  "coding.backup.noteBeforeRestore": "before restoring",
+  "coding.backup.noteBeforeOn": "before: {0} on",
+  "coding.backup.noteBeforeOff": "before: {0} off",
+  "coding.readBackFailed": "{0} Reading the coding back afterwards didn't work: {1}. Press Read coding to check it."
 }

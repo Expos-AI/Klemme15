@@ -38,7 +38,7 @@ public sealed class ChannelReadoutViewModel(LogChannel channel) : ViewModelBase
     public void ShowSample(int i)
     {
         var v = i >= 0 && i < channel.Samples.Count ? channel.Samples[i] : null;
-        Value = v is null ? "–" : v.Value.ToString(v.Value is > -10 and < 10 ? "0.0#" : "0.#", CultureInfo.InvariantCulture);
+        Value = v is null ? "–" : v.Value.ToString(v.Value is > -10 and < 10 ? "0.0#" : "0.#", CultureInfo.CurrentCulture);
     }
 }
 

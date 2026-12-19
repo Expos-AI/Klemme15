@@ -74,5 +74,11 @@
   "main.busyQuickTest": "Der Kurztest läuft",
   "main.busyClearing": "Der Fehlerspeicher wird gelöscht",
   "main.busyMileage": "Der Kilometerstand wird gelesen",
-  "main.splash.ready": "Bereit"
+  "main.splash.ready": "Bereit",
+  "main.closeJobTitle": "Am Auto läuft noch ein Vorgang",
+  "main.closeJobText": "\"{0}\" läuft noch. Wenn Sie Klemme15 jetzt schließen, wird der Vorgang abgebrochen: Ein Steuergerät kann halb beschrieben bleiben, oder ein Bauteil, das der Test eingeschaltet hat, kann weiterlaufen. Warten Sie, bis er fertig ist, oder stoppen Sie ihn zuerst auf seiner Seite.",
+  "main.closeJobConfirm": "Trotzdem schließen",
+  "main.analyseRecording": "Diese Aufzeichnung",
+  "main.analyseSnapshotLive": "Live-Daten der Momentaufnahme",
+  "main.fileType": "{0}-Datei"
 }

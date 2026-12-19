@@ -173,5 +173,13 @@
   "coding.library.importedMany": "{0} Maps importiert. Wie immer sichert Klemme15 das Steuergerät, bevor es eine Map verwendet, und spielt das Original wieder ein, wenn beim Rücklesen irgendetwas nicht stimmt.",
   "coding.retrofit.noScan": "Führen Sie nach dem Einbau einen Kurztest aus und prüfen Sie dann erneut.",
   "coding.retrofit.done": "Sieht fertig aus: Der letzte Kurztest ({0:t}) zeigt keine der Meldungen im Kombiinstrument oder Fehler, die dagegen sprechen würden. Fahren Sie das Auto und führen Sie dann zur Sicherheit noch einmal einen Kurztest aus.",
-  "coding.retrofit.notDone": "Noch nicht fertig. Der letzte Kurztest zeigt noch:"
+  "coding.retrofit.notDone": "Noch nicht fertig. Der letzte Kurztest zeigt noch:",
+  "coding.restore.confirmTitle": "Diese Codierungs-Sicherung zurückschreiben?",
+  "coding.restore.confirmText": "Klemme15 schreibt die am {1} gesicherte Codierung zurück in {0} und ersetzt jeden abweichenden Block. Vorher wird eine neue Sicherung der jetzigen Codierung angelegt.",
+  "coding.restore.confirmButton": "Zurückschreiben",
+  "coding.restore.operation": "Codierung zurückschreiben ({0})",
+  "coding.backup.noteBeforeRestore": "vor dem Zurückschreiben",
+  "coding.backup.noteBeforeOn": "vorher: {0} an",
+  "coding.backup.noteBeforeOff": "vorher: {0} aus",
+  "coding.readBackFailed": "{0} Das anschließende Zurücklesen der Codierung hat nicht geklappt: {1}. Drücken Sie Codierung lesen, um sie zu prüfen."
 }

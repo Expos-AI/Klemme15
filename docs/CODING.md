@@ -23,7 +23,7 @@ Klemme15 also never touches the vehicle order, the VIN or the coding change inde
 
 **Compare with car** lists every byte that differs from the backup, and names the settings that changed if NCS data is loaded. This shows exactly what BimmerCode, NCS Expert or a workshop changed.
 
-**Restore** writes back only the blocks that differ, and reads each one back. Before writing, Klemme15 saves the module's current coding, so a wrong restore can be undone too. If a block fails part-way, the blocks already written are put back to how they were before. Restoring is refused in these cases:
+**Restore** asks you to confirm first, naming the module and the backup's date. It writes back only the blocks that differ, and reads each one back. Before writing, Klemme15 saves the module's current coding, so a wrong restore can be undone too. If a block fails part-way, the blocks already written are put back to how they were before. Restoring is refused in these cases:
 
 - the backup can't be matched to the module (different module, part number or coding index, or any of them unknown);
 - a block in the backup doesn't exist on the module, or has a different length;

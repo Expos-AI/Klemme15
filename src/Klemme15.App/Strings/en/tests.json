@@ -51,5 +51,11 @@
   "tests.chart.pump": "Water pump speed (as the engine computer reports it)",
   "tests.chart.air": "Air mass (g/s)",
   "tests.chart.pressure": "Pressure (kPa)",
-  "tests.chart.temp": "Temperature (°C)"
+  "tests.chart.temp": "Temperature (°C)",
+  "tests.drives.cantConfirm": "This test switches a part on, and Klemme15 can't ask you to confirm it here, so it didn't start.",
+  "tests.drives.confirmTitle": "Start {0}?",
+  "tests.drives.confirmText": "Klemme15 will ask the engine computer to switch the part on, for about {0} in all. Before you start: {1} Stay with the car and press Stop if anything sounds wrong.",
+  "tests.drives.confirmButton": "Start the test",
+  "tests.drives.busy": "Wait for {0} to finish, then start the test.",
+  "tests.drives.notStarted": "Not started: {0}"
 }

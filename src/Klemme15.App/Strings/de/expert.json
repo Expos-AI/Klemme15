@@ -12,5 +12,15 @@
   "expert.jobCount": "{0} Jobs in {1}",
   "expert.ranOne": "{0}: 1 Ergebnissatz in {1:0} ms",
   "expert.ranMany": "{0}: {1} Ergebnissätze in {2:0} ms",
-  "expert.added": "{0} zur Seite Live-Daten hinzugefügt."
+  "expert.added": "{0} zur Seite Live-Daten hinzugefügt.",
+  "expert.busyName": "die Expertenseite",
+  "expert.busy": "Warten Sie, bis {0} fertig ist, und führen Sie den Job dann aus.",
+  "expert.write.needsExperimental": "{0} liest nicht nur: Der Job kann etwas im Auto ändern oder ansteuern. Schalten Sie auf der Seite Service die experimentellen Funktionen (unten links) ein, um ihn auszuführen.",
+  "expert.write.cantConfirm": "{0} kann etwas im Auto ändern oder ansteuern, und Klemme15 kann Sie hier nicht um Bestätigung bitten. Es wurde nichts gesendet.",
+  "expert.write.unknownModule": "{0} kann etwas im Auto ändern oder ansteuern, und {1} gehört zu keinem Steuergerät aus dem Kurztest dieses Autos. Klemme15 kann deshalb die Batterie dafür nicht prüfen. Wählen Sie eine SGBD aus der Liste oder machen Sie zuerst den Kurztest.",
+  "expert.write.confirmTitle": "Job ausführen, der das Auto verändert?",
+  "expert.write.confirmText": "{0} auf {1} ({2}) liest nicht nur: Der Job kann Einstellungen ändern, Werte zurücksetzen oder ein Bauteil ansteuern. Klemme15 kann nicht erkennen, was er tut, und es gibt kein Rückgängig. Führen Sie ihn nur aus, wenn Sie wissen, was der Job macht.",
+  "expert.write.confirmButton": "Job ausführen",
+  "expert.write.notSent": "Nicht gesendet: {0}",
+  "expert.write.operation": "Experten-Job {0}"
 }

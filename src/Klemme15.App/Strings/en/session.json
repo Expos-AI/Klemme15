@@ -18,5 +18,7 @@
   "session.busy.clearing": "clearing the faults",
   "session.busy.mileage": "the mileage reading",
   "session.busy.live": "live data",
-  "session.busy.coding": "coding"
+  "session.busy.coding": "coding",
+  "session.connecting": "Connecting...",
+  "session.busy.readings": "reading the values"
 }
