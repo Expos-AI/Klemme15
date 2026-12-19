@@ -56,8 +56,8 @@ Everything Klemme15 says, in the app, the docs, the website and the release note
 
 Description:
 
-> Free, open-source diagnostics for older BMWs (E46, E90, E60, E70, X1, Z4 and more). Runs offline on your laptop with a K+DCAN cable, or an ELM327 on D-CAN cars. Every module's faults in plain English, guided tests, live data with formulas and wideband logging, intermittent-fault hunting, service functions, coding backups. Windows, macOS, Linux.
+> Free, open-source diagnostics for older BMWs (E46, E90, E60, E70, X1, Z4 and more), in English or German. Runs offline on your laptop with a K+DCAN cable, or an ELM327 on D-CAN cars. Every module's faults explained, guided tests, live data with wideband logging, intermittent-fault hunting, service functions, coding backups. Windows, macOS, Linux.
 
 Website: `https://expos-ai.github.io/Klemme15/`
 
-Topics: `bmw` `diagnostics` `obd2` `right-to-repair` `e90` `e46` `ediabas` `kdcan` `car-diagnostics` `automotive` `open-source` `dotnet` `avalonia`
+Topics: `bmw` `diagnostics` `obd2` `right-to-repair` `e90` `e46` `ediabas` `kdcan` `car-diagnostics` `automotive` `open-source` `dotnet` `avalonia` `german`
