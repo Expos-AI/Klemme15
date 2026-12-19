@@ -353,6 +353,9 @@ public sealed class FaultItemViewModel(Fault fault, EcuDefinition ecu, string? o
 
     public string StateText => Fault.IsShadow || Fault.IsInfo ? Fault.InfoMemoryLabel : Fault.State switch
     {
+        // The MRS3 airbag module's circuit status (issue #40) isn't confirmed on a car yet, so it says so.
+        FaultState.Present when Fault.Details.ContainsKey("state") => "Active now (unconfirmed)",
+        FaultState.Stored when Fault.Details.ContainsKey("state") => "Stored, not active now (unconfirmed)",
         FaultState.Present => "Active now",
         FaultState.Intermittent => "Intermittent",
         FaultState.Stored => "Stored",

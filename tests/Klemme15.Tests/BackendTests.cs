@@ -362,6 +362,41 @@ public class NativeBackendTests
     }
 
     [Fact]
+    public async Task The_MRS3s_circuit_status_says_whether_a_stored_circuit_fault_is_active_now()
+    {
+        // The #40 car's real fault pages, plus a circuit status in DS2PlusPlus's layout (not yet seen on a car): every
+        // circuit OK except ZK4, the front left side airbag (code 05).
+        static async Task<(IReadOnlyList<Fault> Faults, TrafficLog Log)> Read(string? status)
+        {
+            var replies = new Dictionary<string, byte[]>
+            {
+                ["00"] = Convert.FromHexString("A0869054910131080032990804"),
+                ["0400"] = Convert.FromHexString("A003"),
+                ["0401"] = Convert.FromHexString("A003" + "11A001774320821E2C"),
+                ["0402"] = Convert.FromHexString("A003" + "05C004856E6A8571DE"),
+                ["0403"] = Convert.FromHexString("A003" + "06A01C8A1D5C8B6003"),
+            };
+            if (status is not null) replies["0B"] = Convert.FromHexString(status);
+            var log = new TrafficLog();
+            var car = new VirtualCar("E46 in #40", [new VirtualEcu { Address = 0xA4, Ident = "", Ds2Replies = replies }]);
+            await using var backend = new NativeBackend(new LoggingTransport(car, log), new NativeBackendOptions { Mode = CableMode.KLine, ProbeTimeout = TimeSpan.FromMilliseconds(80) });
+            await backend.ConnectAsync();
+            return (await backend.ReadFaultsAsync(Module("E46.MRS")), log);
+        }
+
+        var (faults, _) = await Read("A0EFFF00");
+        Assert.Equal(FaultState.Present, faults.Single(f => f.Code == "05").State);
+        Assert.Equal(FaultState.Stored, faults.Single(f => f.Code == "06").State);
+        Assert.Equal(FaultState.Unknown, faults.Single(f => f.Code == "11").State);   // not a circuit: no bit for it
+        Assert.Equal(Ds2FaultMemory.CircuitStateNote, faults.Single(f => f.Code == "05").Details["state"]);
+        Assert.False(faults.Single(f => f.Code == "11").Details.ContainsKey("state"));
+
+        // A module that refuses the status request leaves every state unknown.
+        var (refused, _) = await Read(null);
+        Assert.All(refused, f => Assert.Equal(FaultState.Unknown, f.State));
+    }
+
+    [Fact]
     public async Task The_issue_40_engines_real_status_replies_decode_to_believable_values()
     {
         // Two replies the MS42 in issue #40 gave (traffic log of 2026-12-19): just after a cold start and at warm idle

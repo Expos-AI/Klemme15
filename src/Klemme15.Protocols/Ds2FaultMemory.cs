@@ -142,8 +142,26 @@ public static class Ds2FaultMemory
         var partial = entries.Count < count ? $"The module says it has {count} faults; Klemme15 decoded {entries.Count}." : null;
         var confirmed = ConfirmedLayouts.ContainsKey(ecu.Address);
         var variant = ecu.VariantOfPart(part);
-        return entries.Select(e => ToFault(ecu, e, partial, confirmed, variant)).DistinctBy(f => f.Code).ToList();
+        var circuits = airbag && variant == "mrs3" && entries.Any(e => IsCircuitCode(e[0])) ? Circuits(request) : null;
+        return entries.Select(e => ToFault(ecu, e, partial, confirmed, variant, circuits)).DistinctBy(f => f.Code).ToList();
     }
+
+    /// <summary>MRS3 codes 01 to 10 are the ignition circuits ZK0 to ZK15, the ones its status request reports on.</summary>
+    private static bool IsCircuitCode(byte code) => code is >= 0x01 and <= 0x10;
+
+    /// <summary>
+    /// The MRS3's circuit status: request $0B, read-only. Per DS2PlusPlus (dpp-json/mrs/mrs-3, "status") the two bytes
+    /// after the status byte hold one bit per ignition circuit, ZK0 to ZK7 then ZK8 to ZK15, set when the circuit is OK
+    /// and clear when it has a fault. Not yet seen on a car, so what it gives is marked unconfirmed.
+    /// </summary>
+    private static byte[]? Circuits(Func<byte[], Ds2Frame?> request)
+    {
+        var reply = request([Ds2.ReadStatus]);
+        return IsOk(reply) && reply!.Data.Length >= 3 ? reply.Data[1..3] : null;
+    }
+
+    public const string CircuitStateNote =
+        "Whether this circuit has a fault right now comes from the airbag module's circuit status, read the way DS2PlusPlus describes it for the MRS3. That isn't confirmed on a car yet.";
 
     private static bool IsOk(Ds2Frame? f) => f is { Data.Length: > 0 } && f.Data[0] == Ds2Frame.StatusOk;
 
@@ -173,7 +191,7 @@ public static class Ds2FaultMemory
         return data[..end].ToArray();
     }
 
-    private static Fault ToFault(EcuDefinition ecu, byte[] entry, string? partial, bool confirmed, string? variant)
+    private static Fault ToFault(EcuDefinition ecu, byte[] entry, string? partial, bool confirmed, string? variant, byte[]? circuits)
     {
         var details = new Dictionary<string, string> { ["bytes"] = Convert.ToHexString(entry) };
         if (!confirmed) details["layout"] = UnconfirmedNote;
@@ -181,10 +199,19 @@ public static class Ds2FaultMemory
         if (variant is not null) details["variant"] = variant.ToUpperInvariant();
         var code = entry[0];
         var (known, sources) = Meaning(ecu, code, variant);
+        var state = FaultState.Unknown;
+        if (circuits is not null && IsCircuitCode(code))
+        {
+            var bit = code - 1;
+            var ok = (circuits[bit / 8] & (1 << (bit % 8))) != 0;
+            state = ok ? FaultState.Stored : FaultState.Present;
+            details["state"] = CircuitStateNote;
+        }
         return new Fault
         {
             EcuId = ecu.Id,
             Code = $"{code:X2}",
+            State = state,
             Source = FaultSource.Bmw,
             Description = known,
             DescriptionOrigin = known is null ? null : "community",

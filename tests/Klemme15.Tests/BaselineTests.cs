@@ -82,6 +82,26 @@ public class BaselineTests
     }
 
     [Fact]
+    public void A_DS2_engine_log_makes_a_baseline_from_timing_and_voltage()
+    {
+        // An MS42 over DS2 (issue #40) gives no trims, air mass or load: its own engine speed, coolant, ignition timing
+        // and battery voltage are what a baseline can be made of, with the warm-engine filter still applied.
+        var sb = new StringBuilder("time,\"Engine speed (DS2) (rpm)\",\"Coolant temperature (DS2) (°C)\",\"Ignition timing (DS2) (°)\",\"Battery voltage (DS2) (V)\"\n");
+        for (var i = 0; i < 120; i++)
+        {
+            var cruise = i >= 60;
+            sb.AppendLine(string.Create(CultureInfo.InvariantCulture, $"{i * 0.2:0.0},{(cruise ? 2500 : 760) + i % 7},{(i < 10 ? 40 : 88)},{(cruise ? 30 : 6) + i % 3 * 0.4},{14.2 + i % 2 * 0.1}"));
+        }
+        var profile = BaselineStore.FromLog(DataLog.Parse(sb.ToString()), "mine-m52tu", "My M52TU", "M52TU", "test")!;
+        Assert.Equal(["timing", "voltage"], profile.Curves.Select(c => c.Y).ToArray());
+        var timing = profile.Curves[0];
+        Assert.Equal("coolant > 70", timing.Filter);
+        Assert.Equal([750.0, 2500.0], timing.Points.Select(p => p.X).ToArray());
+        Assert.InRange(timing.Points[0].Median, 6, 7);
+        Assert.Equal(110, timing.Points.Sum(p => p.Samples));   // the ten cold readings are left out
+    }
+
+    [Fact]
     public void Profiles_round_trip_and_bad_ones_are_refused()
     {
         var profile = BaselineStore.FromLog(Log(0, 0), "mine-n52", "My N52", "N52", "test")!;

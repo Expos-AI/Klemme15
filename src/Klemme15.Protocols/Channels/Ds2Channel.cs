@@ -91,4 +91,7 @@ public static class Ds2
     public const byte Identify = 0x00;
     public const byte ReadFaultMemory = 0x04;
     public const byte ClearFaultMemory = 0x05;
+
+    /// <summary>Status read: read-only (the MS42's live values, the MRS3's circuit status).</summary>
+    public const byte ReadStatus = 0x0B;
 }

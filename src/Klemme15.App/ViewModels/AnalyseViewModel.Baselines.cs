@@ -182,7 +182,7 @@ public sealed partial class AnalyseViewModel
         var id = $"mine-{(engine ?? "car").ToLowerInvariant()}-{stamp:yyyyMMdd-HHmm}";
         var title = $"My {(engine ?? "car")} on {stamp:d MMM yyyy}";
         var profile = BaselineStore.FromLog(_log, id, title, engine, "Made from one of your own logs. Warm engine where the log had coolant temperature.");
-        if (profile is null) { BaselineStatus = "This log needs engine speed and air mass, load or fuel trims to make a baseline."; return; }
+        if (profile is null) { BaselineStatus = "This log needs engine speed and one of air mass, load, fuel trims, ignition timing or battery voltage to make a baseline, with at least five readings at two engine speeds."; return; }
         Store?.Save(profile);
         var saved = await _dialogs.SaveTextAsync("Save the baseline to share", id, "json", profile.ToJson());
         BaselineStatus = $"Made \"{title}\" with {profile.Curves.Count} curve{(profile.Curves.Count == 1 ? "" : "s")}" +

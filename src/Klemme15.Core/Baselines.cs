@@ -101,17 +101,19 @@ public static class BaselineSignals
     // "STFT_Bank1" and "stft1" all find the same value.
     private static readonly Dictionary<string, string[]> Aliases = new()
     {
-        ["rpm"] = ["enginespeed", "rpm", "enginerpm"],
+        // "(DS2)": the values an engine computer that doesn't answer OBD-II gives over DS2 (the MS42, issue #40).
+        ["rpm"] = ["enginespeed", "rpm", "enginerpm", "enginespeedds2"],
         ["maf"] = ["airmass", "massairflow", "maf", "airflow"],
         ["load"] = ["engineload", "load", "calculatedload"],
-        ["coolant"] = ["coolanttemperature", "coolant", "enginecoolanttemperature", "coolanttemp", "ect"],
+        ["coolant"] = ["coolanttemperature", "coolant", "enginecoolanttemperature", "coolanttemp", "ect", "coolanttemperatureds2"],
         ["iat"] = ["intakeair", "intakeairtemperature", "iat", "intaketemp"],
         ["stft1"] = ["shorttermtrimbank1", "shorttermfueltrimbank1", "stft1", "stftbank1", "stftb1"],
         ["ltft1"] = ["longtermtrimbank1", "longtermfueltrimbank1", "ltft1", "ltftbank1", "ltftb1"],
         ["stft2"] = ["shorttermtrimbank2", "shorttermfueltrimbank2", "stft2", "stftbank2", "stftb2"],
         ["ltft2"] = ["longtermtrimbank2", "longtermfueltrimbank2", "ltft2", "ltftbank2", "ltftb2"],
         ["throttle"] = ["throttle", "throttleposition"],
-        ["voltage"] = ["batteryvoltage", "voltage", "controlmodulevoltage"],
+        ["voltage"] = ["batteryvoltage", "voltage", "controlmodulevoltage", "batteryvoltageds2"],
+        ["timing"] = ["ignitiontiming", "timingadvance", "ignitiontimingds2"],
     };
 
     private static string Norm(string name) => new(name.Where(char.IsLetterOrDigit).Select(char.ToLowerInvariant).ToArray());
@@ -342,7 +344,9 @@ public sealed class BaselineStore(string folder)
     public static BaselineProfile? FromLog(DataLog log, string id, string title, string? engine, string conditions)
     {
         var curves = new List<BaselineCurve>();
-        foreach (var y in new[] { "stft1+ltft1", "stft2+ltft2", "maf", "load" })
+        // Ignition timing and battery voltage too: on an engine that gives no trims or air mass (the MS42 over DS2),
+        // they're what a known good run of the owner's own car can be compared on.
+        foreach (var y in new[] { "stft1+ltft1", "stft2+ltft2", "maf", "load", "timing", "voltage" })
         {
             if (!BaselineSignals.Has(log, "rpm") || !BaselineSignals.Has(log, y)) continue;
             var filter = BaselineSignals.Has(log, "coolant") ? "coolant > 70" : null;
