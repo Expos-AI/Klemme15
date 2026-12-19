@@ -82,6 +82,11 @@
         "dsc57",
         "dsc_mk60",
         "ascmk20"
+      ],
+      "note": "E46s up to about 9/2000 have a Teves MK20 (ASC, or DSC III) or a Bosch DSC 5.7 here, answering DS2 like the body modules. From about 9/2000 the Teves MK60 answers at 29 in a different format, which Klemme15 reads only in EDIABAS mode so far.",
+      "sources": [
+        "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dsc",
+        "https://ia600902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST034%20E46%20Complete%20Vehicle/13%20P1%20Traction%20and%20Stability%20Control%20Internet.pdf"
       ]
     },
     {
@@ -1425,9 +1430,10 @@
         330
       ],
       "verified": false,
-      "note": "Probably only with DSC. The source does not tie this address to the E46.",
+      "note": "Only with DSC: cars with ASC alone have no steering angle sensor, so no answer here is normal on them.",
       "sources": [
-        "https://github.com/piersholt/wilhelm-docs/blob/master/address.md"
+        "https://github.com/piersholt/wilhelm-docs/blob/master/address.md",
+        "https://ia600902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST034%20E46%20Complete%20Vehicle/13%20P1%20Traction%20and%20Stability%20Control%20Internet.pdf"
       ]
     },
     {

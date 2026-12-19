@@ -23,7 +23,7 @@ namespace Klemme15.Serial;
 /// instead, applied after every other line setting because a termios change resets it. This is how other serial tools
 /// on macOS set custom speeds; it still needs confirming with a K+DCAN cable on a Mac.
 /// </summary>
-internal static class MacSerialSpeed
+public static class MacSerialSpeed
 {
     // _IOW('T', 2, speed_t). speed_t is 8 bytes on 64-bit macOS; some tools use the 4-byte form, so both are tried.
     private const nuint IossioSpeed8 = 0x80085402;

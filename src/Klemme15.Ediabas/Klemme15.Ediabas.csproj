@@ -8,5 +8,6 @@
     <ProjectReference Include="..\Klemme15.Core\Klemme15.Core.csproj" />
     <!-- EdiabasLib sources fetched by scripts/get-ediabaslib.* into external/ediabaslib, built for net10.0 -->
     <ProjectReference Include="..\Klemme15.EdiabasCore\Klemme15.EdiabasCore.csproj" />
+    <ProjectReference Include="..\Klemme15.Serial\Klemme15.Serial.csproj" />
   </ItemGroup>
 </Project>

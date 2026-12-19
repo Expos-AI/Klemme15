@@ -19,7 +19,7 @@ It is not a recording of the car's internal networks. A K+DCAN cable on the diag
 - In the app: in the Garage, under the cable settings, tick **Record my sessions, to play back later without the car**. Every connection to a real car is then saved in `recordings/sessions` under Klemme15's data folder. The newest 20 are kept.
 - Command line: add `--record drive.k15log` to any command that talks to the car.
 
-Recording isn't available in EDIABAS mode yet.
+In EDIABAS mode (your own BMW files) the recording holds every telegram BMW's jobs send and the car's answers. Playing it back needs EDIABAS mode with the same BMW files: the jobs run again from your files and each telegram is answered from the recording. EDIABAS recordings are pending field validation too.
 
 Recording doesn't slow the car's answers down: the cable code only copies each piece into a queue, and another thread compresses and writes it. The file is flushed about once a second, so a recording survives the laptop going to sleep or the app closing unexpectedly; such a file plays back up to the point where it stops.
 

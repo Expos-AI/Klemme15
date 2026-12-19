@@ -428,7 +428,12 @@ public sealed class GarageViewModel : PageViewModel
             Error = $"That recording is from a {recording.Info.Vehicle}, which this version of Klemme15 doesn't know. Update Klemme15 to play it.";
             return;
         }
-        var settings = new ConnectionSettings { VehicleId = _family.Family.Id, ModelId = _model.Id, Replay = recording };
+        // A recording made in EDIABAS mode plays back through EDIABAS with the BMW files chosen here.
+        var settings = new ConnectionSettings
+        {
+            VehicleId = _family.Family.Id, ModelId = _model.Id, Replay = recording,
+            EdiabasPath = recording.Info.Cable == BackendFactory.EdiabasCable ? _ediabasPath : null,
+        };
         using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
         try { await _session.ConnectAsync(settings, _family.Family, _model, cts.Token); }
         catch (DiagnosticException e) { Error = e.Message; return; }
@@ -713,7 +718,7 @@ public sealed class GarageViewModel : PageViewModel
             EdiabasPath = !demo && _useEdiabas ? _ediabasPath : null,
             Elm327 = !demo && _elm327,
             TrustDsr = _trustDsr,
-            RecordTo = !demo && _recordSessions && !_useEdiabas ? NewSessionRecording() : null,
+            RecordTo = !demo && _recordSessions ? NewSessionRecording() : null,
             LiveFavorites = _settings.LiveFavorites.Select(f => f.ToParameter()).ToList(),
         };
         using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
@@ -749,7 +754,7 @@ public sealed class GarageViewModel : PageViewModel
         _settings.Save();
         RecordingNote = settings.RecordTo is { } recordingFile
             ? $"Recording this session to {Path.GetFileName(recordingFile)} in {SessionRecordingsFolder}. It holds what the car answers, which includes the VIN: share it only with people you trust."
-            : _recordSessions && !demo && _useEdiabas ? "Sessions aren't recorded in EDIABAS mode yet." : "";
+            : "";
         _onConnected();
     }
 }

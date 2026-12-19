@@ -68,6 +68,25 @@ public static class BackendFactory
     {
         var mode = vehicle.Cable.Equals("KLine", StringComparison.OrdinalIgnoreCase) ? CableMode.KLine : CableMode.DCan;
 
+        if (settings.Replay is { Info.Cable: EdiabasCable } ediabasRecording)
+        {
+            if (string.IsNullOrWhiteSpace(settings.EdiabasPath))
+                throw new DiagnosticException("This recording was made in EDIABAS mode. Tick 'Use my own BMW files (EDIABAS mode)' and choose the same BMW files to play it back.");
+#if EDIABAS
+            return new EdiabasBackend(new EdiabasOptions
+            {
+                EcuPath = settings.EdiabasPath,
+                ComPort = "recording",
+                VinSgbds = vehicle.Modules.FirstOrDefault(m => m.IsEngine)?.Sgbd ?? [],
+                LiveFavorites = settings.LiveFavorites,
+                Log = log,
+                Replay = ediabasRecording,
+            });
+#else
+            throw new DiagnosticException("This build of Klemme15 was made without EDIABAS mode, which this recording needs. Download a release build to play it back.");
+#endif
+        }
+
         if (settings.Replay is { } recording)
             return new NativeBackend(new LoggingTransport(new ReplayTransport(recording, settings.ReplaySpeed), log), new NativeBackendOptions
             {
@@ -83,14 +102,17 @@ public static class BackendFactory
 
         if (!string.IsNullOrWhiteSpace(settings.EdiabasPath) && !settings.Demo)
         {
-            if (settings.RecordTo is not null)
-                throw new DiagnosticException("Recording a session isn't available in EDIABAS mode yet. Untick 'Use my own BMW files (EDIABAS mode)' to record.");
             if (NetworkTransport.IsNetworkAddress(settings.Port))
                 throw new DiagnosticException("EDIABAS mode needs a USB cable for now. Untick 'Use my own BMW files (EDIABAS mode)' to use a Wi-Fi cable.");
 #if EDIABAS
             var engine = vehicle.Modules.FirstOrDefault(m => m.IsEngine);
+            model ??= vehicle.Models.FirstOrDefault(m => m.Id == settings.ModelId) ?? vehicle.Models.FirstOrDefault();
+            var recorder = settings.RecordTo is { } ediabasFile
+                ? StartRecording(ediabasFile, new K15LogInfo(AppVersion, vehicle.Id, model?.Id, EdiabasCable, DateTimeOffset.Now), log)
+                : null;
             return new EdiabasBackend(new EdiabasOptions
             {
+                Recorder = recorder,
                 EcuPath = settings.EdiabasPath,
                 ComPort = settings.Port ?? throw new DiagnosticException("Choose the cable's port"),
                 Elm327 = settings.Elm327,
@@ -129,15 +151,13 @@ public static class BackendFactory
         {
             try
             {
-                Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(file))!);
                 var info = new K15LogInfo(AppVersion, vehicle.Id, model?.Id, mode == CableMode.KLine ? "KLine" : "DCan", DateTimeOffset.Now);
-                transport = new RecordingTransport(transport, new K15LogRecorder(File.Create(file), info));
-                log.Note($"Recording this session to {Path.GetFileName(file)}");
+                transport = new RecordingTransport(transport, StartRecording(file, info, log));
             }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            catch (DiagnosticException)
             {
                 transport.Dispose();
-                throw new DiagnosticException($"Klemme15 couldn't start the recording ({e.Message}). Choose another place for it, or connect without recording.");
+                throw;
             }
         }
 
@@ -147,6 +167,24 @@ public static class BackendFactory
             RequireIgnition = settings.TrustDsr && !settings.Demo && !settings.Elm327,
             ProbeTimeout = TimeSpan.FromMilliseconds(settings.Demo ? 120 : settings.Elm327 ? 1500 : 300),
         });
+    }
+
+    /// <summary>The cable name a recording made in EDIABAS mode carries, so playback knows it needs the BMW files.</summary>
+    public const string EdiabasCable = "Ediabas";
+
+    private static K15LogRecorder StartRecording(string file, K15LogInfo info, TrafficLog log)
+    {
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(file))!);
+            var recorder = new K15LogRecorder(File.Create(file), info);
+            log.Note($"Recording this session to {Path.GetFileName(file)}");
+            return recorder;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            throw new DiagnosticException($"Klemme15 couldn't start the recording ({e.Message}). Choose another place for it, or connect without recording.");
+        }
     }
 
     /// <summary>Klemme15's own connection through an ELM327 (no BMW files). Built into every release.</summary>

@@ -41,6 +41,12 @@ public sealed record EdiabasOptions
     public IReadOnlyList<LiveParameter> LiveFavorites { get; init; } = [];
 
     public TrafficLog? Log { get; init; }
+
+    /// <summary>Records every telegram and its answer to a session recording (.k15log). Disposed with the backend.</summary>
+    public Klemme15.Protocols.Recording.K15LogRecorder? Recorder { get; init; }
+
+    /// <summary>Plays a recording made in EDIABAS mode back instead of using the cable.</summary>
+    public Klemme15.Protocols.Recording.K15Log? Replay { get; init; }
 }
 
 /// <summary>
@@ -51,6 +57,7 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
 {
     private readonly List<RequestCapture> _captures = [];
     private Elm327Adapter? _elm;
+    private MacSerialAdapter? _mac;
 
     /// <summary>Records every telegram BMW's jobs send, and the answers, until the capture is disposed.</summary>
     public RequestCapture StartCapture()
@@ -62,6 +69,11 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
 
     private void Seen(byte[] sent, byte[]? received)
     {
+        if (options.Recorder is { } recorder)
+        {
+            recorder.Add(Klemme15.Protocols.Recording.LogKind.Tx, sent);
+            recorder.Add(Klemme15.Protocols.Recording.LogKind.Rx, received ?? []);
+        }
         RequestCapture[] active;
         lock (_captures)
         {
@@ -159,6 +171,16 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
             var cause = e.InnerException ?? e;
             throw new DiagnosticException($"EDIABAS mode couldn't start ({cause.GetType().Name}: {cause.Message}). Please report this with the Log page's contents; Klemme15 still works without EDIABAS mode.", e);
         }
+        if (options.Replay is { } replay)
+        {
+            // Playback: every telegram is answered from the recording, nothing goes to a cable.
+            ediabas.EdInterfaceClass = new ReplayInterface(replay);
+            ediabas.SetConfigProperty("EcuPath", options.EcuPath);
+            ediabas.AbortJobFunc = () => _jobToken.IsCancellationRequested;
+            _ediabas = ediabas;
+            options.Log?.Note($"EDIABAS playing back a recording, SGBDs from {options.EcuPath}");
+            return true;
+        }
         var iface = new CapturingInterface(Seen);
         ediabas.EdInterfaceClass = iface;
         iface.ComPort = options.ComPort;
@@ -168,6 +190,14 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
         {
             _elm = new Elm327Adapter(ediabas, options.ComPort, Elm327Adapter.DefaultBaudRate);
             _elm.Hook(iface);
+        }
+        _mac?.Dispose();
+        _mac = null;
+        if (MacSerialAdapter.Needed(options.Elm327))
+        {
+            // macOS refuses 10,400 baud through SerialPort, which EdiabasLib uses on its own (issue #40).
+            _mac = new MacSerialAdapter(ediabas, options.ComPort);
+            _mac.Hook(iface);
         }
         ediabas.SetConfigProperty("EcuPath", options.EcuPath);
         ediabas.AbortJobFunc = () => _jobToken.IsCancellationRequested;
@@ -681,6 +711,9 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
             _ediabas = null;
             _elm?.Dispose();
             _elm = null;
+            _mac?.Dispose();
+            _mac = null;
+            options.Recorder?.Dispose();
         }
         finally { _lock.Release(); }
     }
