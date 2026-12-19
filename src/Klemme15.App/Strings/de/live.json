@@ -71,5 +71,8 @@
   "live.wb.badStoich": "Das stöchiometrische Verhältnis des Kraftstoffs muss eine Zahl sein, z. B. 14,7 (Benzin) oder 14,5 (Diesel).",
   "live.wb.listening": "Empfang auf {0}. Lambda und AFR der Breitbandsonde sind unten angehakt und werden mit den Werten des Autos aufgezeichnet.",
   "live.wb.stopped": "Breitbandsonde getrennt.",
-  "live.wb.noReading": "kein Messwert von der Breitbandsonde"
+  "live.wb.noReading": "kein Messwert von der Breitbandsonde",
+  "live.normal": "Gesund, {0}: {1}",
+  "live.normalSource": "Quelle:\n{0}",
+  "live.atLeast": "mindestens {0}"
 }

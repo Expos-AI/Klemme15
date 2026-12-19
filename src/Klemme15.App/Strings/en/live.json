@@ -71,5 +71,8 @@
   "live.wb.badStoich": "The fuel's stoichiometric ratio should be a number like 14.7 (petrol) or 14.5 (diesel).",
   "live.wb.listening": "Listening on {0}. Wideband lambda and AFR are ticked below and recorded with the car's values.",
   "live.wb.stopped": "Stopped listening to the wideband.",
-  "live.wb.noReading": "no reading from the wideband"
+  "live.wb.noReading": "no reading from the wideband",
+  "live.normal": "Healthy, {0}: {1}",
+  "live.normalSource": "Where this comes from:\n{0}",
+  "live.atLeast": "at least {0}"
 }

@@ -34,11 +34,12 @@
   "fault.active": "Jetzt aktiv",
   "fault.intermittent": "Sporadisch",
   "fault.stored": "Gespeichert",
-  "fault.stateUnknown": "Gespeichert oder aktiv (noch nicht bekannt)",
+  "fault.stateUnknown": "Gespeichert oder aktiv (löschen und neu auslesen zeigt es)",
   "fault.reportedBy": "Gemeldet von {0}",
   "fault.noPart": "{0} (für diesen Code ist kein bestimmtes Bauteil bekannt)",
   "fault.verdictFixNow": "Jetzt beheben",
   "fault.verdictCheckIt": "Prüfen",
   "fault.verdictBackground": "Hintergrund",
-  "fault.verdictHarmless": "Wohl harmlos"
+  "fault.verdictHarmless": "Wohl harmlos",
+  "fault.activeCameBack": "Jetzt aktiv: nach dem Löschen sofort wieder da"
 }

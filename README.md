@@ -41,7 +41,7 @@ The name comes from terminal 15 (Klemme 15 in BMW's wiring diagrams), the wire t
 
 - Every line of code is public, and anyone can read what Klemme15 sends to a car. The full test suite runs on Windows, macOS and Linux on every change, and the screenshots on this page are rendered from the demo cars by that same run.
 - Releases are built by GitHub from the public code, never on someone's laptop. Each one comes with checksums and a signed record of the exact commit it was built from, so you can [check your download](SECURITY.md#verifying-your-download).
-- It reads by default. Clearing faults asks first, and anything that switches a part on or writes to a module checks the car, asks you to confirm each requirement and is backed up or handed back afterwards ([safety](#safety)).
+- It reads by default. Clearing faults asks first, then reads again and marks any fault that came straight back as active now, and anything that switches a part on or writes to a module checks the car, asks you to confirm each requirement and is backed up or handed back afterwards ([safety](#safety)).
 - Some things it will never do: flash software, touch keys or the immobiliser, code the key module or change mileage. Those lines are written into the project's rules and checked by its tests.
 - No BMW software, files or texts are inside it. Fault meanings are written from public sources, with the sources listed ([legal](#legal)).
 - This page says plainly what has and hasn't been confirmed on a real car.

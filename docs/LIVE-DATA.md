@@ -38,6 +38,12 @@ A wideband controller that prints its reading as text over USB or serial can be 
 
 Innovate (MTS) and PLX controllers use binary formats that aren't read yet. Wideband logging is new in 0.99.51 and hasn't been tried with a controller yet, so please report how it goes with yours.
 
+## Normal values
+
+Under some values a line says what a healthy car shows, and when: coolant temperature with the engine warm, battery voltage after the car has rested. Hover it for the source. These come only from published sources, listed in `src/Klemme15.Data/db/normal-values.json`, and a value with no published figure for your engine gets no line. So far that's the M52TU's coolant temperature (BMW's MS42 training document: about 110 °C at light load, down to about 103 °C under high load) and a rested battery on every car (BMW's battery training document: 12.65 V or more is fully charged, below 12.45 V it needs charging). Klemme15 doesn't mark a reading as wrong, because a cold engine or a running alternator reads differently from the conditions the line names. If the coolant reads a flat 80 °C, that can be the engine computer's stand-in value for a failed sensor (same MS42 document).
+
+If you know a published figure for your engine, open an issue with the source.
+
 ## Comparing runs on the Analyse page
 
 Open a recording on the Analyse page and tick up to four values under **Over time**. Each has its own scale. Scroll to zoom, drag to move along, click to move the cursor (the readouts above follow it) and double-click to see the whole recording. **Compare with another recording...** lays a second recording over the first, dashed and lined up at the start, for before and after a change.

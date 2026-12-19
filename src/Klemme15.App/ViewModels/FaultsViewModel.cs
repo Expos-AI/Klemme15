@@ -151,8 +151,9 @@ public sealed class FaultGroupViewModel : ViewModelBase
                 _session.Vehicle?.Modules.FirstOrDefault(m => m.IsEngine), _session.Measurements);
             if (!guard.Allowed) { Message = Tr.F("faults.notCleared", guard.Reason); return; }
         }
+        var before = All.Where(f => !f.IsInfo).Select(f => f.Code).ToList();
         await backend.ClearFaultsAsync(Ecu);
-        var remaining = new VehicleScanner(backend, _session.Codes).Describe(await backend.ReadFaultsAsync(Ecu), Ecu, identity);
+        var remaining = ClearCheck.Mark(new VehicleScanner(backend, _session.Codes).Describe(await backend.ReadFaultsAsync(Ecu), Ecu, identity), before);
         Fill(remaining);
         var real = remaining.Count(f => !f.IsInfo);
         Message = real == 0

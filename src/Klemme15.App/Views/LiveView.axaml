@@ -165,6 +165,8 @@
                 </StackPanel>
                 <c:Sparkline Values="{Binding Points}" Height="38" Stroke="{DynamicResource LitBrush}" Margin="0,4,0,4" />
                 <TextBlock Classes="muted small" Text="{Binding Range}" />
+                <TextBlock Classes="small" Text="{Binding NormalText}" IsVisible="{Binding HasNormal}" TextWrapping="Wrap"
+                           ToolTip.Tip="{Binding NormalSources}" />
                 <TextBlock Classes="muted small" Text="{Binding Note}" IsVisible="{Binding HasNote}" TextWrapping="Wrap" />
                 <Button Classes="quiet" Content="{l:T live.remove}" Command="{Binding RemoveCommand}" IsVisible="{Binding IsAdded}"
                         FontSize="12" Padding="4,0" HorizontalAlignment="Left" />

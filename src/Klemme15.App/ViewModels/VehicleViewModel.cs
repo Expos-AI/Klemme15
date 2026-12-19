@@ -327,6 +327,8 @@ public sealed class VehicleViewModel : PageViewModel
         finally { clearing.Dispose(); }
         var before = scan.Ecus.SelectMany(e => e.Faults.Where(f => !f.IsInfo).Select(f => (e.Ecu.Id, f.Code))).ToHashSet();
         await RunAsync();
+        // Faults that came straight back are active now: say so on each of them, not only in the summary.
+        if (_session.LastScan is { } after) _session.PublishScan(ClearCheck.Mark(after, before));
         ClearResult = AfterClear(before, _session.LastScan);
         var problems = new List<string>();
         if (failed.Count > 0) problems.Add(Tr.F("vehicle.clear.failed", string.Join(", ", failed)));

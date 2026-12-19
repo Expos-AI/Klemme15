@@ -50,6 +50,23 @@ public sealed class LiveParameterViewModel(LiveParameter parameter) : ViewModelB
     public string Range => _min is null ? "" : Tr.F("live.range", _min.Value.ToString("0.#", CultureInfo.CurrentCulture), _max!.Value.ToString("0.#", CultureInfo.CurrentCulture));
     public double? Latest { get; private set; }
 
+    /// <summary>What a healthy car shows for this value (from a cited source), most specific first; empty when not known.</summary>
+    public IReadOnlyList<Klemme15.Data.NormalValue> Normal { get; set; } = [];
+    public bool HasNormal => Normal.Count > 0;
+
+    /// <summary>"Healthy, engine warm at idle: 700-800 rpm", one line per condition, in the units shown.</summary>
+    public string NormalText => string.Join("\n", Normal.Select(n =>
+    {
+        var (low, unit) = DisplayUnits.Convert(n.Low, n.Unit);
+        var lo = low.ToString("0.##", CultureInfo.CurrentCulture);
+        var range = n.High is { } h
+            ? $"{lo}\u2013{DisplayUnits.Convert(h, n.Unit).Value.ToString("0.##", CultureInfo.CurrentCulture)} {unit}"
+            : Tr.F("live.atLeast", $"{lo} {unit}");
+        return Tr.F("live.normal", n.When, range.TrimEnd());
+    }));
+
+    public string NormalSources => Tr.F("live.normalSource", string.Join("\n", Normal.Select(n => n.Source).Distinct()));
+
     public void Update(LiveValue v)
     {
         var shown = v.Value is { } raw ? DisplayUnits.Convert(raw, Parameter.Unit).Value : (double?)null;
@@ -281,6 +298,7 @@ public sealed partial class LiveViewModel : PageViewModel
 
     private void Track(LiveParameterViewModel vm, bool selected)
     {
+        vm.Normal = Klemme15.Data.NormalValues.For(vm.Parameter, _session.Model?.EngineCode);
         vm.IsSelected = selected;
         vm.PropertyChanged += OnParameterChanged;
         Parameters.Add(vm);

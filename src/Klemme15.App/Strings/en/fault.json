@@ -34,11 +34,12 @@
   "fault.active": "Active now",
   "fault.intermittent": "Intermittent",
   "fault.stored": "Stored",
-  "fault.stateUnknown": "Stored or active (not known yet)",
+  "fault.stateUnknown": "Stored or active (clear it and read again to find out)",
   "fault.reportedBy": "Reported by {0}",
   "fault.noPart": "{0} (no specific part known for this code)",
   "fault.verdictFixNow": "Fix now",
   "fault.verdictCheckIt": "Check it",
   "fault.verdictBackground": "Background",
-  "fault.verdictHarmless": "Probably harmless"
+  "fault.verdictHarmless": "Probably harmless",
+  "fault.activeCameBack": "Active now: it came straight back after clearing"
 }

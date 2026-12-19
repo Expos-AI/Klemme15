@@ -58,6 +58,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - Drift on live data while you drive, and the electric water pump's requested and actual speed against your own car's baseline, once the value names are validated on vehicles. A failure forecast needs logs from parts that later failed; until those exist Klemme15 reports drift, not a prediction.
 - Wheel speeds on the car drawing, from the stability control module, once the value names are validated on vehicles.
 - More chains: misfire triage, boost leaks on the N54/N55.
+- More normal values next to live data, each from a published source: idle speed, ignition timing and oil temperature where BMW gives them, and other engines.
 - German for the rest: fault meanings, module notes, troubleshooting guides and service-function descriptions from the module database, the safety notice, reports and the command-line tool, which are still English. Then more languages from contributors.
 
 ## Later

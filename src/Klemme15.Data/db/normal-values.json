@@ -1,0 +1,21 @@
+{
+  "_about": "What a healthy car shows for a live value, shown next to live data. Every entry says when it holds and cites a public source. A value with no published figure gets no entry: see docs/LIVE-DATA.md.",
+  "values": [
+    {
+      "kind": "coolant",
+      "engines": ["M52TU"],
+      "low": 103,
+      "high": 113,
+      "unit": "°C",
+      "when": "engine warm (about 110 °C at light load, down to about 103 °C under high load, when the engine computer heats the thermostat open)",
+      "source": "https://ia800902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST055%20Engine%20Electronics%20(Archive%202)/01_MS42%20MS43.pdf"
+    },
+    {
+      "kind": "voltage",
+      "low": 12.45,
+      "unit": "V",
+      "when": "engine off, after the car has rested 2 to 3 hours (12.65 V or more is fully charged; below 12.45 V the battery needs charging)",
+      "source": "https://archive.org/download/BMWTechnicalTrainingDocuments/ST051%20Body%20Electronics%20I%20(Archive%201)/07%20The%20Battery.pdf"
+    }
+  ]
+}
