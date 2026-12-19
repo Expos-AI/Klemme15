@@ -125,6 +125,9 @@ public sealed class TestsViewModel : PageViewModel, IChainPrompt
     private double _fraction;
 
     private readonly Action<string> _openUrl;
+
+    /// <summary>Asks before a test drives a part (set by the main window; null in tools, which then don't ask).</summary>
+    public IDialogService? Dialogs { get; set; }
     private GuideViewModel? _guide;
 
     public TestsViewModel(SessionState session, Action<string>? openUrl = null)

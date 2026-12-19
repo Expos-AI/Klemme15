@@ -44,7 +44,7 @@
   "tests.takes": "Dauer: {0}",
   "tests.fromSnapshot": "Aus der Momentaufnahme: Der Besitzer hat diesen Test am {0} gemacht.",
   "tests.chart.rpm": "Motordrehzahl (1/min)",
-  "tests.chart.trim": "Gemischkorrektur (%)",
+  "tests.chart.trim": "Gemischadaption (%)",
   "tests.chart.command": "Ansteuerung (%)",
   "tests.chart.cam": "Nockenwellenstellung (°)",
   "tests.chart.voltage": "Batteriespannung (V)",

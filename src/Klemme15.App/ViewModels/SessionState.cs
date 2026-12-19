@@ -82,6 +82,21 @@ public sealed class SessionState : ViewModelBase
 
     public string? BusyWith { get => _busyWith; private set => Set(ref _busyWith, value); }
 
+    /// <summary>
+    /// What holds the cable, as words for a sentence ("Wait for {0} to finish"). BusyWith itself is an id other code
+    /// compares against, so it stays English; titles of service functions and tests come from the database as they are.
+    /// </summary>
+    public string? BusyName => IsWatching ? Tr.Get("session.busy.ghost") : BusyWith switch
+    {
+        null => null,
+        "The quick test" => Tr.Get("session.busy.quickTest"),
+        "Clearing faults" => Tr.Get("session.busy.clearing"),
+        "Reading the mileage" => Tr.Get("session.busy.mileage"),
+        "Live data" => Tr.Get("session.busy.live"),
+        "coding" => Tr.Get("session.busy.coding"),
+        var other => other,
+    };
+
     public IDisposable ClaimBus(string what)
     {
         OnUiThread(() => BusyWith = what);

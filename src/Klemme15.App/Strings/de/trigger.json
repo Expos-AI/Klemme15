@@ -24,7 +24,7 @@
   "trigger.secondsAfter": "s danach",
   "trigger.saveRule": "Regel speichern",
   "trigger.start": "Überwachung starten",
-  "trigger.stop": "Beenden",
+  "trigger.stop": "Stopp",
   "trigger.rightNow": "Aktueller Stand",
   "trigger.captures": "Mitschnitte",
   "trigger.noCaptures": "Noch nichts erfasst. Jeder Mitschnitt ist eine Momentaufnahme auf diesem Computer: Öffnen Sie ihn, um die Steuergeräte und Fehler des Autos und auf der Seite Analyse die Live-Daten rund um den Moment zu sehen, oder teilen Sie ihn in einem Forum.",
@@ -50,7 +50,7 @@
   "trigger.answeringAgain": "Das Auto antwortet wieder. Die Überwachung läuft weiter.",
   "trigger.stopBeforeOpen": "Beenden Sie die Überwachung, bevor Sie einen Mitschnitt öffnen: Beim Öffnen wird die Verbindung zum Auto getrennt.",
   "trigger.thresholdNotNumber": "{0}: Der Schwellwert ist keine Zahl.",
-  "trigger.holdHowLong": "{0}: Wie viele Sekunden lang soll es anhalten?",
+  "trigger.holdHowLong": "{0}: Wie viele Sekunden muss die Bedingung anstehen?",
   "trigger.driveTip": "So erwischen Sie es: {0}",
   "trigger.describe": "{0}. Speichert {1} s davor und {2} s danach",
   "trigger.and": "und",
@@ -70,6 +70,6 @@
   "trigger.stalled": "Das Auto antwortet seit {0} nicht mehr. Prüfen Sie, ob das Kabel noch steckt und die Zündung an ist: Die Überwachung läuft weiter, sobald es wieder antwortet.",
   "trigger.stoppedEarly": "{0} (vorzeitig beendet)",
   "trigger.unreadable": "{0} (nicht lesbar)",
-  "trigger.waitBeforeOpen": "Warten Sie zuerst, bis „{0}“ fertig ist: Beim Öffnen eines Mitschnitts wird die Verbindung zum Auto getrennt.",
+  "trigger.waitBeforeOpen": "Warten Sie zuerst, bis {0} fertig ist: Beim Öffnen eines Mitschnitts wird die Verbindung zum Auto getrennt.",
   "trigger.cantOpen": "Dieser Mitschnitt kann nicht geöffnet werden: {0}"
 }

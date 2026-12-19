@@ -12,5 +12,11 @@
   "session.playingBack": "Playing back a {0} {1} recording from {2}: nothing is sent to a car. Pages that weren't used while recording have nothing to show.",
   "session.demoStatus": "{0} {1} demo car: nothing is sent to a real car",
   "session.connectedVia": "{0} {1} via {2}",
-  "session.disconnected": "Disconnected. Switch the ignition off (Start/Stop) so the car can go to sleep."
+  "session.disconnected": "Disconnected. Switch the ignition off (Start/Stop) so the car can go to sleep.",
+  "session.busy.ghost": "the Ghost Hunter",
+  "session.busy.quickTest": "the quick test",
+  "session.busy.clearing": "clearing the faults",
+  "session.busy.mileage": "the mileage reading",
+  "session.busy.live": "live data",
+  "session.busy.coding": "coding"
 }

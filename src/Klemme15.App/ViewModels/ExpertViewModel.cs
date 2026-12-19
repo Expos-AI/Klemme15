@@ -35,14 +35,16 @@ public sealed class ExpertViewModel : PageViewModel
 {
     private readonly SessionState _session;
     private readonly AppSettings _settings;
+    private readonly IDialogService? _dialogs;
     private string _sgbd = "";
     private string? _job;
     private string _arguments = "";
     private string? _error;
     private string _status = "";
 
-    public ExpertViewModel(SessionState session, AppSettings settings)
+    public ExpertViewModel(SessionState session, AppSettings settings, IDialogService? dialogs = null)
     {
+        _dialogs = dialogs;
         _session = session;
         _settings = settings;
         ListJobsCommand = new AsyncCommand(ListJobsAsync, () => Runner is not null && !string.IsNullOrWhiteSpace(_sgbd), e => Error = e.Message);

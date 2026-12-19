@@ -12,5 +12,11 @@
   "session.playingBack": "Wiedergabe einer Aufzeichnung von einem {0} {1} vom {2}: Es wird nichts an ein Auto gesendet. Seiten, die beim Aufzeichnen nicht benutzt wurden, zeigen nichts an.",
   "session.demoStatus": "{0} {1} Demo-Auto: Es wird nichts an ein echtes Auto gesendet",
   "session.connectedVia": "{0} {1} über {2}",
-  "session.disconnected": "Getrennt. Schalten Sie die Zündung aus (Start/Stop), damit das Auto in den Ruhezustand gehen kann."
+  "session.disconnected": "Getrennt. Schalten Sie die Zündung aus (Start/Stop), damit das Auto in den Ruhezustand gehen kann.",
+  "session.busy.ghost": "der Ghost Hunter",
+  "session.busy.quickTest": "der Kurztest",
+  "session.busy.clearing": "das Löschen des Fehlerspeichers",
+  "session.busy.mileage": "das Lesen des Kilometerstands",
+  "session.busy.live": "das Lesen der Live-Daten",
+  "session.busy.coding": "die Codierung"
 }

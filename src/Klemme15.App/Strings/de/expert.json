@@ -8,7 +8,7 @@
   "expert.args": "Argumente",
   "expert.argsHint": "optional, mit ; getrennt",
   "expert.runJob": "Job ausführen",
-  "expert.addToLive": "Zu Live-Daten hinzufügen",
+  "expert.addToLive": "Zu Live-Daten",
   "expert.jobCount": "{0} Jobs in {1}",
   "expert.ranOne": "{0}: 1 Ergebnissatz in {1:0} ms",
   "expert.ranMany": "{0}: {1} Ergebnissätze in {2:0} ms",

@@ -299,7 +299,7 @@ public sealed partial class CodingViewModel : PageViewModel
     private async Task<T> Busy<T>(Func<Task<T>> work)
     {
         if (_session.IsWatching) { Status = Tr.Get("coding.busy.ghostHunter"); return default!; }
-        if (_session.BusyWith is { } other && other != "coding") { Status = Tr.F("coding.busy.other", other); return default!; }
+        if (_session.BusyWith is { } other && other != "coding") { Status = Tr.F("coding.busy.other", _session.BusyName ?? other); return default!; }
         using var bus = _session.ClaimBus("coding");
         _busy = true;
         Refresh(ReadCommand, BackupCommand, RestoreFileCommand, VerifyCommand, ConfirmCommand, ChooseNcsCommand, ExportCommand);

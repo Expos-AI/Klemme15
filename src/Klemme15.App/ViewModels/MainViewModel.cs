@@ -79,7 +79,7 @@ public sealed class MainViewModel : ViewModelBase
             Analyse.Load(Klemme15.Core.DataLog.Parse(csv), "this recording");
             CurrentPage = Analyse;
         };
-        Tests = new TestsViewModel(Session, url => _ = dialogs.OpenUrlAsync(url)) { ExperimentalOn = () => settings.ExperimentalService };
+        Tests = new TestsViewModel(Session, url => _ = dialogs.OpenUrlAsync(url)) { ExperimentalOn = () => settings.ExperimentalService, Dialogs = dialogs };
         Tests.OpenPage = id =>
         {
             switch (id)
@@ -89,7 +89,7 @@ public sealed class MainViewModel : ViewModelBase
                 case "ghost-hunter": CurrentPage = Ghost!; break;
             }
         };
-        Expert = new ExpertViewModel(Session, settings);
+        Expert = new ExpertViewModel(Session, settings, dialogs);
         Ghost = new TriggerViewModel(Session, typeof(MainViewModel).Assembly.GetName().Version?.ToString(3) ?? "")
         {
             OpenSnapshot = data => Garage.OpenSnapshotAsync(data),

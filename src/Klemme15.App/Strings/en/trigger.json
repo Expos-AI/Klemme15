@@ -70,6 +70,6 @@
   "trigger.stalled": "The car stopped answering at {0}. Check the cable is still plugged in and the ignition is on: watching carries on when it answers again.",
   "trigger.stoppedEarly": "{0} (stopped early)",
   "trigger.unreadable": "{0} (can't be read)",
-  "trigger.waitBeforeOpen": "Wait for \"{0}\" to finish first: opening a capture disconnects from the car.",
+  "trigger.waitBeforeOpen": "Wait for {0} to finish first: opening a capture disconnects from the car.",
   "trigger.cantOpen": "That capture can't be opened: {0}"
 }

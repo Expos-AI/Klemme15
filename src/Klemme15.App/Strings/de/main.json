@@ -39,7 +39,7 @@
   "main.themeLight": "Design: hell. Klicken für den Werkstattmodus (hoher Kontrast, für Tageslicht)",
   "main.themeGarage": "Design: Werkstattmodus (hoher Kontrast). Klicken für dunkel",
   "main.error.fileInUse": "Die Datei ist in einem anderen Programm geöffnet. Schließen Sie sie dort und versuchen Sie es noch einmal.",
-  "main.error.fileGone": "Die Datei oder der Ordner ist nicht mehr da. Vielleicht wurde sie verschoben oder gelöscht.",
+  "main.error.fileGone": "Die Datei oder der Ordner ist nicht mehr vorhanden. Möglicherweise wurde es verschoben oder gelöscht.",
   "main.error.fileUnreadable": "Diese Datei kann Klemme15 nicht lesen: Sie ist beschädigt oder stammt aus einem anderen Programm.",
   "main.error.timeout": "Das Auto hat nicht rechtzeitig geantwortet. Prüfen Sie, ob das Kabel steckt und die Zündung an ist, und versuchen Sie es dann noch einmal.",
   "main.notice.windowTitle": "Bevor Sie anfangen - Klemme15",

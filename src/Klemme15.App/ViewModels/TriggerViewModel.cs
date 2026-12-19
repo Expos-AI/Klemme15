@@ -262,7 +262,7 @@ public sealed class TriggerViewModel : PageViewModel
 
     public string StartHint => !_session.IsConnected ? Tr.Get("trigger.hintConnect")
         : _session.IsSnapshot ? Tr.Get("trigger.hintSnapshot")
-        : _session.BusyWith is { } busy ? Tr.F("trigger.hintBusy", busy)
+        : _session.BusyName is { } busy ? Tr.F("trigger.hintBusy", busy)
         : _session.LastScan is null ? Tr.Get("trigger.hintQuickTest")
         : !Rules.Any(r => r.IsArmed) ? Tr.Get("trigger.hintTick")
         : Tr.Get("trigger.hintDrive");
@@ -538,7 +538,7 @@ public sealed class TriggerViewModel : PageViewModel
     private async Task OpenCaptureAsync(string path)
     {
         if (_watching) { Banner = Tr.Get("trigger.stopBeforeOpen"); return; }
-        if (_session.JobRunning) { Banner = Tr.F("trigger.waitBeforeOpen", _session.BusyWith); return; }
+        if (_session.JobRunning) { Banner = Tr.F("trigger.waitBeforeOpen", _session.BusyName); return; }
         if (OpenSnapshot is not { } open) return;
         byte[] data;
         try { data = await File.ReadAllBytesAsync(path); }

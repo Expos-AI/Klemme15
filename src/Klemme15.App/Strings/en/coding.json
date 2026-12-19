@@ -88,7 +88,7 @@
   "coding.status.noScan": "Run the quick test first: Klemme15 codes only modules that answered it.",
   "coding.error.noRaw": "This connection can't read coding.",
   "coding.busy.ghostHunter": "Stop the Ghost Hunter first: one cable can only carry one conversation with the car.",
-  "coding.busy.other": "Wait for \"{0}\" to finish (or stop it) first: one cable can only carry one conversation with the car.",
+  "coding.busy.other": "Wait for {0} to finish (or stop it) first: one cable can only carry one conversation with the car.",
   "coding.reading": "Reading the coding...",
   "coding.noBlocks": "{0} didn't return any coding blocks.",
   "coding.readDone": "Read {0} coding blocks.",
