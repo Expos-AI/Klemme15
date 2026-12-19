@@ -73,5 +73,6 @@
   "main.couldntOpen": "{0} konnte nicht geöffnet werden: {1}",
   "main.busyQuickTest": "Der Kurztest läuft",
   "main.busyClearing": "Der Fehlerspeicher wird gelöscht",
-  "main.busyMileage": "Der Kilometerstand wird gelesen"
+  "main.busyMileage": "Der Kilometerstand wird gelesen",
+  "main.splash.ready": "Bereit"
 }

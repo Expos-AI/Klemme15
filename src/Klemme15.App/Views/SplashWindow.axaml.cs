@@ -10,6 +10,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+using Klemme15.App.Services;
 using Avalonia.Controls;
 using Avalonia.Media;
 using AvPath = Avalonia.Controls.Shapes.Path;
@@ -75,7 +76,7 @@ public partial class SplashWindow : Window
 
         await work;                                                   // never close before startup is done
         LoadPanel.Opacity = 1;
-        SetLoad("Ready", 1);
+        SetLoad(Tr.Get("main.splash.ready"), 1);
         Status.Foreground = Amber;
         await IgniteAsync();                                          // 4. the lamp lights: ready
         await Task.Delay(250);

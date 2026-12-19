@@ -73,5 +73,6 @@
   "main.couldntOpen": "Couldn't open {0}: {1}",
   "main.busyQuickTest": "The quick test is running",
   "main.busyClearing": "Faults are being cleared",
-  "main.busyMileage": "The mileage is being read"
+  "main.busyMileage": "The mileage is being read",
+  "main.splash.ready": "Ready"
 }
