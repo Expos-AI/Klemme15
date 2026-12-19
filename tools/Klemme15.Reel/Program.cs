@@ -530,9 +530,15 @@ void FindAnyValue()
     reel.Run(600);
     reel.Click(reel.Button("Start"), () => vm.Live.StartCommand.Execute(null));
     reel.Run(600);
-    if (reel.Find<Border>(b => b.DataContext is LiveParameterViewModel && b.Classes.Contains("panel"))?.GetVisualAncestors().OfType<ItemsControl>().FirstOrDefault() is { } tiles)
-        reel.Focus(tiles);
-    reel.Mark("Values moving, the new one with them");
+    // Frame the tiles just added (they're at the end of the list), not the top of the list, which is mostly values
+    // that aren't ticked and so show no reading.
+    var added = vm.Live.Parameters.Where(p => p.Parameter.Source.StartsWith("demo:", StringComparison.Ordinal)).ToList();
+    if (added.Count > 0 && reel.Find<Border>(b => ReferenceEquals(b.DataContext, added[0]) && b.Classes.Contains("panel")) is { } tile)
+    {
+        reel.ScrollTo(tile, 900, top: 200);
+        reel.Focus(tile.GetVisualParent<Control>() ?? tile, pad: 60);
+    }
+    reel.Mark("Values moving, the new ones with them");
     reel.Run(4000);
     vm.Live.Stop();
     vm.Live.FindText = "";
