@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center">Free, open-source diagnostics for older BMWs.<br>Every module's faults, explained in plain English, on your own laptop.</p>
+<p align="center">Free, open-source diagnostics for older BMWs.<br>Every module's faults, explained in plain words and what to check first, on your own laptop. In English or German.</p>
 
 <p align="center">
   <a href="https://github.com/Expos-AI/Klemme15/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/Expos-AI/Klemme15?include_prereleases&style=flat-square&label=release&labelColor=121A23&color=8CCBEA"></a>
@@ -56,12 +56,12 @@ It's a beta. It has been tested on a 2006 E90 325i over D-CAN: the quick test, r
 |---|---|---|---|
 | E90/E91/E92/E93 3 Series (2006-2013) | D-CAN | Every module's faults and dash messages, engine readings, live data, tests, coding backups, battery registration (most engine computers), Valvetronic learning (N52 engines only) | Every module's readings and service functions, BMW fault texts |
 | E81/E82/E87/E88 1 Series, E60/E61 5 Series, E63/E64 6 Series (2007 on), E70 X5 / E71 X6, E84 X1, E89 Z4 | D-CAN | Like the E90 family | Like the E90 family |
-| E46 3 Series (1999-2006), E39 5 Series, E53 X5, E38 7 Series, E85/E86 Z4 | K-line | Module identification, engine faults and live data (OBD-II, or BMW's DS2 on the MS42), every module's fault memory (layouts confirmed on six modules so far), health history, the fuel trim test | Every module's faults, readings and service functions |
+| E46 3 Series (1999-2006), E39 5 Series, E53 X5, E38 7 Series, E85/E86 Z4 | K-line | Module identification, engine faults and live data (OBD-II, or BMW's DS2 on the MS42), every module's fault memory (layouts confirmed on six modules so far), the airbag module's own fault meanings (early and late E46 modules told apart), fix guides for common E46 airbag and trunk faults, health history, the fuel trim test | Every module's faults, readings and service functions |
 | E36 3 Series (1996-1999), E83 X3 (2004-2006), both in beta | K-line | Engine faults, live data and the fuel trim test (OBD-II); the other modules are being mapped with testers | Not tried yet |
 
 Your chassis code is on the sticker in the door jamb. All-wheel-drive models, the E46 coupes and convertibles, the M cars and the diesels sold outside North America are listed under their own names in the app. Tips and tests written for one engine aren't offered on another, so a diesel doesn't get the fuel trim test and only engines with an electric water pump (N51 to N55) get the pump tests.
 
-Only the E90 family has been confirmed on a car so far. The other families are built from BMW's module data and checked against simulated cars, and each [test report](docs/BETA.md) moves one closer to confirmed. The E36 and E83 are still being mapped from owner reports ([E36 tester guide](docs/E36-BETA.md)).
+The E90 family has been tested on a car the furthest. On the E46, owners' logs have confirmed the fault memory layouts of six modules and the airbag module's meanings against a shop's report ([#40](https://github.com/Expos-AI/Klemme15/issues/40)). The rest is built from BMW's module data and checked against simulated cars, and each [test report](docs/BETA.md) moves one closer to confirmed. The E36 and E83 are still being mapped from owner reports ([E36 tester guide](docs/E36-BETA.md)).
 
 Not supported: cars built before 1996 (E30, E32, E34, E31 and early E36), the 7 Series E65/E66, X3s built from late 2006 on, the Mini, and F- and G-series cars, which use an Ethernet cable. E60 and E87-family cars built before March 2007 have no D-CAN and need EDIABAS mode.
 
@@ -135,7 +135,7 @@ Every screenshot is from the demo cars, rendered on each change. More are on the
 
 The quick test finds every fitted module with one broadcast and reads its part number and fault memory. Klemme15 knows 45 E90-family modules and 23 E46 modules. Faults are sorted into fix now, worth checking and background, so ten codes don't turn into ten parts, and faults that share one cause (a low-voltage event, several modules that lost contact with the same one, faults stored at the same mileage) are grouped together.
 
-Each fault gets a meaning in plain words. 206 BMW codes for the E90 family are researched with sources (and shown on other families wherever the module version is the same), all 2,066 standard OBD-II codes are included, and any other code gets a meaning from its number range. BMW's own text for your exact module comes from the free [bmw-unified-db](https://github.com/gediz/bmw-unified-db) download or your own files ([how](docs/FAULT-DATA.md)).
+Each fault gets a meaning in plain words. Clear the faults and Klemme15 reads them again straight away: any fault that comes right back is marked active now, so you know which ones still have a cause, on every module, old ones included. 206 BMW codes for the E90 family are researched with sources (and shown on other families wherever the module version is the same), all 2,066 standard OBD-II codes are included, and any other code gets a meaning from its number range. BMW's own text for your exact module comes from the free [bmw-unified-db](https://github.com/gediz/bmw-unified-db) download or your own files ([how](docs/FAULT-DATA.md)).
 
 The dash messages explain why the warning triangle is lit when no module has a code: 396 messages are covered, with how serious each one is and what to do ([details](docs/CHECK-CONTROL.md)). The cluster also remembers its last few dozen warnings with the mileage, and Klemme15 tells them as a timeline. Five systems complaining at the same moment is usually one voltage dip, not five faults.
 
@@ -145,7 +145,7 @@ Guided tests tell you what to do (idle, hold 2,500 rpm, blip the throttle), grap
 
 Diagnostic chains walk through a mechanic's reasoning step by step. The vacuum leak hunter, the charging system check and the warm-up (thermostat) check are offered under matching faults, and anyone can write a new one ([how](docs/CHAINS.md)). Under many faults there are multimeter and swap checks for the connector, ground, coil or solenoid involved.
 
-Live data starts with the standard engine values, and you can add anything else the engine computer reports: type knock, VANOS or oil temperature and press Add ([how](docs/LIVE-DATA.md)). Save a set of values as a preset, work out your own values with a formula (AFR from lambda, boost from two pressures), and log a wideband controller (AEM X-Series, 14Point7 Spartan 3) on the same timeline. Recordings save as CSV and replay on the Analyse page: values over time with zoom, a second recording laid over the first to compare runs, scatter plots and a tuning-style map, with the healthy range for your engine drawn behind it ([baselines](docs/BASELINES.md)).
+Live data starts with the standard engine values, and you can add anything else the engine computer reports: type knock, VANOS or oil temperature and press Add ([how](docs/LIVE-DATA.md)). Save a set of values as a preset, work out your own values with a formula (AFR from lambda, boost from two pressures), and log a wideband controller (AEM X-Series, 14Point7 Spartan 3) on the same timeline. Where a published source gives one, a line under the value says what a healthy car reads, like the coolant temperature of a warm M52TU or a rested battery. Recordings save as CSV and replay on the Analyse page: values over time with zoom, a second recording laid over the first to compare runs, scatter plots and a tuning-style map, with the healthy range for your engine drawn behind it ([baselines](docs/BASELINES.md)).
 
 ### Catching what only happens sometimes
 
@@ -167,9 +167,9 @@ If you're buying a used BMW, the pre-purchase check compares the mileage every m
 
 ## Safety
 
-Reading is the default and clearing faults asks first. Service functions and tests that switch a part on check the car, ask you to confirm each requirement, and hand the part back to the module when they finish, fail or you press Stop. Coding is limited to comfort modules and backed up first. Klemme15 never flashes software, never touches keys or the immobiliser, never codes the key module (CAS) and never changes mileage. Its one job in the key module is clearing the steering lock's event counters ([why](docs/ROADMAP.md#not-planned-on-purpose)).
+Reading is the default and clearing faults asks first. Service functions, tests that switch a part on, and Expert page jobs that do more than read check the car, ask you to confirm each requirement, and hand the part back to the module when they finish, fail or you press Stop. Coding is limited to comfort modules and backed up first. Klemme15 never flashes software, never touches keys or the immobiliser, never codes the key module (CAS) and never changes mileage. Its one job in the key module is clearing the steering lock's event counters ([why](docs/ROADMAP.md#not-planned-on-purpose)).
 
-If a job is cut off because the cable comes out, the laptop sleeps or Windows restarts, Klemme15 remembers it and says what to do next. While a job runs it keeps the computer awake. Don't use it while driving: set up the Ghost Hunter or a recording before you set off, or have a passenger watch.
+Only one job uses the cable at a time, and closing Klemme15 while a job runs asks first. If a job is cut off because the cable comes out, the laptop sleeps or Windows restarts, Klemme15 remembers it and says what to do next. While a job runs it keeps the computer awake. Don't use it while driving: set up the Ghost Hunter or a recording before you set off, or have a passenger watch.
 
 ## Privacy
 
