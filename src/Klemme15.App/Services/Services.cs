@@ -17,6 +17,9 @@ using Klemme15.Core;
 
 namespace Klemme15.App.Services;
 
+/// <summary>A text file the owner picked: its name (without the folder) and its contents.</summary>
+public sealed record OpenedText(string Name, string Text);
+
 public interface IDialogService
 {
     /// <summary>Ask where to save and write the text. Returns false if the user cancelled.</summary>
@@ -26,6 +29,9 @@ public interface IDialogService
 
     /// <summary>Asks for a file and returns its text, or null if the user cancelled.</summary>
     Task<string?> OpenTextAsync(string title, string description, IReadOnlyList<string> patterns);
+
+    /// <summary>Like OpenTextAsync, but also gives the chosen file's name (to show which file is open).</summary>
+    Task<OpenedText?> OpenTextFileAsync(string title, string description, IReadOnlyList<string> patterns);
 
     /// <summary>Opens a web page in the user's browser.</summary>
     Task OpenUrlAsync(string url);
@@ -86,7 +92,10 @@ public sealed class DialogService(Window owner) : IDialogService
         return true;
     }
 
-    public async Task<string?> OpenTextAsync(string title, string description, IReadOnlyList<string> patterns)
+    public async Task<string?> OpenTextAsync(string title, string description, IReadOnlyList<string> patterns) =>
+        (await OpenTextFileAsync(title, description, patterns))?.Text;
+
+    public async Task<OpenedText?> OpenTextFileAsync(string title, string description, IReadOnlyList<string> patterns)
     {
         var files = await owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
@@ -97,7 +106,7 @@ public sealed class DialogService(Window owner) : IDialogService
         if (files.Count == 0) return null;
         await using var stream = await files[0].OpenReadAsync();
         using var reader = new StreamReader(stream, System.Text.Encoding.Latin1);
-        return await reader.ReadToEndAsync();
+        return new OpenedText(files[0].Name, await reader.ReadToEndAsync());
     }
 
     public async Task<string?> SaveBytesAsync(string title, string suggestedName, string extension, string description, byte[] content)

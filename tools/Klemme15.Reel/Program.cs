@@ -807,6 +807,7 @@ sealed class NoDialogs : IDialogService
     public Task<string?> PickFolderAsync(string title) => Task.FromResult<string?>(null);
     // A scene can hand the next "open file" a recording, so the compare button has something to open.
     public string? NextText { get; set; }
+    public Task<Klemme15.App.Services.OpenedText?> OpenTextFileAsync(string title, string description, IReadOnlyList<string> patterns) => Task.FromResult<Klemme15.App.Services.OpenedText?>(null);
     public Task<string?> OpenTextAsync(string title, string description, IReadOnlyList<string> patterns)
     {
         var text = NextText;

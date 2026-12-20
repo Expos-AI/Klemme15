@@ -74,5 +74,7 @@
   "live.wb.noReading": "no reading from the wideband",
   "live.normal": "Healthy, {0}: {1}",
   "live.normalSource": "Where this comes from:\n{0}",
-  "live.atLeast": "at least {0}"
+  "live.atLeast": "at least {0}",
+  "live.link.quiet": "The car hasn't answered for {0} seconds. Check that the ignition is still on and that the cable is pushed in at both ends. If this keeps happening, the cable may be failing: try another one (the cable guide has more). Klemme15 keeps trying.",
+  "live.link.empty": "The car stopped sending values. Check that the ignition is still on and that the cable is pushed in at both ends. If this keeps happening, the cable may be failing: try another one (the cable guide has more). Klemme15 keeps trying."
 }

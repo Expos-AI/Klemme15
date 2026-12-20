@@ -137,11 +137,10 @@ public sealed partial class AnalyseViewModel : PageViewModel
 
     private async Task OpenAsync()
     {
-        var text = await _dialogs.OpenTextAsync(Tr.Get("analyse.openLogDialog"), Tr.Get("analyse.csvFilter"), ["*.csv", "*.txt"]);
-        if (text is null) return;
-        var log = DataLog.Parse(text);
+        if (await _dialogs.OpenTextFileAsync(Tr.Get("analyse.openLogDialog"), Tr.Get("analyse.csvFilter"), ["*.csv", "*.txt"]) is not { } file) return;
+        var log = DataLog.Parse(file.Text);
         if (log.Count == 0) { Status = Tr.Get("analyse.noRows"); return; }
-        Load(log, "datalog.csv");
+        Load(log, file.Name);
     }
 
     /// <summary>Loads a parsed log and picks sensible default axes (RPM, load, the first fuel trim).</summary>

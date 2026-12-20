@@ -74,5 +74,7 @@
   "live.wb.noReading": "kein Messwert von der Breitbandsonde",
   "live.normal": "Normal, {0}: {1}",
   "live.normalSource": "Quelle:\n{0}",
-  "live.atLeast": "mindestens {0}"
+  "live.atLeast": "mindestens {0}",
+  "live.link.quiet": "Das Auto antwortet seit {0} Sekunden nicht. Prüfen Sie, ob die Zündung noch an ist und das Kabel an beiden Enden fest steckt. Passiert das öfter, ist das Kabel vielleicht defekt: Versuchen Sie ein anderes (mehr dazu in der Kabel-Anleitung). Klemme15 versucht es weiter.",
+  "live.link.empty": "Das Auto sendet keine Werte mehr. Prüfen Sie, ob die Zündung noch an ist und das Kabel an beiden Enden fest steckt. Passiert das öfter, ist das Kabel vielleicht defekt: Versuchen Sie ein anderes (mehr dazu in der Kabel-Anleitung). Klemme15 versucht es weiter."
 }

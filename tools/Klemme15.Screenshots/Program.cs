@@ -416,6 +416,7 @@ sealed class NoDialogs : IDialogService
     public Task<bool> CopyTextAsync(string text) => Task.FromResult(false);
     public Task<bool> SaveTextAsync(string title, string suggestedName, string extension, string content) => Task.FromResult(false);
     public Task<string?> PickFolderAsync(string title) => Task.FromResult<string?>(null);
+    public Task<Klemme15.App.Services.OpenedText?> OpenTextFileAsync(string title, string description, IReadOnlyList<string> patterns) => Task.FromResult<Klemme15.App.Services.OpenedText?>(null);
     public Task<string?> OpenTextAsync(string title, string description, IReadOnlyList<string> patterns) => Task.FromResult<string?>(null);
     public Task OpenUrlAsync(string url) => Task.CompletedTask;
     public Task ShowAboutAsync(string version) => Task.CompletedTask;

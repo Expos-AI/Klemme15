@@ -60,6 +60,20 @@ public class LinkWatchTests
     }
 
     [Fact]
+    public void Check_gives_the_app_what_to_word_in_the_owners_language()
+    {
+        var watch = new LinkWatch();
+        watch.Start(T0);
+        watch.Completed(Answer(800), T0.AddSeconds(1));
+        Assert.Null(watch.Check(T0.AddSeconds(4)));
+        Assert.Equal(new LinkTrouble(5), watch.Check(T0.AddSeconds(6)));
+
+        watch.Completed(Answer(810), T0.AddSeconds(7));
+        for (var i = 1; i <= LinkWatch.EmptyUpdates; i++) watch.Completed(Answer(null), T0.AddSeconds(7).AddMilliseconds(i * 100));
+        Assert.Equal(new LinkTrouble(null), watch.Check(T0.AddSeconds(8)));
+    }
+
+    [Fact]
     public void A_value_the_car_never_reported_is_not_a_cable_problem()
     {
         var watch = new LinkWatch();

@@ -487,7 +487,7 @@ public sealed partial class LiveViewModel : PageViewModel
             while (!ct.IsCancellationRequested)
             {
                 await Task.Delay(1000, ct);
-                var problem = watch.Problem(DateTimeOffset.Now);
+                var problem = LinkText(watch.Check(DateTimeOffset.Now));
                 if (problem is not null) OnUi(() => { if (!ct.IsCancellationRequested) LinkProblem = problem; });
             }
         }
@@ -544,7 +544,7 @@ public sealed partial class LiveViewModel : PageViewModel
                 // result is stored before the next is worked out, so a formula of a formula sees this update's value.
                 foreach (var v in EvaluateFormulas(Enumerable.Reverse(inputs).Concat(selected)))
                     if (byId.TryGetValue(v.Parameter.Id, out var vm)) vm.Update(v);
-                LinkProblem = watch.Problem(DateTimeOffset.Now);
+                LinkProblem = LinkText(watch.Check(DateTimeOffset.Now));
                 // Two modules can both report "Battery voltage (V)": the first one ticked keeps the column.
                 var shown = new Dictionary<string, double?>();
                 foreach (var p in selected)
@@ -594,4 +594,12 @@ public sealed partial class LiveViewModel : PageViewModel
         SaveRecordingCommand.RaiseCanExecuteChanged();
         AnalyseCommand.RaiseCanExecuteChanged();
     }
+
+    /// <summary>The "car stopped answering" warning in the owner's language.</summary>
+    private static string? LinkText(LinkTrouble? trouble) => trouble switch
+    {
+        null => null,
+        { Seconds: { } seconds } => Tr.F("live.link.quiet", seconds),
+        _ => Tr.Get("live.link.empty"),
+    };
 }

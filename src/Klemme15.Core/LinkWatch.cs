@@ -48,7 +48,19 @@ public sealed class LinkWatch
         else if (_hadValues) _empty++;
     }
 
-    /// <summary>What to tell the owner right now, or null while the car is answering.</summary>
+    /// <summary>
+    /// What's wrong right now, or null while the car is answering: Seconds is how long it has been quiet, or null when
+    /// it answers but stopped sending values. The app words this in the owner's language; Problem gives the English.
+    /// </summary>
+    public LinkTrouble? Check(DateTimeOffset now)
+    {
+        var quiet = now - _last;
+        if (quiet >= Quiet) return new LinkTrouble((int)quiet.TotalSeconds);
+        if (_empty >= EmptyUpdates) return new LinkTrouble(null);
+        return null;
+    }
+
+    /// <summary>What to tell the owner right now, in English, or null while the car is answering.</summary>
     public string? Problem(DateTimeOffset now)
     {
         var quiet = now - _last;
@@ -59,3 +71,6 @@ public sealed class LinkWatch
         return null;
     }
 }
+
+/// <summary>The car went quiet for this many seconds, or (Seconds null) answers but stopped sending values.</summary>
+public sealed record LinkTrouble(int? Seconds);
