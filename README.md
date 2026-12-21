@@ -15,7 +15,7 @@
 </p>
 
 <p align="center"><a href="https://expos-ai.github.io/Klemme15/#download"><b>Download for Windows, macOS or Linux</b></a><br>
-<a href="https://expos-ai.github.io/Klemme15/">Website</a> &nbsp; <a href="#will-it-work-on-my-car">Supported cars</a> &nbsp; <a href="#quick-start">Quick start</a> &nbsp; <a href="docs/BETA.md">Tester guide</a></p>
+<a href="https://expos-ai.github.io/Klemme15/">Website</a> &nbsp; <a href="https://expos-ai.github.io/Klemme15/de/">Auf Deutsch</a> &nbsp; <a href="#will-it-work-on-my-car">Supported cars</a> &nbsp; <a href="#quick-start">Quick start</a> &nbsp; <a href="docs/BETA.md">Tester guide</a></p>
 
 <p align="center"><sub>No ads, kept going by owners and shops like <a href="#supporters">RPM Motorsport</a>. <a href="#support-klemme15">Help keep it going</a>.</sub></p>
 

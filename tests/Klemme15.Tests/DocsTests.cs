@@ -59,6 +59,21 @@ public class DocsTests
     }
 
     [Fact]
+    public void The_website_says_whats_new_in_this_version_in_both_languages()
+    {
+        // "New lately" under the download names the newest version, so a release updates it on both pages.
+        foreach (var page in new[] { Path.Combine("docs", "index.html"), Path.Combine("docs", "de", "index.html") })
+        {
+            var html = Read(page);
+            Assert.Equal(Version, Regex.Match(html, @"data-news=""([0-9.]+)""").Groups[1].Value);
+            Assert.Contains($"({Version})", html);
+            Assert.Contains("docs/LEGAL.md", html);
+        }
+        Assert.Contains("href=\"de/\"", Read(Path.Combine("docs", "index.html")));
+        Assert.Contains("href=\"../\"", Read(Path.Combine("docs", "de", "index.html")));
+    }
+
+    [Fact]
     public void ReadmeNumbersMatchTheData()
     {
         var readme = Read("README.md");

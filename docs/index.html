@@ -224,7 +224,16 @@
     footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
     footer nav a { color: var(--ink); }
     footer p { max-width: 90ch; margin: 0; }
+      /* What's new: a short list under the download, marked with the terminal 15 rule like the other notes. */
+    .news { margin: 34px 0 0; padding: 2px 0 2px 18px; border-left: 3px solid var(--wire15); max-width: 72ch; }
+    .news p { margin: 0 0 6px; }
+    .news ul { margin: 0; padding-left: 18px; }
+    .news li { margin: 4px 0; }
+    .more { margin-top: 18px; }
+    .bar nav a.lang { font-weight: 600; }
   </style>
+  <link rel="alternate" hreflang="en" href="https://expos-ai.github.io/Klemme15/">
+  <link rel="alternate" hreflang="de" href="https://expos-ai.github.io/Klemme15/de/">
 </head>
 <body>
   <header class="bar">
@@ -233,9 +242,9 @@
       <nav aria-label="Main">
         <a href="#cars">Cars</a>
         <a href="#find" class="wide-only">What it does</a>
-        <a href="#compare" class="wide-only">Compared with ISTA</a>
+        <a href="#e46" class="wide-only">E46</a>
         <a href="#start">Getting started</a>
-        <a href="https://github.com/Expos-AI/Klemme15" class="wide-only">GitHub</a>
+        <a href="de/" class="lang" lang="de" hreflang="de">Deutsch</a>
         <a href="#download" class="get">Download</a>
       </nav>
     </div>
@@ -258,10 +267,20 @@
               <button type="button" data-copy="scoop">Copy</button>
             </div>
           </div>
-          <p class="small">For Windows, macOS and Linux. Free and open source (GPL-3.0). Not affiliated with BMW AG. A beta, validated on a 2006 E90 325i: <a href="#cars">will it work on my car?</a></p>
+          <p class="small">For Windows, macOS and Linux, in English or German. Free and open source (GPL-3.0). Not affiliated with BMW AG. A beta, validated on a 2006 E90 325i: <a href="#cars">will it work on my car?</a></p>
           <p class="small">No ads, kept going by owners and shops like <a href="#supporters">RPM Motorsport</a>. <a href="#support">Help keep it going</a>.</p>
           <p class="small" data-mac-only hidden>Intel Mac? <a data-intel-mac href="https://github.com/Expos-AI/Klemme15/releases">Download the Intel version</a>.</p>
           <p class="small" data-on-phone hidden>Klemme15 runs on a laptop (Windows, Mac or Linux), not on a phone. Open this page on your computer to download it.</p>
+        </div>
+
+        <div class="news" data-news="0.99.69">
+          <p class="small">New lately:</p>
+          <ul class="small">
+            <li>The app and its fault database in German, about 4,000 texts (0.99.69).</li>
+            <li>Fix guides for common E46 faults: the seat occupancy mat, the airbag's supply voltage, the door side airbags and the trunk release (0.99.67).</li>
+            <li>After you clear faults, the ones that come straight back are marked as active, on every module (0.99.64).</li>
+          </ul>
+          <p class="small"><a href="https://github.com/Expos-AI/Klemme15/blob/main/CHANGELOG.md">Everything that changed</a></p>
         </div>
 
         <figure class="diagram off" id="diagram">
@@ -336,7 +355,9 @@
       </div>
     </div>
 
-    <!-- Supported vehicles -->
+      </div>
+    </div>
+
     <section id="cars">
       <div class="wrap">
         <h2>Will it work on my car?</h2>
@@ -360,117 +381,93 @@
           </tbody>
         </table>
         <ul class="notes">
-          <li><b>D-CAN cars</b> (2006 on) get, without BMW files: every module's faults and dash messages, engine readings and live data, the guided tests except the water pump sweep, coding backups, battery registration (most engine computers) and Valvetronic learning (N52 engines only). Your own BMW files (EDIABAS mode) add every module's readings, the other service functions and BMW's fault texts.</li>
-          <li><b>K-line cars</b> (E46 and older) get module identification, engine faults, every module's fault memory, live data, health history and the fuel trim test out of the box (fault layouts confirmed on six modules so far; the MS42 engine's own live values too); BMW's fault texts and the modules' readings need your own BMW files (EDIABAS mode).</li>
-          <li><b>E60, E61, E63, E64 and E8x built before March 2007</b> have no D-CAN and need EDIABAS mode. <b>F- and G-series</b> (Ethernet) aren't supported yet.</li>
+          <li>Without BMW files, D-CAN cars (2006 on) get every module's faults and dash messages, live data, the guided tests, coding backups and battery registration. K-line cars (E46 and older) get every module's fault memory, engine faults and live data. Your own BMW files (EDIABAS mode) add every module's readings, more service functions and BMW's fault texts.</li>
+          <li>E60, E61, E63, E64 and E8x built before March 2007 have no D-CAN and need EDIABAS mode. F- and G-series cars (Ethernet) aren't supported yet.</li>
         </ul>
       </div>
     </section>
 
-    <section id="find" class="tint">
+    <section id="e46" class="tint">
       <div class="wrap split">
+        <div>
+          <h2>Got an E46?</h2>
+          <p class="lede">The E46 is where Klemme15 has moved fastest lately, thanks to owners who sent in their logs.</p>
+          <dl class="legend">
+            <dt>Every module</dt><dd>The airbag, cluster, body module, lights, climate, immobiliser and the rest, read without BMW files. Fault layouts are confirmed on six modules so far.</dd>
+            <dt>Airbag faults named</dt><dd>Klemme15 tells the early and late airbag modules apart and names their faults, checked against a shop's report on a real car.</dd>
+            <dt>Fix guides</dt><dd>For the seat occupancy mat, the airbag's supply voltage, the door side airbags and the trunk release: the usual cause, what to check first, and how to stay safe around airbags.</dd>
+            <dt>Early engines</dt><dd>An MS42 engine computer that ignores OBD-II still gives its faults, and eight live values, over BMW's own protocol.</dd>
+            <dt>On a Mac</dt><dd>The K-line speed the E46 needs works on macOS, confirmed on a real car.</dd>
+          </dl>
+          <p class="small more">Tried it on your E46? A <a href="https://github.com/Expos-AI/Klemme15/issues/new?template=beta-report.yml">test drive report</a> confirms it for every owner with the same car.</p>
+        </div>
+        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="media/plain-english.jpg" width="720" height="900" aria-label="An E46 airbag fault explained in plain words, then its fix guide"><source src="media/plain-english.mp4" type="video/mp4"></video></div><figcaption>An airbag fault on a demo E46 330i: what it means, how urgent it is, and the checks to do.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="find">
+      <div class="wrap split reverse">
         <div>
           <h2>Find out what's wrong, in plain words</h2>
           <p class="lede">Plug in, press one button, and Klemme15 asks every module in the car for its faults, then tells you what each one means and whether it needs fixing.</p>
           <dl class="legend">
-            <dt>Quick test</dt><dd>Finds every fitted module with one broadcast and reads its part number and fault memory. 45 E90-family modules, 23 E46 modules.</dd>
-            <dt>One cause, not many</dt><dd>Faults that belong together are grouped: one low-voltage event, several modules that lost contact with the same one, or faults from the same mileage.</dd>
-            <dt>Every code explained</dt><dd>206 E90-family BMW codes researched in our own words with sources (and shown on other families where the module is the same version), all 2,066 standard OBD-II codes, and BMW's own text for your exact module when you have your BMW files.</dd>
-            <dt>Sorted by what matters</dt><dd>Fix now, worth checking, or background, so ten codes don't turn into ten parts.</dd>
-            <dt>Why the triangle is lit</dt><dd>396 dash (Check Control) messages decoded, even when no module has a fault code.</dd>
-            <dt>The car's story</dt><dd>The instrument cluster remembers its last warnings with the mileage. Klemme15 tells them as a timeline: a puncture here, a battery dip there.</dd>
-            <dt>Clear faults</dt><dd>Shadow and Info memory included, per module or the whole car, and Klemme15 shows which ones come straight back.</dd>
-            <dt>See where it is</dt><dd>A top view of the car with each fault pinned to the part it points at.</dd>
+            <dt>Quick test</dt><dd>Finds every fitted module with one broadcast and reads its part number and fault memory, then shows each fault on a top view of the car.</dd>
+            <dt>Every code explained</dt><dd>BMW codes researched in our own words with sources, all 2,066 standard OBD-II codes, and BMW's own text for your exact module when you have your BMW files.</dd>
+            <dt>What matters first</dt><dd>Fix now, worth checking, or background, with faults from one cause grouped, so ten codes don't turn into ten parts.</dd>
+            <dt>Why the triangle is lit</dt><dd>396 dash (Check Control) messages decoded, and the cluster's own history of them with the mileage.</dd>
           </dl>
+          <p class="small more"><a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/FAULT-DATA.md">Where the fault meanings come from</a></p>
         </div>
-        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="media/quick-test.jpg" width="720" height="900" aria-label="Klemme15 Faults page with faults sorted by priority, health trends and the car's warning history"><source src="media/quick-test.mp4" type="video/mp4"></video></div><figcaption>Demo E90 335i, recorded from the app.</figcaption></figure>
-      </div>
-      <div class="wrap pair">
-        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="media/plain-english.jpg" width="720" height="900" aria-label="A fault explained in plain English, then its troubleshooting steps"><source src="media/plain-english.mp4" type="video/mp4"></video></div>
-          <figcaption>An airbag fault on a demo E46 330i: what the code means, how urgent it is, and the checks to do, with the sources the meaning comes from.</figcaption></figure>
-        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="media/battery-drain.jpg" width="720" height="900" aria-label="The battery drain finder: clues from the car, days until it won't start, the fuse hunt"><source src="media/battery-drain.mp4" type="video/mp4"></video></div>
-          <figcaption>Battery flat after the car sits? What the car recorded, how many days your parked current leaves you, and the hunt for the circuit, one fuse at a time. Demo E84 X1.</figcaption></figure>
+        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="media/quick-test.jpg" width="720" height="900" aria-label="A quick test: every module lights up on the car drawing, then its faults"><source src="media/quick-test.mp4" type="video/mp4"></video></div><figcaption>Demo E90 335i, recorded from the app.</figcaption></figure>
       </div>
     </section>
 
-    <section id="test">
-      <div class="wrap split reverse">
-        <div>
-          <h2>Test the part before you buy it</h2>
-          <p class="lede">Guided tests tell you what to do (idle, hold 2,500 rpm, blip the throttle), graph what the engine does, and finish with a plain verdict.</p>
-          <dl class="legend">
-            <dt>Fuel trim test</dt><dd>Lean at idle but fine at 2,500 rpm is a vacuum leak; lean everywhere is fuel delivery or the air mass meter.</dd>
-            <dt>Start from a symptom</dt><dd>No code, or no idea where to begin? Pick what the car does and get what it already reports, then what to do in order.</dd>
-            <dt>Vacuum leak hunter</dt><dd>A diagnostic chain that measures your fuel trims, asks you to lift the oil filler cap, and points to the crankcase vent valve or the leak. Anyone can write a chain; chains only read and ask.</dd>
-            <dt>VANOS, cylinders, water pump</dt><dd>Target against actual, cylinder by cylinder, requested pump speed against real speed.</dd>
-            <dt>Rough idle and air conditioning</dt><dd>Idle with the air conditioning off, then on: does the idle hunt, does it chug when the compressor engages, does one cylinder falter under the load, or is the engine fine and the shake coming through the mounts.</dd>
-            <dt>Charging system</dt><dd>Battery at rest, alternator at idle and under load: a tired battery or a weak alternator?</dd>
-            <dt>Why won't it start?</dt><dd>Battery, cranking and the start-chain faults, routed to a cause.</dd>
-            <dt>How to check it</dt><dd>Multimeter and swap checks under matching faults: connectors, grounds, VANOS solenoids, coils, sensors.</dd>
-            <dt>Readings and live data</dt><dd>Engine values out of the box, every module's values with your BMW files. Live graphs, CSV recording and an Analyse page to replay a log. Search for any value the engine computer reports, like knock or VANOS targets, and add it to the graphs. Normal values from published sources next to some readings (coolant on the M52TU, a rested battery on every car). Presets, your own formula values, a wideband on the same timeline, and two runs laid over each other on the Analyse page.</dd>
-            <dt>Garage mode</dt><dd>A high-contrast theme, black on white with larger small print, for a laptop on the fender in daylight.</dd>
-          </dl>
-        </div>
-        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="media/tests.jpg" width="720" height="900" aria-label="Klemme15 Tests page with a fuel trim test graph"><source src="media/tests.mp4" type="video/mp4"></video></div><figcaption>Demo E82 135i, sped up, recorded from the app.</figcaption></figure>
-      </div>
-      <div class="wrap pair">
-        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="media/step-by-step.jpg" width="720" height="900" aria-label="The Vacuum leak hunter asking its question and giving its verdict"><source src="media/step-by-step.mp4" type="video/mp4"></video></div>
-          <figcaption>The Vacuum leak hunter compares your fuel trims at idle and 2,500 rpm, asks one question and points to the likely cause. Demo E46 325i, sped up.</figcaption></figure>
-      </div>
-    </section>
-
-    <section id="workshop" class="tint">
+    <section id="test" class="tint">
       <div class="wrap split">
         <div>
-          <h2>Do the workshop jobs yourself</h2>
-          <p class="lede">Service functions check the car first, ask you to confirm each requirement, run BMW's own procedure for your module version and show the result.</p>
-          <p class="soft">Battery registration (on most engine computers) and Valvetronic learning (N52 engines with MSV70 or MSV80 engine computers only) work over the cable alone; the rest use your own BMW files (EDIABAS mode). If a module refuses, Klemme15 says why in plain words and lists the faults it has stored.</p>
+          <h2>Test the part before you buy it</h2>
+          <p class="lede">Guided tests tell you what to do (idle, hold 2,500 rpm, switch the air conditioning on), graph what the engine does, and finish with a plain verdict.</p>
           <dl class="legend">
-            <dt>Battery registration</dt><dd>After fitting a new battery. Validated on an E90.</dd>
-            <dt>Service reminders</dt><dd>Oil, brake pads, brake fluid, microfilter, spark plugs, vehicle check.</dd>
-            <dt>Engine</dt><dd>Adaptation reset, Valvetronic and DISA learning, cylinder cut-out test, fuel tank leak test, VANOS flush.</dd>
-            <dt>Component tests</dt><dd>Radiator fan, fuel pump, thermostat, electric water pump, throttle, DISA flap, purge valve.</dd>
-            <dt>Steering lock</dt><dd>Red steering wheel on an early E90 with a key slot? Clear the lock's event counters after charging the battery, the reset owners ask for most. Keys and immobiliser data are never touched.</dd>
-            <dt>Brakes, DSC, steering</dt><dd>Steering angle calibration, ABS unit bleeding, flat tyre monitor reset, wheel speed sensor test.</dd>
-            <dt>Gearbox, xDrive, diesel</dt><dd>Automatic gearbox adaptation reset, SMG learning, xDrive relearn, glow plugs, EGR, injector codes.</dd>
-            <dt>Body</dt><dd>Windows, sunroof, climate flaps, rain sensor, and restarting a frozen iDrive, Bluetooth or amplifier without pulling the battery.</dd>
+            <dt>Fuel trim test</dt><dd>Lean at idle but fine at 2,500 rpm is a vacuum leak; lean everywhere is fuel delivery or the air mass meter.</dd>
+            <dt>Vacuum leak hunter</dt><dd>Measures your fuel trims, asks you to lift the oil filler cap, and points to the crankcase vent valve or the leak.</dd>
+            <dt>Start from a symptom</dt><dd>No code? Pick what the car does and get what it already reports, then what to check, in order.</dd>
+            <dt>Live data</dt><dd>Graphs, recording and replay, any value the engine computer reports, and normal values from published sources next to some of them.</dd>
           </dl>
-          <p class="small" style="margin-top: 18px">78 functions in all, all experimental. Battery registration is validated on an E90; every function stays behind the experimental switch until it is marked validated.</p>
+          <p class="small more"><a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/LIVE-DATA.md">More about live data and tests</a></p>
         </div>
-        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="media/service.jpg" width="720" height="900" aria-label="Klemme15 Service page running a service function"><source src="media/service.mp4" type="video/mp4"></video></div><figcaption>Demo E90 325i, recorded from the app.</figcaption></figure>
+        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="media/tests.jpg" width="720" height="900" aria-label="The idle and air conditioning test, graphed, with its verdict"><source src="media/tests.mp4" type="video/mp4"></video></div><figcaption>Demo E82 135i, sped up, recorded from the app.</figcaption></figure>
       </div>
     </section>
 
-    <section id="coding">
+    <section id="workshop">
       <div class="wrap split reverse">
         <div>
-          <h2>Code comfort options, with a way back</h2>
-          <p class="lede">Back up a module's coding before any tool touches it, switch popular options, and get the original back automatically if anything reads back wrong.</p>
+          <h2>Workshop jobs and coding, with a way back</h2>
+          <p class="lede">Service functions check the car first, ask you to confirm each requirement and run BMW's own procedure for your module. Coding backs up first and puts the original back if anything reads back wrong.</p>
           <dl class="legend">
-            <dt>Backup, compare, restore</dt><dd>For the comfort modules on D-CAN cars, with no BMW files. Restoring writes to the module, so it's experimental.</dd>
-            <dt>Quick codes</dt><dd>LED bulb-check off, digital speed, mirror fold, windows that keep closing when a door opens, and more. Experimental.</dd>
-            <dt>Never guesses</dt><dd>An option unlocks only when Klemme15 knows exactly where it lives on your module: verified against NCS Expert, learned from another tool, or a shared coding map.</dd>
-            <dt>FRM3 protection</dt><dd>The footwell module that corrupts itself on a voltage dip is recognised by its part number and only written to at 13.0 V or more, on a charger.</dd>
-            <dt>Retrofit checker</dt><dd>Notices a swapped or added module and tells you what the job needs.</dd>
+            <dt>Battery registration</dt><dd>After fitting a new battery, over the cable alone on most engine computers. Validated on an E90.</dd>
+            <dt>Resets and calibrations</dt><dd>Service reminders, adaptations, steering angle, ABS bleeding and more: 78 functions, most with your BMW files, all experimental.</dd>
+            <dt>Comfort coding</dt><dd>Backup, compare and restore for the comfort modules on D-CAN cars, and quick codes that only unlock when Klemme15 knows exactly where the option lives on your module.</dd>
+            <dt>Steering lock</dt><dd>Red steering wheel on an early E90? Clear the lock's event counters. Keys and immobiliser data are never touched.</dd>
           </dl>
+          <p class="small more"><a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/SERVICE-FUNCTIONS.md">Every service function</a> and <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/CODING.md">how coding stays safe</a></p>
         </div>
-        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="media/coding.jpg" width="720" height="900" aria-label="Klemme15 Coding page with a module backup and comparison"><source src="media/coding.mp4" type="video/mp4"></video></div><figcaption>Demo E90 325i, recorded from the app.</figcaption></figure>
+        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="media/service.jpg" width="720" height="900" aria-label="The Service page and its list of functions"><source src="media/service.mp4" type="video/mp4"></video></div><figcaption>Demo E90 325i, recorded from the app.</figcaption></figure>
       </div>
     </section>
 
     <section id="health" class="tint">
       <div class="wrap split">
         <div>
-          <h2>Keep it healthy, and buy the right one</h2>
+          <h2>Buy the right one, and keep it healthy</h2>
           <p class="lede">Every quick test leaves a small record on your computer, so Klemme15 can spot what's drifting before it becomes a fault.</p>
           <dl class="legend">
-            <dt>Health over time</dt><dd>A battery resting lower each week, charging out of range, fuel trims creeping lean, faults that keep coming back.</dd>
-            <dt>Your cars</dt><dd>Every car you've scanned, with its latest state: a fleet view for a family or a small shop.</dd>
-            <dt>Buying a used BMW?</dt><dd>The mileage check reads what every module remembers, including the engine computer's own count, and compares it with the odometer, so a wound-back cluster shows up. It also flags safety faults and freshly cleared codes.</dd>
-            <dt>Private</dt><dd>The history stores no VIN and stays on your computer. Forget a car with one click.</dd>
+            <dt>Buying a used BMW?</dt><dd>Compares the mileage every module remembers with the odometer, so a wound-back cluster shows up, and flags safety faults and freshly cleared codes.</dd>
+            <dt>Health over time</dt><dd>A battery resting lower each week, fuel trims creeping lean, faults that keep coming back. No VIN stored.</dd>
+            <dt>Battery going flat?</dt><dd>What the car recorded, how many days your parked current leaves you, and the hunt for the circuit, one fuse at a time.</dd>
           </dl>
         </div>
-        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="media/buying-check.jpg" width="720" height="900" aria-label="Klemme15 pre-purchase check comparing the mileage each module remembers"><source src="media/buying-check.mp4" type="video/mp4"></video></div><figcaption>Demo E70 X5 3.0si, recorded from the app.</figcaption></figure>
+        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="media/buying-check.jpg" width="720" height="900" aria-label="The buying check comparing the mileage each module remembers"><source src="media/buying-check.mp4" type="video/mp4"></video></div><figcaption>Demo E70 X5 3.0si, recorded from the app.</figcaption></figure>
       </div>
     </section>
 
@@ -480,19 +477,11 @@
           <h2>Catch the fault that only happens sometimes</h2>
           <p class="lede">Say what you're chasing, drive, and Klemme15 saves the minute before and after it happens.</p>
           <dl class="legend">
-            <dt>Ghost Hunter</dt><dd>An intermittent misfire, a voltage dip, a lean idle, a chug at idle, running rich, overheating, a charging dropout, a stall. When it happens, Klemme15 saves a snapshot with the minute before and the minute after, and for a misfire it names the rough cylinder. A <i>Right now</i> list shows what each watch is waiting for.</dd>
-            <dt>Known good baselines</dt><dd>The healthy range drawn behind your log, lined up by engine speed, with a line saying where your engine leaves it. Make one from your own car when it runs well, or share it: a check on GitHub builds your engine's community baseline. An N52 physics model ships, clearly labelled as not measured.</dd>
-            <dt>Sustained drift</dt><dd>With a baseline chosen, Klemme15 says whether a value stayed outside the healthy range and from what point in the log. A measure of distance from the baseline, not a failure forecast.</dd>
-            <dt>Live values on the car</dt><dd>Coolant, battery voltage, oil and intake temperature on the top view of the car, where each one happens, amber or red when out of range.</dd>
+            <dt>Ghost Hunter</dt><dd>A misfire, a voltage dip, a lean idle, overheating, a stall. When it happens, Klemme15 saves a snapshot, and for a misfire it names the cylinder.</dd>
+            <dt>Known good baselines</dt><dd>The healthy range drawn behind your log, with a line saying where your engine leaves it.</dd>
           </dl>
         </div>
-        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="media/ghost-hunter.jpg" width="720" height="900" aria-label="Klemme15 Ghost Hunter watching for a condition and saving a capture"><source src="media/ghost-hunter.mp4" type="video/mp4"></video></div><figcaption>Demo E39 540i, sped up, recorded from the app.</figcaption></figure>
-      </div>
-      <div class="wrap pair">
-        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="media/compare-healthy.jpg" width="720" height="900" aria-label="A healthy fuel trim band drawn behind a log that runs lean at idle"><source src="media/compare-healthy.mp4" type="video/mp4"></video></div>
-          <figcaption>A healthy band behind your log. This one runs lean at idle and fine above it: the vacuum-leak pattern.</figcaption></figure>
-        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="media/live-on-car.jpg" width="720" height="900" aria-label="Coolant, engine speed and battery voltage shown live on the top view of the car"><source src="media/live-on-car.mp4" type="video/mp4"></video></div>
-          <figcaption>Live values where they happen: coolant at the engine, voltage at the battery.</figcaption></figure>
+        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="media/ghost-hunter.jpg" width="720" height="900" aria-label="The Ghost Hunter watching for a condition and saving a capture"><source src="media/ghost-hunter.mp4" type="video/mp4"></video></div><figcaption>Demo E39 540i, sped up, recorded from the app.</figcaption></figure>
       </div>
     </section>
 
@@ -500,20 +489,15 @@
       <div class="wrap split">
         <div>
           <h2>Get help from anyone, anywhere</h2>
-          <p class="lede">Send one file instead of a list of codes. Whoever helps you opens your car read-only.</p>
+          <p class="lede">Send one file instead of a list of codes. Whoever helps you opens your car read-only, with your note on top and the VIN removed.</p>
           <dl class="legend">
-            <dt>Snapshots (.k15)</dt><dd>Modules, faults, dash messages, health trends, your test graphs and, if you include it, the last minute of live data, in one file, opened read-only with your note on top. VIN removed. No Klemme15 on the other end? <a href="viewer.html">Open a snapshot in the browser</a>.</dd>
-            <dt>Fingerprints</dt><dd>Every snapshot has a short fingerprint. Post it next to the file and the buyer or helper can see the file wasn't changed.</dd>
-            <dt>Compare two snapshots</dt><dd>Before and after a repair: which faults are gone, which are new, and which are still there.</dd>
-            <dt>Session recordings (.k15log)</dt><dd>Record everything Klemme15 asks and the car answers, then play it back later without the car. It contains the VIN, so share it privately. Pending field validation.</dd>
-            <dt>Service captures</dt><dd>Ran a service function with your BMW files? Save what it sent (VIN removed) and share it, and it can work without BMW files for owners of the same module.</dd>
-            <dt>Community reading maps</dt><dd>Small files, worked out on real cars, that let Klemme15 show a module's values without BMW files. Read requests only. Pending field validation.</dd>
-            <dt>Forum post</dt><dd>One click copies a short summary with the VIN removed, ready for E90Post, Reddit or Bimmerforums.</dd>
-            <dt>Reports</dt><dd>HTML, Markdown or JSON.</dd>
-            <dt>Phone dashboard</dt><dd>Leave a small Linux computer on the OBD port and watch gauges and faults on your phone. A Raspberry Pi needs a build from source for now.</dd>
+            <dt>Snapshots</dt><dd>Modules, faults, dash messages, health trends and your test graphs in one file. No Klemme15 on the other end? <a href="viewer.html">Open a snapshot in the browser</a>.</dd>
+            <dt>Before and after</dt><dd>Compare two snapshots: which faults are gone, which are new, which are still there.</dd>
+            <dt>Forum post</dt><dd>One click copies a short summary, ready for E90Post, Reddit or Bimmerforums.</dd>
           </dl>
+          <p class="small more"><a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/SNAPSHOTS.md">More about snapshots</a></p>
         </div>
-        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="media/share.jpg" width="720" height="900" aria-label="A shared Klemme15 snapshot opened read-only with the owner's note"><source src="media/share.mp4" type="video/mp4"></video></div><figcaption>Demo E89 Z4 sDrive35i, recorded from the app.</figcaption></figure>
+        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="media/share.jpg" width="720" height="900" aria-label="Sharing a snapshot with a note for the forum"><source src="media/share.mp4" type="video/mp4"></video></div><figcaption>Demo E89 Z4 sDrive35i, recorded from the app.</figcaption></figure>
       </div>
     </section>
 
@@ -522,13 +506,10 @@
         <h2>Built for owners, not dealerships</h2>
         <p class="lede">Factory tools are made for workshops with a licence, a dedicated laptop and an afternoon to install them. Klemme15 runs on the laptop you already have.</p>
         <div class="points">
-          <div><h3>Small and portable</h3><p>Unzip and run, or install with Scoop on Windows. It runs on the Windows, Mac or Linux laptop you already have, without a licence key or a virtual machine.</p></div>
-          <div><h3>Careful with your modules</h3><p>Every coding change is backed up, read back and put back automatically if anything is off. The FRM3 footwell module, which can corrupt itself on a voltage dip, is only written to at 13.0 V or more.</p></div>
-          <div><h3>Checks your cable first</h3><p>Most "the software doesn't work" moments are the cable. Before it talks to the car, Klemme15 looks for the signs of a cloned chip, a slow latency setting or a port another program holds, and tells you what to change.</p></div>
-          <div><h3>Survives a pulled cable</h3><p>If a job is cut off by a loose cable, a sleeping laptop or a forced restart, Klemme15 remembers it and says what to do next. The water pump test's pump is switched off again when you reconnect; other part tests end on BMW's own timeout. The laptop stays awake while jobs run.</p></div>
-          <div><h3>In English or German</h3><p>The app speaks your computer's language when it has it, and you can switch in the Garage. Fault meanings, guides, dash warnings and service descriptions are translated too, and in German you see BMW's own German wording where your files have it. <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/TRANSLATING.md">Help translate</a>.</p></div>
-          <div><h3>Downloads you can verify</h3><p>Every release is built in the open by GitHub from this repository, with checksums and a signed record of exactly which code it was built from.</p></div>
-          <div><h3>Private by design</h3><p>No account, no analytics, no ads. Nothing you read from your car leaves your computer unless you choose to share it. <a href="https://github.com/Expos-AI/Klemme15/blob/main/PRIVACY.md">Privacy policy</a>.</p></div>
+          <div><h3>Small and portable</h3><p>Unzip and run, or install with Scoop on Windows. No licence key, no virtual machine.</p></div>
+          <div><h3>Careful with your modules</h3><p>Every write is backed up, read back and undone if anything is off. Nothing is written on a weak battery, and Klemme15 checks your cable before it talks to the car.</p></div>
+          <div><h3>In English or German</h3><p>The app speaks your computer's language and you can switch in the Garage. Fault meanings, guides and dash warnings are translated too. <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/TRANSLATING.md">Help translate</a>.</p></div>
+          <div><h3>Private by design</h3><p>No account, no analytics, no ads. Nothing you read from your car leaves your computer unless you share it. <a href="https://github.com/Expos-AI/Klemme15/blob/main/PRIVACY.md">Privacy policy</a>.</p></div>
         </div>
       </div>
     </section>
@@ -541,7 +522,7 @@
           <table class="vs">
             <thead><tr><th scope="col"><span class="soft" style="font-size: 15px; font-weight: 600; font-stretch: 100%">For an owner at home</span></th><th scope="col">ISTA</th><th scope="col">Klemme15</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Read and clear faults in every module, including Shadow and Info memory</th><td>Yes</td><td class="us">Yes on D-CAN cars. K-line cars: the engine, or every module with your BMW files</td></tr>
+              <tr><th scope="row">Read and clear faults in every module, including Shadow and Info memory</th><td>Yes</td><td class="us">Yes on D-CAN cars. K-line cars: every module's fault memory, and BMW's texts with your BMW files</td></tr>
               <tr><th scope="row">Fault meanings</th><td>BMW's texts, written for workshops</td><td class="us">Plain words in English or German, sorted by priority, with what to check next. BMW's own text needs your files or an optional third-party download</td></tr>
               <tr><th scope="row">Live values and module status</th><td>Yes</td><td class="us">Engine values out of the box, every module with your BMW files. Graphs, recording and replay</td></tr>
               <tr><th scope="row">Guided fault finding and component tests</th><td>Yes, test plans for each fault</td><td class="us">A smaller set of graphed tests and diagnostic chains</td></tr>
@@ -558,6 +539,7 @@
           </table>
         </div>
       </div>
+      </div>
     </section>
 
     <section id="start">
@@ -565,27 +547,11 @@
         <h2>Your car, a cable, ten minutes</h2>
         <p class="lede">Klemme15 talks to E-series BMWs through a K+DCAN cable, the inexpensive USB cable sold for INPA and NCS Expert.</p>
         <ol class="steps">
-          <li><h3>Get the cable</h3><p>A K+DCAN USB cable with a K-line / D-CAN switch (more below). Set the switch for your car before plugging in.</p></li>
-          <li><h3>Install Klemme15</h3><p>Download the .zip for Windows, macOS or Linux and run it, or on Windows: <code>scoop bucket add klemme15 https://github.com/Expos-AI/Klemme15</code> then <code>scoop install klemme15</code>. No installer, no account. Every download comes with checksums and a signed build record, so you can <a href="https://github.com/Expos-AI/Klemme15/blob/main/SECURITY.md#verifying-your-download">check it</a>.</p></li>
-          <li><h3>Run a quick test</h3><p>Ignition on, pick your model in the Garage and press Connect to my car. Choose the port, press Check cable, then Connect and Run quick test. No car nearby? Open a demo car.</p></li>
+          <li><h3>Get the cable</h3><p>A K+DCAN USB cable with an FTDI chip and a K-line / D-CAN switch: K-line for the E46 and older, D-CAN for the E90 family and newer. The <a href="https://www.amazon.com/dp/B079KC43WG">AntiBreak cable with switch</a> is the one Klemme15 is validated with.</p></li>
+          <li><h3>Install Klemme15</h3><p>Download the .zip for Windows, macOS or Linux and run it, or on Windows: <code>scoop install klemme15</code> after adding the bucket above. No installer, no account. Every download comes with checksums and a signed build record, so you can <a href="https://github.com/Expos-AI/Klemme15/blob/main/SECURITY.md#verifying-your-download">check it</a>.</p></li>
+          <li><h3>Run a quick test</h3><p>Ignition on, pick your model in the Garage and press Connect to my car. Check cable, connect, and run the quick test. No car nearby? Open a demo car.</p></li>
         </ol>
-
-        <div style="margin-top: 64px">
-          <div>
-            <h3 style="font-size: 28px">Which cable?</h3>
-            <p class="soft">A K+DCAN USB cable with a switch, the kind sold for INPA and NCS Expert. What matters:</p>
-            <dl class="legend">
-              <dt>A K-line / D-CAN switch</dt><dd>K-line for the E46, E39, E53, E38, Z4 E85/E86, X3 E83 (to 2006) and E36; D-CAN for the E90 family and newer (see the table above). Without it, a cable only works on one kind of car.</dd>
-              <dt>An FTDI chip</dt><dd>Klemme15 recognises FTDI cables by itself and picks the right port; on Windows the driver usually installs automatically.</dd>
-              <dt>Validated with Klemme15</dt><dd>The inexpensive <a href="https://www.amazon.com/dp/B079KC43WG">AntiBreak K+DCAN cable with switch</a> (FTDI), used on a 2006 E90 325i for all field validation so far: quick test, faults, dash messages, live data, fuel trim test and battery registration.</dd>
-              <dt>Also popular</dt><dd>The <a href="https://www.bimmergeeks.net/store">BimmerGeeks</a> K+DCAN cables, and plenty of plain FTDI cables with a switch. Klemme15 isn't affiliated with any seller.</dd>
-              <dt>Klemme15 checks it</dt><dd>In the Garage, press Connect to my car, then Check cable: it tells you whether the chip is a genuine FTDI or shows the signs of a clone, whether the latency timer is slowing things down (and exactly where to set it to 1 ms), and whether another program still has the port.</dd>
-              <dt>Only have an ELM327?</dt><dd>A Bluetooth or USB ELM327 adapter works on D-CAN cars, no BMW files needed, slower than a cable. It's new, so please tell us how it goes (<a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/CABLE.md#elm327-adapters">how</a>).</dd>
-              <dt>No laptop in the car?</dt><dd>A cable behind a Wi-Fi bridge (ser2net or an ESP32) works too, best on D-CAN cars.</dd>
-            </dl>
-            <p class="small" style="margin-top: 18px">Tell us which cable you used in a <a href="https://github.com/Expos-AI/Klemme15/issues/new?template=beta-report.yml">test drive report</a>: one report confirms it for everyone with the same car and cable.</p>
-          </div>
-        </div>
+        <p class="small more">Cable questions, an ELM327 on a D-CAN car, or a Wi-Fi bridge: the <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/CABLE.md">cable guide</a> covers them.</p>
       </div>
     </section>
 
@@ -630,19 +596,19 @@
     <section id="support" class="tint">
       <div class="wrap">
         <h2>Help keep it going</h2>
-        <p class="lede">Klemme15 is free and will stay free, with nothing locked, no ads and no account. It's built in spare time, so every report, share and kind word matters. Thank you to everyone who has helped so far. If you'd like to help too, this is what makes the biggest difference.</p>
+        <p class="lede">Klemme15 is free and will stay free, with nothing locked, no ads and no account. It's built in spare time, so every report, share and kind word matters.</p>
         <div class="points">
-          <div><h3>Tell us how it went</h3><p>A <a href="https://github.com/Expos-AI/Klemme15/issues/new?template=beta-report.yml">test drive report</a> with your model, cable and what worked moves a feature from experimental to confirmed for everyone with the same car. Good news is just as useful as bad.</p></div>
-          <div><h3>Report what's wrong</h3><p>A <a href="https://github.com/Expos-AI/Klemme15/issues/new/choose">bug report</a> with a snapshot of your car is usually enough to find and fix it. One E46 owner's logs and his shop's report are how Klemme15 learned to read every module on his car and name his airbag faults correctly (<a href="https://github.com/Expos-AI/Klemme15/issues/40">#40</a>).</p></div>
-          <div><h3>Tell another owner</h3><p>Most people find Klemme15 because someone mentioned it on a forum, in a group or in the comments. A star on <a href="https://github.com/Expos-AI/Klemme15">GitHub</a> helps people find it too.</p></div>
-          <div><h3>Leave a tip</h3><p>If it saved you a trip to the shop and you'd like to say thanks, you can leave a tip with <a href="https://paypal.me/KindricC">PayPal</a> or through <a href="https://github.com/sponsors/Expos-AI">GitHub Sponsors</a>. It's never expected, and it means a lot when it happens. A tip doesn't buy support or features, Klemme15 isn't a charity so it isn't tax-deductible, and it doesn't change that Klemme15 comes with no warranty (<a href="https://github.com/Expos-AI/Klemme15/blob/main/LICENSE">license</a>).</p></div>
+          <div><h3>Tell us how it went</h3><p>A <a href="https://github.com/Expos-AI/Klemme15/issues/new?template=beta-report.yml">test drive report</a> with your model and cable moves a feature from experimental to confirmed for everyone with the same car.</p></div>
+          <div><h3>Report what's wrong</h3><p>A <a href="https://github.com/Expos-AI/Klemme15/issues/new/choose">bug report</a> with a snapshot is usually enough. One E46 owner's logs are how Klemme15 learned to read every module on his car (<a href="https://github.com/Expos-AI/Klemme15/issues/40">#40</a>).</p></div>
+          <div><h3>Tell another owner</h3><p>Most people find Klemme15 through a forum, a group or the comments. A star on <a href="https://github.com/Expos-AI/Klemme15">GitHub</a> helps too.</p></div>
+          <div><h3>Leave a tip</h3><p>If it saved you a trip to the shop, you can say thanks with <a href="https://paypal.me/KindricC">PayPal</a> or <a href="https://github.com/sponsors/Expos-AI">GitHub Sponsors</a>. Never expected. A tip doesn't buy support or a warranty, and Klemme15 isn't a charity.</p></div>
         </div>
         <h3 id="supporters">Supporters</h3>
         <p>These people and businesses have left a tip to help keep Klemme15 going. Thank you.</p>
         <ul>
           <li><a href="https://rpmmotorsport.net">RPM Motorsport</a>, Victoria, BC, the first business to support Klemme15</li>
         </ul>
-        <p>Names are only added with permission, so the list grows as people say yes. If you've left a tip and would like to be listed, or taken off the list, send a message or <a href="https://github.com/Expos-AI/Klemme15/issues/new/choose">open an issue</a>. Being listed is a thank-you, not an endorsement: supporters haven't reviewed or vouched for the software.</p>
+        <p class="small">Names are only added with permission. To be listed, or taken off the list, <a href="https://github.com/Expos-AI/Klemme15/issues/new/choose">open an issue</a> or send a message. Being listed is a thank-you, not an endorsement.</p>
       </div>
     </section>
   </main>
@@ -657,7 +623,7 @@
         <a href="https://github.com/Expos-AI/Klemme15/blob/main/SECURITY.md">Security</a>
         <a href="https://github.com/Expos-AI/Klemme15/blob/main/LICENSE">License</a>
         <a href="https://paypal.me/KindricC">Support the project</a>
-        <a href="https://github.com/Expos-AI/Klemme15/issues/new?template=beta-report.yml">Report a test drive</a>
+        <a href="de/" lang="de" hreflang="de">Deutsch</a>
       </nav>
       <p>Copyright © 2026 Kindric Castro. GPL-3.0. Klemme15 is an independent open-source project, not affiliated with or endorsed by BMW AG. BMW is a trademark of BMW AG.</p>
     </div>

@@ -8,7 +8,7 @@ Every release, before tagging:
 4. Roadmap: move finished items from Next to Done.
 5. Privacy: anything new that's saved to disk or goes online must be in `PRIVACY.md`.
 6. CI: the docs tests fail if the release notes don't match the version, if a number in the README or roadmap no longer matches the data, or if a link between the docs is broken. Check the layout report on the screenshots branch too.
-7. Website (`docs/index.html`, served by GitHub Pages): every user-facing feature belongs in the right feature section, with a screenshot from the screenshots branch when it has a page of its own; keep the jump links, the "Will it work on my car?" table, the ISTA comparison and the page description current. Check it at phone and desktop width (no sideways scrolling).
+7. Website (`docs/index.html` in English and `docs/de/index.html` in German, served by GitHub Pages; change both together): update "New lately" under the download (its `data-news` and first item name this version; DocsTests checks it), and keep the "Will it work on my car?" table, the E46 section, the ISTA comparison and the page description current. The homepage is kept short on purpose: a feature section has a lede, three to five lines and one clip, and the detail goes in the docs page it links to. Check both pages at phone and desktop width (no sideways scrolling).
 8. Everything else a visitor reads: `SECURITY.md`, `CONTRIBUTING.md`, the docs a new feature touches (`docs/*.md`), the About window, and the winget description (`scripts/update-packaging.sh`).
 9. GitHub "About" (repository settings, the gear next to About): keep the description and topics below in sync when the feature set changes.
 
