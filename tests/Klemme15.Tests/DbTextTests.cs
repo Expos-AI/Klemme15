@@ -98,6 +98,7 @@ public partial class DbTextTests
         Assert.True(wrong.Count == 0, string.Join("\n", wrong.Take(40)));
     }
 
+    [GeneratedRegex(@"""([A-Z][^""]{39,})""")] private static partial Regex TriageAdvice();
     [GeneratedRegex(@"DbText\.[TF]\(\s*""((?:[^""\\]|\\.)*)""")] private static partial Regex CodeText();
 
     [Theory]
@@ -112,8 +113,9 @@ public partial class DbTextTests
             .Concat(new[] { "Powertrain", "Chassis", "Body", "Safety", "Comfort", "Infotainment" }.Select(c => c.ToLowerInvariant()))
             .Concat(new[] { "X", "P0", "P1", "P3", "C0", "C1", "B0", "B1", "U0", "U1" }
                 .SelectMany(p => "0123456789ABC".Select(c => ObdCodes.Fallback(p + c + "00"))))
+            .Concat(TriageAdvice().Matches(File.ReadAllText(Path.Combine(Root(), "src", "Klemme15.Core", "FaultTriage.cs"))).Select(m => m.Groups[1].Value))
             .Distinct().ToList();
-        Assert.True(texts.Count > 30);
+        Assert.True(texts.Count > 40);
         var missing = texts.Where(t => !code.ContainsKey(t)).ToList();
         Assert.True(missing.Count == 0, $"Add to db/{language}/{DbText.CodeFile}:\n" + string.Join("\n", missing));
     }

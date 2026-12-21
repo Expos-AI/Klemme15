@@ -23,7 +23,14 @@ public enum FaultPriority
 }
 
 /// <summary>Klemme15's answer to "does this need fixing?" for one fault.</summary>
-public sealed record FaultVerdict(FaultPriority Priority, string Label, string Advice);
+public sealed record FaultVerdict(FaultPriority Priority, string Label, string Advice)
+{
+    /// <summary>The advice before {0} was filled in, so the app can show it in another language.</summary>
+    public string AdviceTemplate { get; init; } = Advice;
+
+    /// <summary>What goes into the template's {0}.</summary>
+    public IReadOnlyList<object> AdviceArgs { get; init; } = [];
+}
 
 /// <summary>
 /// Sorts faults into what needs attention and what doesn't, so a list of ten codes doesn't send anyone
@@ -60,10 +67,10 @@ public static class FaultTriage
         var lamp = f.Details.Any(kv => kv.Key.Contains("warning lamp", StringComparison.OrdinalIgnoreCase) && LampOn(kv.Value));
 
         if (f.IsShadow)
-            return new(FaultPriority.Background, "Background",
+            return V(FaultPriority.Background, "Background",
                 "Shadow memory: the module noticed something but didn't count it as a fault, and it never lights a warning. Ignore it unless you have a symptom that matches.");
         if (f.IsInfo)
-            return new(FaultPriority.Background, "Background",
+            return V(FaultPriority.Background, "Background",
                 "Info memory: logged for workshops, never lights a warning. Ignore it unless you have a symptom that matches.");
 
         var supply = SupplyWords.Any(text.Contains);
@@ -72,36 +79,39 @@ public static class FaultTriage
         // Codes our research marks as normally harmless on their own (e.g. the junction box's latching relay after a radio swap):
         // the tip says when they do matter, so they don't go to the top of the list.
         if (f.UsuallyHarmless && f.State is FaultState.Present or FaultState.Intermittent)
-            return new(FaultPriority.CheckIt, "Check it",
+            return V(FaultPriority.CheckIt, "Check it",
                 "Active, but this code is usually harmless on its own. If none of the symptoms in the tip below apply, clear it and see whether it returns.");
         if (f.UsuallyHarmless && count < 10)
-            return new(FaultPriority.Background, "Probably harmless",
+            return V(FaultPriority.Background, "Probably harmless",
                 "Not active now, and this code is usually harmless on its own. Read the tip below; clear it and only investigate if it returns.");
 
         switch (f.State)
         {
             case FaultState.Present when supply:
-                return new(FaultPriority.FixNow, "Fix now",
+                return V(FaultPriority.FixNow, "Fix now",
                     "Active now and about the power supply: check the battery and charging first (battery voltage on the Live data page, or a meter), then the module's fuses and grounds.");
             case FaultState.Present:
-                return new(FaultPriority.FixNow, "Fix now",
+                return V(FaultPriority.FixNow, "Fix now",
                     lamp ? "Active now and it turned on a warning light. Start with the troubleshooting steps below."
                          : "Active now. Start with the troubleshooting steps below.");
             case FaultState.Intermittent:
-                return new(FaultPriority.CheckIt, "Check it",
+                return V(FaultPriority.CheckIt, "Check it",
                     "Intermittent. Clear it and drive; if it returns, check that circuit for loose connectors or chafed wiring.");
         }
 
         if (supply || bus)
             return count >= 10
-                ? new(FaultPriority.CheckIt, "Check it",
-                    $"Not active now, but logged {count} times. A one-off is usually from battery work; this many times points at a weak battery, a bad ground or a loose connector.")
-                : new(FaultPriority.Background, "Probably harmless",
+                ? V(FaultPriority.CheckIt, "Check it",
+                    "Not active now, but logged {0} times. A one-off is usually from battery work; this many times points at a weak battery, a bad ground or a loose connector.", count)
+                : V(FaultPriority.Background, "Probably harmless",
                     bus ? "Not active now. Communication faults are usually logged when a module was asleep, being woken up, or the battery was disconnected. Clear it; only investigate if it returns."
                         : "Not active now. Low-voltage faults are usually left behind by a flat battery, jump-starting or battery work. Clear it; only investigate if it returns.");
 
         return count >= 5
-            ? new(FaultPriority.CheckIt, "Check it", $"Not active, but logged {count} times. Clear it and drive; if it returns, repair it before it becomes permanent.")
-            : new(FaultPriority.CheckIt, "Check it", "Stored, not active. Clear it and drive for a few days; repair it only if it returns.");
+            ? V(FaultPriority.CheckIt, "Check it", "Not active, but logged {0} times. Clear it and drive; if it returns, repair it before it becomes permanent.", count)
+            : V(FaultPriority.CheckIt, "Check it", "Stored, not active. Clear it and drive for a few days; repair it only if it returns.");
     }
+
+    private static FaultVerdict V(FaultPriority priority, string label, string template, params object[] args) =>
+        new(priority, label, string.Format(System.Globalization.CultureInfo.InvariantCulture, template, args)) { AdviceTemplate = template, AdviceArgs = args };
 }

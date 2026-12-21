@@ -352,7 +352,7 @@ public sealed class FaultItemViewModel(Fault fault, EcuDefinition ecu, string? o
         "Probably harmless" => Tr.Get("fault.verdictHarmless"),
         var other => other,
     };
-    public string VerdictAdvice => Verdict.Advice;
+    public string VerdictAdvice => Klemme15.Data.DbText.F(Verdict.AdviceTemplate, [.. Verdict.AdviceArgs]);
     public bool FixNow => Verdict.Priority == FaultPriority.FixNow;
     public bool CheckIt => Verdict.Priority == FaultPriority.CheckIt;
     public bool IsBackground => Verdict.Priority == FaultPriority.Background;

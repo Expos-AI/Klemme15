@@ -180,23 +180,23 @@ public static class ServiceRunner
     {
         if (demo && ecu is not null && f.Implementations.Count > 0)
         {
-            if (!answered) return new(false, $"The demo car has no {ecu.Name}.");
+            if (!answered) return new(false, DbText.F("The demo car has no {0}.", ecu.Name));
             if (diesel is { } d && ecu.IsEngine && !f.Implementations.SelectMany(i => i.Variants).Any(v => IsDieselVariant(v) == d))
-                return new(false, d ? "Only for petrol engines." : "Only for diesel engines.");
+                return new(false, d ? DbText.T("Only for petrol engines.") : DbText.T("Only for diesel engines."));
             var first = f.Implementations[0];
-            return new(true, "Demo car: nothing is sent, the result is made up.", first, ServiceMode.Demo, variant?.ToLowerInvariant() ?? first.Variants.FirstOrDefault() ?? "demo");
+            return new(true, DbText.T("Demo car: nothing is sent, the result is made up."), first, ServiceMode.Demo, variant?.ToLowerInvariant() ?? first.Variants.FirstOrDefault() ?? "demo");
         }
-        if (ecu is null) return new(false, $"This car family has no {f.Module} module in Klemme15's list.");
-        if (!answered) return new(false, $"Run the quick test first: {ecu.Name} has to answer.");
+        if (ecu is null) return new(false, DbText.F("This car family has no {0} module in Klemme15's list.", f.Module));
+        if (!answered) return new(false, DbText.F("Run the quick test first: {0} has to answer.", ecu.Name));
         if (variant is null) return new(false, $"{ecu.Name}'s version isn't known yet. Run the quick test (and download the fault database) first.");
         var v = variant.ToLowerInvariant();
         var impl = f.Implementations.FirstOrDefault(i => i.Variants.Contains(v));
-        if (impl is null) return new(false, $"Not available for {ecu.Name} version {variant.ToUpperInvariant()} yet.");
-        if (canRunJobs && impl.Job is not null) return new(true, $"Runs BMW's own procedure for {variant.ToUpperInvariant()} from your BMW files.", impl, ServiceMode.Ediabas, v);
-        if (canSendRaw && impl.NativeSequence.Count > 0) return new(true, "Runs without BMW files (Klemme15 sends the documented request itself).", impl, ServiceMode.Native, v);
+        if (impl is null) return new(false, DbText.F("Not available for {0} version {1} yet.", ecu.Name, variant.ToUpperInvariant()));
+        if (canRunJobs && impl.Job is not null) return new(true, DbText.F("Runs BMW's own procedure for {0} from your BMW files.", variant.ToUpperInvariant()), impl, ServiceMode.Ediabas, v);
+        if (canSendRaw && impl.NativeSequence.Count > 0) return new(true, DbText.T("Runs without BMW files (Klemme15 sends the documented request itself)."), impl, ServiceMode.Native, v);
         return new(false, impl.Job is not null
-            ? "This one is BMW's own procedure, which only exists in BMW's files, so it needs EDIABAS mode: tick \"Use my own BMW files (EDIABAS mode)\" in the Garage and connect again."
-            : "Not available with this connection.");
+            ? DbText.T("This one is BMW's own procedure, which only exists in BMW's files, so it needs EDIABAS mode: tick \"Use my own BMW files (EDIABAS mode)\" in the Garage and connect again.")
+            : DbText.T("Not available with this connection."));
     }
 
     /// <summary>BMW's diesel engine computer variants start with "d" and a digit (D50M57A0, D73N57B0) or "dde".</summary>
@@ -259,36 +259,36 @@ public static class ServiceRunner
             list.Add(s.Ignition switch
             {
                 true => new("Ignition on", CheckState.Pass),
-                false => new("Ignition on", CheckState.Fail, "The cable reports the ignition is off."),
-                _ => new("Ignition on", CheckState.Unknown, "Klemme15 can't see this with your cable: confirm it."),
+                false => new(DbText.T("Ignition on"), CheckState.Fail, DbText.T("The cable reports the ignition is off.")),
+                _ => new(DbText.T("Ignition on"), CheckState.Unknown, DbText.T("Klemme15 can't see this with your cable: confirm it.")),
             });
         if (checks.EngineOff)
             list.Add(s.Rpm switch
             {
-                null => new("Engine off", CheckState.Unknown, "Engine speed couldn't be read: confirm the engine is off."),
+                null => new(DbText.T("Engine off"), CheckState.Unknown, DbText.T("Engine speed couldn't be read: confirm the engine is off.")),
                 0 => new("Engine off", CheckState.Pass),
-                var r => new("Engine off", CheckState.Fail, $"The engine is running ({r:0} rpm)."),
+                var r => new(DbText.T("Engine off"), CheckState.Fail, DbText.F("The engine is running ({0:0} rpm).", r)),
             });
         if (checks.EngineRunning)
             list.Add(s.Rpm switch
             {
-                null => new("Engine running", CheckState.Unknown, "Engine speed couldn't be read: confirm the engine is running."),
-                > 300 => new("Engine running", CheckState.Pass),
-                _ => new("Engine running", CheckState.Fail, "Start the engine first."),
+                null => new(DbText.T("Engine running"), CheckState.Unknown, DbText.T("Engine speed couldn't be read: confirm the engine is running.")),
+                > 300 => new(DbText.T("Engine running"), CheckState.Pass),
+                _ => new(DbText.T("Engine running"), CheckState.Fail, DbText.T("Start the engine first.")),
             });
         if (checks.MinVoltage is { } min)
             list.Add(s.Voltage switch
             {
-                null => new($"Battery at least {min:0.0} V", CheckState.Unknown, "Voltage couldn't be read: check it with a meter or connect a charger."),
-                var v when v >= min => new($"Battery at least {min:0.0} V", CheckState.Pass, $"{v:0.0} V"),
-                var v => new($"Battery at least {min:0.0} V", CheckState.Fail, $"{v:0.0} V: charge the battery or connect a charger."),
+                null => new(DbText.F("Battery at least {0:0.0} V", min), CheckState.Unknown, DbText.T("Voltage couldn't be read: check it with a meter or connect a charger.")),
+                var v when v >= min => new(DbText.F("Battery at least {0:0.0} V", min), CheckState.Pass, DbText.F("{0:0.0} V", v)),
+                var v => new(DbText.F("Battery at least {0:0.0} V", min), CheckState.Fail, DbText.F("{0:0.0} V: charge the battery or connect a charger.", v)),
             });
         if (checks.Stationary)
             list.Add(s.Speed switch
             {
-                null => new("Car stationary", CheckState.Unknown, "Road speed couldn't be read: confirm the car is parked."),
-                0 => new("Car stationary", CheckState.Pass),
-                _ => new("Car stationary", CheckState.Fail, "The car is moving."),
+                null => new(DbText.T("Car stationary"), CheckState.Unknown, DbText.T("Road speed couldn't be read: confirm the car is parked.")),
+                0 => new(DbText.T("Car stationary"), CheckState.Pass),
+                _ => new(DbText.T("Car stationary"), CheckState.Fail, DbText.T("The car is moving.")),
             });
         return list;
     }
@@ -301,10 +301,10 @@ public static class ServiceRunner
     {
         foreach (var input in f.Inputs)
         {
-            if (!values.TryGetValue(input.Id, out var v) || string.IsNullOrWhiteSpace(v)) return $"Choose or enter: {input.Label}.";
+            if (!values.TryGetValue(input.Id, out var v) || string.IsNullOrWhiteSpace(v)) return DbText.F("Choose or enter: {0}.", input.Label);
             if (input.IsChoice && input.Choices.All(c => c.Value != v)) return $"'{v}' isn't one of the choices for {input.Label}.";
             if (!input.IsChoice && input.Pattern is { } pattern && !System.Text.RegularExpressions.Regex.IsMatch(v.Trim(), pattern))
-                return $"That doesn't look right for {input.Label}{(input.Hint is null ? "." : $": {input.Hint}")}";
+                return (input.Hint is null ? DbText.F("That doesn't look right for {0}.", input.Label) : DbText.F("That doesn't look right for {0}: {1}", input.Label, input.Hint));
             if (impl is not null && !impl.Supports(input.Id, v))
                 return $"'{input.Choices.FirstOrDefault(c => c.Value == v)?.Label ?? v}' isn't available on this module version.";
         }
@@ -373,20 +373,20 @@ public static class ServiceRunner
             {
                 foreach (var step in impl.Steps)
                 {
-                    progress?.Report(step.Say ?? $"Running {step.Job}...");
+                    progress?.Report(step.Say ?? DbText.F("Running {0}...", step.Job));
                     await Task.Delay(TimeSpan.FromSeconds(Math.Clamp(step.Wait, 0.5, 2)), ct);
                 }
             }
             else if (plan.Mode == ServiceMode.Ediabas)
             {
-                if (jobs is null) throw new DiagnosticException("This connection can't run BMW's jobs.");
+                if (jobs is null) throw new DiagnosticException(DbText.T("This connection can't run BMW's jobs."));
                 for (var i = 0; i < impl.Steps.Count; i++)
                 {
                     ct.ThrowIfCancellationRequested();
                     var step = impl.Steps[i];
                     var job = Fill(step.Job, impl, inputs);
                     var args = Fill(step.Args, impl, inputs);
-                    progress?.Report(step.Say ?? (impl.Steps.Count > 1 ? $"Step {i + 1} of {impl.Steps.Count}: {job}" : $"Running {job}..."));
+                    progress?.Report(step.Say ?? (impl.Steps.Count > 1 ? DbText.F("Step {0} of {1}: {2}", i + 1, impl.Steps.Count, job) : DbText.F("Running {0}...", job)));
                     started = true;
                     var sets = await jobs.RunJobAsync(plan.Variant, job, args, ct);
                     var show = step.Show || (i == impl.Steps.Count - 1 && !impl.Steps.Any(s => s.Show));
@@ -418,20 +418,20 @@ public static class ServiceRunner
             }
             else
             {
-                var raw = backend as IRawRequests ?? throw new DiagnosticException("This connection can't send the request.");
+                var raw = backend as IRawRequests ?? throw new DiagnosticException(DbText.T("This connection can't send the request."));
                 var sequence = impl.NativeSequence;
                 for (var i = 0; i < sequence.Count; i++)
                 {
                     ct.ThrowIfCancellationRequested();
                     var step = sequence[i];
-                    progress?.Report(step.Say ?? (sequence.Count > 1 ? $"Step {i + 1} of {sequence.Count}" : "Sending the request..."));
+                    progress?.Report(step.Say ?? (sequence.Count > 1 ? DbText.F("Step {0} of {1}", i + 1, sequence.Count) : DbText.T("Sending the request...")));
                     started = true;
-                    var reply = await raw.RequestAsync(ecu, step.Send, ct) ?? throw new DiagnosticException("No reply from the module.");
+                    var reply = await raw.RequestAsync(ecu, step.Send, ct) ?? throw new DiagnosticException(DbText.T("No reply from the module."));
                     details.Add($"Sent {Convert.ToHexString(step.Send)}, reply {Convert.ToHexString(reply)}");
                     if (reply.Length >= 3 && reply[0] == 0x7F)
-                        throw new RefusedException(ModuleRefusals.FromCode(reply[2]), $"The module refused ({NegativeResponse(reply[2])}).");
+                        throw new RefusedException(ModuleRefusals.FromCode(reply[2]), DbText.F("The module refused ({0}).", NegativeResponse(reply[2])));
                     if (step.Expect is { } expect && !reply.AsSpan().StartsWith(expect))
-                        throw new DiagnosticException("The module's reply wasn't the expected confirmation.");
+                        throw new DiagnosticException(DbText.T("The module's reply wasn't the expected confirmation."));
                     if (step.Show && reply.Length > step.Send.Length)
                         details.Add($"Module reports: {Convert.ToHexString(reply.AsSpan(Math.Min(reply.Length, step.Send.Length)))}");
                     if (step.Wait > 0)
@@ -447,7 +447,7 @@ public static class ServiceRunner
                 }
             }
             log?.Note($"  -> done: {string.Join("; ", details)}");
-            return new(true, plan.Mode == ServiceMode.Demo ? "Done." : "Done. The module confirmed every step.", details);
+            return new(true, plan.Mode == ServiceMode.Demo ? DbText.T("Done.") : DbText.T("Done. The module confirmed every step."), details);
         }
         catch (Exception e) when (e is DiagnosticException or NotSupportedException or TimeoutException)
         {
@@ -504,15 +504,15 @@ public static class ServiceRunner
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(20));
             var faults = (await backend.ReadFaultsAsync(ecu, cts.Token)).Where(f => !f.IsInfo).ToList();
             log?.Note($"  -> {ecu.Name} has {faults.Count} stored fault(s)");
-            if (faults.Count == 0) return [$"The {ecu.Name} has no faults stored, so check the conditions under 'Before you start'."];
-            var lines = new List<string> { $"Faults stored in the {ecu.Name} (deal with these first; the Faults page explains them):" };
-            lines.AddRange(faults.Take(8).Select(f => $"  {f.Code}{(f.State == FaultState.Present ? " (active)" : "")}{(f.Description is { Length: > 0 } d ? ": " + d : "")}"));
-            if (faults.Count > 8) lines.Add($"  ...and {faults.Count - 8} more on the Faults page.");
+            if (faults.Count == 0) return [DbText.F("The {0} has no faults stored, so check the conditions under 'Before you start'.", ecu.Name)];
+            var lines = new List<string> { DbText.F("Faults stored in the {0} (deal with these first; the Faults page explains them):", ecu.Name) };
+            lines.AddRange(faults.Take(8).Select(f => $"  {f.Code}{(f.State == FaultState.Present ? DbText.T(" (active)") : "")}{(f.Description is { Length: > 0 } d ? ": " + d : "")}"));
+            if (faults.Count > 8) lines.Add(DbText.F("  ...and {0} more on the Faults page.", faults.Count - 8));
             return lines;
         }
         catch (Exception e) when (e is DiagnosticException or NotSupportedException or TimeoutException or OperationCanceledException)
         {
-            return [$"Klemme15 couldn't read the {ecu.Name}'s faults ({e.Message}). Run the quick test and look at this module on the Faults page."];
+            return [DbText.F("Klemme15 couldn't read the {0}'s faults ({1}). Run the quick test and look at this module on the Faults page.", ecu.Name, e.Message)];
         }
     }
 
