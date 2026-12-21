@@ -230,7 +230,7 @@ void BuyingCheck()
 
 void LiveData()
 {
-    EnsureDemo("E60-550i");
+    EnsureDemo();
     Go(vm.Vehicle);
     reel.Overview();
     var toggle = reel.Find<Button>(b => ReferenceEquals(b.Command, vm.Vehicle.Topology.ToggleCommand));
