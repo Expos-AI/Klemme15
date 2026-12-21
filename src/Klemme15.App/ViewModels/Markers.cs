@@ -266,7 +266,7 @@ public sealed class FaultItemViewModel(Fault fault, EcuDefinition ecu, string? o
     public bool HasAlternatives => AlternativesText is not null;
 
     /// <summary>Offered while the headline is still BMW's German or only a glossary translation.</summary>
-    public bool CanTranslate => Fault.OfficialText is not null && Fault.DescriptionOrigin is "bmw-de" or "bmw-de-glossary";
+    public bool CanTranslate => !Klemme15.Data.DbText.Translated && Fault.OfficialText is not null && Fault.DescriptionOrigin is "bmw-de" or "bmw-de-glossary";
     public string TranslateUrl => "https://translate.google.com/?sl=de&tl=en&op=translate&text=" + Uri.EscapeDataString(Fault.OfficialText ?? "");
     public RelayCommand? TranslateCommand { get; set; }
 

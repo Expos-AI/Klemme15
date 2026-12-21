@@ -59,9 +59,8 @@ public static class NormalValues
 
     private static IReadOnlyList<(string[], NormalValue)> Load()
     {
-        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("Klemme15.Data.normal-values.json")
+        using var doc = DbText.OpenBuiltIn("normal-values.json")
             ?? throw new InvalidOperationException("normal-values.json is missing from the build");
-        using var doc = JsonDocument.Parse(stream);
         var list = new List<(string[], NormalValue)>();
         foreach (var e in doc.RootElement.GetProperty("values").EnumerateArray())
         {

@@ -64,8 +64,10 @@ public static class ReadingLabels
     {
         // Values BMW never named: "STAT_0x440D_WERT".
         if (Regex.Match(job, @"^STAT_0x([0-9A-Fa-f]{4})_WERT$") is { Success: true } unnamed && CleanComment(comment) is null)
-            return $"Unnamed value 0x{unnamed.Groups[1].Value.ToUpperInvariant()}";
+            return DbText.F("Unnamed value 0x{0}", unnamed.Groups[1].Value.ToUpperInvariant());
         var cleaned = CleanComment(comment);
+        // In German, BMW's own German wording is the best label there is.
+        if (cleaned is not null && DbText.Language == "de") return cleaned;
         if (cleaned is not null && GermanGlossary.Translate(cleaned) is { } en) return en;
         var fromName = FromName(Regex.Replace(job, "^STAT_|_(WERT|TEXT)$", "", RegexOptions.IgnoreCase), "STATUS_");
         // Prefer readable German over a name that is mostly abbreviations.
@@ -76,13 +78,14 @@ public static class ReadingLabels
     public static string ResultLabel(string result, string? comment)
     {
         var cleaned = CleanComment(comment);
+        if (cleaned is not null && cleaned.Length <= 80 && DbText.Language == "de") return cleaned;
         if (cleaned is not null && cleaned.Length <= 80 && GermanGlossary.Translate(cleaned) is { } en) return en;
         return FromName(Regex.Replace(result, "_(WERT|EINH|TEXT|INFO)(\\d*)$", " $2", RegexOptions.IgnoreCase).Trim(), "STAT_");
     }
 
     /// <summary>Text values ("nicht betaetigt", "Klappe offen") in English when the glossary knows them.</summary>
     public static string ValueText(string text) =>
-        text.Any(char.IsLetter) && GermanGlossary.Translate(text) is { } en ? en : text;
+        DbText.Language != "de" && text.Any(char.IsLetter) && GermanGlossary.Translate(text) is { } en ? en : text;
 
     /// <summary>Removes protocol details BMW puts in comments ("0x30C101", "$22 40 08", "KWP 2000* ...", "NO_CON ...").</summary>
     public static string? CleanComment(string? comment)
@@ -107,7 +110,7 @@ public static class ReadingLabels
         var words = n.Split('_', StringSplitOptions.RemoveEmptyEntries).Select(w =>
         {
             var lower = w.ToLowerInvariant();
-            if (w.Length >= 4 && GermanGlossary.Translate(lower) is { } en) return en.ToLowerInvariant();
+            if (w.Length >= 4 && DbText.Language != "de" && GermanGlossary.Translate(lower) is { } en) return en.ToLowerInvariant();
             return w.Length <= 3 ? w : lower;
         });
         var s = string.Join(' ', words).Trim();

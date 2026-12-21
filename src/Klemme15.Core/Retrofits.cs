@@ -91,7 +91,7 @@ public static class RetrofitAdvisor
         foreach (var e in scan.Ecus.Where(e => e.Faults.Count > 0 && (guide.Modules.Count == 0 || guide.Modules.Contains(Short(e.Ecu), StringComparer.OrdinalIgnoreCase))))
             foreach (var f in e.Faults.Where(f => FaultTriage.Assess(f).Priority != FaultPriority.Background))
             {
-                var text = $"{f.Description} {f.OfficialText}".ToLowerInvariant();
+                var text = f.MatchText.ToLowerInvariant();
                 if (guide.WatchWords.Any(w => Matches(w, text))) remaining.Add($"{e.Ecu.Name} {f.Code}: {f.DisplayDescription}");
             }
         return new(remaining.Count == 0, remaining.Distinct().ToList());

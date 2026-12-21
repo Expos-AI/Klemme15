@@ -105,9 +105,8 @@ public sealed class ServiceLibrary
 
     public static ServiceLibrary Load()
     {
-        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("Klemme15.Data.service.json");
-        if (stream is null) return new ServiceLibrary([]);
-        using var doc = JsonDocument.Parse(stream);
+        using var doc = DbText.OpenBuiltIn("service.json");
+        if (doc is null) return new ServiceLibrary([]);
         static IReadOnlyList<string> List(JsonElement e, string name) =>
             e.TryGetProperty(name, out var a) && a.ValueKind == JsonValueKind.Array ? a.EnumerateArray().Select(x => x.GetString()!).ToList() : [];
         static string? Str(JsonElement e, string name) => e.TryGetProperty(name, out var p) && p.ValueKind == JsonValueKind.String ? p.GetString() : null;

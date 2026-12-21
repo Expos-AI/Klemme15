@@ -33,6 +33,7 @@ public partial class App : Application
         {
             var settings = AppSettings.Load();
             Tr.Use(settings.Language);
+            Klemme15.Data.DbText.Use(Tr.Language);
             var splash = TryShowSplash();
             if (splash is null)
             {

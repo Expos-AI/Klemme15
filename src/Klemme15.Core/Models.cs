@@ -184,6 +184,12 @@ public sealed record Fault
     /// <summary>Different meanings of the same code on other possible module variants ("MSV80: ...").</summary>
     public IReadOnlyList<string> Alternatives { get; init; } = [];
 
+    /// <summary>The English meaning when <see cref="Description"/> is shown in another language (null otherwise).</summary>
+    public string? EnglishDescription { get; init; }
+
+    /// <summary>Everything that says what the fault is, for keyword matching in any language: the meaning, its English and BMW's wording.</summary>
+    public string MatchText => string.Join(" | ", new[] { Description, EnglishDescription, OfficialText }.Where(t => t is not null));
+
     public string DisplayDescription => Description ?? "No description in database yet (please contribute one)";
 
     /// <summary>"Shadow / Info memory" for background entries, otherwise the fault state.</summary>

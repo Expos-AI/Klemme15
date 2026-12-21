@@ -38,7 +38,7 @@ public static class NoStartTriage
 
     public static NoStartCause Classify(Fault fault)
     {
-        var text = $"{fault.Description} {fault.OfficialText} {fault.Code}".ToLowerInvariant();
+        var text = $"{fault.MatchText} {fault.Code}".ToLowerInvariant();
         foreach (var (cause, words) in Buckets)
             if (words.Any(text.Contains)) return cause;
         return NoStartCause.Other;

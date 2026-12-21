@@ -1,0 +1,9 @@
+{
+ "Example baseline (demo car)": "Beispiel-Referenz (Demo-Auto)",
+ "N52 physics model (not measured)": "N52-Rechenmodell (nicht gemessen)",
+ "Warm engine (coolant above 70 °C), idling and steady part-throttle. Made-up numbers for the demo car, to show how overlays work.": "Warmer Motor (Kühlmittel über 70 °C), Leerlauf und gleichmäßige Teillast. Ausgedachte Zahlen für das Demo-Auto, um zu zeigen, wie Überlagerungen funktionieren.",
+ "Worked out from the engine's size and how full its cylinders get, at sea level and 25 °C. Warm engine only. Air mass is split into idle / no load and full throttle, so it needs engine load in your log. Real cars differ, so the bands are wide: being outside them is worth a look, being inside them doesn't prove the engine is healthy.": "Berechnet aus dem Hubraum des Motors und der Füllung seiner Zylinder, auf Meereshöhe und bei 25 °C. Nur warmer Motor. Die Luftmasse ist in Leerlauf ohne Last und Volllast aufgeteilt, daher braucht Ihr Protokoll die Motorlast. Echte Autos weichen ab, deshalb sind die Bereiche breit: Werte außerhalb sind einen Blick wert, Werte innerhalb beweisen nicht, dass der Motor gesund ist.",
+ "Total trim bank 1 across engine speed": "Gesamtkorrektur Bank 1 über die Motordrehzahl",
+ "Air mass at idle and no load": "Luftmasse im Leerlauf ohne Last",
+ "Air mass at full throttle": "Luftmasse bei Volllast"
+}

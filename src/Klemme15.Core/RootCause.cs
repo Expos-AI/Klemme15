@@ -56,7 +56,7 @@ public static partial class RootCause
         {
             // A module that two or more others name in their fault text is the one to look at.
             var named = scan.Ecus.Select(e => e.Ecu).Where(e => Short(e).Length >= 3)
-                .Select(e => (Ecu: e, By: bus.Where(x => x.Ecu.Id != e.Id && Regex.IsMatch($"{x.Fault.Description} {x.Fault.OfficialText}", $@"\b{Regex.Escape(Short(e))}\b", RegexOptions.IgnoreCase)).ToList()))
+                .Select(e => (Ecu: e, By: bus.Where(x => x.Ecu.Id != e.Id && Regex.IsMatch(x.Fault.MatchText, $@"\b{Regex.Escape(Short(e))}\b", RegexOptions.IgnoreCase)).ToList()))
                 .Where(n => n.By.Select(x => x.Ecu.Id).Distinct().Count() >= 2)
                 .OrderByDescending(n => n.By.Count).FirstOrDefault();
             if (named.Ecu is { } target)

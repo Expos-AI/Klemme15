@@ -21,7 +21,7 @@ Field validation on owners' cars is the most valuable contribution right now. Th
 
 ## Translate it
 
-The app is in English and German. Every text on its screens is in a small JSON file per page under `src/Klemme15.App/Strings`, so you can fix a German wording or add a language without touching the code. [docs/TRANSLATING.md](docs/TRANSLATING.md) says how.
+The app is in English and German. Every text on its screens is in a small JSON file per page under `src/Klemme15.App/Strings`, so you can fix a German wording or add a language without touching the code. The module database's German is in `src/Klemme15.Data/db/de`, one file per database file. [docs/TRANSLATING.md](docs/TRANSLATING.md) says how.
 
 ## Code
 

@@ -30,12 +30,11 @@ public sealed class CheckControlCatalog : ICheckControlCatalog
     public static CheckControlCatalog Load(string? overrideFolder = null)
     {
         var catalog = new CheckControlCatalog();
-        using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("Klemme15.Data.check-control.json"))
-            if (stream is not null) { using var reader = new StreamReader(stream); catalog.Apply(reader.ReadToEnd()); }
+        if (DbText.ReadBuiltIn("check-control.json") is { } builtIn) catalog.Apply(builtIn);
         if (overrideFolder is not null)
         {
             var path = Path.Combine(overrideFolder, "check-control.json");
-            if (File.Exists(path)) { try { catalog.Apply(File.ReadAllText(path)); } catch (Exception) { /* a broken user file never breaks the scan */ } }
+            if (File.Exists(path)) { try { catalog.Apply(DbText.Localize("check-control.json", File.ReadAllText(path))); } catch (Exception) { /* a broken user file never breaks the scan */ } }
         }
         return catalog;
     }

@@ -42,6 +42,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - K-line modules' faults without BMW files: every E46-era module's fault memory read page by page, the airbag included; layouts checked on six modules, the rest marked unconfirmed (pending confirmation on a car); the airbag module's two versions (MRS3 and MRS4) told apart by part number, with the MRS3's codes checked against a shop report, and whether its circuit faults are active now (unconfirmed).
 - Fewer dead ends: on K-line cars the quick test says when only the engine and gearbox answered (the cable's pins 7 and 8); Check cable says when it ran; troubleshooting guides open the service function they mention; every build opens the app on Linux, Windows and macOS to catch a crash at startup.
 - The app in German: every page, button and message, following the computer's language with a switch in the Garage, and string tables any contributor can extend to another language ([how](TRANSLATING.md)). Asked for in #40.
+- The module database in German: every fault meaning and tip, module name, Check Control message, guide, check, symptom, guided test text and service description, kept next to the sourced English, with BMW's own German wording first where your files have it.
 
 ## Next
 
@@ -59,7 +60,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - Wheel speeds on the car drawing, from the stability control module, once the value names are validated on vehicles.
 - More chains: misfire triage, boost leaks on the N54/N55.
 - More normal values next to live data, each from a published source: idle speed, ignition timing and oil temperature where BMW gives them, and other engines.
-- German for the rest: fault meanings, module notes, troubleshooting guides and service-function descriptions from the module database, the safety notice, reports and the command-line tool, which are still English. Then more languages from contributors.
+- German for the rest: the guided tests' names and results and the quick test's summaries (from Klemme15.Core), the safety notice, report headings and the command-line tool, which are still English. Then more languages from contributors.
 
 ## Later
 

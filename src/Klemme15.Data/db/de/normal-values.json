@@ -1,0 +1,4 @@
+{
+ "engine warm (about 110 °C at light load, down to about 103 °C under high load, when the engine computer heats the thermostat open)": "Motor warm (etwa 110 °C bei geringer Last, bis etwa 103 °C bei hoher Last, wenn das Motorsteuergerät den Thermostat durch Beheizen öffnet)",
+ "engine off, after the car has rested 2 to 3 hours (12.65 V or more is fully charged; below 12.45 V the battery needs charging)": "Motor aus, nachdem das Auto 2 bis 3 Stunden gestanden hat (ab 12,65 V voll geladen; unter 12,45 V muss die Batterie geladen werden)"
+}

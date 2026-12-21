@@ -88,9 +88,8 @@ public sealed class GuideLibrary
 
     private static GuideLibrary Load(string file, string root)
     {
-        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("Klemme15.Data." + file);
-        if (stream is null) return new GuideLibrary([]);
-        using var doc = JsonDocument.Parse(stream);
+        using var doc = DbText.OpenBuiltIn(file);
+        if (doc is null) return new GuideLibrary([]);
         static IReadOnlyList<string> List(JsonElement e, string name) =>
             e.TryGetProperty(name, out var a) && a.ValueKind == JsonValueKind.Array ? a.EnumerateArray().Select(x => x.GetString()!).ToList() : [];
         var guides = doc.RootElement.GetProperty(root).EnumerateArray().Select(g => new Guide(
@@ -137,7 +136,7 @@ public sealed class GuideLibrary
             if (_guides.FirstOrDefault(g => g.ObdCodes.Contains(fault.Code.ToUpperInvariant())) is { } byCode) return byCode;
         if (_guides.FirstOrDefault(g => g.IsFor(fault)) is { } exact) return exact;
 
-        var text = string.Join(" | ", new[] { fault.Description, fault.OfficialText }.Where(t => t is not null)).ToLowerInvariant();
+        var text = fault.MatchText.ToLowerInvariant();
         if (text.Length == 0) return null;
         return _guides
             .Where(ModuleOk)

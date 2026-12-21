@@ -30,9 +30,8 @@ public static class SymptomLibrary
 
     public static IReadOnlyList<Symptom> Load()
     {
-        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("Klemme15.Data.symptoms.json");
-        if (stream is null) return [];
-        using var doc = JsonDocument.Parse(stream);
+        using var doc = DbText.OpenBuiltIn("symptoms.json");
+        if (doc is null) return [];
         var list = new List<Symptom>();
         foreach (var s in doc.RootElement.GetProperty("symptoms").EnumerateArray())
             list.Add(new(s.GetProperty("id").GetString()!, s.GetProperty("title").GetString()!, s.GetProperty("summary").GetString()!,

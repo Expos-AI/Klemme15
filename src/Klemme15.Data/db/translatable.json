@@ -1,0 +1,25 @@
+{
+ "$comment": "Which texts in each database file are shown to owners and get translated. Paths: '.key' is a field, '[]' every item of a list, '*' every key of an object. Everything else (ids, codes, job names, keywords, engine names, sources) stays as it is. Translations live in db/<language>/<file>, keyed by the English text, so a changed English text is never shown with an old translation. See docs/TRANSLATING.md.",
+ "files": {
+  "bmw-codes.json": [".modules.*.*.text", ".modules.*.*.hint"],
+  "obd-codes.json": [".codes.*.text", ".codes.*.hint"],
+  "obd-generic.json": [".codes.*"],
+  "check-control.json": [".messages[].title", ".messages[].description", ".messages[].hint", ".messages[].module", ".messages[].note"],
+  "modules.json": [".modules[].name", ".modules[].note"],
+  "vehicles.json": [".vehicles[].name", ".vehicles[].note", ".vehicles[].models[].body", ".vehicles[].models[].drive"],
+  "components.json": [".components.*.name"],
+  "service.json": [".functions[].title", ".functions[].category", ".functions[].summary", ".functions[].when", ".functions[].caution",
+                   ".functions[].confirmedOn[]", ".functions[].before[]", ".functions[].after[]", ".functions[].checks.confirm[]",
+                   ".functions[].duration", ".functions[].inputs[].label", ".functions[].inputs[].hint", ".functions[].inputs[].choices[].label",
+                   ".functions[].implementations[].steps[].say", ".functions[].implementations[].nativeSteps[].say"],
+  "chains.json": [".chains[].title", ".chains[].summary", ".chains[].requirements", ".chains[].duration", ".chains[].steps[].stop",
+                  ".chains[].steps[].say", ".chains[].steps[].test", ".chains[].steps[].choices[].label", ".chains[].verdicts[].title",
+                  ".chains[].verdicts[].text", ".chains[].otherwise.title", ".chains[].otherwise.text"],
+  "symptoms.json": [".symptoms[].title", ".symptoms[].summary", ".symptoms[].steps[].why"],
+  "retrofits.json": [".retrofits[].title", ".retrofits[].summary", ".retrofits[].needs[]", ".retrofits[].klemme15[]"],
+  "baselines.json": ["[].title", "[].conditions", "[].curves[].name"],
+  "checks.json": [".checks[].title", ".checks[].summary", ".checks[].safety[]", ".checks[].steps[].text"],
+  "guides.json": [".guides[].title", ".guides[].summary", ".guides[].safety[]", ".guides[].steps[].text"],
+  "normal-values.json": [".values[].when"]
+ }
+}

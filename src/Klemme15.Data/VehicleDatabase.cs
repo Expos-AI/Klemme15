@@ -48,10 +48,8 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
         get
         {
             if (_chains is not null) return _chains;
-            using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("Klemme15.Data.chains.json");
-            if (stream is null) return _chains = [];
-            using var reader = new StreamReader(stream);
-            var (chains, problems) = ChainLoader.Load(reader.ReadToEnd());
+            if (DbText.ReadBuiltIn("chains.json") is not { } json) return _chains = [];
+            var (chains, problems) = ChainLoader.Load(json);
             foreach (var p in problems) _warnings.Add($"chains.json: {p}");
             return _chains = chains;
         }
@@ -65,11 +63,9 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
         get
         {
             if (_baselines is not null) return _baselines;
-            using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("Klemme15.Data.baselines.json");
-            if (stream is null) return _baselines = [];
-            using var reader = new StreamReader(stream);
+            using var doc = DbText.OpenBuiltIn("baselines.json");
+            if (doc is null) return _baselines = [];
             var list = new List<BaselineProfile>();
-            using var doc = System.Text.Json.JsonDocument.Parse(reader.ReadToEnd());
             foreach (var item in doc.RootElement.EnumerateArray())
                 if (BaselineProfile.Parse(item.GetRawText()) is { } profile) list.Add(profile);
                 else _warnings.Add($"baselines.json: a profile didn't validate ({(item.TryGetProperty("id", out var id) ? id.GetString() : "no id")})");
@@ -88,9 +84,8 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
         get
         {
             if (_retrofits is not null) return _retrofits;
-            using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("Klemme15.Data.retrofits.json");
-            if (stream is null) return _retrofits = [];
-            using var doc = JsonDocument.Parse(stream);
+            using var doc = DbText.OpenBuiltIn("retrofits.json");
+            if (doc is null) return _retrofits = [];
             var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
             return _retrofits = doc.RootElement.GetProperty("retrofits").EnumerateArray()
                 .Select(e => e.Deserialize<RetrofitGuide>(options)).OfType<RetrofitGuide>().ToList();
@@ -342,11 +337,16 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
             .Where(a => a != 0xDF && family.Modules.All(m => m.Address != a))
             .ToList();
 
-    public string? DescribeObd(string code)
+    public string? DescribeObd(string code) => DescribeObd(code, false);
+
+    /// <summary>An OBD-II meaning; <paramref name="local"/> gives it in the database language (see <see cref="DbText"/>).</summary>
+    private string? DescribeObd(string code, bool local)
     {
+        string Tx(string s) => local ? DbText.T(s) : s;
+        // ". Tip: " stays as it is in every language: the Faults page splits the tip off at it.
         if (_obd.TryGetValue(code, out var entry))
-            return entry.Hint is null ? entry.Text : $"{entry.Text}. Tip: {entry.Hint}";
-        return ObdCodes.Fallback(code);
+            return entry.Hint is null ? Tx(entry.Text) : $"{Tx(entry.Text)}. Tip: {Tx(entry.Hint)}";
+        return Tx(ObdCodes.Fallback(code));
     }
 
     public string? DescribeBmw(string ecuId, string code) => LookupBmw(ecuId, code)?.Text;
@@ -357,23 +357,29 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
     /// Looks up a BMW code, preferring the meaning recorded for this engine. If the only meaning on file
     /// is for a different engine, it is returned with a warning, because engine computers reuse numbers.
     /// </summary>
-    public CodeInfo? LookupBmw(string ecuId, string code, string? engine)
+    public CodeInfo? LookupBmw(string ecuId, string code, string? engine) => LookupBmw(ecuId, code, engine, false);
+
+    private CodeInfo? LookupBmw(string ecuId, string code, string? engine, bool local)
     {
+        string? Tx(string? s) => local ? DbText.T(s) : s;
         if (!_bmw.TryGetValue($"{ecuId}/{code}", out var list) || list.Count == 0) return null;
         static bool Matches(BmwCodeEntry e, string eng) => e.Engines!.Any(x => eng.StartsWith(x, StringComparison.OrdinalIgnoreCase) || x.StartsWith(eng, StringComparison.OrdinalIgnoreCase));
         var pick = engine is not null ? list.FirstOrDefault(e => e.Engines is not null && Matches(e, engine)) : null;
         pick ??= list.FirstOrDefault(e => e.Engines is null);
-        var text = pick?.Text;
+        var text = Tx(pick?.Text);
         if (pick is null)
         {
             pick = list[0];
             var engines = string.Join("/", pick.Engines!);
             text = engine is null
-                ? $"{pick.Text} (meaning recorded for {engines} engines)"
-                : $"{pick.Text} (meaning recorded for {engines}; may differ on your {engine})";
+                ? Format(local, "{0} (meaning recorded for {1} engines)", Tx(pick.Text), engines)
+                : Format(local, "{0} (meaning recorded for {1}; may differ on your {2})", Tx(pick.Text), engines, engine);
         }
-        return new CodeInfo(text!, pick.Hint, pick.Confidence, pick.Sources, pick.Component, pick.Harmless);
+        return new CodeInfo(text!, Tx(pick.Hint), pick.Confidence, pick.Sources, pick.Component, pick.Harmless);
     }
+
+    private static string Format(bool local, string format, params object?[] args) =>
+        local ? DbText.F(format, args) : string.Format(System.Globalization.CultureInfo.InvariantCulture, format, args);
 
     public Fault Describe(Fault fault, EcuDefinition ecu, EcuIdentity? identity) => Describe(fault, ecu, identity, null);
 
@@ -388,6 +394,8 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
         {
             if (fault.Description is not null) return fault;
             var obd = DescribeObd(fault.Code);
+            if (DbText.Translated && obd is not null)
+                return fault with { Description = DescribeObd(fault.Code, true), EnglishDescription = obd, DescriptionOrigin = "obd" };
             return fault with { Description = obd ?? fallbackText, DescriptionOrigin = obd is null ? null : "obd" };
         }
 
@@ -420,12 +428,28 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
             confidence = null;
         }
 
+        // In another language: BMW's own words beat a translation (they're German, and BMW wrote them), then our
+        // researched meaning translated, then whatever English there is. The English stays for keyword matching.
+        string? english = null;
+        var hint = fault.Hint ?? community?.Hint ?? generalHint;
+        if (DbText.Translated && origin != FaultFallback.Origin)
+        {
+            english = description;
+            var local = community is null ? null
+                : LookupBmw(ecu.Id, fault.Code, engine, true) ?? LookupShared(ecu, identity?.Variant ?? match?.Variant, fault.Code, engine, true);
+            if (officialText is not null) { description = officialText; origin = "bmw-de"; }
+            else description = local?.Text ?? DbText.T(description);
+            hint = fault.Hint is { } own ? DbText.T(own) : local?.Hint ?? generalHint;
+            if (description == english) english = null;
+        }
+
         return fault with
         {
             Description = description,
             DescriptionOrigin = origin,
             Confidence = confidence,
-            Hint = fault.Hint ?? community?.Hint ?? generalHint,
+            EnglishDescription = english,
+            Hint = hint,
             UsuallyHarmless = fault.UsuallyHarmless || community?.UsuallyHarmless == true,
             Sources = community?.Sources is { Count: > 0 } src ? src : fault.Sources,
             OfficialText = officialText,
@@ -448,7 +472,9 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
     /// and X5 modules), but only when it is the same module version: the version the car's module reported, or, when
     /// that isn't known, when every version this family can have is also an E90-family version.
     /// </summary>
-    public CodeInfo? LookupShared(EcuDefinition ecu, string? variant, string code, string? engine)
+    public CodeInfo? LookupShared(EcuDefinition ecu, string? variant, string code, string? engine) => LookupShared(ecu, variant, code, engine, false);
+
+    private CodeInfo? LookupShared(EcuDefinition ecu, string? variant, string code, string? engine, bool local)
     {
         var dot = ecu.Id.IndexOf('.');
         if (dot < 0 || ecu.Id.StartsWith(ResearchedFamily + ".", StringComparison.OrdinalIgnoreCase)) return null;
@@ -459,8 +485,9 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
         if (!same || !_bmw.ContainsKey($"{sourceId}/{code}")) return null;
         // An engine code only when the meaning was researched for this engine: no "may differ" guesses across families.
         if (ecu.IsEngine && (engine is null || !_bmw[$"{sourceId}/{code}"].Any(e => e.Engines is null || e.Engines.Any(x => engine.StartsWith(x, StringComparison.OrdinalIgnoreCase) || x.StartsWith(engine, StringComparison.OrdinalIgnoreCase))))) return null;
-        return LookupBmw(sourceId, code, engine) is { } info
-            ? info with { Hint = string.IsNullOrWhiteSpace(info.Hint) ? SharedNote : $"{info.Hint.TrimEnd()} {SharedNote}" }
+        var note = local ? DbText.T(SharedNote) : SharedNote;
+        return LookupBmw(sourceId, code, engine, local) is { } info
+            ? info with { Hint = string.IsNullOrWhiteSpace(info.Hint) ? note : $"{info.Hint.TrimEnd()} {note}" }
             : null;
     }
 
@@ -537,6 +564,8 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
 
     private void Apply(string name, string json)
     {
+        // Fault meanings stay English here (guides and triage match on them) and are translated in Describe.
+        if (name is not ("bmw-codes.json" or "obd-codes.json" or "obd-generic.json")) json = DbText.Localize(name, json);
         using var doc = JsonDocument.Parse(json, new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
         var root = doc.RootElement;
         switch (name)

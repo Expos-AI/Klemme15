@@ -42,10 +42,10 @@ public static class FaultTriage
          "bus off", "k-can", "pt-can", "f-can", "lo-can", "most-bus", "most bus", "byteflight", "k-bus", "i-bus"];
 
     /// <summary>The fault's text is about supply voltage: typically left behind by a flat battery or battery work.</summary>
-    public static bool IsSupply(Fault f) => SupplyWords.Any($"{f.Description} {f.OfficialText}".ToLowerInvariant().Contains);
+    public static bool IsSupply(Fault f) => SupplyWords.Any(f.MatchText.ToLowerInvariant().Contains);
 
     /// <summary>The fault's text is about a missing message or a bus: one module lost contact with another.</summary>
-    public static bool IsBus(Fault f) => BusWords.Any($"{f.Description} {f.OfficialText}".ToLowerInvariant().Contains);
+    public static bool IsBus(Fault f) => BusWords.Any(f.MatchText.ToLowerInvariant().Contains);
 
     private static bool LampOn(string value)
     {
@@ -55,7 +55,7 @@ public static class FaultTriage
 
     public static FaultVerdict Assess(Fault f)
     {
-        var text = $"{f.Description} {f.OfficialText}".ToLowerInvariant();
+        var text = f.MatchText.ToLowerInvariant();
         var count = f.Details.TryGetValue("Occurrences", out var c) && int.TryParse(c, out var n) ? n : 0;
         var lamp = f.Details.Any(kv => kv.Key.Contains("warning lamp", StringComparison.OrdinalIgnoreCase) && LampOn(kv.Value));
 

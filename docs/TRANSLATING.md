@@ -56,15 +56,52 @@ and used from the next start.
 Only the words change. Number and date formats already follow the computer's region, and the units (km or miles)
 have their own setting next to the language.
 
+## The module database
+
+The module database is in German too: fault code meanings and tips, module names and notes, Check Control
+messages, troubleshooting guides and hands-on checks, symptoms, guided test texts, service-function descriptions
+and confirmations, retrofit notes and car names. It's written in English with sources, and each translation sits
+next to it:
+
+```
+src/Klemme15.Data/db/
+  guides.json             the English, with ids, keywords and sources
+  de/guides.json          {"English text": "German text", ...}
+  translatable.json       which fields of each file are shown to owners
+  de/code.json            sentences Klemme15's own code puts together
+```
+
+A translation is keyed by the whole English text. When an English text changes, its old translation no longer
+matches and the English shows until someone translates the new one, so a German text never says something the
+English stopped saying. Only the fields listed in `translatable.json` are translated; ids, fault codes, job names,
+engine codes, sources and the keywords guides match on stay as they are.
+
+In German, a fault's meaning comes from BMW's own German text when your BMW files or the optional fault database
+have it, then from Klemme15's researched meaning in German. Klemme15 keeps the English meaning alongside, so guides
+and triage find the right advice whichever language you read. Readings from the car show BMW's German names instead
+of the English glossary version.
+
+To translate or check the database:
+
+```
+python tools/translations/db_texts.py missing de          how many texts each file still needs
+python tools/translations/db_texts.py export de out       the untranslated texts, one file per database file
+```
+
+Fill in the exported files and merge them into `db/de/`. `dotnet test` then checks that every text has a
+translation, that no translation is left over from a text that changed, and that every number and placeholder
+(`{0}`, `{idle.stft1_ltft1:+0.0;-0.0}`) is still there. Keep the number formats inside placeholders exactly as they
+are; outside them, write decimals the German way (12,45 V).
+
 ## What stays English for now
 
-- The module database: module names and notes, fault code meanings, guides, symptom lists, service-function
-  descriptions and other text that comes from `src/Klemme15.Data` and `src/Klemme15.Core`. That's about 1 MB of
-  text written and sourced in English, and translating it needs the same care as writing it. Fault texts read from
-  your own BMW files are shown as BMW wrote them.
+- Names and texts that come from `src/Klemme15.Core`: the guided tests' names and results, the quick test's
+  summaries and the buying check. The database's German text names those tests in English, in quotes, so you can
+  find them on the Tests page.
 - The safety, legal and privacy notice (`docs/LEGAL.md`). The app frames it in German and says the notice itself is
   in English, the version that counts.
-- Reports, exports and recordings Klemme15 writes, so files can be shared and read by anyone.
+- The headings and layout of reports, exports and recordings Klemme15 writes, so files can be shared and read by
+  anyone. Fault meanings and module names in a report follow the app's language.
 - The command-line tool and the phone dashboard.
 - Messages for developers in the log and in crash reports.
 
@@ -76,8 +113,11 @@ have their own setting next to the language.
 2. Translate the texts, keeping the keys and every `{0}`, `{1}` exactly as they are.
 3. Add the language to `Tr.Languages` in `src/Klemme15.App/Services/Strings.cs` with its name in that language,
    for example `("fr", "Français")`, and to `Translations` in `tests/Klemme15.Tests/StringTableTests.cs`.
-4. Run `dotnet test`. The string table tests fail if a key is missing, left over, or has different placeholders.
-5. Start the app, pick the language in the Garage, restart, and go through every page: longer words can crowd a
+4. For the module database, put the translations in `src/Klemme15.Data/db/<code>/` the same way (start from
+   `db_texts.py export <code> out`) and add the code to `Translations` in `tests/Klemme15.Tests/DbTextTests.cs`.
+   The app uses them as soon as the files are there.
+5. Run `dotnet test`. The string table tests fail if a key is missing, left over, or has different placeholders.
+6. Start the app, pick the language in the Garage, restart, and go through every page: longer words can crowd a
    button or the sidebar.
 
 Write the way someone who works on these cars would say it in that language, not word for word. Keep the car terms
@@ -85,6 +125,9 @@ owners in that country use. The style rules in [RELEASING.md](RELEASING.md#how-k
 language.
 
 ## Adding or changing a text
+
+When you add or change a text in the module database, add its German to `db/de/<file>` in the same change, or ask
+in the pull request for someone to translate it; the tests fail until every text has one.
 
 When you add a text to the app, put the English in `Strings/en/<page>.json` and the German in
 `Strings/de/<page>.json` in the same change. If you can't write the German, copy the English into the German file
