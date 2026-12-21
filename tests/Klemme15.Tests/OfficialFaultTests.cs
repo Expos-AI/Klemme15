@@ -27,7 +27,9 @@ public class OfficialFaultTests
         public readonly Dictionary<string, Dictionary<int, OfficialEntry>> Codes = new(StringComparer.OrdinalIgnoreCase);
         public readonly Dictionary<string, string[]> Engines = new(StringComparer.OrdinalIgnoreCase);
         public readonly Dictionary<string, string[]> Parts = new(StringComparer.OrdinalIgnoreCase);
+        public readonly Dictionary<string, string> Families = [];
         public string Name => name;
+        public string? FamilyOfPart(string part) => Families.GetValueOrDefault(part);
         public bool HasVariant(string variant) => Codes.ContainsKey(variant);
         public OfficialEntry? Lookup(string variant, int code) => Codes.GetValueOrDefault(variant)?.GetValueOrDefault(code);
         public IReadOnlyCollection<string> EnginesOf(string variant) => Engines.GetValueOrDefault(variant) ?? [];
@@ -153,6 +155,37 @@ public class OfficialFaultTests
     }
 
     [Fact]
+    public void A_part_number_in_bmws_flash_records_keeps_the_engine_computer_in_its_family()
+    {
+        // Issue #41: an E91 318i (N46) with an MEV9.2, part 7565300, had its values read with the MEV17's table.
+        var dme = new EcuDefinition
+        {
+            Id = "E9x.DME", Name = "DME", Address = 0x12, Protocol = BusProtocol.BmwFast, IsEngine = true,
+            Variants = ["mev9n46l", "mev17n46", "mev9n46"],
+        };
+        var s = new FakeSource();
+        foreach (var v in dme.Variants)
+        {
+            s.Codes[v] = new() { [0x2A70] = new("2A70 Testtext", null) };
+            s.Engines[v] = ["N46"];
+        }
+        s.Families["7565300"] = "mev9n46";
+        var identity = new EcuIdentity { PartNumber = "7565300" };
+
+        var (candidates, _) = OfficialLookup.Candidates([s], dme, identity, "N46");
+        Assert.Equal(["mev9n46l", "mev9n46"], candidates);
+        // Only the MEV17 has a measurement table here: no readings rather than another engine computer's values.
+        Assert.Null(OfficialLookup.ResolveVariant([s], dme, identity, "N46", v => v == "mev17n46"));
+        // A part number the flash records don't list leaves the engine code to decide, as before.
+        Assert.Equal("mev17n46", OfficialLookup.ResolveVariant([s], dme, new EcuIdentity { PartNumber = "7999999" }, "N46", v => v == "mev17n46"));
+        Assert.Equal("mev9n46", FaultDataDownload.FamilyPrefix("MV946"));
+        Assert.Equal("mev17n46", FaultDataDownload.FamilyPrefix("mv1746"));
+        Assert.Equal("me17n45", FaultDataDownload.FamilyPrefix("me1745"));
+        Assert.Null(FaultDataDownload.FamilyPrefix("mev9n46"));
+        Assert.Null(FaultDataDownload.FamilyPrefix("msv70"));
+    }
+
+    [Fact]
     public void Install_keeps_wanted_variants_and_reads_them()
     {
         static void Add(TarWriter tar, string name, string json)
@@ -169,6 +202,7 @@ public class OfficialFaultTests
             Add(tar, "json/variants/msv70.json", """{"sgbd":"msv70","chassis":["E60"],"dtcs":[{"code":"0x2A82","location_text":"2A82 Testtext","location_text_en":null,"source_table":"FORTTEXTE"}],"engines":[{"engine":"N52","engine_variant":"N52","relation":"engine_ecu"}],"hardware_numbers":[{"hwnr":"7551012"}]}""");
             Add(tar, "json/variants/g_only.json", """{"sgbd":"g_only","chassis":["G20"],"dtcs":[{"code":"0x01","location_text":"x"}]}""");
             Add(tar, "json/variants/e90_extra.json", """{"sgbd":"e90_extra","chassis":["E90"],"dtcs":[{"code":"0x01","location_text":"x"}]}""");
+            Add(tar, "json/variants/mv946.json", """{"sgbd":"mv946","chassis":[],"is_stub":1,"hardware_numbers":[{"hwnr":"7565300","at_name":"2L"}]}""");
             Add(tar, "json/variants/..evil.json", """{"sgbd":"evil","chassis":["E90"],"dtcs":[{"code":"0x01","location_text":"x"}]}""");
         }
 
@@ -176,7 +210,7 @@ public class OfficialFaultTests
         var db = VehicleDatabase.Load(Path.Combine(Path.GetTempPath(), "k15-none"));
         try
         {
-            Assert.Equal(2, FaultDataDownload.InstallFromFile(archive, db, folder));
+            Assert.Equal(3, FaultDataDownload.InstallFromFile(archive, db, folder));
             Assert.True(File.Exists(Path.Combine(folder, "variants", "msv70.json")));
             Assert.True(File.Exists(Path.Combine(folder, "variants", "e90_extra.json")));
             Assert.False(File.Exists(Path.Combine(folder, "variants", "g_only.json")));
@@ -186,6 +220,8 @@ public class OfficialFaultTests
             Assert.Equal("2A82 Testtext", src.Lookup("MSV70", 0x2A82)!.Text);
             Assert.Contains("N52", src.EnginesOf("msv70"));
             Assert.Contains("7551012", src.PartNumbersOf("msv70"));
+            Assert.Equal("mev9n46", src.FamilyOfPart("7565300"));   // the flash record is kept for this
+            Assert.Null(src.FamilyOfPart("7551012"));
         }
         finally
         {

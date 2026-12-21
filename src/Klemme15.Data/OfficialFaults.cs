@@ -81,6 +81,15 @@ public static class OfficialLookup
                 return Has(ours) ? ([ours], true) : ([], true);
             var byPart = candidates.Where(v => sources.Any(s => s.PartNumbersOf(v).Contains(part))).ToList();
             if (byPart.Count == 1) return (byPart, true);
+
+            // 2b. The part number sits in BMW's flash records for one engine computer family: only that family's
+            //     variants apply, even when none of them has what's asked for, so an MEV9 never gets the MEV17's
+            //     measurement table or texts (issue #41: an N46 with an MEV9.2 was read with the MEV17's values).
+            if (sources.Select(s => s.FamilyOfPart(part)).FirstOrDefault(f => f is not null) is { } family)
+            {
+                var inFamily = candidates.Where(v => v.StartsWith(family, StringComparison.OrdinalIgnoreCase)).ToList();
+                return (inFamily, inFamily.Count == 1);
+            }
         }
 
         // 3. Engine computers: keep the ones made for this engine, exact engine code first
@@ -161,6 +170,29 @@ public sealed class UnifiedDbSource(string folder) : IOfficialFaultSource
     public OfficialEntry? Lookup(string variant, int code) => Load(variant)?.Codes.GetValueOrDefault(code);
     public IReadOnlyCollection<string> EnginesOf(string variant) => (IReadOnlyCollection<string>?)Load(variant)?.Engines ?? [];
     public IReadOnlyCollection<string> PartNumbersOf(string variant) => (IReadOnlyCollection<string>?)Load(variant)?.Parts ?? [];
+
+    private Dictionary<string, string>? _families;
+
+    /// <summary>The engine computer family a part number belongs to, from the flash records kept with the download.</summary>
+    public string? FamilyOfPart(string part)
+    {
+        lock (_lock)
+        {
+            if (_families is null)
+            {
+                _families = [];
+                var dir = System.IO.Path.Combine(Folder, "variants");
+                if (Directory.Exists(dir))
+                    foreach (var file in Directory.EnumerateFiles(dir, "*.json"))
+                    {
+                        var stem = System.IO.Path.GetFileNameWithoutExtension(file);
+                        if (FaultDataDownload.FamilyPrefix(stem) is not { } prefix) continue;
+                        foreach (var p in PartNumbersOf(stem)) _families.TryAdd(p, prefix);
+                    }
+            }
+            return _families.GetValueOrDefault(part);
+        }
+    }
 
     /// <summary>Number of module variants available.</summary>
     public int VariantCount => Directory.Exists(System.IO.Path.Combine(Folder, "variants"))

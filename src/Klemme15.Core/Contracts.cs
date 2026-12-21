@@ -124,6 +124,12 @@ public interface IOfficialFaultSource
 
     /// <summary>BMW hardware part numbers (7 digits) known for the variant, empty if unknown.</summary>
     IReadOnlyCollection<string> PartNumbersOf(string variant);
+
+    /// <summary>
+    /// The variant-name prefix of the engine computer family a part number belongs to, from BMW's flash records
+    /// (part 7565300 is listed under MV946, the MEV9 for the N46, so "mev9n46"). Null when unknown.
+    /// </summary>
+    string? FamilyOfPart(string part) => null;
 }
 
 /// <summary>One status reading a module offers (an EDIABAS STATUS_ job that needs no arguments).</summary>

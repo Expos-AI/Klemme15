@@ -21,6 +21,10 @@ Klemme15 combines four sources, and tells you on every fault which one it used.
 1. Find the module version. In order of trust:
    - EDIABAS mode: the module names its own variant (e.g. `MSV70`).
    - The module's BMW part number, matched against the part numbers bmw-unified-db lists for each variant.
+   - Engine computers: the part number found in BMW's flash records for one family (MV946 lists every MEV9 for
+     the N46, MV1746 every MEV17). Only that family's variants are used then, even if none has a measurement
+     table, so an MEV9 is never read with the MEV17's values (issue #41). The download keeps these small records
+     for that reason.
    - Engine computers: the engine code of the car you picked (N52 → `MSV70`; N54 → `MSD80`).
    - Otherwise the most common variant for that car, marked *"most likely"*, with the meanings on the other
      variants listed under the fault so nothing is hidden.

@@ -160,7 +160,8 @@ public static class FaultDataDownload
 
                 var data = new MemoryStream();
                 entry.DataStream.CopyTo(data);
-                if (!wanted.Contains(Path.GetFileNameWithoutExtension(file)) && !ForOurChassis(data)) continue;
+                var stem = Path.GetFileNameWithoutExtension(file);
+                if (!wanted.Contains(stem) && FamilyPrefix(stem) is null && !ForOurChassis(data)) continue;
                 File.WriteAllBytes(Path.Combine(staging, "variants", file.ToLowerInvariant()), data.ToArray());
                 count++;
             }
@@ -170,6 +171,22 @@ public static class FaultDataDownload
         if (Directory.Exists(folder)) Directory.Delete(folder, recursive: true);
         Directory.Move(staging, folder);
         return count;
+    }
+
+    private static readonly System.Text.RegularExpressions.Regex FlashFamily =
+        new(@"^(mv|me)(\d{1,2})(\d{2})$", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+    /// <summary>
+    /// BMW's flash records for an engine computer family are named after it: MV946 is the MEV9 for the N46, MV1746 the
+    /// MEV17 for the N46, ME1745 the ME17 for the N45. They have no fault texts, but they list the hardware part number
+    /// of every engine computer in the family, which tells an MEV9 from an MEV17 when the engine code alone can't
+    /// (issue #41). Returns the prefix of the family's diagnostic variants ("mev9n46"), or null for any other file.
+    /// </summary>
+    public static string? FamilyPrefix(string name)
+    {
+        var m = FlashFamily.Match(name);
+        if (!m.Success) return null;
+        return (m.Groups[1].Value.Equals("mv", StringComparison.OrdinalIgnoreCase) ? "mev" : "me") + m.Groups[2].Value + "n" + m.Groups[3].Value;
     }
 
     private static bool ForOurChassis(MemoryStream json)
