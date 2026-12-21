@@ -169,12 +169,14 @@ Viewbox? CarDrawing() => reel.Find<Viewbox>(v => v.GetVisualDescendants().OfType
 
 void PlainEnglish()
 {
-    EnsureDemo();
+    EnsureDemo("E46-330i");
     Go(vm.Faults);
     reel.Mark("The Faults page");
     reel.Overview();
     reel.Run(1200);
-    var item = vm.Faults.Groups.SelectMany(g => g.Faults).First(f => f.HasGuide);
+    // On the E46 demo the airbag fault, whose guide walks through the door plug; elsewhere the first fault with a guide.
+    var guided = vm.Faults.Groups.SelectMany(g => g.Faults).Where(f => f.HasGuide).ToList();
+    var item = guided.FirstOrDefault(f => f.Ecu.Id.EndsWith(".MRS", StringComparison.Ordinal)) ?? guided.First();
     var card = reel.Card(reel.Find<Control>(c => ReferenceEquals(c.DataContext, item) && c is Border)!);
     reel.ScrollTo(card, 800, top: 160);
     reel.Focus(card, width: 0.72);
@@ -191,7 +193,7 @@ void PlainEnglish()
 
 void CarStory()
 {
-    EnsureDemo();
+    EnsureDemo("E60-535i");
     Go(vm.Faults);
     vm.Faults.StoryOpen = true;
     // The explanation sits behind the panel's "What this is" link since 0.99.40; open it so the scene shows it.
@@ -206,7 +208,7 @@ void CarStory()
 
 void BuyingCheck()
 {
-    EnsureDemo();
+    EnsureDemo("E70-30i");
     Go(vm.Faults);
     reel.ScrollTop(500);
     var purchase = vm.Faults.Purchase!;
@@ -228,7 +230,7 @@ void BuyingCheck()
 
 void LiveData()
 {
-    EnsureDemo();
+    EnsureDemo("E46-325i");
     Go(vm.Vehicle);
     reel.Overview();
     var toggle = reel.Find<Button>(b => ReferenceEquals(b.Command, vm.Vehicle.Topology.ToggleCommand));
@@ -252,7 +254,7 @@ void LiveData()
 
 void Tests()
 {
-    EnsureDemo();
+    EnsureDemo("E8x-135i");
     Go(vm.Tests);
     vm.Tests.SelectById("idle-ac");
     reel.Run(600);
@@ -279,7 +281,7 @@ void Tests()
 
 void GhostHunter()
 {
-    EnsureDemo();
+    EnsureDemo("E39-540i");
     Go(vm.Ghost);
     reel.WaitQuietly(() => vm.Ghost.Signals.Count > 0, 30000);
     reel.Overview();
@@ -322,7 +324,7 @@ void GhostHunter()
 
 void BatteryDrain()
 {
-    EnsureDemo();
+    EnsureDemo("E84-28i");
     Go(vm.Faults);
     reel.ScrollTop(500);
     var drain = vm.Faults.Drain!;
@@ -344,7 +346,7 @@ void BatteryDrain()
 
 void ServiceCoding()
 {
-    EnsureDemo();
+    EnsureDemo("E9x-325i");
     Go(vm.Service);
     reel.Overview();
     reel.Mark("Service functions: the list");
@@ -374,7 +376,7 @@ void ServiceCoding()
 
 void Share()
 {
-    EnsureDemo();
+    EnsureDemo("E89-35i");
     Go(vm.Faults);
     reel.ScrollTop(500);
     var share = vm.Faults.Share!;
@@ -430,7 +432,7 @@ void OlderCars()
 
 void StepByStep()
 {
-    EnsureDemo();
+    EnsureDemo("E46-325i");
     Go(vm.Tests);
     vm.Tests.SelectById("vacuum-leak-hunter");
     reel.Run(600);

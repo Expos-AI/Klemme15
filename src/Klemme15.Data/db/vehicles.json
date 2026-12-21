@@ -333,6 +333,10 @@
             "idle": 700,
             "faults": [
               {
+                "module": "E46.MRS",
+                "code": "06"
+              },
+              {
                 "module": "E46.DME",
                 "code": "P0303",
                 "present": true
