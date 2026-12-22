@@ -12,12 +12,13 @@
   <a href="https://github.com/Expos-AI/Klemme15/actions/workflows/build.yml"><img alt="Tests on Windows, macOS and Linux" src="https://img.shields.io/github/actions/workflow/status/Expos-AI/Klemme15/build.yml?branch=main&style=flat-square&label=tests&labelColor=121A23"></a>
   <a href="LICENSE"><img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-8CCBEA?style=flat-square&labelColor=121A23"></a>
   <a href="https://github.com/Expos-AI/Klemme15/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Expos-AI/Klemme15/total?style=flat-square&label=downloads&labelColor=121A23&color=8CCBEA"></a>
+  <a href="https://github.com/sponsors/Expos-AI"><img alt="Sponsor Klemme15" src="https://img.shields.io/badge/sponsor-Klemme15-DB61A2?style=flat-square&logo=githubsponsors&logoColor=white&labelColor=121A23"></a>
 </p>
 
 <p align="center"><a href="https://expos-ai.github.io/Klemme15/#download"><b>Download for Windows, macOS or Linux</b></a><br>
 <a href="https://expos-ai.github.io/Klemme15/">Website</a> &nbsp; <a href="https://expos-ai.github.io/Klemme15/de/">Auf Deutsch</a> &nbsp; <a href="#will-it-work-on-my-car">Supported cars</a> &nbsp; <a href="https://expos-ai.github.io/Klemme15/fault-codes/">Fault code lookup</a> &nbsp; <a href="#quick-start">Quick start</a> &nbsp; <a href="docs/BETA.md">Tester guide</a></p>
 
-<p align="center"><sub>No ads, kept going by owners and shops like <a href="#supporters">RPM Motorsport</a>. <a href="#support-klemme15">Help keep it going</a>.</sub></p>
+<p align="center">No ads, kept going by owners and shops like <a href="#supporters">RPM Motorsport</a>.<br><a href="https://github.com/sponsors/Expos-AI"><b>Sponsor Klemme15</b></a> or <a href="https://paypal.me/KindricC"><b>leave a tip with PayPal</b></a></p>
 
 ![Klemme15 after a quick test of an E90 325i demo car: every module on a top view of the car, its faults and the dash message history](https://github.com/Expos-AI/Klemme15/raw/screenshots/11-e90-325i-vehicle.png)
 
@@ -55,6 +56,16 @@ Every screenshot is from the demo cars, rendered on each change. More are on the
   <tr><td width="120">Your data</td><td>Stays on your computer. No telemetry, no server, and it only goes online when you ask.</td></tr>
   <tr><td width="120">Status</td><td>Beta. The core is confirmed on a real E90; anything that writes to the car stays experimental until it's confirmed too (<a href="#status">details</a>).</td></tr>
 </table>
+
+## Supporters
+
+These people and businesses have left a tip to help keep Klemme15 going. Thank you.
+
+- **[RPM Motorsport](https://rpmmotorsport.net)**, Victoria, BC, the first business to support Klemme15
+
+Want to be on it? [Sponsor on GitHub](https://github.com/sponsors/Expos-AI) or [tip with PayPal](https://paypal.me/KindricC), then say how you'd like to be listed.
+
+Names are only added with permission, so the list grows as people say yes. If you've left a tip and would like to be listed, with your name or business and a link if you want one, or taken off the list, send a message or [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose). Being listed is a thank-you, not an endorsement: supporters haven't reviewed or vouched for the software.
 
 ## Why you can trust it
 
@@ -215,11 +226,3 @@ Klemme15 is free and will stay free, with nothing locked, no ads and no account.
 - If it saved you a trip to the shop and you'd like to say thanks, you can leave a tip with [PayPal](https://paypal.me/KindricC) or through [GitHub Sponsors](https://github.com/sponsors/Expos-AI). Tips go toward test cables and hardware, and toward signing the app so Windows and macOS stop warning about the download (Apple's membership alone is 99 US dollars a year). It's never expected, and it means a lot when it happens. A tip doesn't buy support or features, Klemme15 isn't a charity so it isn't tax-deductible, and it doesn't change that Klemme15 comes with no warranty ([license](LICENSE)).
 
 Thank you to everyone who has tested it on their car, sent a report, shared it with a friend or left a tip. You're the reason it keeps getting better.
-
-### Supporters
-
-These people and businesses have left a tip to help keep Klemme15 going. Thank you.
-
-- [RPM Motorsport](https://rpmmotorsport.net), Victoria, BC, the first business to support Klemme15
-
-Names are only added with permission, so the list grows as people say yes. If you've left a tip and would like to be listed, with your name or business and a link if you want one, or taken off the list, send a message or [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose). Being listed is a thank-you, not an endorsement: supporters haven't reviewed or vouched for the software.
