@@ -1,0 +1,1811 @@
+[
+ {
+  "module": "E9x.DME",
+  "code": "4212",
+  "text": "The glow plug circuit for cylinder 1 has a fault.",
+  "hint": "Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug's resistance before ordering parts.",
+  "component": "cyl1",
+  "engines": [
+   "M47",
+   "M57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic332033_BMW_E61_530d_Fehlercodes_5er_BMW_-_E60___E61.html",
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic365609_diverse_Fehlermeldungen_waehrend_der_Fahrt_5er_BMW_-_E60___E61.html",
+   "https://www.e90post.com/forums/showthread.php?t=2240386",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1539775#post1539775"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4222",
+  "text": "The glow plug circuit for cylinder 2 has a fault.",
+  "hint": "Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug's resistance before ordering parts.",
+  "component": "cyl2",
+  "engines": [
+   "M47",
+   "M57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic332033_BMW_E61_530d_Fehlercodes_5er_BMW_-_E60___E61.html",
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic365609_diverse_Fehlermeldungen_waehrend_der_Fahrt_5er_BMW_-_E60___E61.html",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1539775#post1539775"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4232",
+  "text": "The glow plug circuit for cylinder 3 has a fault.",
+  "hint": "Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug's resistance before ordering parts.",
+  "component": "cyl3",
+  "engines": [
+   "M47",
+   "M57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=2240386",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1539775#post1539775"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4242",
+  "text": "The glow plug circuit for cylinder 4 has a fault.",
+  "hint": "Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug's resistance before ordering parts.",
+  "component": "cyl4",
+  "engines": [
+   "M47",
+   "M57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic365609_diverse_Fehlermeldungen_waehrend_der_Fahrt_5er_BMW_-_E60___E61.html",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1539775#post1539775"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4252",
+  "text": "The glow plug circuit for cylinder 5 has a fault.",
+  "hint": "Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug's resistance before ordering parts.",
+  "component": "cyl5",
+  "engines": [
+   "M47",
+   "M57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic332033_BMW_E61_530d_Fehlercodes_5er_BMW_-_E60___E61.html",
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic365609_diverse_Fehlermeldungen_waehrend_der_Fahrt_5er_BMW_-_E60___E61.html",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1539775#post1539775"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4262",
+  "text": "The glow plug circuit for cylinder 6 has a fault.",
+  "hint": "Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug's resistance before ordering parts.",
+  "component": "cyl6",
+  "engines": [
+   "M47",
+   "M57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic365609_diverse_Fehlermeldungen_waehrend_der_Fahrt_5er_BMW_-_E60___E61.html",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1539775#post1539775"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4A6E",
+  "text": "The glow plug circuit for cylinder 1 has a fault.",
+  "hint": "Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug's resistance before ordering parts.",
+  "component": "cyl1",
+  "engines": [
+   "M57",
+   "N47",
+   "N57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/62341-gl%C3%BChstifte-vorgl%C3%BChsteuerger%C3%A4t-alternativen-und-kompinationsm%C3%B6glichkeiten/?pageNo=2",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1641222#post1641222",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1641224#post1641224",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1673066#post1673066"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4A64",
+  "text": "The glow plug circuit for cylinder 1 has a fault.",
+  "hint": "Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug's resistance before ordering parts.",
+  "component": "cyl1",
+  "engines": [
+   "N47",
+   "N57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/62341-gl%C3%BChstifte-vorgl%C3%BChsteuerger%C3%A4t-alternativen-und-kompinationsm%C3%B6glichkeiten/?pageNo=2",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1641222#post1641222",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1641224#post1641224",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1445084#post1445084"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4A5E",
+  "text": "The glow plug circuit for cylinder 2 has a fault.",
+  "hint": "Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug's resistance before ordering parts.",
+  "component": "cyl2",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1554184#post1554184",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1673066#post1673066",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1673775#post1673775"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4A54",
+  "text": "The glow plug circuit for cylinder 2 has a fault.",
+  "hint": "Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug's resistance before ordering parts.",
+  "component": "cyl2",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=981717"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4A4E",
+  "text": "The glow plug circuit for cylinder 3 has a fault.",
+  "hint": "Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug's resistance before ordering parts.",
+  "component": "cyl3",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1673066#post1673066",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1673775#post1673775"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4A44",
+  "text": "The glow plug circuit for cylinder 3 has a fault.",
+  "hint": "Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug's resistance before ordering parts.",
+  "component": "cyl3",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/107800-2011-x5-35d-10-fault-codes.html",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1635665#post1635665"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4A3F",
+  "text": "The glow plug control unit, or its link to the engine computer, reports a fault.",
+  "hint": "It often comes with glow plug faults. If the plugs measure well, check the control unit's power supply and connector.",
+  "engines": [
+   "N57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/62341-gl%C3%BChstifte-vorgl%C3%BChsteuerger%C3%A4t-alternativen-und-kompinationsm%C3%B6glichkeiten/?pageNo=2",
+   "https://www.e90-forum.de/forum/thread/74807-n57d30-gl%C3%BChkerzen-und-steuerger%C3%A4t-tauschen/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4A5F",
+  "text": "The glow plug control unit, or its link to the engine computer, reports a fault.",
+  "hint": "It often comes with glow plug faults. If the plugs measure well, check the control unit's power supply and connector.",
+  "engines": [
+   "N47",
+   "N57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/62341-gl%C3%BChstifte-vorgl%C3%BChsteuerger%C3%A4t-alternativen-und-kompinationsm%C3%B6glichkeiten/?pageNo=2",
+   "https://www.e90-forum.de/forum/thread/64606-abgasfehlermeldungen-gelbe-motorleuchte-nach-werkstattbesuch-e90-320d-n47-atm-bj/",
+   "https://www.e90-forum.de/forum/thread/74807-n57d30-gl%C3%BChkerzen-und-steuerger%C3%A4t-tauschen/",
+   "https://www.e90-forum.de/forum/thread/64606-abgasfehlermeldungen-gelbe-motorleuchte-nach-werkstattbesuch-e90-320d-n47-atm-bj/?pageNo=2"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4A6F",
+  "text": "The glow plug control unit, or its link to the engine computer, reports a fault.",
+  "hint": "It often comes with glow plug faults. If the plugs measure well, check the control unit's power supply and connector.",
+  "engines": [
+   "M57",
+   "N57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/74807-n57d30-gl%C3%BChkerzen-und-steuerger%C3%A4t-tauschen/",
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-3.html",
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-4.html"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4A74",
+  "text": "The engine computer gets no valid message from the glow plug control unit on the LIN bus.",
+  "hint": "Common cause: a failed glow control unit, or its wiring or power supply.",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1563749#post1563749",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1590649#post1590649",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1590656#post1590656",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1717392#post1717392"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4A79",
+  "text": "The engine computer gets no valid message from the glow plug control unit on the LIN bus.",
+  "hint": "Common cause: a failed glow control unit, or its wiring or power supply.",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1554184#post1554184",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1563749#post1563749",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1590649#post1590649",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1590656#post1590656"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "42DE",
+  "text": "The engine computer can't communicate with the glow plug control unit over the BSD line.",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1612787#post1612787",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1484890#post1484890"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "480A",
+  "text": "The diesel particulate filter isn't cleaning itself as expected, or its soot load is too high.",
+  "hint": "Look for the reason regeneration stopped first: a cold thermostat, glow plug, back-pressure sensor or boost fault can all block it.",
+  "engines": [
+   "M57",
+   "N47",
+   "N57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?p=23877206",
+   "https://www.e90post.com/forums/showthread.php?t=2240386",
+   "https://www.e90post.com/forums/showthread.php?t=981717",
+   "https://static.nhtsa.gov/odi/tsbs/2017/MC-10146534-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "481A",
+  "text": "The diesel particulate filter isn't cleaning itself as expected, or its soot load is too high.",
+  "hint": "Look for the reason regeneration stopped first: a cold thermostat, glow plug, back-pressure sensor or boost fault can all block it.",
+  "engines": [
+   "M57",
+   "N47",
+   "N57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?p=23877206",
+   "https://www.e90post.com/forums/showthread.php?t=2240386",
+   "https://static.nhtsa.gov/odi/tsbs/2017/MC-10146534-9999.pdf",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1673775#post1673775"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4C5E",
+  "text": "The pressure measured before the particulate filter is lower than the engine computer expects.",
+  "hint": "Check the back-pressure sensor and its hose first. An empty or cracked filter also gives a low reading.",
+  "engines": [
+   "M57",
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1588078#post1588078",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1633958#post1633958",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1634039#post1634039",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1464743#post1464743"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "452A",
+  "text": "The engine computer calculates that the particulate filter is close to the end of its service life.",
+  "hint": "This is a calculated distance, not a measurement. Check the soot and ash values before replacing the filter.",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.motor-talk.de/forum/dde-fehlerspeicher-vorgluehanlage-n47d20a-t7197656.html",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1705992#post1705992"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4D4A",
+  "text": "The particulate filter has passed its calculated maximum service distance.",
+  "hint": "This is a calculated distance, not a measurement. Check the soot and ash values before replacing the filter.",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.motor-talk.de/forum/dde-fehlerspeicher-vorgluehanlage-n47d20a-t7197656.html",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1705992#post1705992"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4530",
+  "text": "Boost pressure is lower than the engine computer asked for.",
+  "hint": "Common causes: a split or loose charge-air hose, leaking vacuum lines, or a sticking turbo actuator.",
+  "component": "turbo",
+  "engines": [
+   "M47",
+   "M57",
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1711527",
+   "https://www.e90post.com/forums/showthread.php?t=1922690",
+   "https://www.motor-talk.de/forum/bmw-320d-e90-m47n2-fehlercodes-was-bedeuten-sie-t6797422.html",
+   "https://www.motor-talk.de/forum/ladedrucksensor-austausch-folgefehler-agr-und-ladedrucksteller-t7388500.html"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4521",
+  "text": "Boost pressure is higher than the engine computer asked for.",
+  "hint": "Common causes: sticking turbo vanes or actuator, or a wrong reading from the boost pressure sensor.",
+  "component": "turbo",
+  "engines": [
+   "M47",
+   "M57",
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1711527",
+   "https://www.e90-forum.de/forum/thread/67925-4cd0-4521-ladedruck-fehleranalyse-notwendig/",
+   "https://www.e90-forum.de/forum/thread/68086-ladedrucksteller-zeigt-beim-auslesen-dauerhaft-25-an/",
+   "https://www.motor-talk.de/forum/bmw-320d-e90-m47n2-fehlercodes-was-bedeuten-sie-t6797422.html"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "429A",
+  "text": "Boost from the large (low-pressure) turbo doesn't match what the engine computer asked for.",
+  "hint": "On the twin-turbo 335d and X5 35d, check charge-air hoses, vacuum lines and the turbine valve actuator.",
+  "component": "turbo",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1155388",
+   "https://xoutpost.com/x5-e70-forum/113613-codes-my-2009-x5-35d-print.html",
+   "https://static.nhtsa.gov/odi/tsbs/2017/MC-10146534-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "428B",
+  "text": "Boost from the large (low-pressure) turbo is higher than the engine computer asked for.",
+  "component": "turbo",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1353020"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "41A2",
+  "text": "The circuit that drives the boost pressure actuator is open or faulty.",
+  "component": "turbo",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1155388"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "44CC",
+  "text": "The turbo's boost pressure actuator reports an electrical or mechanical fault.",
+  "hint": "Check that the actuator arm moves freely and that the connector is clean and dry before replacing the turbo.",
+  "component": "turbo",
+  "engines": [
+   "M47",
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.motor-talk.de/forum/bmw-320d-e90-m47n2-fehlercodes-was-bedeuten-sie-t6797422.html",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1692980#post1692980",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1528317#post1528317",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1528951#post1528951"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4CD0",
+  "text": "The turbo's boost pressure actuator reports an electrical or mechanical fault.",
+  "hint": "Check that the actuator arm moves freely and that the connector is clean and dry before replacing the turbo.",
+  "component": "turbo",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/67925-4cd0-4521-ladedruck-fehleranalyse-notwendig/",
+   "https://www.e90-forum.de/forum/thread/68086-ladedrucksteller-zeigt-beim-auslesen-dauerhaft-25-an/",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1590649#post1590649",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1590656#post1590656"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "3F01",
+  "text": "The boost pressure sensor's signal is missing or outside its valid range.",
+  "hint": "Check the sensor's connector first; it's easily left unplugged after work on the intake.",
+  "component": "turbo",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?p=23877206",
+   "https://xoutpost.com/x5-e70-forum/113613-codes-my-2009-x5-35d-print.html"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "41AA",
+  "text": "The engine computer reports a fault with the boost pressure sensor.",
+  "component": "turbo",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.motor-talk.de/forum/ladedrucksensor-austausch-folgefehler-agr-und-ladedrucksteller-t7388500.html"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "3F25",
+  "text": "The engine computer thinks a charge-air hose has come off or is leaking badly.",
+  "hint": "Check every charge-air hose and clamp between the turbo, intercooler and intake.",
+  "component": "turbo",
+  "engines": [
+   "M57",
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1658789#post1658789",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1658792#post1658792",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1673072#post1673072",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1673073#post1673073"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "3F35",
+  "text": "The engine computer noticed a leak or loose pipe in the charge-air system while idling.",
+  "hint": "Check the seals and clips of the charge-air pipes, especially if they were off recently.",
+  "component": "turbo",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://xoutpost.com/x5-e70-forum/113613-codes-my-2009-x5-35d-print.html"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4390",
+  "text": "The charge-air temperature sensor's signal is missing or outside its valid range.",
+  "component": "intake",
+  "engines": [
+   "M47",
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.motor-talk.de/forum/bmw-320d-e90-m47n2-fehlercodes-was-bedeuten-sie-t6797422.html",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1578527#post1578527",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1605516#post1605516",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1605591#post1605591"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4560",
+  "text": "Measured fuel rail pressure doesn't match what the engine computer expects.",
+  "hint": "Common causes: a clogged fuel filter, a weak in-tank pump, a worn pressure or volume control valve, or leaking injectors. Read rail pressure under load before buying parts.",
+  "component": "fuel_rail",
+  "engines": [
+   "M47",
+   "M57",
+   "N47",
+   "N57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1830124",
+   "https://www.e90-forum.de/forum/thread/64165-probleme-mit-n57-raildruck/?pageNo=2",
+   "https://www.e90-forum.de/forum/thread/68291-dde-raildruck-plausibilit%C3%A4t-mengengeregelt/",
+   "https://www.e90-forum.de/forum/thread/70736-raildruck-probleme-n57/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4570",
+  "text": "Measured fuel rail pressure doesn't match what the engine computer expects.",
+  "hint": "Common causes: a clogged fuel filter, a weak in-tank pump, a worn pressure or volume control valve, or leaking injectors. Read rail pressure under load before buying parts.",
+  "component": "fuel_rail",
+  "engines": [
+   "M47",
+   "M57",
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/68291-dde-raildruck-plausibilit%C3%A4t-mengengeregelt/",
+   "https://www.e90-forum.de/forum/thread/72018-fehlercode-4560-4570/",
+   "https://www.e90-forum.de/forum/thread/60367-motorkontrollleuchte-bmw-320d-alle-fehlercodes-beseitigt/",
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic363574_E91_320d__Leistungseinbruch-_Motorschaden__Hilfe___3er_BMW_-_E90___E91___E92___E93.html"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4B90",
+  "text": "Fuel rail pressure doesn't build up properly while the engine is being started.",
+  "hint": "Expect long cranking or no start. Check the in-tank pump, the fuel filter and injector leak-back.",
+  "component": "fuel_rail",
+  "engines": [
+   "M57",
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic389036_Probleme_mit_der_Kraftstoffpumpe_535d_LCI_5er_BMW_-_E60___E61.html",
+   "https://www.e90-forum.de/forum/thread/75937-motorst%C3%B6rung-ruckeln-kein-starten-m%C3%B6glich-fehler-dtc-498e-dtc-4b90-dtc-4600-dtc/",
+   "https://www.motor-talk.de/forum/fehlercode-4b90-kraftstoffleitungsdruckregelung-t2801842.html",
+   "https://www.motor-talk.de/forum/m47-n-laeuft-stationaer-eher-schlecht-als-recht-t6449556.html"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4610",
+  "text": "The valve that controls fuel pressure or quantity at the high-pressure system isn't working correctly.",
+  "component": "fuel_rail",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/75937-motorst%C3%B6rung-ruckeln-kein-starten-m%C3%B6glich-fehler-dtc-498e-dtc-4b90-dtc-4600-dtc/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4302",
+  "text": "The circuit of the fuel metering valve on the high-pressure pump has a fault.",
+  "component": "fuel_rail",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1414465#post1414465",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1414474#post1414474",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1416607#post1416607"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4BDA",
+  "text": "The low-pressure fuel supply to the high-pressure pump is too weak for what the engine needs.",
+  "hint": "Start with the fuel filter, then the in-tank pump and its control module.",
+  "component": "fuel_tank",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/107800-2011-x5-35d-10-fault-codes.html"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4BDC",
+  "text": "The low-pressure fuel supply to the high-pressure pump is too weak for what the engine needs.",
+  "hint": "Start with the fuel filter, then the in-tank pump and its control module.",
+  "component": "fuel_tank",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/107800-2011-x5-35d-10-fault-codes.html"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4BDB",
+  "text": "The low-pressure fuel supply to the high-pressure pump is too weak for what the engine needs.",
+  "hint": "Start with the fuel filter, then the in-tank pump and its control module.",
+  "component": "fuel_tank",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=981717"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4944",
+  "text": "The low-pressure fuel sensor's signal is missing or outside its valid range.",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=981717"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4587",
+  "text": "The engine computer sees a restricted fuel filter.",
+  "hint": "If the filter is new, check for the correct part, air in the fuel line or a weak in-tank pump.",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1692980#post1692980",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1414465#post1414465",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1414474#post1414474",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1474090#post1474090"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4B1C",
+  "text": "The circuit of the fuel filter heater has a fault.",
+  "hint": "The heater only matters in cold weather, when it stops the diesel from thickening in the filter.",
+  "engines": [
+   "M57",
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.motor-talk.de/forum/dde-fehlerspeicher-vorgluehanlage-n47d20a-t7197656.html",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1601398#post1601398",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1635058#post1635058"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "459C",
+  "text": "Cylinder 1 runs unevenly, and the engine computer has reached the limit of its correction.",
+  "hint": "Common cause: a worn or leaking injector. Low compression gives the same fault, so test it before replacing injectors.",
+  "component": "cyl1",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147592-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10148290-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4593",
+  "text": "Cylinder 2 runs unevenly, and the engine computer has reached the limit of its correction.",
+  "hint": "Common cause: a worn or leaking injector. Low compression gives the same fault, so test it before replacing injectors.",
+  "component": "cyl2",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?p=23877206",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147592-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10148290-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4596",
+  "text": "Cylinder 3 runs unevenly, and the engine computer has reached the limit of its correction.",
+  "hint": "Common cause: a worn or leaking injector. Low compression gives the same fault, so test it before replacing injectors.",
+  "component": "cyl3",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147592-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10148290-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4592",
+  "text": "Cylinder 4 runs unevenly, and the engine computer has reached the limit of its correction.",
+  "hint": "Common cause: a worn or leaking injector. Low compression gives the same fault, so test it before replacing injectors.",
+  "component": "cyl4",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?p=23877206",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147592-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10148290-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "459B",
+  "text": "Cylinder 5 runs unevenly, and the engine computer has reached the limit of its correction.",
+  "hint": "Common cause: a worn or leaking injector. Low compression gives the same fault, so test it before replacing injectors.",
+  "component": "cyl5",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147592-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10148290-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4595",
+  "text": "Cylinder 6 runs unevenly, and the engine computer has reached the limit of its correction.",
+  "hint": "Common cause: a worn or leaking injector. Low compression gives the same fault, so test it before replacing injectors.",
+  "component": "cyl6",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147592-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10148290-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4AD5",
+  "text": "The learned small-quantity correction for the injector on cylinder 1 is outside its limits.",
+  "hint": "Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it.",
+  "component": "cyl1",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147606-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10149354-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4AD6",
+  "text": "The learned small-quantity correction for the injector on cylinder 1 is outside its limits.",
+  "hint": "Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it.",
+  "component": "cyl1",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147606-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10149354-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4AE5",
+  "text": "The learned small-quantity correction for the injector on cylinder 2 is outside its limits.",
+  "hint": "Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it.",
+  "component": "cyl2",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147606-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10149354-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4AE6",
+  "text": "The learned small-quantity correction for the injector on cylinder 2 is outside its limits.",
+  "hint": "Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it.",
+  "component": "cyl2",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147606-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10149354-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4AF5",
+  "text": "The learned small-quantity correction for the injector on cylinder 3 is outside its limits.",
+  "hint": "Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it.",
+  "component": "cyl3",
+  "engines": [
+   "M57",
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147606-9999.pdf",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1359329#post1359329",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1363207#post1363207",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1369701#post1369701"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4AF6",
+  "text": "The learned small-quantity correction for the injector on cylinder 3 is outside its limits.",
+  "hint": "Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it.",
+  "component": "cyl3",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147606-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10149354-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4B05",
+  "text": "The learned small-quantity correction for the injector on cylinder 4 is outside its limits.",
+  "hint": "Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it.",
+  "component": "cyl4",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147606-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10149354-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4B06",
+  "text": "The learned small-quantity correction for the injector on cylinder 4 is outside its limits.",
+  "hint": "Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it.",
+  "component": "cyl4",
+  "engines": [
+   "M57",
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147606-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10149354-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4B15",
+  "text": "The learned small-quantity correction for the injector on cylinder 5 is outside its limits.",
+  "hint": "Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it.",
+  "component": "cyl5",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147606-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10149354-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4B16",
+  "text": "The learned small-quantity correction for the injector on cylinder 5 is outside its limits.",
+  "hint": "Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it.",
+  "component": "cyl5",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147606-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10149354-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4B25",
+  "text": "The learned small-quantity correction for the injector on cylinder 6 is outside its limits.",
+  "hint": "Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it.",
+  "component": "cyl6",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147606-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10149354-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4B26",
+  "text": "The learned small-quantity correction for the injector on cylinder 6 is outside its limits.",
+  "hint": "Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it.",
+  "component": "cyl6",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147606-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10149354-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4BC9",
+  "text": "The electrical circuit of the injector on cylinder 2 has a fault.",
+  "component": "cyl2",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?p=23877206"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4BCF",
+  "text": "The electrical circuit of the injector on cylinder 4 has a fault.",
+  "component": "cyl4",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?p=23877206"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4F6F",
+  "text": "The engine's rotation is unusually uneven.",
+  "hint": "Look for misfire or injector faults stored with it, and check the crankshaft pulley and dual-mass flywheel or torque converter.",
+  "component": "crank_sensor",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?p=23877206",
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-3.html",
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-4.html"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "3FF0",
+  "text": "The air mass meter's reading doesn't fit the running engine.",
+  "hint": "Check for leaks between the air filter and the turbo before replacing the meter.",
+  "component": "intake",
+  "engines": [
+   "M57",
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://5series.net/forums/e60-discussion-2/535d-error-codes-inpa-what-car-telling-me-135676/",
+   "https://www.motor-talk.de/forum/ladedrucksensor-austausch-folgefehler-agr-und-ladedrucksteller-t7388500.html",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1635665#post1635665",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1674822#post1674822"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "3FF1",
+  "text": "The engine computer reports a fault with the air mass meter.",
+  "hint": "Check for leaks between the air filter and the turbo before replacing the meter.",
+  "component": "intake",
+  "engines": [
+   "M57",
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147592-9999.pdf",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1673066#post1673066",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1673775#post1673775",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10148290-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4507",
+  "text": "Fresh air flow doesn't match what the engine computer expects from exhaust gas recirculation (EGR).",
+  "hint": "Common causes: a sooted or sticking EGR valve, an air leak, or a tired air mass meter.",
+  "component": "intake",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1222414",
+   "https://www.e90post.com/forums/showthread.php?t=1922690",
+   "https://www.motor-talk.de/forum/ladedrucksensor-austausch-folgefehler-agr-und-ladedrucksteller-t7388500.html"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4501",
+  "text": "Fresh air flow doesn't match what the engine computer expects from exhaust gas recirculation (EGR).",
+  "hint": "Common causes: a sooted or sticking EGR valve, an air leak, or a tired air mass meter.",
+  "component": "intake",
+  "engines": [
+   "M57",
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic365609_diverse_Fehlermeldungen_waehrend_der_Fahrt_5er_BMW_-_E60___E61.html",
+   "https://www.e90-forum.de/forum/thread/64606-abgasfehlermeldungen-gelbe-motorleuchte-nach-werkstattbesuch-e90-320d-n47-atm-bj/",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1474090#post1474090",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1477021#post1477021"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "40E9",
+  "text": "The EGR valve doesn't reach the position it's told to.",
+  "hint": "Common cause: soot in the valve. Cleaning can help; otherwise the valve or its actuator has to be replaced.",
+  "component": "intake",
+  "engines": [
+   "M57",
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.motor-talk.de/forum/ladedrucksensor-austausch-folgefehler-agr-und-ladedrucksteller-t7388500.html",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1325407#post1325407",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1712902#post1712902",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1458380#post1458380"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4C9E",
+  "text": "The EGR valve's position or effect isn't plausible.",
+  "component": "intake",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/64606-abgasfehlermeldungen-gelbe-motorleuchte-nach-werkstattbesuch-e90-320d-n47-atm-bj/",
+   "https://www.motor-talk.de/forum/ladedrucksensor-austausch-folgefehler-agr-und-ladedrucksteller-t7388500.html",
+   "https://www.e90-forum.de/forum/thread/64606-abgasfehlermeldungen-gelbe-motorleuchte-nach-werkstattbesuch-e90-320d-n47-atm-bj/?pageNo=2"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "40A4",
+  "text": "The low-pressure EGR valve's position has drifted from its learned value.",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1222414"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4CAE",
+  "text": "The position sensor in the EGR actuator gives a missing or invalid signal.",
+  "engines": [
+   "N47",
+   "N57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1222414",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1509459#post1509459",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1509727#post1509727"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "41BA",
+  "text": "The exhaust back-pressure sensor's reading is missing or isn't plausible.",
+  "hint": "Check the sensor's hose and pipe for soot and splits first. While this is stored the particulate filter may not regenerate.",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1922690",
+   "https://www.e90-forum.de/forum/thread/67925-4cd0-4521-ladedruck-fehleranalyse-notwendig/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "41BB",
+  "text": "The exhaust back-pressure sensor's reading is missing or isn't plausible.",
+  "hint": "Check the sensor's hose and pipe for soot and splits first. While this is stored the particulate filter may not regenerate.",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/64606-abgasfehlermeldungen-gelbe-motorleuchte-nach-werkstattbesuch-e90-320d-n47-atm-bj/",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1581065#post1581065",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1585033#post1585033",
+   "https://www.e90-forum.de/forum/thread/64606-abgasfehlermeldungen-gelbe-motorleuchte-nach-werkstattbesuch-e90-320d-n47-atm-bj/?pageNo=2"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4D03",
+  "text": "The exhaust back-pressure sensor's reading is missing or isn't plausible.",
+  "hint": "Check the sensor's hose and pipe for soot and splits first. While this is stored the particulate filter may not regenerate.",
+  "engines": [
+   "N47",
+   "N57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/64606-abgasfehlermeldungen-gelbe-motorleuchte-nach-werkstattbesuch-e90-320d-n47-atm-bj/",
+   "https://www.e90-forum.de/forum/thread/67925-4cd0-4521-ladedruck-fehleranalyse-notwendig/",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1612217#post1612217",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1621854#post1621854"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4D00",
+  "text": "The exhaust back-pressure sensor's reading is missing or isn't plausible.",
+  "hint": "Check the sensor's hose and pipe for soot and splits first. While this is stored the particulate filter may not regenerate.",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1922690"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4010",
+  "text": "The exhaust back-pressure sensor's reading is missing or isn't plausible.",
+  "hint": "Check the sensor's hose and pipe for soot and splits first. While this is stored the particulate filter may not regenerate.",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1922690"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4CF3",
+  "text": "The exhaust back-pressure sensor's reading is missing or isn't plausible.",
+  "hint": "Check the sensor's hose and pipe for soot and splits first. While this is stored the particulate filter may not regenerate.",
+  "engines": [
+   "M47",
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic363574_E91_320d__Leistungseinbruch-_Motorschaden__Hilfe___3er_BMW_-_E90___E91___E92___E93.html",
+   "https://www.e90-forum.de/forum/thread/60367-motorkontrollleuchte-bmw-320d-alle-fehlercodes-beseitigt/",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1585033#post1585033"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4990",
+  "text": "The exhaust pressure sensor before the turbo gives an implausible reading.",
+  "component": "turbo",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1711527"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "447B",
+  "text": "The oxygen sensor's reading isn't plausible.",
+  "hint": "An exhaust leak before the sensor gives the same fault, so look for soot marks first.",
+  "component": "o2_b1s1",
+  "engines": [
+   "M57",
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1353020",
+   "https://www.motor-talk.de/forum/dde-fehlerspeicher-vorgluehanlage-n47d20a-t7197656.html",
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1320785#post1320785"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4207",
+  "text": "The heater circuit of the oxygen sensor has a fault.",
+  "component": "o2_b1s1",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1149202",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1688780#post1688780"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "483D",
+  "text": "The throttle flap actuator in the intake reports a fault.",
+  "hint": "On a diesel this flap mainly helps EGR and particulate filter cleaning, so expect regeneration to stop.",
+  "component": "throttle",
+  "engines": [
+   "M57",
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1673066#post1673066",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1473332#post1473332",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1473525#post1473525"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4E0F",
+  "text": "The swirl flaps in the intake manifold don't move as expected, or their mechanism has failed.",
+  "hint": "Common causes: soot in the manifold, a broken linkage or a failed flap motor.",
+  "component": "intake",
+  "engines": [
+   "M57",
+   "N57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/62341-gl%C3%BChstifte-vorgl%C3%BChsteuerger%C3%A4t-alternativen-und-kompinationsm%C3%B6glichkeiten/?pageNo=2",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1589675#post1589675",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1590012#post1590012",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1636392#post1636392"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4E09",
+  "text": "The swirl flaps in the intake manifold don't move as expected, or their mechanism has failed.",
+  "hint": "Common causes: soot in the manifold, a broken linkage or a failed flap motor.",
+  "component": "intake",
+  "engines": [
+   "M57",
+   "N57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1641222#post1641222",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1641224#post1641224"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4DFF",
+  "text": "The swirl flaps stay further open than the engine computer asks for.",
+  "hint": "Common causes: soot in the manifold, a broken linkage or a failed flap motor.",
+  "component": "intake",
+  "engines": [
+   "M57",
+   "N57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1641222#post1641222",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1641224#post1641224"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "416F",
+  "text": "The neutral-gear position of the manual gearbox hasn't been taught to the engine computer.",
+  "hint": "Stop-start won't work until it's taught. It's usually left over from a new sensor or engine computer.",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1321504#post1321504",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1321652#post1321652"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "3EED",
+  "text": "The car drew too much current while it was parked.",
+  "hint": "Look for whatever kept the car awake before replacing the battery.",
+  "component": "battery",
+  "engines": [
+   "M57",
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://5series.net/forums/e60-discussion-2/535d-error-codes-inpa-what-car-telling-me-135676/",
+   "https://www.e90post.com/forums/showthread.php?t=2240386",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1645235#post1645235",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1645251#post1645251"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4A66",
+  "text": "Power management saw the car's electrical system under strain or outside its normal voltage.",
+  "component": "battery",
+  "engines": [
+   "N57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1588078#post1588078",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1753555#post1753555"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "3EFC",
+  "text": "The oil level sensor in the sump has a wiring or sensor fault.",
+  "hint": "The electronic dipstick can't be trusted while this is stored.",
+  "engines": [
+   "M57",
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1688780#post1688780",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1483798#post1483798",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1483852#post1483852"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "498E",
+  "text": "The engine computer reports a fault with the oil level sensor.",
+  "hint": "The electronic dipstick can't be trusted while this is stored.",
+  "engines": [
+   "M57",
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/75937-motorst%C3%B6rung-ruckeln-kein-starten-m%C3%B6glich-fehler-dtc-498e-dtc-4b90-dtc-4600-dtc/",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1566191#post1566191",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1566215#post1566215"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4B37",
+  "text": "The oil condition sensor in the sump has a wiring or sensor fault.",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1673066#post1673066",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1673775#post1673775",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1483798#post1483798",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1483852#post1483852"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4CA0",
+  "text": "The oil pressure switch says something that doesn't fit the engine's running state.",
+  "hint": "Usually the switch or its connector. If the red oil lamp comes on while driving, stop and check oil level and pressure.",
+  "engines": [
+   "M47",
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic363574_E91_320d__Leistungseinbruch-_Motorschaden__Hilfe___3er_BMW_-_E90___E91___E92___E93.html",
+   "https://www.e90-forum.de/forum/thread/60367-motorkontrollleuchte-bmw-320d-alle-fehlercodes-beseitigt/",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1578527#post1578527",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1610795#post1610795"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "41F2",
+  "text": "The circuit that drives the electric cooling fan has a fault.",
+  "hint": "Watch the temperature in traffic and test the fan.",
+  "component": "fan",
+  "engines": [
+   "M47",
+   "M57",
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://5series.net/forums/e60-discussion-2/535d-error-codes-inpa-what-car-telling-me-135676/",
+   "https://www.motor-talk.de/forum/m47-n-laeuft-stationaer-eher-schlecht-als-recht-t6449556.html",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1580577#post1580577",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1612062#post1612062"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "419A",
+  "text": "The outside air pressure sensor inside the engine computer gives an invalid reading.",
+  "engines": [
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1339359#post1339359",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1836549#post1836549"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "3EC0",
+  "text": "The camshaft sensor's signal is missing or wrong.",
+  "hint": "Check the sensor and its connector. On an N47 with chain noise, have the timing chain checked before driving on.",
+  "component": "cam_sensor",
+  "engines": [
+   "M57",
+   "N47"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1474090#post1474090",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10151068-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4DFB",
+  "text": "The engine computer couldn't work out how long the engine had been switched off.",
+  "hint": "Often a one-off after a flat or disconnected battery. Clear it and see if it returns.",
+  "engines": [
+   "M57",
+   "N47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1332613#post1332613",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1635665#post1635665",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1636392#post1636392",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1636393#post1636393"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "43F2",
+  "text": "The electric auxiliary cabin heater reports a fault.",
+  "engines": [
+   "M47"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.motor-talk.de/forum/m47-n-laeuft-stationaer-eher-schlecht-als-recht-t6449556.html"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4D16",
+  "text": "The AdBlue system isn't reducing nitrogen oxides (NOx) as much as it should.",
+  "hint": "Common causes: old or wrong AdBlue, a tired NOx sensor, or a blocked metering valve.",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1566886",
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://www.e90post.com/forums/showthread.php?t=941405",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf"
+  ],
+  "notes": "US-market 335d and X5 35d with AdBlue (diesel exhaust fluid)."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "46A4",
+  "text": "The NOx sensor after the catalytic converter gives an implausible reading.",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1566886",
+   "https://www.e90post.com/forums/showthread.php?t=941405"
+  ],
+  "notes": "US-market 335d and X5 35d with AdBlue (diesel exhaust fluid)."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "480F",
+  "text": "The engine computer reports a fault with the NOx sensor after the catalytic converter.",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-3.html",
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-4.html"
+  ],
+  "notes": "US-market 335d and X5 35d with AdBlue (diesel exhaust fluid)."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4BF5",
+  "text": "The NOx sensor before the catalytic converter gave no valid signal for too long.",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/107800-2011-x5-35d-10-fault-codes.html"
+  ],
+  "notes": "US-market 335d and X5 35d with AdBlue (diesel exhaust fluid)."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "41F9",
+  "text": "The AdBlue system has a fault or the fluid's quality is poor.",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1566886"
+  ],
+  "notes": "US-market 335d and X5 35d with AdBlue (diesel exhaust fluid)."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4748",
+  "text": "The AdBlue system is counting down to the point where the engine won't restart.",
+  "hint": "Fix the AdBlue fault stored with it and top up the tank soon.",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1566886"
+  ],
+  "notes": "US-market 335d and X5 35d with AdBlue (diesel exhaust fluid)."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "474C",
+  "text": "The AdBlue system is counting down to the point where the engine won't restart.",
+  "hint": "Fix the AdBlue fault stored with it and top up the tank soon.",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1566886"
+  ],
+  "notes": "US-market 335d and X5 35d with AdBlue (diesel exhaust fluid)."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "47FE",
+  "text": "The circuit of the AdBlue metering valve at the exhaust has a fault.",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-3.html",
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-4.html"
+  ],
+  "notes": "US-market 335d and X5 35d with AdBlue (diesel exhaust fluid)."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "46C4",
+  "text": "The heater circuit of the AdBlue pressure line has a fault.",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-3.html",
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-4.html"
+  ],
+  "notes": "US-market 335d and X5 35d with AdBlue (diesel exhaust fluid)."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "46E4",
+  "text": "The heater circuit of the active AdBlue tank has a fault.",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-3.html",
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-4.html"
+  ],
+  "notes": "US-market 335d and X5 35d with AdBlue (diesel exhaust fluid)."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "46CF",
+  "text": "The circuit of the AdBlue changeover valve has a fault.",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-3.html",
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-4.html"
+  ],
+  "notes": "US-market 335d and X5 35d with AdBlue (diesel exhaust fluid)."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "47E9",
+  "text": "The AdBlue delivery pump reports a fault.",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-3.html",
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-4.html"
+  ],
+  "notes": "US-market 335d and X5 35d with AdBlue (diesel exhaust fluid)."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4D42",
+  "text": "The pump that moves AdBlue between the two tanks reports a fault.",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-3.html",
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-4.html"
+  ],
+  "notes": "US-market 335d and X5 35d with AdBlue (diesel exhaust fluid)."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4BAB",
+  "text": "The level sensor in the active AdBlue tank reports a fault.",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-3.html",
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-4.html"
+  ],
+  "notes": "US-market 335d and X5 35d with AdBlue (diesel exhaust fluid)."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4BCB",
+  "text": "The level sensor in the passive (reserve) AdBlue tank reports a fault.",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-3.html",
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-4.html"
+  ],
+  "notes": "US-market 335d and X5 35d with AdBlue (diesel exhaust fluid)."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4B6C",
+  "text": "The heater circuit of the crankcase breather has a fault.",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-3.html",
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/106591-35d-code-nightmare-4.html"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "4C89",
+  "text": "Coolant temperature doesn't behave as the engine computer expects.",
+  "hint": "Common cause: a thermostat stuck open, which also stops the particulate filter from cleaning itself.",
+  "component": "thermostat",
+  "engines": [
+   "M57"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1566886"
+  ]
+ }
+]

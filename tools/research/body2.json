@@ -1,0 +1,1382 @@
+[
+ {
+  "module": "E9x.VGSG",
+  "code": "5208",
+  "text": "The supply voltage to the xDrive transfer case motor is missing or too low.",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1922454"
+  ]
+ },
+ {
+  "module": "E70.VGSG",
+  "code": "5208",
+  "text": "The supply voltage to the xDrive transfer case motor is missing or too low.",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1922454"
+  ]
+ },
+ {
+  "module": "E9x.VGSG",
+  "code": "539E",
+  "text": "The transfer case control reports a general fault in the transfer case.",
+  "hint": "Look for a more specific transfer case fault stored with it.",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1835983",
+   "https://www.e90post.com/forums/showthread.php?t=1922454"
+  ]
+ },
+ {
+  "module": "E70.VGSG",
+  "code": "539E",
+  "text": "The transfer case control reports a general fault in the transfer case.",
+  "hint": "Look for a more specific transfer case fault stored with it.",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1835983",
+   "https://www.e90post.com/forums/showthread.php?t=1922454"
+  ]
+ },
+ {
+  "module": "E9x.VGSG",
+  "code": "5461",
+  "text": "The control module can't drive the transfer case motor correctly.",
+  "hint": "Common cause: the plastic gear inside the transfer case motor is worn. A repair gear is far cheaper than a transfer case.",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1835983",
+   "https://www.e90post.com/forums/showthread.php?t=1922454"
+  ]
+ },
+ {
+  "module": "E70.VGSG",
+  "code": "5461",
+  "text": "The control module can't drive the transfer case motor correctly.",
+  "hint": "Common cause: the plastic gear inside the transfer case motor is worn. A repair gear is far cheaper than a transfer case.",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1835983",
+   "https://www.e90post.com/forums/showthread.php?t=1922454"
+  ]
+ },
+ {
+  "module": "E9x.VGSG",
+  "code": "5462",
+  "text": "The transfer case motor has a fault, or it needs too much force to move the clutch.",
+  "hint": "Common cause: the plastic gear inside the transfer case motor is worn. A repair gear is far cheaper than a transfer case.",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1637626",
+   "https://www.e90post.com/forums/showthread.php?t=1835983",
+   "https://www.e90post.com/forums/showthread.php?t=633200&page=2"
+  ]
+ },
+ {
+  "module": "E70.VGSG",
+  "code": "5462",
+  "text": "The transfer case motor has a fault, or it needs too much force to move the clutch.",
+  "hint": "Common cause: the plastic gear inside the transfer case motor is worn. A repair gear is far cheaper than a transfer case.",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1637626",
+   "https://www.e90post.com/forums/showthread.php?t=1835983",
+   "https://www.e90post.com/forums/showthread.php?t=633200&page=2"
+  ]
+ },
+ {
+  "module": "E9x.VGSG",
+  "code": "5463",
+  "text": "The mechanism that works the transfer case clutch has a fault.",
+  "hint": "Common cause: the plastic gear inside the transfer case motor is worn. A repair gear is far cheaper than a transfer case.",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1637626",
+   "https://www.e90post.com/forums/showthread.php?t=633200&page=2"
+  ]
+ },
+ {
+  "module": "E70.VGSG",
+  "code": "5463",
+  "text": "The mechanism that works the transfer case clutch has a fault.",
+  "hint": "Common cause: the plastic gear inside the transfer case motor is worn. A repair gear is far cheaper than a transfer case.",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1637626",
+   "https://www.e90post.com/forums/showthread.php?t=633200&page=2"
+  ]
+ },
+ {
+  "module": "E9x.VGSG",
+  "code": "54C4",
+  "text": "The transfer case couldn't calibrate its clutch.",
+  "hint": "Common cause: the plastic gear inside the transfer case motor is worn. A repair gear is far cheaper than a transfer case.",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/printthread.php?t=1906615",
+   "https://www.e90post.com/forums/showthread.php?t=1637626",
+   "https://www.e90post.com/forums/showthread.php?t=1835983",
+   "https://www.e90post.com/forums/showthread.php?t=633200&page=2"
+  ]
+ },
+ {
+  "module": "E70.VGSG",
+  "code": "54C4",
+  "text": "The transfer case couldn't calibrate its clutch.",
+  "hint": "Common cause: the plastic gear inside the transfer case motor is worn. A repair gear is far cheaper than a transfer case.",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/printthread.php?t=1906615",
+   "https://www.e90post.com/forums/showthread.php?t=1637626",
+   "https://www.e90post.com/forums/showthread.php?t=1835983",
+   "https://www.e90post.com/forums/showthread.php?t=633200&page=2"
+  ]
+ },
+ {
+  "module": "E9x.VGSG",
+  "code": "54C6",
+  "text": "The control module calculates that the transfer case oil is worn out.",
+  "hint": "Change the transfer case oil and reset its wear counter. The value is calculated, not measured.",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/printthread.php?t=1906615",
+   "https://www.e90post.com/forums/showthread.php?t=1627357",
+   "https://www.e90post.com/forums/showthread.php?t=1637626",
+   "https://www.e90post.com/forums/showthread.php?t=1835983"
+  ]
+ },
+ {
+  "module": "E70.VGSG",
+  "code": "54C6",
+  "text": "The control module calculates that the transfer case oil is worn out.",
+  "hint": "Change the transfer case oil and reset its wear counter. The value is calculated, not measured.",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/printthread.php?t=1906615",
+   "https://www.e90post.com/forums/showthread.php?t=1627357",
+   "https://www.e90post.com/forums/showthread.php?t=1637626",
+   "https://www.e90post.com/forums/showthread.php?t=1835983"
+  ]
+ },
+ {
+  "module": "E9x.VGSG",
+  "code": "55C3",
+  "text": "The all-wheel drive is in emergency mode because the transfer case gets no torque request from the stability control.",
+  "hint": "Read the stability control's faults first.",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1637626",
+   "https://www.e90post.com/forums/showthread.php?t=633200&page=2",
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/110511-fault-codes-any-insight-appreciated.html"
+  ]
+ },
+ {
+  "module": "E70.VGSG",
+  "code": "55C3",
+  "text": "The all-wheel drive is in emergency mode because the transfer case gets no torque request from the stability control.",
+  "hint": "Read the stability control's faults first.",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1637626",
+   "https://www.e90post.com/forums/showthread.php?t=633200&page=2",
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/110511-fault-codes-any-insight-appreciated.html"
+  ]
+ },
+ {
+  "module": "E9x.VGSG",
+  "code": "53FD",
+  "text": "The transfer case control sees a problem with its switched battery supply (terminal 30g).",
+  "confidence": "medium",
+  "sources": [
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/110511-fault-codes-any-insight-appreciated.html"
+  ]
+ },
+ {
+  "module": "E70.VGSG",
+  "code": "53FD",
+  "text": "The transfer case control sees a problem with its switched battery supply (terminal 30g).",
+  "confidence": "medium",
+  "sources": [
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/110511-fault-codes-any-insight-appreciated.html"
+  ]
+ },
+ {
+  "module": "E9x.VGSG",
+  "code": "53FE",
+  "text": "The transfer case control restarted unexpectedly.",
+  "hint": "Often a one-off after low battery voltage.",
+  "confidence": "medium",
+  "sources": [
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/110511-fault-codes-any-insight-appreciated.html"
+  ]
+ },
+ {
+  "module": "E70.VGSG",
+  "code": "53FE",
+  "text": "The transfer case control restarted unexpectedly.",
+  "hint": "Often a one-off after low battery voltage.",
+  "confidence": "medium",
+  "sources": [
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/110511-fault-codes-any-insight-appreciated.html"
+  ]
+ },
+ {
+  "module": "E9x.RDC",
+  "code": "604E",
+  "text": "The tyre pressure control reports a fault in its own system.",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic345028w2_Reifendruckkontrolle_Baureihenuebergreifendes.html",
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.RDC",
+  "code": "604F",
+  "text": "The tyre pressure control can't use its transmitter at the front left wheel.",
+  "hint": "This is the part in the wheel arch, not the sensor inside the tyre. Check its plug and wiring for corrosion.",
+  "component": "wheel_fl",
+  "confidence": "medium",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic345028w2_Reifendruckkontrolle_Baureihenuebergreifendes.html"
+  ]
+ },
+ {
+  "module": "E9x.RDC",
+  "code": "6050",
+  "text": "The tyre pressure control can't use its transmitter at the front right wheel.",
+  "hint": "This is the part in the wheel arch, not the sensor inside the tyre. Check its plug and wiring for corrosion.",
+  "component": "wheel_fr",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic345028w2_Reifendruckkontrolle_Baureihenuebergreifendes.html",
+   "https://www.e90post.com/forums/showthread.php?t=1627357"
+  ]
+ },
+ {
+  "module": "E9x.RDC",
+  "code": "6054",
+  "text": "The tyre pressure sensor in the front left wheel isn't sending usable data.",
+  "hint": "Common cause: the sensor's battery is empty after 7 to 10 years. It can't be recharged, so the sensor is replaced.",
+  "component": "wheel_fl",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic345028w2_Reifendruckkontrolle_Baureihenuebergreifendes.html",
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.RDC",
+  "code": "6055",
+  "text": "The tyre pressure sensor in the front right wheel isn't sending usable data.",
+  "hint": "Common cause: the sensor's battery is empty after 7 to 10 years. It can't be recharged, so the sensor is replaced.",
+  "component": "wheel_fr",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic345028w2_Reifendruckkontrolle_Baureihenuebergreifendes.html",
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.RDC",
+  "code": "6056",
+  "text": "The tyre pressure sensor in the rear left wheel isn't sending usable data.",
+  "hint": "Common cause: the sensor's battery is empty after 7 to 10 years. It can't be recharged, so the sensor is replaced.",
+  "component": "wheel_rl",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic345028w2_Reifendruckkontrolle_Baureihenuebergreifendes.html",
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.RDC",
+  "code": "6057",
+  "text": "The tyre pressure sensor in the rear right wheel isn't sending usable data.",
+  "hint": "Common cause: the sensor's battery is empty after 7 to 10 years. It can't be recharged, so the sensor is replaced.",
+  "component": "wheel_rr",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic345028w2_Reifendruckkontrolle_Baureihenuebergreifendes.html",
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.RDC",
+  "code": "6059",
+  "text": "One tyre pressure sensor isn't sending usable data, and the car can't tell which wheel it's on.",
+  "hint": "Common cause: an empty sensor battery, or winter wheels without matching sensors.",
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10149279-9999.pdf"
+  ]
+ },
+ {
+  "module": "E60.RDC",
+  "code": "604E",
+  "text": "The tyre pressure control reports a fault in its own system.",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic345028w2_Reifendruckkontrolle_Baureihenuebergreifendes.html",
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf"
+  ]
+ },
+ {
+  "module": "E60.RDC",
+  "code": "604F",
+  "text": "The tyre pressure control can't use its transmitter at the front left wheel.",
+  "hint": "This is the part in the wheel arch, not the sensor inside the tyre. Check its plug and wiring for corrosion.",
+  "component": "wheel_fl",
+  "confidence": "medium",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic345028w2_Reifendruckkontrolle_Baureihenuebergreifendes.html"
+  ]
+ },
+ {
+  "module": "E60.RDC",
+  "code": "6050",
+  "text": "The tyre pressure control can't use its transmitter at the front right wheel.",
+  "hint": "This is the part in the wheel arch, not the sensor inside the tyre. Check its plug and wiring for corrosion.",
+  "component": "wheel_fr",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic345028w2_Reifendruckkontrolle_Baureihenuebergreifendes.html",
+   "https://www.e90post.com/forums/showthread.php?t=1627357"
+  ]
+ },
+ {
+  "module": "E60.RDC",
+  "code": "6054",
+  "text": "The tyre pressure sensor in the front left wheel isn't sending usable data.",
+  "hint": "Common cause: the sensor's battery is empty after 7 to 10 years. It can't be recharged, so the sensor is replaced.",
+  "component": "wheel_fl",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic345028w2_Reifendruckkontrolle_Baureihenuebergreifendes.html",
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf"
+  ]
+ },
+ {
+  "module": "E60.RDC",
+  "code": "6055",
+  "text": "The tyre pressure sensor in the front right wheel isn't sending usable data.",
+  "hint": "Common cause: the sensor's battery is empty after 7 to 10 years. It can't be recharged, so the sensor is replaced.",
+  "component": "wheel_fr",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic345028w2_Reifendruckkontrolle_Baureihenuebergreifendes.html",
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf"
+  ]
+ },
+ {
+  "module": "E60.RDC",
+  "code": "6056",
+  "text": "The tyre pressure sensor in the rear left wheel isn't sending usable data.",
+  "hint": "Common cause: the sensor's battery is empty after 7 to 10 years. It can't be recharged, so the sensor is replaced.",
+  "component": "wheel_rl",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic345028w2_Reifendruckkontrolle_Baureihenuebergreifendes.html",
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf"
+  ]
+ },
+ {
+  "module": "E60.RDC",
+  "code": "6057",
+  "text": "The tyre pressure sensor in the rear right wheel isn't sending usable data.",
+  "hint": "Common cause: the sensor's battery is empty after 7 to 10 years. It can't be recharged, so the sensor is replaced.",
+  "component": "wheel_rr",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic345028w2_Reifendruckkontrolle_Baureihenuebergreifendes.html",
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf"
+  ]
+ },
+ {
+  "module": "E60.RDC",
+  "code": "6059",
+  "text": "One tyre pressure sensor isn't sending usable data, and the car can't tell which wheel it's on.",
+  "hint": "Common cause: an empty sensor battery, or winter wheels without matching sensors.",
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10149279-9999.pdf"
+  ]
+ },
+ {
+  "module": "E70.RDC",
+  "code": "604E",
+  "text": "The tyre pressure control reports a fault in its own system.",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic345028w2_Reifendruckkontrolle_Baureihenuebergreifendes.html",
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf"
+  ]
+ },
+ {
+  "module": "E70.RDC",
+  "code": "604F",
+  "text": "The tyre pressure control can't use its transmitter at the front left wheel.",
+  "hint": "This is the part in the wheel arch, not the sensor inside the tyre. Check its plug and wiring for corrosion.",
+  "component": "wheel_fl",
+  "confidence": "medium",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic345028w2_Reifendruckkontrolle_Baureihenuebergreifendes.html"
+  ]
+ },
+ {
+  "module": "E70.RDC",
+  "code": "6050",
+  "text": "The tyre pressure control can't use its transmitter at the front right wheel.",
+  "hint": "This is the part in the wheel arch, not the sensor inside the tyre. Check its plug and wiring for corrosion.",
+  "component": "wheel_fr",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic345028w2_Reifendruckkontrolle_Baureihenuebergreifendes.html",
+   "https://www.e90post.com/forums/showthread.php?t=1627357"
+  ]
+ },
+ {
+  "module": "E70.RDC",
+  "code": "6054",
+  "text": "The tyre pressure sensor in the front left wheel isn't sending usable data.",
+  "hint": "Common cause: the sensor's battery is empty after 7 to 10 years. It can't be recharged, so the sensor is replaced.",
+  "component": "wheel_fl",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic345028w2_Reifendruckkontrolle_Baureihenuebergreifendes.html",
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf"
+  ]
+ },
+ {
+  "module": "E70.RDC",
+  "code": "6055",
+  "text": "The tyre pressure sensor in the front right wheel isn't sending usable data.",
+  "hint": "Common cause: the sensor's battery is empty after 7 to 10 years. It can't be recharged, so the sensor is replaced.",
+  "component": "wheel_fr",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic345028w2_Reifendruckkontrolle_Baureihenuebergreifendes.html",
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf"
+  ]
+ },
+ {
+  "module": "E70.RDC",
+  "code": "6056",
+  "text": "The tyre pressure sensor in the rear left wheel isn't sending usable data.",
+  "hint": "Common cause: the sensor's battery is empty after 7 to 10 years. It can't be recharged, so the sensor is replaced.",
+  "component": "wheel_rl",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic345028w2_Reifendruckkontrolle_Baureihenuebergreifendes.html",
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf"
+  ]
+ },
+ {
+  "module": "E70.RDC",
+  "code": "6057",
+  "text": "The tyre pressure sensor in the rear right wheel isn't sending usable data.",
+  "hint": "Common cause: the sensor's battery is empty after 7 to 10 years. It can't be recharged, so the sensor is replaced.",
+  "component": "wheel_rr",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic345028w2_Reifendruckkontrolle_Baureihenuebergreifendes.html",
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf"
+  ]
+ },
+ {
+  "module": "E70.RDC",
+  "code": "6059",
+  "text": "One tyre pressure sensor isn't sending usable data, and the car can't tell which wheel it's on.",
+  "hint": "Common cause: an empty sensor battery, or winter wheels without matching sensors.",
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10149279-9999.pdf"
+  ]
+ },
+ {
+  "module": "E60.AFS",
+  "code": "612C",
+  "text": "The active steering control module found a fault in its own electronics.",
+  "hint": "On an E60, check the passenger footwell for water before replacing the module.",
+  "confidence": "high",
+  "sources": [
+   "https://5series.net/forums/e60-discussion-2/finally-checked-my-codes-inpa-active-steering-issues-132196/",
+   "https://e60-forum.de/forum/index.php?thread%2F33847-einige-fehlermeldungen%2F="
+  ]
+ },
+ {
+  "module": "E60.AFS",
+  "code": "613A",
+  "text": "The active steering's supply voltage was too low.",
+  "hint": "Test the battery and charging system first.",
+  "confidence": "medium",
+  "sources": [
+   "https://5series.net/forums/e60-discussion-2/finally-checked-my-codes-inpa-active-steering-issues-132196/"
+  ]
+ },
+ {
+  "module": "E60.AFS",
+  "code": "613C",
+  "text": "The steering wheel angle, motor angle and road wheel angle don't add up.",
+  "hint": "Often follows wheel alignment or battery work. A steering angle calibration can clear it.",
+  "confidence": "medium",
+  "sources": [
+   "https://www.motor-talk.de/forum/hilfe-aktivlenkung-nach-bremsenwechsel-defekt-t3501592.html"
+  ]
+ },
+ {
+  "module": "E60.AFS",
+  "code": "613F",
+  "text": "The total steering angle at the wheels isn't plausible.",
+  "confidence": "high",
+  "sources": [
+   "https://e60-forum.de/forum/index.php?thread%2F52633-aktivlenkung-und-dynamicdrive-ausgefallen%2F=",
+   "https://www.motor-talk.de/forum/hilfe-aktivlenkung-nach-bremsenwechsel-defekt-t3501592.html"
+  ]
+ },
+ {
+  "module": "E60.AFS",
+  "code": "6140",
+  "text": "The two signals for the steering wheel angle don't agree with each other.",
+  "hint": "Check the steering angle sensor in the steering column and its F-CAN wiring.",
+  "confidence": "high",
+  "sources": [
+   "https://5series.net/forums/e60-discussion-2/finally-checked-my-codes-inpa-active-steering-issues-132196/",
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic370572_530D_springt_nicht_an__Kraftstoffpumpe_spinnt__5er_BMW_-_E60___E61.html",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1750990#post1750990"
+  ]
+ },
+ {
+  "module": "E9x.AFS",
+  "code": "6140",
+  "text": "The two signals for the steering wheel angle don't agree with each other.",
+  "hint": "Check the steering angle sensor in the steering column and its F-CAN wiring.",
+  "confidence": "high",
+  "sources": [
+   "https://5series.net/forums/e60-discussion-2/finally-checked-my-codes-inpa-active-steering-issues-132196/",
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic370572_530D_springt_nicht_an__Kraftstoffpumpe_spinnt__5er_BMW_-_E60___E61.html",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1750990#post1750990"
+  ]
+ },
+ {
+  "module": "E60.AFS",
+  "code": "6142",
+  "text": "The active steering sees a fault at the ECO valve of the power steering pump.",
+  "hint": "Check the valve's plug and wiring at the pump.",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic360415_Aktivlenkung_Fehler_Eco-Ventil_5er_BMW_-_E60___E61.html",
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic370572_530D_springt_nicht_an__Kraftstoffpumpe_spinnt__5er_BMW_-_E60___E61.html"
+  ]
+ },
+ {
+  "module": "E60.AFS",
+  "code": "6145",
+  "text": "The active steering couldn't monitor whether its steering angles add up.",
+  "hint": "This normally follows another steering angle fault. Fix that one first.",
+  "confidence": "high",
+  "sources": [
+   "https://5series.net/forums/e60-discussion-2/finally-checked-my-codes-inpa-active-steering-issues-132196/",
+   "https://e60-forum.de/forum/index.php?thread%2F52633-aktivlenkung-und-dynamicdrive-ausgefallen%2F=",
+   "https://www.motor-talk.de/forum/schaltzentrum-austauschen-t4967809.html"
+  ]
+ },
+ {
+  "module": "E60.AFS",
+  "code": "614A",
+  "text": "The active steering's motor doesn't know its starting position.",
+  "hint": "If it returns after clearing, the motor's position sensor is a common cause.",
+  "confidence": "high",
+  "sources": [
+   "https://5series.net/forums/e60-discussion-2/finally-checked-my-codes-inpa-active-steering-issues-132196/",
+   "https://bimmersport.co.nz/topic/56324-e60-active-steering-drama/",
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic402592_Aktivlenkung_defekt_5er_BMW_-_E60___E61.html",
+   "https://www.motor-talk.de/forum/schaltzentrum-austauschen-t4967809.html"
+  ]
+ },
+ {
+  "module": "E60.AFS",
+  "code": "6137",
+  "text": "The position sensor of the active steering's motor has a fault.",
+  "confidence": "high",
+  "sources": [
+   "https://bimmersport.co.nz/topic/56324-e60-active-steering-drama/",
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic402592_Aktivlenkung_defekt_5er_BMW_-_E60___E61.html"
+  ]
+ },
+ {
+  "module": "E9x.EKPS",
+  "code": "6292",
+  "text": "The control voltage at the fuel pump module is too low.",
+  "hint": "Check the module's supply, ground and connector for corrosion or heat damage.",
+  "component": "fuel_tank",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic389036_Probleme_mit_der_Kraftstoffpumpe_535d_LCI_5er_BMW_-_E60___E61.html",
+   "https://www.youcanic.com/bmw-fuel-pump-control-unit-problems-ekps-module/"
+  ]
+ },
+ {
+  "module": "E60.EKPS",
+  "code": "6292",
+  "text": "The control voltage at the fuel pump module is too low.",
+  "hint": "Check the module's supply, ground and connector for corrosion or heat damage.",
+  "component": "fuel_tank",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic389036_Probleme_mit_der_Kraftstoffpumpe_535d_LCI_5er_BMW_-_E60___E61.html",
+   "https://www.youcanic.com/bmw-fuel-pump-control-unit-problems-ekps-module/"
+  ]
+ },
+ {
+  "module": "E9x.EKPS",
+  "code": "6293",
+  "text": "The control voltage at the fuel pump module is too high.",
+  "component": "fuel_tank",
+  "confidence": "medium",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic389036_Probleme_mit_der_Kraftstoffpumpe_535d_LCI_5er_BMW_-_E60___E61.html"
+  ]
+ },
+ {
+  "module": "E60.EKPS",
+  "code": "6293",
+  "text": "The control voltage at the fuel pump module is too high.",
+  "component": "fuel_tank",
+  "confidence": "medium",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic389036_Probleme_mit_der_Kraftstoffpumpe_535d_LCI_5er_BMW_-_E60___E61.html"
+  ]
+ },
+ {
+  "module": "E9x.EKPS",
+  "code": "6295",
+  "text": "The fuel pump module sees no control current to the pump.",
+  "hint": "Check the pump's plug and wiring, then the pump itself.",
+  "component": "fuel_tank",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=2159987",
+   "https://www.youcanic.com/bmw-fuel-pump-control-unit-problems-ekps-module/"
+  ]
+ },
+ {
+  "module": "E60.EKPS",
+  "code": "6295",
+  "text": "The fuel pump module sees no control current to the pump.",
+  "hint": "Check the pump's plug and wiring, then the pump itself.",
+  "component": "fuel_tank",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=2159987",
+   "https://www.youcanic.com/bmw-fuel-pump-control-unit-problems-ekps-module/"
+  ]
+ },
+ {
+  "module": "E70.EMF",
+  "code": "6023",
+  "text": "The electric parking brake's supply voltage drops out.",
+  "hint": "BMW's advice: with ten or more entries replace the actuator unit, with fewer check its wiring harness for damage first.",
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146823-9999.pdf"
+  ]
+ },
+ {
+  "module": "E70.EMF",
+  "code": "600E",
+  "text": "The electric parking brake's control unit has a fault in its internal power switching.",
+  "hint": "Never work on this brake with the car unsecured. Chock the wheels.",
+  "confidence": "high",
+  "sources": [
+   "https://youcanic.com/wiki/bmw-electronic-parking-brake-malfunction",
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146823-9999.pdf"
+  ]
+ },
+ {
+  "module": "E70.EMF",
+  "code": "6011",
+  "text": "The motor circuit of the electric parking brake has a fault.",
+  "hint": "The brake may not hold. Leave the car in P or in gear and chock the wheels.",
+  "confidence": "high",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146823-9999.pdf",
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/104033-parking-brake-malfunction.html"
+  ]
+ },
+ {
+  "module": "E60.EHC",
+  "code": "5F9A",
+  "text": "The rear air suspension took too long to lift the car to its height.",
+  "hint": "Common causes: a leaking air spring, or a tired compressor or its relay. Listen for leaks first.",
+  "confidence": "high",
+  "sources": [
+   "https://5series.net/forums/e61-touring-discussion-4/level-control-system-manfunction-error-rear-suspension-stays-raised-position-144289/",
+   "https://bimmers.no/forums/topic/782588-e61-level-control-system-failure-problem-l%C3%B8st/",
+   "https://obdthink.com/en/blog/bmw-005f9a-ehc-control-time-fault-lifting"
+  ]
+ },
+ {
+  "module": "E60.EHC",
+  "code": "5F92",
+  "text": "The supply to the rear left ride-height sensor has a fault.",
+  "confidence": "medium",
+  "sources": [
+   "https://5series.net/forums/e61-touring-discussion-4/level-control-system-manfunction-error-rear-suspension-stays-raised-position-144289/"
+  ]
+ },
+ {
+  "module": "E9x.EGS",
+  "code": "4F83",
+  "text": "The gearbox saw clutch C slipping: input and output speeds don't match the gear.",
+  "hint": "Check the gearbox oil level and condition first, then the sealing sleeve and adapter seal of the control unit. It can also appear once after a battery or software change.",
+  "component": "transmission",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1142929",
+   "https://www.e90post.com/forums/showthread.php?t=1575596"
+  ]
+ },
+ {
+  "module": "E9x.EGS",
+  "code": "4F8F",
+  "text": "The gearbox saw slipping during the shift from 3rd to 2nd gear.",
+  "hint": "Check the gearbox oil level and condition first, then the sealing sleeve and adapter seal of the control unit. It can also appear once after a battery or software change.",
+  "component": "transmission",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1575596"
+  ]
+ },
+ {
+  "module": "E9x.EGS",
+  "code": "4F97",
+  "text": "The gearbox saw slipping in clutches B and D.",
+  "hint": "Check the gearbox oil level and condition first, then the sealing sleeve and adapter seal of the control unit. It can also appear once after a battery or software change.",
+  "component": "transmission",
+  "confidence": "high",
+  "sources": [
+   "https://ecumaverick.com/products/refurbish-bmw-6hp-tcm-mechatronic-rebuild-code-5088-fix-ecu-maverick",
+   "https://www.e90post.com/forums/showthread.php?t=1575596",
+   "https://www.jb4tech.com/forum/model-specific-engine-tuning-modification-discussion/n54/20023-"
+  ]
+ },
+ {
+  "module": "E9x.EGS",
+  "code": "507B",
+  "text": "The gearbox's parking lock sensor gives an implausible signal.",
+  "hint": "Secure the car with the parking brake until this is fixed.",
+  "component": "transmission",
+  "confidence": "high",
+  "sources": [
+   "https://ecumaverick.com/products/refurbish-bmw-6hp-tcm-mechatronic-rebuild-code-5088-fix-ecu-maverick",
+   "https://www.e90post.com/forums/showthread.php?t=1575596"
+  ]
+ },
+ {
+  "module": "E9x.EGS",
+  "code": "507C",
+  "text": "The gearbox's parking lock sensor gives an implausible signal.",
+  "hint": "Secure the car with the parking brake until this is fixed.",
+  "component": "transmission",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1575596"
+  ]
+ },
+ {
+  "module": "E9x.EGS",
+  "code": "507D",
+  "text": "The gearbox's parking lock didn't release correctly.",
+  "component": "transmission",
+  "confidence": "high",
+  "sources": [
+   "https://ecumaverick.com/products/refurbish-bmw-6hp-tcm-mechatronic-rebuild-code-5088-fix-ecu-maverick",
+   "https://www.e90post.com/forums/showthread.php?t=1575596"
+  ]
+ },
+ {
+  "module": "E9x.EGS",
+  "code": "578E",
+  "text": "The gearbox control calculates that the gearbox oil is worn out.",
+  "hint": "An oil and filter change is due. The value is calculated, not measured.",
+  "component": "transmission",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1575596"
+  ]
+ },
+ {
+  "module": "E9x.EGS",
+  "code": "5140",
+  "text": "The gearbox gets no message from the engine computer on the CAN bus.",
+  "component": "transmission",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1575596"
+  ]
+ },
+ {
+  "module": "E9x.EGS",
+  "code": "51B0",
+  "text": "The brake light signal the gearbox receives from the stability control isn't plausible.",
+  "hint": "Common cause: a worn brake light switch.",
+  "component": "transmission",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/printthread.php?t=1906615"
+  ]
+ },
+ {
+  "module": "E9x.EGS",
+  "code": "5087",
+  "text": "The switch for manual shifting (M/S gate) gives a faulty signal.",
+  "component": "transmission",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1752599#post1752599"
+  ]
+ },
+ {
+  "module": "E9x.ACSM",
+  "code": "93AB",
+  "text": "The igniter circuit for stage 1 of the front passenger airbag has a fault.",
+  "hint": "Don't measure or unplug airbag parts yourself with the battery connected. Look for a loose plug under the seat, and leave the rest to a workshop.",
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic385558_Zuendkreis_3_Airbag_Beifahrer_Stufe_1_3er_BMW_-_E90___E91___E92___E93.html",
+   "https://www.e90-forum.de/forum/thread/65779-airbag-leuchtet-fehlercode-93ab-z%C3%BCndkreis-1-frontairbag-beifahrerseite-fehlerhaf/",
+   "https://www.e90-forum.de/forum/thread/67013-z%C3%BCndkreis-3-airbag-beifahrer-1-stufe/"
+  ]
+ },
+ {
+  "module": "E9x.ACSM",
+  "code": "93B3",
+  "text": "The igniter circuit for stage 2 of the front passenger airbag has a fault.",
+  "hint": "Don't measure or unplug airbag parts yourself with the battery connected. Look for a loose plug under the seat, and leave the rest to a workshop.",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/65639-airbagfehler-93b3-beifahrerseite-hohe-kosten/"
+  ]
+ },
+ {
+  "module": "E9x.ACSM",
+  "code": "93AC",
+  "text": "The igniter circuit of the side airbag in the left front seat has a fault.",
+  "hint": "Don't measure or unplug airbag parts yourself with the battery connected. Look for a loose plug under the seat, and leave the rest to a workshop.",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?p=29947017"
+  ]
+ },
+ {
+  "module": "E9x.ACSM",
+  "code": "93AD",
+  "text": "The igniter circuit of the side airbag in the right front seat has a fault.",
+  "hint": "Don't measure or unplug airbag parts yourself with the battery connected. Look for a loose plug under the seat, and leave the rest to a workshop.",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?p=29947017"
+  ]
+ },
+ {
+  "module": "E9x.ACSM",
+  "code": "93AE",
+  "text": "The active head restraint in the left front seat has a fault or has been triggered.",
+  "hint": "Don't measure or unplug airbag parts yourself with the battery connected. Look for a loose plug under the seat, and leave the rest to a workshop.",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?p=29947017"
+  ]
+ },
+ {
+  "module": "E9x.ACSM",
+  "code": "93AF",
+  "text": "The active head restraint in the right front seat has a fault or has been triggered.",
+  "hint": "Don't measure or unplug airbag parts yourself with the battery connected. Look for a loose plug under the seat, and leave the rest to a workshop.",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1668952#post1668952"
+  ]
+ },
+ {
+  "module": "E9x.ACSM",
+  "code": "93B1",
+  "text": "The igniter circuit of the head airbag on the right side has a fault.",
+  "hint": "Don't measure or unplug airbag parts yourself with the battery connected. Look for a loose plug under the seat, and leave the rest to a workshop.",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?p=29947017"
+  ]
+ },
+ {
+  "module": "E9x.ACSM",
+  "code": "93B2",
+  "text": "The circuit of the safety battery terminal, which cuts the starter cable in a crash, has a fault.",
+  "hint": "The terminal sits on the battery's positive post. Check that its small plug is seated, especially after a battery change.",
+  "component": "battery",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?p=29947017",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1600028#post1600028",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1601866#post1601866"
+  ]
+ },
+ {
+  "module": "E9x.ACSM",
+  "code": "93BB",
+  "text": "The switch in the front passenger's seat belt buckle gives a faulty signal.",
+  "hint": "Don't measure or unplug airbag parts yourself with the battery connected. Look for a loose plug under the seat, and leave the rest to a workshop.",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/68297-r%C3%BCckhaltesysteme-gest%C3%B6rt-gurtstraffer-airbag/"
+  ]
+ },
+ {
+  "module": "E9x.ACSM",
+  "code": "93C3",
+  "text": "The airbag module reports a fault in the passenger seat occupancy detection.",
+  "hint": "Don't measure or unplug airbag parts yourself with the battery connected. Look for a loose plug under the seat, and leave the rest to a workshop.",
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10151068-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.ACSM",
+  "code": "93EB",
+  "text": "The airbag module sees a fault in its emergency call line to the telephone module.",
+  "hint": "On cars built from August 2005 to April 2006 BMW found the airbag module itself can cause this, even without a phone.",
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10151028-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DSC",
+  "code": "5F45",
+  "text": "The brake fluid level is too low.",
+  "hint": "Check for worn pads and leaks before topping up. Don't drive if the pedal feels soft.",
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10149279-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DSC",
+  "code": "5DEC",
+  "text": "The stability control noted that engine power was being reduced.",
+  "hint": "This is a result, not a fault of its own. Look for the cause in the engine computer.",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1155388",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1668686#post1668686",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1506530#post1506530",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1526695#post1526695"
+  ]
+ },
+ {
+  "module": "E9x.DSC",
+  "code": "5DF4",
+  "text": "The car's voltage at the stability control dropped below 9 volts.",
+  "hint": "Test the battery and charging system. It's often left over from a weak battery at start-up.",
+  "component": "battery",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=2158673",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1392230#post1392230",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1470042#post1470042"
+  ]
+ },
+ {
+  "module": "E9x.DSC",
+  "code": "5DF7",
+  "text": "The car's voltage at the stability control rose above 18 volts.",
+  "hint": "Have the alternator's regulator checked, and think back to any jump start.",
+  "component": "battery",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1581065#post1581065"
+  ]
+ },
+ {
+  "module": "E9x.DSC",
+  "code": "5E46",
+  "text": "The steering angle sensor's zero position is off.",
+  "hint": "Do a steering angle calibration, ideally after a wheel alignment.",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1641181#post1641181",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1641183#post1641183"
+  ]
+ },
+ {
+  "module": "E9x.DSC",
+  "code": "D373",
+  "text": "The stability control gets no valid steering angle from the steering column module on the F-CAN bus.",
+  "hint": "Check the steering column module's plug and supply first.",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1318036#post1318036",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1693912#post1693912",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1470042#post1470042",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1310641#post1310641"
+  ]
+ },
+ {
+  "module": "E9x.DSC",
+  "code": "D354",
+  "text": "The stability control gets no valid torque message from the engine computer.",
+  "hint": "Look for engine computer faults or low voltage stored at the same time.",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1483144#post1483144",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1483257#post1483257"
+  ]
+ },
+ {
+  "module": "E9x.DSC",
+  "code": "60AD",
+  "text": "The flat tyre monitor's reset wasn't completed plausibly.",
+  "hint": "Set the tyre pressures, reset the flat tyre monitor and drive a few minutes.",
+  "usually_harmless": true,
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/printthread.php?t=1906615"
+  ]
+ },
+ {
+  "module": "E9x.DSC",
+  "code": "5F39",
+  "text": "The stability control was told by the transfer case that the xDrive clutch isn't working correctly.",
+  "hint": "Read the transfer case module's own faults for the exact reason.",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/printthread.php?t=1906615",
+   "https://www.e90post.com/forums/showthread.php?t=1922454",
+   "https://www.e90post.com/forums/showthread.php?t=633200&page=2"
+  ]
+ },
+ {
+  "module": "E9x.DSC",
+  "code": "5F3A",
+  "text": "The stability control was told by the transfer case that the xDrive clutch isn't working correctly.",
+  "hint": "Read the transfer case module's own faults for the exact reason.",
+  "confidence": "high",
+  "sources": [
+   "https://obdthink.com/en/blog/bmw-5f3a-transfer-case-vtg-malfunction",
+   "https://www.e90post.com/forums/showthread.php?t=1637626",
+   "https://www.e90post.com/forums/showthread.php?t=1922454",
+   "https://www.e90post.com/forums/showthread.php?t=633200&page=2"
+  ]
+ },
+ {
+  "module": "E60.SZL",
+  "code": "9501",
+  "text": "The steering angle sensor hasn't been calibrated.",
+  "hint": "Needed after replacing the steering column module or adjusting the tracking.",
+  "confidence": "high",
+  "sources": [
+   "https://5series.net/forums/e60-discussion-2/need-help-bmw-e61-szl-dsc-abs-lights-153226/",
+   "https://www.motor-talk.de/forum/schaltzentrum-austauschen-t4967809.html"
+  ]
+ },
+ {
+  "module": "E9x.IHKA",
+  "code": "9C48",
+  "text": "The motor of the left air mixing flap (warm/cold) doesn't respond or has a fault.",
+  "hint": "Check the motor's plug behind the dashboard, then replace the motor. Afterwards run the flap motor calibration.",
+  "component": "blower",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?p=31872571",
+   "https://www.e90post.com/forums/showthread.php?t=1315527",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1580270#post1580270"
+  ]
+ },
+ {
+  "module": "E9x.IHKA",
+  "code": "9C4A",
+  "text": "The motor of the fresh air and recirculation flap doesn't respond or has a fault.",
+  "hint": "Check the motor's plug behind the dashboard, then replace the motor. Afterwards run the flap motor calibration.",
+  "component": "blower",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1315527",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1580270#post1580270",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1580816#post1580816"
+  ]
+ },
+ {
+  "module": "E9x.IHKA",
+  "code": "9C4B",
+  "text": "The motor of the windscreen defrost flap doesn't respond or has a fault.",
+  "hint": "Check the motor's plug behind the dashboard, then replace the motor. Afterwards run the flap motor calibration.",
+  "component": "blower",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1315527",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1580816#post1580816"
+  ]
+ },
+ {
+  "module": "E9x.IHKA",
+  "code": "9C4C",
+  "text": "The motor of the footwell flap doesn't respond or has a fault.",
+  "hint": "Check the motor's plug behind the dashboard, then replace the motor. Afterwards run the flap motor calibration.",
+  "component": "blower",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1315527",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1580816#post1580816"
+  ]
+ },
+ {
+  "module": "E9x.IHKA",
+  "code": "9C53",
+  "text": "The electric auxiliary heater for the cabin has a fault or doesn't respond.",
+  "hint": "Without it a diesel takes longer to warm the cabin. Cars without this heater can store the code from wrong coding.",
+  "component": "blower",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1671690#post1671690",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1686179#post1686179",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1419324#post1419324",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1447557#post1447557"
+  ]
+ },
+ {
+  "module": "E9x.JBE",
+  "code": "A6D1",
+  "text": "The circuit of the auxiliary water pump for the heater is open or shorted.",
+  "hint": "The pump only feeds the heater with the engine off or idling. Many cars don't have one and still store this code.",
+  "usually_harmless": true,
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1222414",
+   "https://xoutpost.com/bmw-sav-forums/x5-e70-forum/107800-2011-x5-35d-10-fault-codes.html",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1580577#post1580577",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1581065#post1581065"
+  ]
+ },
+ {
+  "module": "E9x.JBE",
+  "code": "A6CF",
+  "text": "The air quality (AUC) sensor that switches to recirculation in bad air has a fault or isn't fitted.",
+  "hint": "It doesn't affect how the car drives.",
+  "usually_harmless": true,
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/printthread.php?t=1827173",
+   "https://xoutpost.com/x5-e70-forum/98996-bmw-x5-e70-4-0d-electrical-faults-print.html",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1641181#post1641181",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1641183#post1641183"
+  ]
+ },
+ {
+  "module": "E9x.JBE",
+  "code": "A739",
+  "text": "The drive of the tailgate lock has a fault.",
+  "hint": "Common cause: broken wires in the rubber sleeve at the tailgate hinge.",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/64606-abgasfehlermeldungen-gelbe-motorleuchte-nach-werkstattbesuch-e90-320d-n47-atm-bj/"
+  ]
+ },
+ {
+  "module": "E9x.JBE",
+  "code": "A6E4",
+  "text": "The left fuel level sensor in the tank gives a faulty signal.",
+  "component": "fuel_tank",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1566886"
+  ]
+ },
+ {
+  "module": "E9x.JBE",
+  "code": "A6E0",
+  "text": "The driver's seat heating gives an implausible signal.",
+  "hint": "Check the plugs under the seat first.",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1643505#post1643505",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1420559#post1420559",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1540025#post1540025"
+  ]
+ },
+ {
+  "module": "E9x.JBE",
+  "code": "A6CD",
+  "text": "The rear wiper is blocked or doesn't reach its park position.",
+  "hint": "Common cause: a seized wiper shaft in the rear window.",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1733638#post1733638",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1463661#post1463661"
+  ]
+ },
+ {
+  "module": "E9x.JBE",
+  "code": "A6C8",
+  "text": "The relay for the heated rear window has a fault.",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1372431#post1372431",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1372599#post1372599"
+  ]
+ },
+ {
+  "module": "E9x.FRM",
+  "code": "9CB4",
+  "text": "The rear ride-height sensor for headlight levelling has a fault.",
+  "hint": "Check the sensor's plug and link rod at the rear axle.",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1681299#post1681299",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1437829#post1437829"
+  ]
+ },
+ {
+  "module": "E9x.FRM",
+  "code": "9CC0",
+  "text": "The footwell module can't communicate with the stepper motor controller in the right headlight.",
+  "hint": "Look for water in the headlight and check its plug.",
+  "component": "headlight_right",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1641224#post1641224"
+  ]
+ },
+ {
+  "module": "E9x.FRM",
+  "code": "9CCC",
+  "text": "The relay for the front passenger's window has a fault.",
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1392230#post1392230"
+  ]
+ },
+ {
+  "module": "E9x.FZD",
+  "code": "A671",
+  "text": "The sunroof button in the roof console appears to be stuck.",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1590643#post1590643",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1590650#post1590650",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1400342#post1400342"
+  ]
+ },
+ {
+  "module": "E9x.FZD",
+  "code": "A66E",
+  "text": "The rear interior light circuit has a fault.",
+  "hint": "LED bulbs fitted in place of the originals can cause this.",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1392228#post1392228",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1392230#post1392230"
+  ]
+ },
+ {
+  "module": "E9x.KOMBI",
+  "code": "A3B1",
+  "text": "The instrument cluster missed the turn signal message on the CAN bus.",
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1641181#post1641181",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1641183#post1641183",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1680528#post1680528",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1684035#post1684035"
+  ]
+ },
+ {
+  "module": "E9x.SINE",
+  "code": "9D12",
+  "text": "The alarm siren's own battery is worn out or has a fault.",
+  "hint": "The siren is normally replaced as a unit. The battery inside can also leak and drain the car.",
+  "confidence": "high",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1568078#post1568078",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1568252#post1568252",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf"
+  ]
+ },
+ {
+  "module": "E60.SINE",
+  "code": "9D12",
+  "text": "The alarm siren's own battery is worn out or has a fault.",
+  "hint": "The siren is normally replaced as a unit. The battery inside can also leak and drain the car.",
+  "confidence": "high",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1568078#post1568078",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1568252#post1568252",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf"
+  ]
+ },
+ {
+  "module": "E70.SINE",
+  "code": "9D12",
+  "text": "The alarm siren's own battery is worn out or has a fault.",
+  "hint": "The siren is normally replaced as a unit. The battery inside can also leak and drain the car.",
+  "confidence": "high",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1568078#post1568078",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1568252#post1568252",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf"
+  ]
+ }
+]
