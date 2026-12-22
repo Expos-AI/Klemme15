@@ -88,7 +88,7 @@ public static class Ds2FaultMemory
     {
         var airbag = ecu.Address == Airbag;
         var first = request([Ds2.ReadFaultMemory, 0x00]);
-        if (first is null) Ds2Channel.EnsureOk(null, $"Reading the faults in {ecu.Name}");
+        if (first is null || first.Data.FirstOrDefault() == Ds2Frame.StatusBusy) Ds2Channel.EnsureOk(first, $"Reading the faults in {ecu.Name}");
         if (!IsOk(first))
         {
             if (!airbag) return null;

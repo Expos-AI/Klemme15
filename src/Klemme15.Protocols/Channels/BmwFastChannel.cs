@@ -36,34 +36,12 @@ public sealed class BmwFastChannel(ITransport transport)
     /// The pause kept between an answer and the next request. Zero until this car shows it needs one: on the E91 318i in
     /// issue #41 about a third of the requests sent right after an answer were lost, and nearly none after a wait.
     /// </summary>
-    public TimeSpan Pause { get; private set; }
+    public TimeSpan Pause => _pacer.Pause;
 
-    private static readonly TimeSpan PauseStep = TimeSpan.FromMilliseconds(15);
-    private static readonly TimeSpan LongestPause = TimeSpan.FromMilliseconds(60);
-    private readonly Stopwatch _sinceAnswer = new();
-    private readonly HashSet<string> _answered = [];
-    private readonly HashSet<string> _missed = [];
+    private readonly RequestPacer _pacer = new();
 
-    private void KeepPause(CancellationToken ct)
-    {
-        if (Pause == TimeSpan.Zero || !_sinceAnswer.IsRunning) return;
-        var left = Pause - _sinceAnswer.Elapsed;
-        if (left > TimeSpan.Zero && ct.WaitHandle.WaitOne(left)) ct.ThrowIfCancellationRequested();
-    }
-
-    /// <summary>
-    /// Learns the pause. Only a request that is known to get an answer counts as lost, so a module that isn't fitted, or a
-    /// value the engine computer never reports, doesn't slow a healthy connection down.
-    /// </summary>
-    private void Learn(string request, bool answered, bool rushed)
-    {
-        if (_answered.Count + _missed.Count > 4096) { _answered.Clear(); _missed.Clear(); }
-        bool lost;
-        if (answered) { _answered.Add(request); lost = _missed.Remove(request); }
-        else if (!rushed) return;
-        else if (!(lost = _answered.Contains(request))) _missed.Add(request);
-        if (lost && Pause < LongestPause) Pause += PauseStep;
-    }
+    /// <summary>How often a request is sent in all while the module says it's busy (7F xx 21: "repeat the request").</summary>
+    private const int BusyTries = 3;
 
     public void Open()
     {
@@ -72,6 +50,7 @@ public sealed class BmwFastChannel(ITransport transport)
         transport.SetDtr(false);
         transport.SetRts(false);
         transport.DiscardInput();
+        _pacer.Opened();
     }
 
     /// <summary>
@@ -80,34 +59,82 @@ public sealed class BmwFastChannel(ITransport transport)
     public byte[]? Request(byte ecu, ReadOnlySpan<byte> data, TimeSpan? timeout = null, CancellationToken ct = default)
     {
         var request = KwpFrame.Build(ecu, TesterAddress, data);
-        KeepPause(ct);
-        var rushed = _sinceAnswer.IsRunning && _sinceAnswer.Elapsed < LongestPause;
+        var asked = data.ToArray();
         var key = Convert.ToHexString(request);
+        var wait = timeout ?? ResponseTimeout;
+        var again = false;
+        for (var tries = 1; ; tries++)
+        {
+            var rushed = _pacer.Wait(ct);
+            var payload = Exchange(request, asked, ecu, wait, ct);
+            if (payload is null)
+            {
+                var repeat = !again && _pacer.AskAgain(key, ecu, IsRead(asked[0]), rushed, wait);
+                _pacer.Learn(key, false, rushed);
+                if (!repeat) return null;
+                again = true;
+                continue;
+            }
+            _pacer.Learn(key, true, rushed);
+            // Busy means the module did nothing with the request, so sending it again is safe whatever it asks.
+            if (payload.Length < 3 || payload[0] != 0x7F || payload[2] != 0x21 || tries >= BusyTries) return payload;
+            if (ct.WaitHandle.WaitOne(100)) ct.ThrowIfCancellationRequested();
+        }
+    }
+
+    private byte[]? Exchange(byte[] request, byte[] asked, byte ecu, TimeSpan wait, CancellationToken ct)
+    {
         transport.DiscardInput();
         transport.Write(request);
 
-        var wait = timeout ?? ResponseTimeout;
-        var pendingDeadline = DateTime.UtcNow + PendingLimit;
+        var sincePending = Stopwatch.StartNew();
+        byte[] received = [];
+        var pending = 0;
         while (true)
         {
-            byte[]? payload = null;
-            BusReader.ReadUntil(transport, wait, buf =>
+            byte[]? payload = null, working = null;
+            var seen = 0;
+            // The answer can arrive in the same piece as "still working", so everything received is kept and looked at.
+            received = BusReader.ReadUntil(transport, wait, buf =>
             {
-                payload = FindResponse(Echo.Strip(request, buf), ecu);
-                return payload is not null;
-            }, ct);
+                seen = 0;
+                var body = Echo.Strip(request, buf);
+                for (var at = 0; KwpFrame.TryFind(body, ecu, TesterAddress, ref at, out var data);)
+                {
+                    if (!Answers(asked, data)) continue;
+                    if (!IsResponsePending(data)) { payload = data; return true; }
+                    working = data;
+                    seen++;
+                }
+                return seen > pending;
+            }, ct, received);
 
-            if (payload is null) { Learn(key, false, rushed); return null; }
-            _sinceAnswer.Restart();
-            if (IsResponsePending(payload) && DateTime.UtcNow < pendingDeadline)
-            {
-                wait = TimeSpan.FromMilliseconds(5000); // P2* extended
-                continue;
-            }
-            Learn(key, true, rushed);
-            return payload;
+            if (payload is null && seen <= pending) return null;
+            _pacer.Heard(ecu);
+            if (payload is not null) return payload;
+            if (sincePending.Elapsed >= PendingLimit) return working;
+            pending = seen;
+            wait = TimeSpan.FromMilliseconds(5000); // P2* extended
         }
     }
+
+    /// <summary>
+    /// Whether <paramref name="data"/> answers <paramref name="asked"/>: the same service, and for values the same
+    /// identifier. A late answer to an earlier request would otherwise be shown as this one's.
+    /// </summary>
+    private static bool Answers(byte[] asked, byte[] data)
+    {
+        if (data[0] == 0x7F) return data.Length < 2 || data[1] == asked[0];
+        if (data[0] != (byte)(asked[0] + 0x40)) return false;
+        var identifier = asked[0] switch { 0x01 or 0x21 => 1, 0x22 => 2, _ => 0 };
+        for (var i = 1; i <= identifier && i < asked.Length && i < data.Length; i++)
+            if (data[i] != asked[i]) return false;
+        return true;
+    }
+
+    /// <summary>Services that only read, so asking twice can't do anything twice.</summary>
+    private static bool IsRead(byte service) =>
+        service is 0x01 or 0x03 or 0x09 or Kwp2000.ReadDtcByStatus or Kwp2000.ReadEcuIdentification or 0x21 or 0x22 or Kwp2000.TesterPresent;
 
     /// <summary>Functional (broadcast) address: every module on D-CAN may answer.</summary>
     public const byte Functional = 0xDF;
@@ -122,7 +149,7 @@ public sealed class BmwFastChannel(ITransport transport)
     public IReadOnlyList<(byte Source, byte[] Data)> RequestFunctional(ReadOnlySpan<byte> data, TimeSpan window, CancellationToken ct = default, byte address = Functional)
     {
         var request = KwpFrame.Build(address, TesterAddress, data);
-        KeepPause(ct);
+        _pacer.Wait(ct);
         transport.DiscardInput();
         transport.Write(request);
         var buf = BusReader.ReadUntil(transport, window, _ => false, ct);
@@ -130,11 +157,9 @@ public sealed class BmwFastChannel(ITransport transport)
         foreach (var f in KwpFrame.ParseAll(Echo.Strip(request, buf)))
             if (f.Target == TesterAddress && f.Data.Length > 0 && !IsResponsePending(f.Data))
                 answers.TryAdd(f.Source, f.Data);
+        _pacer.HeardBroadcast(answers.Keys);
         return answers.Select(kv => (kv.Key, kv.Value)).ToList();
     }
-
-    private byte[]? FindResponse(ReadOnlySpan<byte> buf, byte ecu) =>
-        KwpFrame.TryFind(buf, ecu, TesterAddress, out var data) ? data : null;
 
     internal static bool IsResponsePending(byte[] p) => p.Length >= 3 && p[0] == 0x7F && p[2] == 0x78;
 

@@ -61,6 +61,9 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
     private readonly Dictionary<(byte Address, byte Pid), DateTime> _silentSince = [];
     private const int SilentLimit = 2;
 
+    /// <summary>OBD values that have arrived at least once on this connection.</summary>
+    private readonly HashSet<(byte Address, byte Pid)> _given = [];
+
     /// <summary>A silenced value is tried again after this long, so a glitch on a long drive doesn't drop it for good.</summary>
     private static readonly TimeSpan SilentRetry = TimeSpan.FromSeconds(30);
 
@@ -140,6 +143,8 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
         return true;
     }, ct);
 
+    private static readonly System.Buffers.SearchValues<byte> VinCharacters = System.Buffers.SearchValues.Create("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"u8);
+
     public Task<string?> ReadVinAsync(CancellationToken ct = default) => OnBus(() =>
     {
         if (_options.Mode == CableMode.DCan)
@@ -147,7 +152,8 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
             UseFast();
             // KWP2000 readEcuIdentification option 0x90 = VIN, asked of the engine ECU.
             var r = _fast.Request(0x12, [Kwp2000.ReadEcuIdentification, 0x90], ct: ct);
-            if (r is { Length: >= 19 } && r[0] == 0x5A && r[1] == 0x90)
+            // An engine computer that was never given its VIN answers with zeros or FF: then OBD-II is asked instead.
+            if (r is { Length: >= 19 } && r[0] == 0x5A && r[1] == 0x90 && r.AsSpan(2, 17).IndexOfAnyExcept(VinCharacters) < 0)
                 return Encoding.ASCII.GetString(r, 2, 17);
             var obd = _fast.Request(0x12, [0x09, 0x02], ct: ct);
             return obd is null ? null : Obd2.DecodeVin([obd]);
@@ -194,7 +200,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                 var r = _ds2.Request(ecu.Address, [Ds2.Identify], _options.ProbeTimeout, ct);
                 if (r is null) return null;
                 var identity = ParseDs2Ident(r.Data.Length > 1 ? r.Data[1..] : []);
-                _ds2Parts[ecu.Address] = identity.PartNumber;
+                if (!Busy(r)) _ds2Parts[ecu.Address] = identity.PartNumber;
                 return identity;
             }
             default:
@@ -264,13 +270,17 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                             faults.AddRange(ObdFaults(ecu, Obd2.DecodeDtcs(p, hasCountByte: false)));
                         break;
                     }
-                    catch (DiagnosticException)
-                    {
-                        _noObd.Add(ecu.Address);
-                    }
+                    catch (DiagnosticException) { /* DS2 below */ }
                 }
                 UseDs2();
-                faults.AddRange(Ds2FaultMemory.Read(ecu, request => _ds2.Request(ecu.Address, request, ct: ct), Ds2Part(ecu, ct))
+                faults.AddRange(Ds2FaultMemory.Read(ecu, request =>
+                {
+                    var reply = _ds2.Request(ecu.Address, request, ct: ct);
+                    // Only an engine computer that is awake and answers DS2 is known not to do OBD-II: with the ignition
+                    // off it answers neither, and OBD-II is worth asking again later.
+                    if (reply is not null) _noObd.Add(ecu.Address);
+                    return reply;
+                }, Ds2Part(ecu, ct))
                     ?? throw new DiagnosticException($"{ecu.Name} answered neither OBD-II on the K-line nor Klemme15's DS2 fault request. If the car has the round 20-pin plug and the 16-pin socket, try the other one."));
                 break;
             }
@@ -392,10 +402,12 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
             try { supported = SupportedPids(ecu, ct); }
             catch (DiagnosticException) when (ds2.Count > 0)
             {
-                _noObd.Add(ecu.Address);
+                if (values.Any(v => v.Value is not null)) _noObd.Add(ecu.Address);   // awake, and still no OBD-II
                 values.AddRange(obd.Select(p => new LiveValue(p, null, NoObd, DateTimeOffset.Now)));
                 return values;
             }
+            var missed = new List<(byte Address, byte Pid)>();
+            var answered = false;
             foreach (var p in obd)
             {
                 ct.ThrowIfCancellationRequested();
@@ -406,13 +418,32 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                     note = "not reported by this engine computer";
                 else if (!Silenced((ecu.Address, pid.Id)))
                 {
-                    value = ObdRequest(ecu, [0x01, pid.Id], ct).Select(r => Obd2.DecodeResponse(r, pid)).FirstOrDefault(v => v is not null);
+                    try { value = ObdRequest(ecu, [0x01, pid.Id], ct).Select(r => Obd2.DecodeResponse(r, pid)).FirstOrDefault(v => v is not null); }
+                    catch (DiagnosticException) when (_given.Any(g => g.Address == ecu.Address))
+                    {
+                        // The K-line session was lost and the engine computer isn't back yet. It gave values before, so
+                        // live data carries on without them and picks up again when it answers.
+                        values.AddRange(obd.Skip(values.Count - ds2.Count).Select(q => new LiveValue(q, null, "no data", DateTimeOffset.Now)));
+                        return values;
+                    }
                     // A value the engine computer never answers (PID 0x42 on an MSV70) would cost a timeout on every update.
                     var key = (ecu.Address, pid.Id);
-                    _silentPids[key] = value is null ? _silentPids.GetValueOrDefault(key) + 1 : 0;
-                    if (_silentPids[key] == SilentLimit) _silentSince[key] = DateTime.UtcNow;
+                    if (value is null) missed.Add(key);
+                    else
+                    {
+                        answered = true;
+                        _given.Add(key);
+                        _silentPids[key] = 0;
+                    }
                 }
                 values.Add(new LiveValue(p, value, value is null ? note ?? "no data" : null, DateTimeOffset.Now));
+            }
+            foreach (var key in missed)
+            {
+                // Nothing answered, though this value has before: the car went quiet for a moment (starting the engine does
+                // that), which says nothing about the value, so it's asked again on the next update.
+                if (!answered && _given.Contains(key)) continue;
+                if ((_silentPids[key] = _silentPids.GetValueOrDefault(key) + 1) == SilentLimit) _silentSince[key] = DateTime.UtcNow;
             }
             return values;
         }, ct);
@@ -427,7 +458,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
         if (_ds2Parts.TryGetValue(ecu.Address, out var known)) return known;
         var ident = _ds2.Request(ecu.Address, [Ds2.Identify], ct: ct);
         var part = ident is { Data.Length: > 1 } && ident.Data[0] == Ds2Frame.StatusOk ? ParseDs2Ident(ident.Data[1..]).PartNumber : null;
-        if (ident is not null) _ds2Parts[ecu.Address] = part;
+        if (ident is not null && !Busy(ident)) _ds2Parts[ecu.Address] = part;
         return part;
     }
 
@@ -439,7 +470,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
         {
             var ident = _ds2.Request(ecu.Address, [Ds2.Identify], ct: ct);
             part = ident is { Data.Length: > 1 } && ident.Data[0] == Ds2Frame.StatusOk ? ParseDs2Ident(ident.Data[1..]).PartNumber : null;
-            if (ident is not null) _ds2Parts[ecu.Address] = part;
+            if (ident is not null && !Busy(ident)) _ds2Parts[ecu.Address] = part;
         }
         if (part is null || !Ds2EngineValues.KnownParts.Contains(part))
             return parameters.Select(p => new LiveValue(p, null, part is null ? "the engine computer didn't identify itself" : Ds2EngineValues.UnknownEngine, DateTimeOffset.Now)).ToList();
@@ -562,6 +593,8 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
         if (_line != LineState.Obd) _obd.Invalidate();
         _line = LineState.Obd;
     }
+
+    private static bool Busy(Ds2Frame f) => f.Data.Length > 0 && f.Data[0] == Ds2Frame.StatusBusy;
 
     private static IEnumerable<Fault> ObdFaults(EcuDefinition ecu, IEnumerable<string> codes) =>
         codes.Select(c => new Fault { EcuId = ecu.Id, Code = c, Source = FaultSource.Obd2, State = FaultState.Stored });

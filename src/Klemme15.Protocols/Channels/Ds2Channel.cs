@@ -11,6 +11,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 using Klemme15.Core;
+using System.Diagnostics;
 using Klemme15.Protocols.Framing;
 using Klemme15.Protocols.Transport;
 
@@ -22,6 +23,11 @@ public sealed class Ds2Channel(ITransport transport)
     public const int BaudRate = 9600;
     public TimeSpan ResponseTimeout { get; set; } = TimeSpan.FromMilliseconds(800);
 
+    private readonly RequestPacer _pacer = new();
+
+    /// <summary>A request that was stopped before its answer came: the module may still send it.</summary>
+    private (byte Ecu, byte[] Request, long Until)? _owed;
+
     public void Open()
     {
         if (!transport.IsOpen) transport.Open();
@@ -30,41 +36,79 @@ public sealed class Ds2Channel(ITransport transport)
         transport.SetDtr(false);
         transport.SetRts(false);
         transport.DiscardInput();
+        _pacer.Opened();
+        _owed = null;
     }
 
-    /// <summary>Returns the response frame (Data[0] is the status byte) or null on no answer.</summary>
+    /// <summary>Returns the response frame (Data[0] is the status byte, "busy" when it stayed busy) or null on no answer.</summary>
     public Ds2Frame? Request(byte ecu, ReadOnlySpan<byte> data, TimeSpan? timeout = null, CancellationToken ct = default)
     {
         var request = Ds2Frame.Build(ecu, data);
-        for (var attempt = 0; attempt < 3; attempt++)
+        var key = Convert.ToHexString(request);
+        var wait = timeout ?? ResponseTimeout;
+        var isRead = data.Length > 0 && data[0] is Ds2.Identify or Ds2.ReadFaultMemory or Ds2.ReadStatus;
+        var again = false;
+        if (_owed is { } owed)
         {
+            // An answer says which module it's from, not which request it's for, and only one side can talk at a time.
+            var left = Stopwatch.GetElapsedTime(Stopwatch.GetTimestamp(), owed.Until);
+            if (left > TimeSpan.Zero) BusReader.ReadUntil(transport, left, buf => Find(Echo.Strip(owed.Request, buf), owed.Ecu, owed.Request, true) is not null, ct);
+            _owed = null;
+        }
+        for (var tries = 1; ; tries++)
+        {
+            var rushed = _pacer.Wait(ct);
             transport.DiscardInput();
             transport.Write(request);
+            var until = Stopwatch.GetTimestamp() + (long)(wait.TotalSeconds * Stopwatch.Frequency);
             Ds2Frame? response = null;
-            BusReader.ReadUntil(transport, timeout ?? ResponseTimeout, buf =>
+            try
             {
-                response = Find(Echo.Strip(request, buf), ecu, request);
-                return response is not null;
-            }, ct);
+                var received = BusReader.ReadUntil(transport, wait, buf =>
+                {
+                    response = Find(Echo.Strip(request, buf), ecu, request, true);
+                    return response is not null;
+                }, ct);
+                response ??= Find(Echo.Strip(request, received), ecu, request, false);
+            }
+            catch (OperationCanceledException)
+            {
+                _owed = (ecu, request, until);
+                throw;
+            }
 
-            if (response is null) return null;
-            if (response.Data.Length > 0 && response.Data[0] == Ds2Frame.StatusBusy)
+            if (response is null)
             {
-                PreciseTime.Delay(100);
+                var repeat = !again && _pacer.AskAgain(key, ecu, isRead, rushed, wait);
+                _pacer.Learn(key, false, rushed);
+                if (!repeat) return null;
+                again = true;
                 continue;
             }
-            return response;
+            _pacer.Heard(ecu);
+            _pacer.Learn(key, true, rushed);
+            if (response.Data[0] != Ds2Frame.StatusBusy || tries >= 3) return response;
+            PreciseTime.Delay(100);
         }
-        return null;
     }
 
-    private static Ds2Frame? Find(ReadOnlySpan<byte> buf, byte ecu, byte[] request)
+    /// <param name="more">
+    /// Bytes may still be coming: an answer that has started is waited for, instead of looking inside it for a shorter one
+    /// (the body module is address 00, so zeros in its data can look like one).
+    /// </param>
+    private static Ds2Frame? Find(ReadOnlySpan<byte> buf, byte ecu, byte[] request, bool more)
     {
-        foreach (var f in Ds2Frame.ParseAll(buf))
+        var i = 0;
+        while (i + 3 <= buf.Length)
         {
-            // A leftover echo parses as a valid frame too, so skip anything identical to our request.
-            if (f.Address == ecu && f.Data.Length > 0 && !Ds2Frame.Build(f.Address, f.Data).AsSpan().SequenceEqual(request))
-                return f;
+            if (Ds2Frame.TryParseAt(buf, i, out var f))
+            {
+                // A leftover echo parses as a valid frame too, so skip anything identical to our request.
+                if (f.Address == ecu && f.Data.Length > 0 && !buf.Slice(i, buf[i + 1]).SequenceEqual(request)) return f;
+                i += buf[i + 1];
+            }
+            else if (more && buf[i] == ecu && buf[i + 1] >= 4 && i + buf[i + 1] > buf.Length) return null;
+            else i++;
         }
         return null;
     }
