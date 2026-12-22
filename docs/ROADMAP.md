@@ -11,7 +11,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - Test and fix: guided tests with live graphs (fuel trims, VANOS, roughness, rough idle and air conditioning, no-start, cooling bleed, water pump), multimeter checks, troubleshooting and how-to guides, 78 service functions (experimental).
 - Coding: backup, compare, restore; quick codes verified against NCS Expert, learned from another tool, or from shared coding maps; FRM3 protection.
 - Share: reports, forum posts without the VIN, snapshots (.k15) others open read-only, headless mode with a phone dashboard and MQTT, network cables.
-- Reasoning: community diagnostic chains (Vacuum leak hunter, Charging system check, Warm-up check), retrofit checker, pre-purchase check.
+- Reasoning: community diagnostic chains (vacuum leaks, misfires, low boost on the N54 and N55, the catalytic converter, the crankcase vent valve, charging, warm-up), retrofit checker, pre-purchase check.
 - Trust: CodeQL on every change, Dependabot, release checksums and signed build provenance, a protected main branch, DCO sign-off for contributions.
 - Safety, legal and transparency: the whole page in the app and in docs/LEGAL.md, and a short "Before you start" notice confirmed once.
 - Polish for testers: a real Mac app with its icon, first-launch steps for Windows and Mac, the fault database offered on the Faults page when codes only have a general meaning.
@@ -27,7 +27,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - Speed and recordings: pooled buffers and incremental parsing in the cable code, no fixed pause in live data, and recordings kept on disk while they run.
 - Hardening: a dead-battery floor and plausibility check for every write, a voltage re-check before coding writes, one clean teardown when the cable is pulled, and randomized tests against damaged answers.
 - Service due and a browser viewer: the cluster's service list read on the Service page (EDIABAS mode, pending field validation); snapshots open in a browser on the website.
-- Symptom-first help: 14 symptoms, each with what the car already reports and what to do in order; a warm-up (thermostat) chain.
+- Symptom-first help: 15 symptoms, each with what the car already reports and what to do in order; a warm-up (thermostat) chain.
 - Reasoning across modules: faults that share one cause are grouped (a voltage event, one module the others lost, the same mileage); faults gone since the last test; a web search for the part a fault points at.
 - Meanings on more cars: researched fault meanings shared with other families wherever the module version is the same.
 - Easier to start: find your car by model and year, three start-here steps, and a checklist when the car doesn't answer.
@@ -38,12 +38,12 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - Support: optional tips (PayPal or GitHub Sponsors) in the app, the website and the README, and a Supporters list with names only by permission; Klemme15 stays free with nothing locked.
 - E36 beta (1996-1999): in the Garage with five models, the engine over OBD-II, and a [tester guide](E36-BETA.md) to map its other modules.
 - Catch and compare: the Ghost Hunter (trigger-based captures with a minute before and after), known good baselines on the Analyse page, live values on the car drawing.
-- E46-era engines that don't answer OBD-II: faults over DS2, and the MS42's live values, which behave as they should in a log from a running engine (still to be compared with the gauges); a reminder to switch the engine off before clearing its faults; baselines from your own DS2 logs (ignition timing and voltage).
+- E46-era engine computers' own faults over DS2, and the MS42's live values, which behave as they should in a log from a running engine (still to be compared with the gauges); a reminder to switch the engine off before clearing its faults; baselines from your own DS2 logs (ignition timing and voltage).
 - K-line modules' faults without BMW files: every E46-era module's fault memory read page by page, the airbag included; layouts checked on six modules, the rest marked unconfirmed (pending confirmation on a car); the airbag module's two versions (MRS3 and MRS4) told apart by part number, with the MRS3's codes checked against a shop report, and whether its circuit faults are active now (unconfirmed).
 - Fewer dead ends: on K-line cars the quick test says when only the engine and gearbox answered (the cable's pins 7 and 8); Check cable says when it ran; troubleshooting guides open the service function they mention; every build opens the app on Linux, Windows and macOS to catch a crash at startup.
 - The app in German: every page, button and message, following the computer's language with a switch in the Garage, and string tables any contributor can extend to another language ([how](TRANSLATING.md)). Asked for in #40.
 - The module database in German: every fault meaning and tip, module name, Check Control message, guide, check, symptom, guided test text and service description, kept next to the sourced English, with BMW's own German wording first where your files have it.
-- The guided tests, their results, the quick test's explanations, the health history and the safety notice in German.
+- The guided tests, their results, the quick test's explanations, the health history, the safety notice, the buying check, the battery drain finder and the reports in German.
 
 ## Next
 
@@ -54,14 +54,14 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - More service functions without BMW files, from owners' service captures: one successful capture per module version, confirmed by a second car ([how](CAPTURES.md)). The xDrive transfer case relearn is the first one wanted.
 - Confirm ELM327 adapters on a car (D-CAN), with and without BMW files.
 - Validate the water pump tests, VANOS test and more service functions from field reports.
-- Deeper E46, E39 and E53 support without BMW files: each module's confirmed fault layout and meanings, module readings, and BMW's own engine values (VANOS, cylinder roughness), once they can be validated on vehicles. Health history, the OBD-based tests, meanings for the E46 body module and the MS42, and 14 E46 fix guides already work. Next: owners confirming those meanings on their cars, and the same for the MS43, whose fault numbers are different.
+- Deeper E46, E39 and E53 support without BMW files: each module's confirmed fault layout and meanings, module readings, and BMW's own engine values (VANOS, cylinder roughness), once they can be validated on vehicles. Health history, the OBD-based tests, meanings for the E46 body module, the MS42 and MS43 engine computers, the M3, the MRS3 airbag module and one gearbox, and 14 E46 fix guides already work. Next: owners confirming those meanings on their cars, then the MS45 and the four-cylinder engine computers.
 - The first community coding maps, checks and chains in the library, and the first real baselines (three or more healthy cars per engine, starting with the N52).
 - The first community reading maps, starting with the MEV9.2's oil temperature and oil level found with `klemme15 explore` (#41). The first recording found the coolant temperature but no oil temperature yet.
 - Drift on live data while you drive, and the electric water pump's requested and actual speed against your own car's baseline, once the value names are validated on vehicles. A failure forecast needs logs from parts that later failed; until those exist Klemme15 reports drift, not a prediction.
 - Wheel speeds on the car drawing, from the stability control module, once the value names are validated on vehicles.
-- More chains: misfire triage, boost leaks on the N54/N55.
+- The new checks (misfires, low boost, catalytic converter, crankcase vent valve) confirmed on real cars.
 - More normal values next to live data, each from a published source: idle speed, ignition timing and oil temperature where BMW gives them, and other engines.
-- German for the rest: the buying check, the battery drain finder, report headings and the command-line tool, which are still English. Then more languages from contributors.
+- German for the command-line tool, and a German-speaking mechanic reading through the texts. Then more languages from contributors.
 
 ## Later
 

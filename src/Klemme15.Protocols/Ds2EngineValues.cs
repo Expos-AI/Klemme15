@@ -16,7 +16,7 @@ using Klemme15.Core;
 namespace Klemme15.Protocols;
 
 /// <summary>
-/// Live values read from an E46-era engine computer over DS2, for engines that don't answer OBD-II on the K-line.
+/// Live values read from an E46-era engine computer over DS2, next to OBD-II or when it doesn't answer.
 /// </summary>
 /// <remarks>
 /// <para>

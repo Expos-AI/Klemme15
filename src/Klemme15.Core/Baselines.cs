@@ -101,7 +101,7 @@ public static class BaselineSignals
     // "STFT_Bank1" and "stft1" all find the same value.
     private static readonly Dictionary<string, string[]> Aliases = new()
     {
-        // "(DS2)": the values an engine computer that doesn't answer OBD-II gives over DS2 (the MS42, issue #40).
+        // "(DS2)": the values an MS42 gives over DS2, which weren't available over OBD-II in issue #40.
         ["rpm"] = ["enginespeed", "rpm", "enginerpm", "enginespeedds2"],
         ["maf"] = ["airmass", "massairflow", "maf", "airflow"],
         ["load"] = ["engineload", "load", "calculatedload"],
