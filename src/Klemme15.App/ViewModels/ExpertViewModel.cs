@@ -18,7 +18,7 @@ using Klemme15.Data;
 
 namespace Klemme15.App.ViewModels;
 
-public sealed class JobResultRowViewModel(int set, string name, string value, Action<JobResultRowViewModel> addToLive) : ViewModelBase
+public sealed class JobResultRowViewModel(int set, string name, string value, Action<JobResultRowViewModel>? addToLive) : ViewModelBase
 {
     private bool _added;
     public int SetIndex { get; } = set;
@@ -26,9 +26,9 @@ public sealed class JobResultRowViewModel(int set, string name, string value, Ac
     public string Value { get; } = value;
     public bool IsNumeric => double.TryParse(Value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out _);
     public bool Added { get => _added; set { if (Set(ref _added, value)) Raise(nameof(CanAdd)); } }
-    public bool CanAdd => IsNumeric && !_added;
+    public bool CanAdd => IsNumeric && !_added && addToLive is not null;
     private RelayCommand? _addToLive;
-    public RelayCommand AddToLiveCommand => _addToLive ??= new RelayCommand(() => addToLive(this));
+    public RelayCommand AddToLiveCommand => _addToLive ??= new RelayCommand(() => addToLive?.Invoke(this));
 }
 
 /// <summary>Tool32-style job runner for EDIABAS mode: list jobs, run any job, pin results to Live data.</summary>
@@ -149,7 +149,7 @@ public sealed class ExpertViewModel : PageViewModel
         {
             // A job that writes, resets or drives something gets the same gates as a service function: the experimental
             // switch, a confirmation naming the job and module, the battery check, and the journal while it runs.
-            if (JobPolicy.Refusal(sgbd, job) is { } refusal) { Error = refusal; return; }
+            if (JobPolicy.Refusal(sgbd, job, args) is { } refusal) { Error = refusal; return; }
             if (!_settings.ExperimentalService) { Error = Tr.F("expert.write.needsExperimental", job); return; }
             if (_dialogs is null) { Error = Tr.F("expert.write.cantConfirm", job); return; }
             if (ModuleFor(sgbd) is not { } module) { Error = Tr.F("expert.write.unknownModule", job, sgbd); return; }
@@ -176,9 +176,11 @@ public sealed class ExpertViewModel : PageViewModel
                 finally { if (cutOff) _session.OperationCutOff(); else _session.EndOperation(); }
             }
         }
+        // A live value runs its job over and over, so only a reading job's results can be added there.
+        Action<JobResultRowViewModel>? add = JobPolicy.CanRepeat(job) ? AddToLive : null;
         for (var i = 0; i < sets.Count; i++)
             foreach (var kv in sets[i])
-                Results.Add(new JobResultRowViewModel(i, kv.Key, kv.Value, AddToLive));
+                Results.Add(new JobResultRowViewModel(i, kv.Key, kv.Value, add));
         var ms = (DateTime.UtcNow - started).TotalMilliseconds;
         Status = sets.Count == 1 ? Tr.F("expert.ranOne", _job, ms) : Tr.F("expert.ranMany", _job, sets.Count, ms);
     }

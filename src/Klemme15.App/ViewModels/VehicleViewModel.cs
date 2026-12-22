@@ -332,7 +332,8 @@ public sealed class VehicleViewModel : PageViewModel
                             _session.Vehicle?.Modules.FirstOrDefault(m => m.IsEngine), _session.Measurements);
                         if (!guard.Allowed) { skipped.Add($"{e.Ecu.Name} ({guard.Reason})"); continue; }
                     }
-                    await backend.ClearFaultsAsync(e.Ecu);
+                    try { await backend.ClearFaultsAsync(e.Ecu); }
+                    catch (BackgroundNotClearedException ex) { _session.Log.Note(ex.Message); }   // its faults were cleared; the quick test shows what it kept
                     cleared.Add(e.Ecu.Id);
                 }
                 catch (Exception ex) when (ex is DiagnosticException or NotSupportedException or TimeoutException) { failed.Add(e.Ecu.Name); }
@@ -347,7 +348,7 @@ public sealed class VehicleViewModel : PageViewModel
         {
             // Faults that came straight back are active now: say so on each of them, not only in the summary.
             if (_session.LastScan is { } after) _session.PublishScan(ClearCheck.Mark(after, before));
-            ClearResult = AfterClear(before, _session.LastScan);
+            ClearResult = AfterClear(before, _session.LastScan, scan.Ecus.Where(e => cleared.Contains(e.Ecu.Id)).Select(e => e.Ecu).ToList());
         }
         else if (ReferenceEquals(_session.Backend, backend))
             ClearResult = Tr.Get("vehicle.clear.checkStopped");
@@ -364,9 +365,12 @@ public sealed class VehicleViewModel : PageViewModel
     public string? ClearResult { get => _clearResult; private set { if (Set(ref _clearResult, value)) Raise(nameof(HasClearResult)); } }
     public bool HasClearResult => !string.IsNullOrEmpty(_clearResult);
 
-    internal static string? AfterClear(IReadOnlySet<(string Ecu, string Code)> before, VehicleScanResult? after)
+    internal static string? AfterClear(IReadOnlySet<(string Ecu, string Code)> before, VehicleScanResult? after, IReadOnlyList<EcuDefinition> cleared)
     {
         if (after is null) return null;
+        // A module that didn't answer afterwards has an empty list too, which mustn't count as "nothing came back".
+        var unread = ClearCheck.NotReadAgain(cleared, after);
+        before = before.Where(b => unread.All(u => u.Id != b.Ecu)).ToHashSet();
         var back = after.Ecus.SelectMany(e => e.Faults.Where(f => !f.IsInfo && before.Contains((e.Ecu.Id, f.Code))).Select(f => $"{e.Ecu.Name}: {f.Code}")).ToList();
         var kept = after.Ecus.Where(e => e.Faults.Any(f => f.IsInfo)).Select(e => e.Ecu.Name).ToList();
         var parts = new List<string>();
@@ -374,6 +378,8 @@ public sealed class VehicleViewModel : PageViewModel
             parts.Add(back.Count == 0 ? Tr.Get("vehicle.clear.noneBack")
                 : back.Count == 1 ? Tr.F("vehicle.clear.backOne", string.Join(", ", back))
                 : Tr.F("vehicle.clear.backMany", string.Join(", ", back)));
+        if (unread.Count > 0)
+            parts.Add(Tr.F("vehicle.clear.notReadAgain", string.Join(", ", unread.Select(u => u.Name))));
         if (kept.Count > 0)
             parts.Add(Tr.F("vehicle.clear.kept", string.Join(", ", kept)));
         return parts.Count == 0 ? null : string.Join(" ", parts);

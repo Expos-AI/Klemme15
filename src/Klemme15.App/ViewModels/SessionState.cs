@@ -455,8 +455,16 @@ public sealed class SessionState : ViewModelBase
         {
             try
             {
-                await pump.StopAsync(ct);
-                Log.Note("Recovery: sent the water pump switch-off again after an interrupted test");
+                try
+                {
+                    await pump.StopAsync(ct);
+                    Log.Note("Recovery: sent the water pump switch-off again after an interrupted test");
+                }
+                // The engine computer answered but has no such job: the pump stopped when its step ran out. Don't ask again.
+                catch (DiagnosticException e) when (ModuleRefusals.Classify(e.Message) != RefusalKind.NoAnswer && !Klemme15.Data.ServiceOutcome.IsCutOff(e))
+                {
+                    Log.Note($"Recovery: the water pump switch-off wasn't confirmed ({e.Message})");
+                }
                 var done = cut with { StopAction = null };
                 // Kept as cut off (shown until dismissed), not as a job still running.
                 Journal.Begin(done);

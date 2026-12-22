@@ -45,10 +45,9 @@ public sealed class JobPumpActuator(IJobRunner jobs, string variant, ServiceImpl
     public async Task StopAsync(CancellationToken ct)
     {
         // Unconfirmed: the job name STEUERN_ENDE_EWAP isn't in any data in this repo and needs confirming on a real car.
-        // If the engine computer doesn't have it, the call fails quietly and the pump stops when the step's own
-        // duration (the seconds sent with each step) runs out.
-        try { await jobs.RunJobAsync(variant, "STEUERN_ENDE_EWAP", "", ct); }
-        catch (Exception e) when (e is DiagnosticException or NotSupportedException) { }
+        // If the engine computer doesn't have it, the call fails and the pump stops when the step's own
+        // duration (the seconds sent with each step) runs out. The caller hears about it, so it doesn't claim more.
+        await jobs.RunJobAsync(variant, "STEUERN_ENDE_EWAP", "", ct);
     }
 }
 

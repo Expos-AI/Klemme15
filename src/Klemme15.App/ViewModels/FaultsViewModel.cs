@@ -154,8 +154,17 @@ public sealed class FaultGroupViewModel : ViewModelBase
             if (!guard.Allowed) { Message = Tr.F("faults.notCleared", guard.Reason); return; }
         }
         var before = All.Where(f => !f.IsInfo).Select(f => f.Code).ToList();
-        await backend.ClearFaultsAsync(Ecu);
-        var remaining = ClearCheck.Mark(new VehicleScanner(backend, _session.Codes).Describe(await backend.ReadFaultsAsync(Ecu), Ecu, identity), before);
+        try { await backend.ClearFaultsAsync(Ecu); }
+        catch (BackgroundNotClearedException e) { _session.Log.Note(e.Message); }   // reading again shows the entries it kept
+        IReadOnlyList<Fault> now;
+        try { now = await backend.ReadFaultsAsync(Ecu); }
+        catch (Exception e) when (e is DiagnosticException or TimeoutException)
+        {
+            // Cleared, but what's listed is from before: say so instead of a bare error.
+            Message = Tr.F("faults.clear.notReadAgain", Problems.Describe(e));
+            return;
+        }
+        var remaining = ClearCheck.Mark(new VehicleScanner(backend, _session.Codes).Describe(now, Ecu, identity), before);
         if (!ReferenceEquals(_session.Backend, backend)) return;   // another car was chosen meanwhile
         Fill(remaining);
         var real = remaining.Count(f => !f.IsInfo);

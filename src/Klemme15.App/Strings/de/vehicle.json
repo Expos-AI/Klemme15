@@ -77,6 +77,7 @@
   "vehicle.clear.skipped": "Zum Schutz nicht angetastet: {0}",
   "vehicle.clear.backOne": "Sofort zurückgekommen: {0}. Die Ursache besteht weiterhin, es lohnt sich also, sie zu beheben, statt erneut zu löschen.",
   "vehicle.clear.backMany": "Sofort zurückgekommen: {0}. Die Ursachen bestehen weiterhin, es lohnt sich also, sie zu beheben, statt erneut zu löschen.",
+  "vehicle.clear.notReadAgain": "Diese Steuergeräte wurden gelöscht, haben aber beim Kurztest danach nicht geantwortet. Ob ihre Fehler zurückgekommen sind, ist daher nicht bekannt: {0}. Führen Sie ihn erneut aus, um das zu prüfen.",
   "vehicle.clear.kept": "Hintergrundeinträge behalten von: {0}. Viele Steuergeräte lassen diese nicht löschen; sie schalten nie eine Warnleuchte ein und können bedenkenlos ignoriert werden.",
   "vehicle.battery.low": "Batterie bei {0} V. Bei niedriger Spannung speichern Steuergeräte Fehler, die gar nicht vorliegen. Laden Sie die Batterie oder schließen Sie ein Ladegerät an und starten Sie dann den Kurztest erneut.",
   "vehicle.battery.lowFrm": "Löschen Sie keine Fehler, codieren Sie nicht und starten Sie keine Servicefunktionen, bis sie geladen ist: Das Fußraummodul (FRM) dieser Autos kann sich selbst beschädigen, wenn die Spannung beim Schreiben einbricht.",

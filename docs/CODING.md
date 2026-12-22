@@ -67,8 +67,8 @@ If you load a different module file, the verification is dropped.
 
 Once a module is verified, the options become switchable (with experimental functions on). Each change follows these steps:
 
-1. Voltage check. It reads the battery voltage and refuses below the floor.
-2. Backup. It saves a fresh backup.
+1. Check the module and the car. It asks the module for its part number and coding index again, and refuses if they no longer match the quick test (the cable may be on another car by now). It reads the battery voltage and refuses below the floor, and it refuses while the engine runs or the car moves.
+2. Backup. It saves a fresh backup, waits until the disk has it and reads the file back. If that fails, nothing is written.
 3. Plan the change. It works out the new bytes, and refuses if anything outside the chosen settings' own bits would change.
 4. Write. It writes block by block, reading each one back.
 5. Re-check. It re-reads and decodes the whole module. The changed settings must read as requested, and every other setting must read exactly as before.

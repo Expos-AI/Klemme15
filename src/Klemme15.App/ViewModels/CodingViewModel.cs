@@ -234,7 +234,7 @@ public sealed partial class CodingViewModel : PageViewModel
         var answered = scan?.Ecus.Where(e => e.Status is EcuScanStatus.Ok or EcuScanStatus.Faults && CodingProtocol.IsCodable(e.Ecu)).ToList() ?? [];
         var keep = _selected?.Ecu.Id;
         Modules.Clear();
-        foreach (var e in answered) Modules.Add(new CodingModuleItem(e.Ecu, e.Identity, Select));
+        foreach (var e in answered) Modules.Add(new CodingModuleItem(e.Ecu, e.Identity, m => { if (!_busy) Select(m); }));   // not while reading or writing one
         Raise(nameof(NoModules));
         var again = Modules.FirstOrDefault(m => m.Ecu.Id == keep);
         if (again is not null) Select(again);
@@ -314,16 +314,16 @@ public sealed partial class CodingViewModel : PageViewModel
     }
 
     /// <summary>Reads the module's coding: the blocks the NCS map names, or every block the module has.</summary>
-    private async Task<IReadOnlyList<CodingBlock>> ReadBlocksAsync()
+    private async Task<IReadOnlyList<CodingBlock>> ReadBlocksAsync(CodingModuleItem m)
     {
         var progress = new Progress<string>(s => Status = s);
         if (_module is { } module && _layout is { } layout)
         {
             var ids = module.Supported.Select(s => layout.Locate(s).Block).Where(CodingProtocol.IsCodingBlock).Distinct().ToList();
-            var known = await CodingProtocol.ReadBlocksAsync(Raw, _selected!.Ecu, ids, progress);
+            var known = await CodingProtocol.ReadBlocksAsync(Raw, m.Ecu, ids, progress);
             if (known.Count > 0) return known;
         }
-        return await CodingProtocol.DiscoverAsync(Raw, _selected!.Ecu, progress);
+        return await CodingProtocol.DiscoverAsync(Raw, m.Ecu, progress);
     }
 
     private async Task ReadAsync()
@@ -432,9 +432,8 @@ public sealed partial class CodingViewModel : PageViewModel
     public bool HasShared => _shared is not null && _module is null;
     public string SharedText => _shared is { } s ? Tr.F("coding.sharedMap", s.PartNumber) : "";
 
-    private async Task<CodingBackup> TakeBackupAsync(string? note)
+    private async Task<CodingBackup> TakeBackupAsync(CodingModuleItem m, string? note)
     {
-        var m = _selected!;
         var blocks = _blocks ?? await CodingProtocol.DiscoverAsync(Raw, m.Ecu, new Progress<string>(s => Status = s));
         if (blocks.Count == 0) throw new DiagnosticException(Tr.F("coding.noBlocks", m.Name));
         var backup = new CodingBackup
@@ -442,9 +441,8 @@ public sealed partial class CodingViewModel : PageViewModel
             ModuleId = m.Ecu.Id, ModuleName = m.Name, PartNumber = m.Identity?.PartNumber, CodingIndex = m.Identity?.CodingIndex,
             Variant = m.Identity?.Variant, Taken = DateTimeOffset.Now, Note = note, Blocks = blocks,
         };
-        Directory.CreateDirectory(BackupFolder);
-        await File.WriteAllTextAsync(Path.Combine(BackupFolder, backup.FileName), backup.ToJson());
-        _session.Log.Note($"Coding backup of {m.Name}: {blocks.Count} blocks saved as {backup.FileName}");
+        var file = await Task.Run(() => backup.Save(BackupFolder));   // on the disk and read back before anything is written
+        _session.Log.Note($"Coding backup of {m.Name}: {blocks.Count} blocks saved as {Path.GetFileName(file)}");
         LoadBackups();
         return backup;
     }
@@ -456,22 +454,27 @@ public sealed partial class CodingViewModel : PageViewModel
 
     private async Task BackupAsync()
     {
-        if (_selected is null) return;
+        if (_selected is not { } m) return;
         await Busy(async () =>
         {
             _blocks = null; // always a fresh read
-            var b = await TakeBackupAsync(null);
+            var b = await TakeBackupAsync(m, null);
             _blocks = b.Blocks;
-            RememberForSnapshot(_selected, b.Blocks);
+            RememberForSnapshot(m, b.Blocks);
             Status = Tr.F("coding.backupSaved", b.Blocks.Count);
             return 0;
         });
     }
 
-    private async Task<bool> GuardAsync()
+    private async Task<bool> GuardAsync(CodingModuleItem m)
     {
-        var m = _selected!;
         if (_session.IsDemo) return true;
+        // The quick test may be an hour old and the cable on another car by now: ask the module itself.
+        if (CodingProtocol.Changed(m.Ecu, m.Identity, await _session.Backend!.IdentifyAsync(m.Ecu)) is { } changed)
+        {
+            Status = Tr.F("coding.notWritten", changed);
+            return false;
+        }
         var guard = await WriteGuard.CheckAsync(_session.Backend!, m.Ecu, m.Identity, WriteKind.Coding,
             _session.Vehicle?.Modules.FirstOrDefault(x => x.IsEngine), _session.Measurements);
         if (!guard.Allowed) Status = Tr.F("coding.notWritten", guard.Reason);
@@ -490,10 +493,10 @@ public sealed partial class CodingViewModel : PageViewModel
             return;
         await Busy(async () =>
         {
-            if (!await GuardAsync()) return 0;
+            if (!await GuardAsync(m)) return 0;
             _blocks = null;
-            var before = await TakeBackupAsync(Tr.Get("coding.backup.noteBeforeRestore")); // so a wrong restore can be undone too
-            if (!await GuardAsync()) return 0;   // again, right before writing: reading the backup takes a while
+            var before = await TakeBackupAsync(m, Tr.Get("coding.backup.noteBeforeRestore")); // so a wrong restore can be undone too
+            if (!await GuardAsync(m)) return 0;   // again, right before writing: reading the backup takes a while
             var cutOff = false;
             int written;
             using (_session.BeginOperation(new RunningOperation
@@ -626,10 +629,10 @@ public sealed partial class CodingViewModel : PageViewModel
         if (!Experimental) { Status = Tr.Get("coding.needsExperimental"); return; }
         await Busy(async () =>
         {
-            if (!await GuardAsync()) return 0;
+            if (!await GuardAsync(m)) return 0;
             _blocks = null; // the safety backup is always a fresh read
-            var backup = await TakeBackupAsync(p.On ? Tr.F("coding.backup.noteBeforeOn", p.Item.Title) : Tr.F("coding.backup.noteBeforeOff", p.Item.Title));
-            if (!await GuardAsync()) return 0;   // again, right before writing: reading the backup takes a while
+            var backup = await TakeBackupAsync(m, p.On ? Tr.F("coding.backup.noteBeforeOn", p.Item.Title) : Tr.F("coding.backup.noteBeforeOff", p.Item.Title));
+            if (!await GuardAsync(m)) return 0;   // again, right before writing: reading the backup takes a while
             CodingResult result;
             // Journaled while it writes: if the cable or computer stops mid-write, Klemme15 says to restore this backup.
             var cutOff = false;
@@ -669,7 +672,7 @@ public sealed partial class CodingViewModel : PageViewModel
             _session.Log.Note($"  -> {result.Message}");
             Status = result.Message;
             // The write's result matters more than the read-back after it: if reading again fails, keep the result visible.
-            try { _blocks = await ReadBlocksAsync(); }
+            try { _blocks = await ReadBlocksAsync(m); }
             catch (Exception ex) when (ex is DiagnosticException or TimeoutException)
             {
                 _blocks = null;

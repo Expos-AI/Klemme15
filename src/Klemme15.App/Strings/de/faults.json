@@ -65,6 +65,7 @@
   "faults.clear.done": "Fehlerspeicher gelöscht. Fahren Sie das Auto und lesen Sie ihn dann erneut, um zu sehen, welche Fehler wiederkommen.",
   "faults.clear.keptBackground": " Das Steuergerät hat seine Hintergrundeinträge behalten: Viele Steuergeräte lassen sie nicht löschen, und sie lösen nie eine Warnung aus.",
   "faults.clear.cameBack": "Gelöscht, aber diese Fehler waren sofort wieder da: Ihre Ursache besteht noch.",
+  "faults.clear.notReadAgain": "Gelöscht, aber das erneute Auslesen hat nicht geklappt: {0} Die Fehler in dieser Liste sind noch die von vorher. Lesen Sie das Steuergerät erneut aus.",
   "faults.storyHeadline": "Die Geschichte Ihres Autos: {0} Warnungen, die das Kombiinstrument gespeichert hat",
   "faults.storyUpTo": ", bis etwa {0}",
   "faults.storyHeadlineFaults": "Die Geschichte Ihres Autos: wann die Fehler gespeichert wurden",

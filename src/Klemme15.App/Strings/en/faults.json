@@ -65,6 +65,7 @@
   "faults.clear.done": "Fault memory cleared. Drive the car, then read it again to see which faults come back.",
   "faults.clear.keptBackground": " The module kept its background entries: many modules don't let those be cleared, and they never light a warning.",
   "faults.clear.cameBack": "Cleared, but these came straight back: their cause is still there.",
+  "faults.clear.notReadAgain": "Cleared, but reading it again didn't work: {0} The faults listed here are from before, so read the module again.",
   "faults.storyHeadline": "Your car's story: {0} warnings the instrument cluster remembers",
   "faults.storyUpTo": ", up to ~{0}",
   "faults.storyHeadlineFaults": "Your car's story: when its faults were stored",

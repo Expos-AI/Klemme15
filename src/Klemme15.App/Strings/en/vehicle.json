@@ -77,6 +77,7 @@
   "vehicle.clear.skipped": "Left alone to protect it: {0}",
   "vehicle.clear.backOne": "Came straight back: {0}. Its cause is still there right now, so it's worth fixing rather than clearing again.",
   "vehicle.clear.backMany": "Came straight back: {0}. Their causes are still there right now, so they're worth fixing rather than clearing again.",
+  "vehicle.clear.notReadAgain": "These were cleared but didn't answer the quick test afterwards, so it isn't known whether their faults came back: {0}. Run it again to check.",
   "vehicle.clear.kept": "Background entries kept by: {0}. Many modules don't let these be cleared; they never light a warning and are safe to ignore.",
   "vehicle.battery.low": "Battery at {0} V. Low voltage makes modules log faults that aren't real. Charge the battery or connect a charger, then run the quick test again.",
   "vehicle.battery.lowFrm": "Don't clear faults, code or run service functions until it's charged: the footwell module (FRM) on these cars can corrupt itself if the voltage dips while it writes.",

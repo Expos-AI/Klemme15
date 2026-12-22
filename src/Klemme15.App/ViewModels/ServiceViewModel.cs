@@ -481,6 +481,12 @@ public sealed class ServiceViewModel : PageViewModel
         && ServiceRunner.Allowed(item.Function, Experimental)
         && Checks.All(c => c.Satisfied) && Confirms.All(c => c.Ticked) && !HasInputProblem;
 
+    /// <summary>The function's requirements on this car: a fragile footwell module raises the voltage floor (FRM3 rule).</summary>
+    private ServiceChecks ChecksFor(ServiceFunction f) =>
+        ModuleOf(f) is { } target && WriteGuard.FloorFor(target, IdentityOf(target), WriteKind.ServiceFunction) is { } floor
+        && (f.Checks.MinVoltage is null || f.Checks.MinVoltage < floor)
+            ? f.Checks with { MinVoltage = floor } : f.Checks;
+
     private async Task CheckAsync()
     {
         if (_selected is not { } item || _session.Backend is not { } backend) return;
@@ -494,12 +500,7 @@ public sealed class ServiceViewModel : PageViewModel
                 ? ServiceRunner.DemoState(item.Function.Checks)
                 : await ServiceRunner.ReadStateAsync(backend, _session.Vehicle?.Modules.FirstOrDefault(m => m.IsEngine), _session.Measurements);
             Checks.Clear();
-            var checks = item.Function.Checks;
-            // A fragile footwell module raises the voltage floor (FRM3 rule).
-            if (ModuleOf(item.Function) is { } target && WriteGuard.FloorFor(target, IdentityOf(target), WriteKind.ServiceFunction) is { } floor
-                && (checks.MinVoltage is null || checks.MinVoltage < floor))
-                checks = checks with { MinVoltage = floor };
-            foreach (var c in ServiceRunner.Evaluate(checks, state))
+            foreach (var c in ServiceRunner.Evaluate(ChecksFor(item.Function), state))
                 Checks.Add(new ServiceCheckViewModel(c, Changed));
             _checked = true;
             Raise(nameof(HasChecks));
@@ -546,12 +547,15 @@ public sealed class ServiceViewModel : PageViewModel
         {
             if (!_session.IsDemo)
             {
-                var guard = await WriteGuard.CheckAsync(backend, ecu, IdentityOf(ecu), WriteKind.ServiceFunction,
-                    _session.Vehicle?.Modules.FirstOrDefault(m => m.IsEngine), _session.Measurements, _cts.Token);
-                if (!guard.Allowed)
+                // Measured again now: the check may be minutes old, and the engine may have been started since.
+                var state = await ServiceRunner.ReadStateAsync(backend, _session.Vehicle?.Modules.FirstOrDefault(m => m.IsEngine), _session.Measurements, _cts.Token);
+                var guard = WriteGuard.Decide(ecu, IdentityOf(ecu), WriteKind.ServiceFunction, state.Voltage);
+                var confirmed = Checks.Where(c => c.Unknown && c.Confirmed).Select(c => c.Text).ToHashSet();
+                var why = guard.Allowed ? ServiceRunner.NoLongerReady(ServiceRunner.Evaluate(ChecksFor(item.Function), state), confirmed) : guard.Reason;
+                if (why is not null)
                 {
                     ResultOk = false;
-                    Result = Tr.F("service.notStarted", guard.Reason);
+                    Result = Tr.F("service.notStarted", why);
                     Status = Tr.Get("service.nothingSent");
                     return;
                 }
