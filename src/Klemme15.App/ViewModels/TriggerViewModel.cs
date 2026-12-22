@@ -190,8 +190,8 @@ public sealed class TriggerViewModel : PageViewModel
             {
                 Signal = option,
                 Operator = Operators.First(o => o.Value == c.Operator),
-                Threshold = c.Threshold.ToString("0.##", CultureInfo.InvariantCulture),
-                Hold = c.HoldDuration.TotalSeconds.ToString("0.##", CultureInfo.InvariantCulture),
+                Threshold = c.Threshold.ToString("0.##", CultureInfo.CurrentCulture),
+                Hold = c.HoldDuration.TotalSeconds.ToString("0.##", CultureInfo.CurrentCulture),
             };
             NewConditions.Add(row);
         }
@@ -221,7 +221,7 @@ public sealed class TriggerViewModel : PageViewModel
                     {
                         // A different connection (or none): watching the old one would read a closed cable forever.
                         if (_watching) Stop();
-                        _available = null; Signals.Clear(); SignalsText = "";
+                        _available = null; OfferSignals([]); SignalsText = "";
                     }
                     Changed();
                 });
@@ -314,11 +314,12 @@ public sealed class TriggerViewModel : PageViewModel
         try
         {
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+            var backend = _session.Backend;
             var read = await source.ReadAsync(Candidates, cts.Token);
+            if (!ReferenceEquals(_session.Backend, backend)) { SignalsText = ""; return; }   // the cable came off meanwhile
             _available = read.Keys.ToHashSet();
             if (source is DerivedSignals { ReportsRoughness: true }) _available.UnionWith([DerivedSignals.RoughRatio, DerivedSignals.RoughCylinder]);
-            Signals.Clear();
-            foreach (var id in Candidates.Where(_available.Contains)) Signals.Add(new SignalOption(id, SignalLabels.Header(id)));
+            OfferSignals(Candidates.Where(_available.Contains).Select(id => new SignalOption(id, SignalLabels.Header(id))));
             SignalsText = _available.Count == 0 ? Tr.Get("trigger.noValues") : Tr.F("trigger.valuesFound", _available.Count);
             foreach (var r in Rules)
             {
@@ -337,6 +338,23 @@ public sealed class TriggerViewModel : PageViewModel
     }
 
     // ---------------------------------------------------------------- the builder
+
+    /// <summary>
+    /// Changes the values on offer without touching the conditions being written: a combo box lets go of its choice when
+    /// its list is emptied, which silently turned every condition into the first value of the new list.
+    /// </summary>
+    private void OfferSignals(IEnumerable<SignalOption> options)
+    {
+        var picked = NewConditions.Select(row => (row, row.Signal)).ToList();
+        Signals.Clear();
+        foreach (var o in options) Signals.Add(o);
+        foreach (var (row, was) in picked)
+        {
+            if (was is null) continue;
+            if (Signals.FirstOrDefault(o => o.Id == was.Id) is not { } same) Signals.Add(same = was);
+            row.Signal = same;
+        }
+    }
 
     private void AddCondition()
     {
@@ -410,14 +428,15 @@ public sealed class TriggerViewModel : PageViewModel
     }
 
     /// <summary>
-    /// Reads a number as people type it: "1500", "1,500" (thousands), "11.5" or "11,5" (decimal comma). A comma
-    /// followed by exactly three digits is a thousands separator, so "1,500 rpm" never becomes 1.5.
+    /// Reads a number as people type it: "1500", "11.5" or "11,5". The computer's own thousands separator followed by
+    /// exactly three digits is one ("1,500" in English, "1.500" in German), so 1500 rpm never becomes 1.5.
     /// </summary>
     public static bool TryNumber(string? text, out double value)
     {
         var s = (text ?? "").Trim();
-        if (System.Text.RegularExpressions.Regex.IsMatch(s, @"^-?\d{1,3}(,\d{3})+(\.\d+)?$")) s = s.Replace(",", "");
-        else s = s.Replace(',', '.');
+        var (group, point) = CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator == "," ? (".", ",") : (",", ".");
+        if (System.Text.RegularExpressions.Regex.IsMatch(s, $@"^-?[1-9]\d{{0,2}}(\{group}\d{{3}})+(\{point}\d+)?$")) s = s.Replace(group, "");
+        s = s.Replace(',', '.');
         return double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out value) && double.IsFinite(value);
     }
 
@@ -425,8 +444,7 @@ public sealed class TriggerViewModel : PageViewModel
     {
         try
         {
-            Directory.CreateDirectory(System.IO.Path.GetDirectoryName(RulesFile)!);
-            File.WriteAllText(RulesFile, JsonSerializer.Serialize(Rules.Where(r => !r.IsPreset).Select(r => r.Rule).ToList(), Json));
+            SafeFile.Write(RulesFile, JsonSerializer.Serialize(Rules.Where(r => !r.IsPreset).Select(r => r.Rule).ToList(), Json));
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { BuilderError = Tr.F("trigger.cantSaveRules", e.Message); }
     }
@@ -475,7 +493,9 @@ public sealed class TriggerViewModel : PageViewModel
                         : Tr.Get("trigger.answeringAgain");
                     _session.Log.Note(stalled ? "Ghost Hunter: no values from the car" : "Ghost Hunter: values again");
                 }));
-            await Task.Run(() => monitor.RunAsync(_cts.Token));
+            var ct = _cts.Token;
+            _monitoring = Task.Run(() => monitor.RunAsync(ct));
+            await _monitoring;
             await poller;
         }
         finally
@@ -505,8 +525,18 @@ public sealed class TriggerViewModel : PageViewModel
         Raise(nameof(HasRightNow));
     }
 
-    /// <summary>Stops watching (when the app closes); a capture in progress is saved as it stands.</summary>
-    public void StopWatching() => Stop();
+    private Task _monitoring = Task.CompletedTask;
+
+    /// <summary>
+    /// Stops watching when the app closes. A capture in progress is saved as it stands, so this waits (a few seconds at
+    /// most) until it's on disk: the program ending would cut the saving off.
+    /// </summary>
+    public void StopWatching()
+    {
+        Stop();
+        try { _monitoring.Wait(TimeSpan.FromSeconds(5)); }
+        catch (AggregateException) { /* the page reports it */ }
+    }
 
     private static async Task SaveCaptureAsync(TriggerCapture capture, CarSnapshot baseSnapshot)
     {
