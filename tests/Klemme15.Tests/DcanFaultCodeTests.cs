@@ -84,12 +84,13 @@ public class DcanFaultCodeTests
         foreach (var module in json.RootElement.GetProperty("modules").EnumerateObject())
         {
             var dcanEngine = module.Name is "E9x.DME" or "E60.DME" or "E70.DME";
-            foreach (var code in module.Value.EnumerateObject())
+            foreach (var (code, meaning) in module.Value.EnumerateObject().SelectMany(c =>
+                         c.Value.ValueKind == JsonValueKind.Array ? c.Value.EnumerateArray().Select(m => (c, m)) : [(c, c.Value)]))   // one per module version
             {
-                if (dcanEngine && !code.Value.TryGetProperty("engines", out _)) bad.Add($"{module.Name} {code.Name} has no engines");
+                if (dcanEngine && !meaning.TryGetProperty("engines", out _)) bad.Add($"{module.Name} {code.Name} has no engines");
                 foreach (var part in new[] { "text", "hint" })
                 {
-                    if (!code.Value.TryGetProperty(part, out var english)) continue;
+                    if (!meaning.TryGetProperty(part, out var english)) continue;
                     if (!german.TryGetValue(english.GetString()!, out var text)) bad.Add($"{module.Name} {code.Name} {part} has no German");
                     else if (Regex.IsMatch(text, @"\b([Dd]u|[Dd]ein\w*|[Dd]ich|[Dd]ir)\b")) bad.Add($"{module.Name} {code.Name} {part} says du");
                 }

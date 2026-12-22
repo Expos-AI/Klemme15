@@ -104,7 +104,7 @@ public class DocsTests
         Says(readme, $"{service} functions", "README");
         Says(roadmap, $"{service} service functions", "ROADMAP");
         Says(readme, $"{cc} messages", "README");
-        Says(readme, $"{bmw} BMW codes", "README");
+        Says(readme, bmw.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " BMW codes", "README");
         Says(readme, obd.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " standard OBD-II codes", "README");
         Says(readme, $"{modules.Count(m => m == "E9x")} E90-family modules", "README");
         Says(readme, $"{modules.Count(m => m == "E46")} E46 modules", "README");
