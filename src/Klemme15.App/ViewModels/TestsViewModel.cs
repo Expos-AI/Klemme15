@@ -164,8 +164,22 @@ public sealed class TestsViewModel : PageViewModel, IChainPrompt
         _session.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName is nameof(SessionState.IsWatching) or nameof(SessionState.BusyWith)) OnUi(Changed);
-            if (e.PropertyName is nameof(SessionState.Backend)) OnUi(() => { Raise(nameof(NotConnected)); MarkAvailability(); Changed(); if (_selected is { } t) Select(t); });
+            if (e.PropertyName is nameof(SessionState.Backend)) OnUi(() =>
+            {
+                Raise(nameof(NotConnected));
+                MarkAvailability();
+                Changed();
+                _cts?.Cancel();   // a test still running was measuring the car that's gone
+                // A guide or symptom plan being read stays open; a test starts clean for the new car.
+                var symptom = Symptoms.FirstOrDefault(s => s.IsSelected);
+                var guide = Guides.FirstOrDefault(g => g.IsSelected);
+                if (_selected is { } t) Select(t);
+                if (symptom is not null) SelectSymptom(symptom);
+                else if (guide is not null) SelectGuide(guide);
+            });
         };
+        // A plan's first step is often the quick test: its "already reported" list follows the result.
+        _session.ScanUpdated += () => OnUi(() => { if (Symptoms.FirstOrDefault(s => s.IsSelected) is { } open) SelectSymptom(open); });
         Select(Tests[0]);
     }
 
@@ -499,6 +513,8 @@ public sealed class TestsViewModel : PageViewModel, IChainPrompt
         }
         finally
         {
+            // The connection went away while the part was running: it may not have been switched off.
+            if (actuator is not null && !ReferenceEquals(_session.Backend, backend)) cutOff = true;
             if (actuator is not null) { if (cutOff) _session.OperationCutOff(); else _session.EndOperation(); }
             _cts.Dispose();
             _cts = null;

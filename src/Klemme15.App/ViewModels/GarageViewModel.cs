@@ -104,7 +104,7 @@ public sealed class GarageViewModel : PageViewModel
         RefreshPortsCommand = new RelayCommand(RefreshPorts);
         CheckCableCommand = new RelayCommand(() => _ = CheckCableAsync(tryOpen: !_session.IsConnected, pressed: true), () => _port is not null && !UsesNetwork && !_busy);
         BrowseEdiabasCommand = new AsyncCommand(BrowseEdiabasAsync);
-        DownloadFaultDataCommand = new AsyncCommand(DownloadFaultDataAsync, () => !_downloading, e => { _downloading = false; DownloadText = null; FaultDataStatus = Tr.F("garage.downloadFailed", e.Message); DownloadFaultDataCommand?.RaiseCanExecuteChanged(); });
+        DownloadFaultDataCommand = new AsyncCommand(DownloadFaultDataAsync, () => !_downloading, e => { _downloading = false; DownloadText = null; FaultDataStatus = Tr.F("garage.downloadFailed", e.Message); DownloadFaultDataCommand?.RaiseCanExecuteChanged(); DownloadReadingsCommand?.RaiseCanExecuteChanged(); });
         OpenFaultDataPageCommand = new AsyncCommand(() => _dialogs.OpenUrlAsync(FaultDataDownload.ProjectUrl));
         OpenFaultDataLicenseCommand = new AsyncCommand(() => _dialogs.OpenUrlAsync(FaultDataDownload.LicenseUrl));
         ChooseEcuFolderCommand = new AsyncCommand(ChooseEcuFolderAsync);
@@ -137,6 +137,8 @@ public sealed class GarageViewModel : PageViewModel
         _session.HistoryChanged += () => OnUi(RebuildCars);
         RebuildCars();
         RebuildPreview();
+        // Only at the start: pressing Refresh later mustn't bring back an address the owner has cleared.
+        if (Klemme15.Protocols.Transport.NetworkTransport.IsNetworkAddress(settings.Port)) NetworkAddress = settings.Port!;
         RefreshPorts();
         if (EdiabasAvailable) _ = FindEdiabasAsync();
         if (startup?.Official is { } official) ShowFaultData(official);
@@ -238,6 +240,7 @@ public sealed class GarageViewModel : PageViewModel
         if (!await AcceptFaultDataAsync()) return;
         _downloading = true;
         DownloadFaultDataCommand.RaiseCanExecuteChanged();
+        DownloadReadingsCommand.RaiseCanExecuteChanged();
         DownloadText = Tr.Get("garage.downloadStarting");
         // Progress updates are posted to the UI thread and can arrive after the download has finished;
         // once it's done they're ignored, so the status can't get stuck on "Checking and unpacking...".
@@ -258,6 +261,7 @@ public sealed class GarageViewModel : PageViewModel
         }
         _downloading = false;
         DownloadFaultDataCommand.RaiseCanExecuteChanged();
+        DownloadReadingsCommand.RaiseCanExecuteChanged();
         await RefreshFaultDataAsync();
         FaultDataStatus += " " + Tr.F("garage.faultDbInstalled", manifest.Variants);
     }
@@ -759,6 +763,7 @@ public sealed class GarageViewModel : PageViewModel
 
     private void RefreshPorts()
     {
+        var chosen = _port;   // emptying the list also empties the box
         Ports.Clear();
         try
         {
@@ -768,8 +773,10 @@ public sealed class GarageViewModel : PageViewModel
         {
             Error = Tr.F("garage.portsFailed", e.Message);
         }
-        if (Klemme15.Protocols.Transport.NetworkTransport.IsNetworkAddress(_settings.Port)) NetworkAddress = _settings.Port!;
-        Port = Ports.FirstOrDefault(p => p.Name == _settings.Port) ?? Ports.FirstOrDefault(p => p.LikelyKDCan) ?? Ports.FirstOrDefault();
+        // The cable the owner picked stays picked; a port that's no diagnostic cable gives way to one that is.
+        Port = Ports.FirstOrDefault(p => p.LikelyKDCan && p.Name == chosen?.Name)
+               ?? Ports.FirstOrDefault(p => p.Name == _settings.Port) ?? Ports.FirstOrDefault(p => p.LikelyKDCan)
+               ?? Ports.FirstOrDefault(p => p.Name == chosen?.Name) ?? Ports.FirstOrDefault();
         Raise(nameof(NoPorts));
     }
 

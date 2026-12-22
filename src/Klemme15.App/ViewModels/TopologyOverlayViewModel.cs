@@ -155,7 +155,7 @@ public sealed class TopologyOverlayViewModel : ViewModelBase
                 }
             }
             catch (OperationCanceledException) { break; }
-            catch (Exception e) when (e is IOException or TimeoutException or InvalidOperationException)
+            catch (Exception e)   // whatever it is, the drawing waits and tries again; it must never stop the quick test
             {
                 _session.Log.Note($"Live values on the car drawing: read skipped ({e.Message})");
                 try { await Task.Delay(1000, ct); } catch (OperationCanceledException) { break; }

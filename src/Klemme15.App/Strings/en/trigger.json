@@ -15,6 +15,7 @@
   "trigger.nameWatermark": "Name, e.g. Stumble when warm",
   "trigger.allAtOnce": "All of these at once:",
   "trigger.valuePlaceholder": "Value",
+  "trigger.comparison": "Comparison",
   "trigger.thresholdWatermark": "value",
   "trigger.for": "for",
   "trigger.remove": "Remove",

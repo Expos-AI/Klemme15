@@ -411,6 +411,8 @@ public sealed class VehicleViewModel : PageViewModel
                 foreach (var kv in await signals.ReadAsync(["rpm", "coolant", "ltft1", "ltft2"], more.Token)) all[kv.Key] = kv.Value;
             }
             catch (Exception) { /* the extras are optional */ }
+            // The cable dropped meanwhile: this reading is of a car that isn't connected any more.
+            if (!ReferenceEquals(_session.Backend, backend)) return null;
             _engineReadings = all;
             double? v = read.TryGetValue("voltage", out var volts) ? volts : null;
             _session.Voltage = v;

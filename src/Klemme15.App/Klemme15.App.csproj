@@ -20,6 +20,9 @@
     <PackageReference Include="Avalonia.Diagnostics" Version="11.3.24" Condition="'$(Configuration)' == 'Debug'" />
   </ItemGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="Klemme15.App.Tests" />
+  </ItemGroup>
+  <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
     <!-- Safety, legal and transparency: the same text as docs/LEGAL.md, shown in the app. -->
     <EmbeddedResource Include="..\..\docs\LEGAL.md" LogicalName="Klemme15.LEGAL.md" />

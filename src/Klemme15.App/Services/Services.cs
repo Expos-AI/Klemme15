@@ -18,7 +18,43 @@ using Klemme15.Core;
 namespace Klemme15.App.Services;
 
 /// <summary>A text file the owner picked: its name (without the folder) and its contents.</summary>
-public sealed record OpenedText(string Name, string Text);
+public sealed record OpenedText(string Name, string Text)
+{
+    /// <summary>
+    /// A file's text. Klemme15 and most tools write UTF-8; BMW's older tools write Latin-1. Anything that isn't valid
+    /// UTF-8 is read as Latin-1, so "°C" and "ü" come out right from both.
+    /// </summary>
+    public static string Decode(byte[] data)
+    {
+        try
+        {
+            using var reader = new StreamReader(new MemoryStream(data), new System.Text.UTF8Encoding(false, throwOnInvalidBytes: true));
+            return reader.ReadToEnd();
+        }
+        catch (System.Text.DecoderFallbackException) { return System.Text.Encoding.Latin1.GetString(data); }
+    }
+}
+
+/// <summary>Writes a file so that a crash or a flat battery halfway never leaves a broken one.</summary>
+public static class SafeFile
+{
+    public static string Backup(string path) => path + ".bak";
+
+    /// <summary>Writes beside the file first, then swaps it in; the version before stays as the .bak.</summary>
+    public static void Write(string path, string text)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        var next = path + ".new";
+        using (var stream = new FileStream(next, FileMode.Create, FileAccess.Write))
+        {
+            stream.Write(System.Text.Encoding.UTF8.GetBytes(text));
+            stream.Flush(flushToDisk: true);
+        }
+        if (!File.Exists(path)) { File.Move(next, path); return; }
+        try { File.Replace(next, path, Backup(path)); }
+        catch (Exception e) when (e is IOException or PlatformNotSupportedException) { File.Move(next, path, overwrite: true); }
+    }
+}
 
 public interface IDialogService
 {
@@ -105,8 +141,9 @@ public sealed class DialogService(Window owner) : IDialogService
         });
         if (files.Count == 0) return null;
         await using var stream = await files[0].OpenReadAsync();
-        using var reader = new StreamReader(stream, System.Text.Encoding.Latin1);
-        return new OpenedText(files[0].Name, await reader.ReadToEndAsync());
+        using var ms = new MemoryStream();
+        await stream.CopyToAsync(ms);
+        return new OpenedText(files[0].Name, OpenedText.Decode(ms.ToArray()));
     }
 
     public async Task<string?> SaveBytesAsync(string title, string suggestedName, string extension, string description, byte[] content)
@@ -245,12 +282,14 @@ public sealed class AppSettings
     public static AppSettings Load()
     {
         MigrateFromOpenHood();
-        try
-        {
-            if (File.Exists(FilePath) && JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath)) is { } loaded)
-                return loaded.WithDefaults();
-        }
-        catch (Exception) { /* corrupt settings: start fresh */ }
+        if (!File.Exists(FilePath)) return new AppSettings();
+        // A file that can't be read gives way to the version saved before it, so presets and formulas aren't lost.
+        foreach (var file in new[] { FilePath, SafeFile.Backup(FilePath) })
+            try
+            {
+                if (JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(file)) is { } loaded) return loaded.WithDefaults();
+            }
+            catch (Exception) { /* try the other one, then start fresh */ }
         return new AppSettings();
     }
 
@@ -261,9 +300,11 @@ public sealed class AppSettings
         LiveFavorites ??= [];
         LivePresets ??= [];
         LiveFormulas ??= [];
-        LiveFavorites.RemoveAll(f => f is null);
-        LivePresets.RemoveAll(p => p is null);
-        LiveFormulas.RemoveAll(f => f is null);
+        LiveFavorites.RemoveAll(f => f?.Id is null || f.Name is null || f.Source is null);
+        LivePresets.RemoveAll(p => p?.Name is null || p.Sources is null);
+        LiveFormulas.RemoveAll(f => f?.Name is null || f.Expression is null);
+        foreach (var f in LiveFavorites) f.Unit ??= "";
+        foreach (var f in LiveFormulas) f.Unit ??= "";
         Theme ??= fresh.Theme;
         VehicleId ??= fresh.VehicleId;
         WidebandPoll ??= fresh.WidebandPoll;
@@ -292,8 +333,7 @@ public sealed class AppSettings
     {
         try
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
-            File.WriteAllText(FilePath, JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true }));
+            SafeFile.Write(FilePath, JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true }));
         }
         catch (Exception) { /* settings are a convenience */ }
     }

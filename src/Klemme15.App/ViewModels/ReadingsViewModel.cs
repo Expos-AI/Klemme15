@@ -299,6 +299,7 @@ public sealed class ReadingsViewModel : PageViewModel
     private async void Select(ReadingModuleViewModel? module)
     {
         AutoRefresh = false;
+        _cts?.Cancel();   // a "Read all" of the module (or car) shown before
         foreach (var m in Modules) m.IsSelected = m == module;
         _module = module;
         _all = [];
@@ -307,7 +308,7 @@ public sealed class ReadingsViewModel : PageViewModel
         Raise(nameof(HasModule));
         Raise(nameof(ModuleTitle));
         Raise(nameof(VariantText));
-        if (module is null || _session.Readings is not { } readings) return;
+        if (module is null || _session.Readings is not { } readings) { IsLoading = false; return; }
 
         IsLoading = true;
         Status = Tr.F("readings.finding", module.Name);
@@ -324,12 +325,13 @@ public sealed class ReadingsViewModel : PageViewModel
         }
         catch (Exception e)
         {
+            if (_module != module) return;
             Error = Tr.F("readings.listFailed", e.Message);
             Status = "";
         }
         finally
         {
-            IsLoading = false;
+            if (_module == module) IsLoading = false;   // else the module picked since is still loading
         }
     }
 
@@ -418,6 +420,8 @@ public sealed class ReadingsViewModel : PageViewModel
         StopCommand.RaiseCanExecuteChanged();
         var items = Groups.SelectMany(g => g.Items).ToList();
         var done = 0;
+        // Once another module is picked, the line under the title is about that one.
+        void Say(string text) { if (_module == module) Status = text; }
         using var bus = _session.ClaimBus(BusId);
         try
         {
@@ -427,7 +431,7 @@ public sealed class ReadingsViewModel : PageViewModel
                 foreach (var chunk in items.Chunk(40))
                 {
                     cts.Token.ThrowIfCancellationRequested();
-                    Status = Tr.F("readings.readingBatch", done + chunk.Length, items.Count);
+                    Say(Tr.F("readings.readingBatch", done + chunk.Length, items.Count));
                     foreach (var i in chunk) i.IsBusy = true;
                     IReadOnlyDictionary<string, IReadOnlyList<ReadingValue>> values;
                     try { values = await batch.ReadManyAsync(module.Ecu, chunk.Select(i => i.Job).ToList(), cts.Token); }
@@ -436,19 +440,19 @@ public sealed class ReadingsViewModel : PageViewModel
                         ShowValues(module.Ecu, item, values.TryGetValue(item.Job, out var v) ? v : []);
                     done += chunk.Length;   // counted once read, so "Stopped after" says what really arrived
                 }
-                Status = Tr.F("readings.readDone", items.Count, DateTime.Now);
+                Say(Tr.F("readings.readDone", items.Count, DateTime.Now));
                 return;
             }
             foreach (var item in items)
             {
                 cts.Token.ThrowIfCancellationRequested();
-                Status = Tr.F("readings.readingOne", done + 1, items.Count, item.Title);
+                Say(Tr.F("readings.readingOne", done + 1, items.Count, item.Title));
                 await ReadOneAsync(module.Ecu, item, cts.Token);
                 if (!cts.IsCancellationRequested) done++;
             }
-            Status = Tr.F("readings.readDone", items.Count, DateTime.Now);
+            Say(Tr.F("readings.readDone", items.Count, DateTime.Now));
         }
-        catch (OperationCanceledException) { Status = Tr.F("readings.stopped", done); }
+        catch (OperationCanceledException) { Say(Tr.F("readings.stopped", done)); }
         finally
         {
             if (_cts == cts) _cts = null;
