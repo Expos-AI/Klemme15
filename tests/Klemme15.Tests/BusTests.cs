@@ -251,9 +251,13 @@ public class BusTests
     [Fact]
     public void A_cancelled_ds2_request_doesnt_answer_the_next_one()
     {
-        var car = new ScriptedCar((sent, _) => [(2, sent), (300, Ds2Frame.Build(sent[0], sent[2] == Ds2.ReadStatus ? [0xA0, 0x0B] : [0xA0, 0x04]))]);
+        using var stop = new CancellationTokenSource();
+        var car = new ScriptedCar((sent, _) =>
+        {
+            if (sent[2] == Ds2.ReadStatus) stop.Cancel();   // right after it's sent: a timer can run late on a busy computer
+            return [(2, sent), (300, Ds2Frame.Build(sent[0], sent[2] == Ds2.ReadStatus ? [0xA0, 0x0B] : [0xA0, 0x04]))];
+        });
         var channel = Slow(car);
-        using var stop = new CancellationTokenSource(30);
         Assert.ThrowsAny<OperationCanceledException>(() => channel.Request(0x12, [Ds2.ReadStatus, 0x03], ct: stop.Token));
         Assert.Equal([0xA0, 0x04], channel.Request(0x12, [Ds2.ReadFaultMemory, 0x00])!.Data);
     }
