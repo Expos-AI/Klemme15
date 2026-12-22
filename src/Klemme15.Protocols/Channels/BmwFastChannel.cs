@@ -39,6 +39,7 @@ public sealed class BmwFastChannel(ITransport transport)
     public TimeSpan Pause => _pacer.Pause;
 
     private readonly RequestPacer _pacer = new();
+    internal TimeSpan RushedWithin { set => _pacer.RushedWithin = value; }
 
     /// <summary>How often a request is sent in all while the module says it's busy (7F xx 21: "repeat the request").</summary>
     private const int BusyTries = 3;

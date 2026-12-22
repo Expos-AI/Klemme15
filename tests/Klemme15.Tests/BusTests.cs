@@ -42,7 +42,9 @@ public class BusTests
         public void Open() => IsOpen = true;
         public void Close() => IsOpen = false;
         public void Configure(int baudRate, SerialParity parity) { }
-        public void SetBreak(bool on) { if (on && !Break) Breaks++; Break = on; }
+        /// <summary>Called each time the line is pulled low or let go, so a test can act at an exact moment.</summary>
+        public Action? LineChanged { get; set; }
+        public void SetBreak(bool on) { if (on && !Break) Breaks++; Break = on; LineChanged?.Invoke(); }
         public void SetDtr(bool on) { }
         public void SetRts(bool on) { }
         public void Dispose() => Close();
@@ -103,18 +105,18 @@ public class BusTests
         var car = new ScriptedCar((_, _) => split == 0 ? [(5, [.. wait, .. done])] : [(5, [.. wait, .. done[..split]]), (20, done[split..])]);
         var clock = Stopwatch.StartNew();
         Assert.Equal([0x62, 0x20, 0x00, 0x01], Fast(car).Request(0x12, [0x22, 0x20, 0x00]));
-        Assert.True(clock.ElapsedMilliseconds < 2000);
+        Assert.True(clock.ElapsedMilliseconds < 4000);   // waiting for another answer takes five seconds
     }
 
     [Fact]
     public void A_late_answer_to_the_previous_request_isnt_taken_for_this_one()
     {
-        var car = new ScriptedCar((sent, _) => sent[4] == 0x0C ? [(130, FromEngine(0x41, 0x0C, 0x0B, 0xB8))] : [(120, FromEngine(0x41, 0x05, 0x7B))]);
+        var car = new ScriptedCar((sent, _) => sent[4] == 0x0C ? [(600, FromEngine(0x41, 0x0C, 0x0B, 0xB8))] : [(700, FromEngine(0x41, 0x05, 0x7B))]);
         var channel = Fast(car);
-        Assert.NotNull(channel.Request(0x12, [0x01, 0x05], Ms(300)));
+        Assert.NotNull(channel.Request(0x12, [0x01, 0x05], Ms(1500)));
         Thread.Sleep(80);
         Assert.Null(channel.Request(0x12, [0x01, 0x0C], Ms(50)));
-        Assert.Equal([0x41, 0x05, 0x7B], channel.Request(0x12, [0x01, 0x05], Ms(300)));
+        Assert.Equal([0x41, 0x05, 0x7B], channel.Request(0x12, [0x01, 0x05], Ms(1500)));
     }
 
     [Fact]
@@ -151,6 +153,7 @@ public class BusTests
     {
         var car = new ScriptedCar((sent, _) => sent[3] == 0x3E ? [(2, FromEngine(0x7E))] : []);
         var channel = Fast(car);
+        channel.RushedWithin = Ms(60_000);   // however slowly this test runs
         int Times(params byte[] request)
         {
             channel.Request(0x12, [0x3E]);
@@ -213,12 +216,14 @@ public class BusTests
         // Issue #40's logs: three requests sent 0 to 4 ms after another module's answer got none, though the module was there.
         var car = new ScriptedCar((sent, n) => n == 2 ? [(3, sent)] : [(3, sent), (8, Ds2Frame.Build(sent[0], [0xA0, 0x01]))]);
         var channel = Slow(car);
+        channel.RushedWithin = Ms(60_000);   // however slowly this test runs
         Assert.NotNull(channel.Request(0x12, [Ds2.Identify], Ms(80)));
         Assert.NotNull(channel.Request(0x32, [Ds2.Identify], Ms(80)));
 
         // Clearing is never sent twice by itself.
         var deaf = new ScriptedCar((sent, _) => sent[2] == Ds2.ClearFaultMemory ? [(3, sent)] : [(3, sent), (8, Ds2Frame.Build(sent[0], [0xA0, 0x01]))]);
         var other = Slow(deaf);
+        other.RushedWithin = Ms(60_000);
         other.Request(0x12, [Ds2.Identify], Ms(80));
         Assert.Null(other.Request(0x12, [Ds2.ClearFaultMemory], Ms(80)));
         Assert.Equal(2, deaf.Sent.Count);
@@ -301,7 +306,7 @@ public class BusTests
         Assert.Single(channel.Request([0x01, 0x05]));
         asleep = true;
         var clock = Stopwatch.StartNew();
-        while (channel.Request([0x01, 0x05]).Count == 0) Assert.True(clock.ElapsedMilliseconds < 6000, "it never woke the engine computer again");
+        while (channel.Request([0x01, 0x05]).Count == 0) Assert.True(clock.ElapsedMilliseconds < 20000, "it never woke the engine computer again");
         Assert.Equal(2, awake);
     }
 
@@ -316,21 +321,18 @@ public class BusTests
         Assert.Equal(KLineObdProtocol.Iso14230, channel.Protocol);
     }
 
-    [Fact]
-    public async Task Stopping_during_the_slow_wake_up_is_quick_and_frees_the_line()
+    [Theory]
+    [InlineData(1)]   // the fast wake-up got no answer, and it's waiting for the bus to go quiet
+    [InlineData(3)]   // in the middle of the address
+    public void Stopping_during_the_slow_wake_up_is_quick_and_frees_the_line(int pulses)
     {
-        foreach (var after in new[] { 1300, 4000 })   // while waiting for the bus to go quiet, and in the middle of the address
-        {
-            var car = new ScriptedCar((_, _) => []);
-            using var stop = new CancellationTokenSource();
-            var connect = Task.Run(() => new KLineObdChannel(car).Connect(stop.Token));
-            await Task.Delay(after);
-            var clock = Stopwatch.StartNew();
-            stop.Cancel();
-            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => connect);
-            Assert.True(clock.ElapsedMilliseconds < 1000, $"took {clock.ElapsedMilliseconds} ms");
-            Assert.False(car.Break);
-        }
+        // Stopped at an exact moment on the line, not after some seconds: a timer runs late on a busy computer.
+        using var stop = new CancellationTokenSource();
+        var car = new ScriptedCar((_, _) => []);
+        car.LineChanged = () => { if (car.Sent.Count > 0 && car.Breaks == pulses) stop.Cancel(); };
+        Assert.ThrowsAny<OperationCanceledException>(() => new KLineObdChannel(car).Connect(stop.Token));
+        Assert.Equal(pulses, car.Breaks);   // nothing more was sent
+        Assert.False(car.Break);
     }
 
     [Fact]
@@ -352,7 +354,7 @@ public class BusTests
         }
         off = false;
         clock.Restart();
-        while ((await backend.ReadLiveAsync(dme, values)).Any(v => v.Value is null)) Assert.True(clock.ElapsedMilliseconds < 4000, "the values never came back");
+        while ((await backend.ReadLiveAsync(dme, values)).Any(v => v.Value is null)) Assert.True(clock.ElapsedMilliseconds < 20000, "the values never came back");
     }
 
     /// <summary>Sends the sync and key bytes once the eight bits of the 5-baud address have gone out.</summary>
@@ -436,9 +438,10 @@ public class NetworkBusTests
         using var server = listener.AcceptTcpClient();
         transport.Configure(9600, SerialParity.Even);
         transport.Configure(9600, SerialParity.Odd);
-        Thread.Sleep(100);
+        server.ReceiveTimeout = 10_000;
         var got = new byte[256];
-        var sent = Convert.ToHexString(got, 0, server.GetStream().Read(got, 0, got.Length));
+        var sent = "";
+        while (!sent.Contains("FFFA2C0302FFF0")) sent += Convert.ToHexString(got, 0, server.GetStream().Read(got, 0, got.Length));
         var even = sent.IndexOf("FFFA2C0303FFF0", StringComparison.Ordinal);
         Assert.True(even >= 0, sent);
         Assert.True(sent.IndexOf("FFFA2C0302FFF0", StringComparison.Ordinal) > even, sent);

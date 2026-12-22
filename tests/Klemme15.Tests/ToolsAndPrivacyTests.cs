@@ -350,7 +350,11 @@ public class HeadlessServerTests
         using var http = new HttpClient { BaseAddress = new Uri($"http://localhost:{options.HttpPort}/"), Timeout = TimeSpan.FromSeconds(10) };
         try
         {
-            await Task.Delay(300);
+            for (var i = 0; ; i++)   // until it has started and read the first value
+            {
+                try { if (i >= 100 || (await http.GetStringAsync("live.json")).Contains("rpm")) break; await Task.Delay(100); }
+                catch (HttpRequestException) when (i < 100) { await Task.Delay(100); }
+            }
             await test(http);
         }
         finally { stop.Cancel(); await running.WaitAsync(TimeSpan.FromSeconds(10)); }

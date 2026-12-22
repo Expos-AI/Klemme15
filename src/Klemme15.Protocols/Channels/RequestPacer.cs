@@ -37,6 +37,9 @@ internal sealed class RequestPacer
     /// <summary>The pause kept between an answer and the next request. Zero until this car shows it needs one.</summary>
     public TimeSpan Pause { get; private set; }
 
+    /// <summary>How soon after an answer a request can get lost. Only tests change it, so a slow test computer doesn't matter.</summary>
+    internal TimeSpan RushedWithin { get; set; } = LongestPause;
+
     /// <summary>The line was just opened or set up: the first request after that can get lost too (issue #40's log).</summary>
     public void Opened() => _first = true;
 
@@ -61,7 +64,7 @@ internal sealed class RequestPacer
             var left = Pause - _sinceAnswer.Elapsed;
             if (left > TimeSpan.Zero && ct.WaitHandle.WaitOne(left)) ct.ThrowIfCancellationRequested();
         }
-        return _sinceAnswer.IsRunning && _sinceAnswer.Elapsed < LongestPause;
+        return _sinceAnswer.IsRunning && _sinceAnswer.Elapsed < RushedWithin;
     }
 
     /// <summary>

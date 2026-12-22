@@ -299,8 +299,7 @@ public class PageTests : AppTest
         await Until(() => car.LiveReads > 2, "the test to measure");
         car.Unplug();
         await Until(() => !main.Session.IsConnected, "the disconnect");
-        await Task.Delay(1500);
-        Assert.False(main.Tests.IsRunning);
+        await Until(() => !main.Tests.IsRunning, "the test to stop");
     });
 
     // ---------------------------------------------------------------- closing the app

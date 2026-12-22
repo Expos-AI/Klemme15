@@ -60,10 +60,10 @@ public class NetworkTransportTests
         Assert.True(transport.IgnitionOn == true);
 
         // What the server received: WILL COM-PORT, modem mask, baud 115200, 8 bits, no parity, 1 stop, break on, data.
-        Thread.Sleep(100);
+        s.ReadTimeout = 10_000;
         var got = new byte[256];
-        var count = s.Read(got, 0, got.Length);
-        var sent = got[..count];
+        byte[] sent = [];
+        while (!Contains(sent, [0x12, 0xFF, 0xFF, 0x34])) sent = [.. sent, .. got[..s.Read(got, 0, got.Length)]];
         Assert.Equal(new byte[] { 255, 251, 44 }, sent[..3]);
         Assert.True(Contains(sent, [255, 250, 44, 1, 0x00, 0x01, 0xC2, 0x00, 255, 240]));   // 115200 baud
         Assert.True(Contains(sent, [255, 250, 44, 3, 1, 255, 240]));                         // no parity

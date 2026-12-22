@@ -24,6 +24,7 @@ public sealed class Ds2Channel(ITransport transport)
     public TimeSpan ResponseTimeout { get; set; } = TimeSpan.FromMilliseconds(800);
 
     private readonly RequestPacer _pacer = new();
+    internal TimeSpan RushedWithin { set => _pacer.RushedWithin = value; }
 
     /// <summary>A request that was stopped before its answer came: the module may still send it.</summary>
     private (byte Ecu, byte[] Request, long Until)? _owed;
