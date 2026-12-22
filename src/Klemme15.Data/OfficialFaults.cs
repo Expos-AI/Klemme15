@@ -72,6 +72,17 @@ public static class OfficialLookup
 
         var candidates = ecu.Variants.Select(v => v.ToLowerInvariant()).Where(Has).ToList();
 
+        // The variant index the module gave when it identified itself: BMW's group files pick the variant with it.
+        // It only narrows: when no candidate lists the index, the list stays as it was.
+        int? index = identity?.Raw is { } raw && raw.TryGetValue("variantIndex", out var vi)
+            && int.TryParse(vi, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var ix) ? ix : null;
+        List<string> ByIndex(List<string> pool)
+        {
+            if (index is not { } i) return pool;
+            var hit = pool.Where(v => sources.Any(s => s.IndexesOf(v).Contains(i))).ToList();
+            return hit.Count > 0 ? hit : pool;
+        }
+
         // 2. The module's BMW part number belongs to exactly one known variant. A variant our own data ties the part to
         //    wins; when that variant's dictionary isn't available, there are no texts rather than another variant's
         //    (an E46 MRS3 airbag module numbers its faults differently from the MRS4, issue #40).
@@ -87,10 +98,15 @@ public static class OfficialLookup
             //     measurement table or texts (issue #41: an N46 with an MEV9.2 was read with the MEV17's values).
             if (sources.Select(s => s.FamilyOfPart(part)).FirstOrDefault(f => f is not null) is { } family)
             {
-                var inFamily = candidates.Where(v => v.StartsWith(family, StringComparison.OrdinalIgnoreCase)).ToList();
+                var inFamily = ByIndex(candidates.Where(v => v.StartsWith(family, StringComparison.OrdinalIgnoreCase)).ToList());
                 return (inFamily, inFamily.Count == 1);
             }
         }
+
+        // 2c. The variant index (an MEV9 for the N46 answers 0x11, which no other petrol engine computer uses, issue #41).
+        var indexed = ByIndex(candidates);
+        var byIndex = indexed.Count < candidates.Count;
+        candidates = indexed;
 
         // 3. Engine computers: keep the ones made for this engine, exact engine code first
         //    (MSV70 is "N52"; MSV80 is "N52KP"), then the rest in database order.
@@ -104,7 +120,7 @@ public static class OfficialLookup
             if (forEngine.Count > 0)
                 candidates = forEngine.OrderBy(v => sources.SelectMany(s => s.EnginesOf(v)).Any(e => e.Equals(engine, StringComparison.OrdinalIgnoreCase)) ? 0 : 1).ToList();
         }
-        return (candidates, candidates.Count == 1 && ecu.Variants.Count(v => Has(v.ToLowerInvariant())) == 1);
+        return (candidates, candidates.Count == 1 && (byIndex || ecu.Variants.Count(v => Has(v.ToLowerInvariant())) == 1));
     }
 
     /// <summary>Most likely variant of a module among those <paramref name="usable"/> accepts (e.g. ones with a measurement table).</summary>
@@ -170,6 +186,42 @@ public sealed class UnifiedDbSource(string folder) : IOfficialFaultSource
     public OfficialEntry? Lookup(string variant, int code) => Load(variant)?.Codes.GetValueOrDefault(code);
     public IReadOnlyCollection<string> EnginesOf(string variant) => (IReadOnlyCollection<string>?)Load(variant)?.Engines ?? [];
     public IReadOnlyCollection<string> PartNumbersOf(string variant) => (IReadOnlyCollection<string>?)Load(variant)?.Parts ?? [];
+
+    private Dictionary<string, HashSet<int>>? _indexes;
+
+    /// <summary>Variant indexes from the database's ecu-index.json, kept with the download.</summary>
+    public IReadOnlyCollection<int> IndexesOf(string variant)
+    {
+        lock (_lock)
+        {
+            if (_indexes is null)
+            {
+                _indexes = new(StringComparer.OrdinalIgnoreCase);
+                try
+                {
+                    var file = System.IO.Path.Combine(Folder, "ecu-index.json");
+                    if (File.Exists(file))
+                    {
+                        using var doc = JsonDocument.Parse(File.ReadAllBytes(file));
+                        if (doc.RootElement.ValueKind == JsonValueKind.Array)
+                            foreach (var row in doc.RootElement.EnumerateArray())
+                            {
+                                if (row.ValueKind != JsonValueKind.Object
+                                    || !row.TryGetProperty("sgbd", out var s) || s.ValueKind != JsonValueKind.String
+                                    || !row.TryGetProperty("sgbdIndex", out var i) || i.ValueKind != JsonValueKind.String) continue;
+                                if (OfficialLookup.TryParseCode(i.GetString()!, out var n))
+                                {
+                                    if (!_indexes.TryGetValue(s.GetString()!, out var set)) _indexes[s.GetString()!] = set = [];
+                                    set.Add(n);
+                                }
+                            }
+                    }
+                }
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { }
+            }
+            return (IReadOnlyCollection<int>?)_indexes.GetValueOrDefault(variant) ?? [];
+        }
+    }
 
     private Dictionary<string, string>? _families;
 

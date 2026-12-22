@@ -154,6 +154,13 @@ public static class FaultDataDownload
                     entry.DataStream.CopyTo(copy);
                     continue;
                 }
+                if (name.EndsWith("/ecu-index.json", StringComparison.Ordinal) && !name.Contains("/variants/", StringComparison.Ordinal))
+                {
+                    // Which variant index picks which variant: tells versions of one module apart (issue #41).
+                    using var copy = File.Create(Path.Combine(staging, "ecu-index.json"));
+                    entry.DataStream.CopyTo(copy);
+                    continue;
+                }
                 if (!name.Contains("/variants/", StringComparison.Ordinal) || !file.EndsWith(".json", StringComparison.OrdinalIgnoreCase)) continue;
                 // Never trust names from an archive: keep plain file names only.
                 if (file.Contains("..", StringComparison.Ordinal) || file.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) continue;

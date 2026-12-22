@@ -2,6 +2,11 @@
 
 Every Klemme15 release, newest first. The downloads are on the [Releases page](https://github.com/Expos-AI/Klemme15/releases).
 
+## 0.99.71
+
+- Klemme15 now uses the variant index a module gives when it identifies itself, the number BMW's own tools use to pick which version of a module they're talking to. With the optional fault database, that settles the exact version where the part number alone can't: the E91 318i in #41 is now recognised as an MEV9N46L for certain, not just as "an MEV9". It also makes fault texts and readings more exact on other modules. Use Update fault database in the Garage once to pick up the change.
+- Updates to the app's UI library (Avalonia 11.3.24) and the phone dashboard's build tools.
+
 ## 0.99.70
 
 - An N46 engine (318i, 118i, 120i) with Bosch's earlier MEV9.2 engine computer no longer has its values read with the later MEV17's measurement table, which gave "No reply from the module" on most values (#41). The engine computer's part number is now checked against BMW's flash records in the optional fault database, which list every MEV9 and MEV17 by part number, so Klemme15 knows which one your car has. The fault database has no measurement table for the MEV9, so its own values need EDIABAS mode with your BMW files for now; the standard OBD-II values (engine speed, temperatures, fuel trims) work as before. Use Update fault database in the Garage once to pick up the change.

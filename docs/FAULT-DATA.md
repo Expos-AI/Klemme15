@@ -25,6 +25,9 @@ Klemme15 combines four sources, and tells you on every fault which one it used.
      the N46, MV1746 every MEV17). Only that family's variants are used then, even if none has a measurement
      table, so an MEV9 is never read with the MEV17's values (issue #41). The download keeps these small records
      for that reason.
+   - The variant index the module gives when it identifies itself (the byte after its diagnostic index), looked up
+     in the database's ecu-index.json, the same table BMW's group files use to pick a variant. It narrows the list
+     and never empties it: the MEV9 in issue #41 answers 0x11, which only MEV9N46L uses among petrol engines.
    - Engine computers: the engine code of the car you picked (N52 → `MSV70`; N54 → `MSD80`).
    - Otherwise the most common variant for that car, marked *"most likely"*, with the meanings on the other
      variants listed under the fault so nothing is hidden.

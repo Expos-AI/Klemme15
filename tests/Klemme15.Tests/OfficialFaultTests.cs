@@ -30,6 +30,8 @@ public class OfficialFaultTests
         public readonly Dictionary<string, string> Families = [];
         public string Name => name;
         public string? FamilyOfPart(string part) => Families.GetValueOrDefault(part);
+        public readonly Dictionary<string, int[]> Indexes = new(StringComparer.OrdinalIgnoreCase);
+        public IReadOnlyCollection<int> IndexesOf(string variant) => Indexes.GetValueOrDefault(variant) ?? [];
         public bool HasVariant(string variant) => Codes.ContainsKey(variant);
         public OfficialEntry? Lookup(string variant, int code) => Codes.GetValueOrDefault(variant)?.GetValueOrDefault(code);
         public IReadOnlyCollection<string> EnginesOf(string variant) => Engines.GetValueOrDefault(variant) ?? [];
@@ -178,6 +180,24 @@ public class OfficialFaultTests
         Assert.Null(OfficialLookup.ResolveVariant([s], dme, identity, "N46", v => v == "mev17n46"));
         // A part number the flash records don't list leaves the engine code to decide, as before.
         Assert.Equal("mev17n46", OfficialLookup.ResolveVariant([s], dme, new EcuIdentity { PartNumber = "7999999" }, "N46", v => v == "mev17n46"));
+
+        // His engine computer also gave variant index 0x11 when it identified itself, which BMW's engine group file
+        // gives to MEV9N46L alone among the petrol engine computers: that settles it, as it does for BMW's own tools.
+        s.Indexes["mev9n46l"] = [0x1, 0x11];
+        s.Indexes["mev9n46"] = [0x1];
+        s.Indexes["mev17n46"] = [0x1];
+        var exact = new EcuIdentity { PartNumber = "7565300", Raw = new Dictionary<string, string> { ["variantIndex"] = "11" } };
+        var picked = OfficialLookup.Candidates([s], dme, exact, "N46");
+        Assert.Equal(["mev9n46l"], picked.Candidates);
+        Assert.True(picked.Confirmed);
+        // The index works without the flash records too, and an index no candidate lists changes nothing.
+        s.Families.Clear();
+        picked = OfficialLookup.Candidates([s], dme, exact, "N46");
+        Assert.Equal(["mev9n46l"], picked.Candidates);
+        Assert.True(picked.Confirmed);
+        var unknown = new EcuIdentity { PartNumber = "7999999", Raw = new Dictionary<string, string> { ["variantIndex"] = "7E" } };
+        Assert.Equal(3, OfficialLookup.Candidates([s], dme, unknown, "N46").Candidates.Count);
+
         Assert.Equal("mev9n46", FaultDataDownload.FamilyPrefix("MV946"));
         Assert.Equal("mev17n46", FaultDataDownload.FamilyPrefix("mv1746"));
         Assert.Equal("me17n45", FaultDataDownload.FamilyPrefix("me1745"));
@@ -202,6 +222,7 @@ public class OfficialFaultTests
             Add(tar, "json/variants/msv70.json", """{"sgbd":"msv70","chassis":["E60"],"dtcs":[{"code":"0x2A82","location_text":"2A82 Testtext","location_text_en":null,"source_table":"FORTTEXTE"}],"engines":[{"engine":"N52","engine_variant":"N52","relation":"engine_ecu"}],"hardware_numbers":[{"hwnr":"7551012"}]}""");
             Add(tar, "json/variants/g_only.json", """{"sgbd":"g_only","chassis":["G20"],"dtcs":[{"code":"0x01","location_text":"x"}]}""");
             Add(tar, "json/variants/e90_extra.json", """{"sgbd":"e90_extra","chassis":["E90"],"dtcs":[{"code":"0x01","location_text":"x"}]}""");
+            Add(tar, "json/ecu-index.json", """[{"ecuGroup":"D_MOTOR","diagAddress":"0x12","sgbdIndex":"0x11","sgbd":"msv70"},{"sgbd":"msv70","sgbdIndex":"0x1"}]""");
             Add(tar, "json/variants/mv946.json", """{"sgbd":"mv946","chassis":[],"is_stub":1,"hardware_numbers":[{"hwnr":"7565300","at_name":"2L"}]}""");
             Add(tar, "json/variants/..evil.json", """{"sgbd":"evil","chassis":["E90"],"dtcs":[{"code":"0x01","location_text":"x"}]}""");
         }
@@ -221,6 +242,7 @@ public class OfficialFaultTests
             Assert.Contains("N52", src.EnginesOf("msv70"));
             Assert.Contains("7551012", src.PartNumbersOf("msv70"));
             Assert.Equal("mev9n46", src.FamilyOfPart("7565300"));   // the flash record is kept for this
+            Assert.Equal(new[] { 0x1, 0x11 }, src.IndexesOf("msv70").Order().ToArray());   // and the variant index table
             Assert.Null(src.FamilyOfPart("7551012"));
         }
         finally

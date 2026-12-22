@@ -130,6 +130,12 @@ public interface IOfficialFaultSource
     /// (part 7565300 is listed under MV946, the MEV9 for the N46, so "mev9n46"). Null when unknown.
     /// </summary>
     string? FamilyOfPart(string part) => null;
+
+    /// <summary>
+    /// The variant indexes BMW's group files use to pick this variant (the byte a module gives after its diagnostic
+    /// index when it identifies itself; MEV9N46L answers 0x11). Empty when unknown.
+    /// </summary>
+    IReadOnlyCollection<int> IndexesOf(string variant) => [];
 }
 
 /// <summary>One status reading a module offers (an EDIABAS STATUS_ job that needs no arguments).</summary>
