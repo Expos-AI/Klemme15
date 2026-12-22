@@ -3,12 +3,30 @@
   "values": [
     {
       "kind": "coolant",
-      "engines": ["M52TU"],
+      "engines": ["M52TU", "M54"],
       "low": 103,
       "high": 113,
       "unit": "°C",
       "when": "engine warm (about 110 °C at light load, down to about 103 °C under high load, when the engine computer heats the thermostat open)",
       "source": "https://ia800902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST055%20Engine%20Electronics%20(Archive%202)/01_MS42%20MS43.pdf"
+    },
+    {
+      "kind": "coolant",
+      "engines": ["N52"],
+      "low": 80,
+      "high": 112,
+      "unit": "°C",
+      "when": "engine warm. BMW's targets: about 112 °C at light load, 105 °C in normal driving, 95 °C under high load, down to 80 °C at full power",
+      "source": "https://ia600902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST501%20New%20Engine%20Technology%20%28Archive%201%29/04_N52%20Engine.pdf"
+    },
+    {
+      "kind": "coolant",
+      "engines": ["N55"],
+      "low": 90,
+      "high": 108,
+      "unit": "°C",
+      "when": "engine warm. BMW's targets: about 108 °C at light load, 104 °C in normal driving, 95 °C under high load, down to 90 °C at full power",
+      "source": "https://ia600902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST916%20N55%20Engine/N55_Engine_web.pdf"
     },
     {
       "kind": "voltage",

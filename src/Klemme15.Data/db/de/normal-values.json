@@ -1,4 +1,6 @@
 {
  "engine warm (about 110 °C at light load, down to about 103 °C under high load, when the engine computer heats the thermostat open)": "Motor warm (etwa 110 °C bei geringer Last, bis etwa 103 °C bei hoher Last, wenn das Motorsteuergerät den Thermostat durch Beheizen öffnet)",
- "engine off, after the car has rested 2 to 3 hours (12.65 V or more is fully charged; below 12.45 V the battery needs charging)": "Motor aus, nachdem das Auto 2 bis 3 Stunden gestanden hat (ab 12,65 V voll geladen; unter 12,45 V muss die Batterie geladen werden)"
+ "engine off, after the car has rested 2 to 3 hours (12.65 V or more is fully charged; below 12.45 V the battery needs charging)": "Motor aus, nachdem das Auto 2 bis 3 Stunden gestanden hat (ab 12,65 V voll geladen; unter 12,45 V muss die Batterie geladen werden)",
+ "engine warm. BMW's targets: about 112 °C at light load, 105 °C in normal driving, 95 °C under high load, down to 80 °C at full power": "Motor warm. BMWs Zielwerte: etwa 112 °C bei geringer Last, 105 °C im normalen Fahrbetrieb, 95 °C bei hoher Last, bis hinunter auf 80 °C bei voller Leistung",
+ "engine warm. BMW's targets: about 108 °C at light load, 104 °C in normal driving, 95 °C under high load, down to 90 °C at full power": "Motor warm. BMWs Zielwerte: etwa 108 °C bei geringer Last, 104 °C im normalen Fahrbetrieb, 95 °C bei hoher Last, bis hinunter auf 90 °C bei voller Leistung"
 }
