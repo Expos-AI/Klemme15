@@ -25,12 +25,44 @@ env:
   RELEASE_TAG: ${{ inputs.version != '' && inputs.version || github.ref_name }}
 
 jobs:
+  plan:
+    # GitHub is often short of Macs, and a release repeats the test its commit just passed on main. The Mac test is left
+    # out of a release only when this exact commit already passed it in a push build on main. In every other case,
+    # including when that can't be found out, it runs.
+    name: What to test
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      os: ${{ steps.pick.outputs.os }}
+    steps:
+      - id: pick
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ github.event_name == 'workflow_dispatch' && inputs.version != '' }}
+        run: |
+          set -uo pipefail
+          os='["ubuntu-latest","windows-latest","macos-latest"]'
+          if [ "$RELEASE" = "true" ]; then
+            for run in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/build.yml/runs?head_sha=$GITHUB_SHA&event=push&branch=main" --jq '.workflow_runs[].id'); do
+              passed="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100" --jq '[.jobs[] | select(.name == "Test (macos-latest)" and .conclusion == "success")] | length')" || passed=0
+              if [ "$passed" = "1" ]; then
+                echo "::notice::The Mac test already passed for $GITHUB_SHA in run $run, so this release doesn't repeat it."
+                os='["ubuntu-latest","windows-latest"]'
+                break
+              fi
+            done
+          fi
+          echo "os=$os" | tee -a "$GITHUB_OUTPUT"
+
   cross-platform:
     name: Test (${{ matrix.os }})
+    needs: plan
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: ${{ fromJSON(needs.plan.outputs.os) }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -283,6 +315,17 @@ jobs:
              fi)
           done
           ls -la publish
+      - name: The finished download starts
+        # Unpacks the zip and starts what's in it. The Intel Mac build can't be started for certain on GitHub's Apple
+        # silicon Macs, so that one is built the same way but not started here.
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$RUNNER_OS" in
+            macOS) bash scripts/check-download.sh "publish/Klemme15-${RELEASE_TAG}-osx-arm64.zip" --window ;;
+            Windows) bash scripts/check-download.sh "publish/Klemme15-${RELEASE_TAG}-win-x64.zip" --window ;;
+            *) bash scripts/check-download.sh "publish/Klemme15-${RELEASE_TAG}-linux-x64.zip" ;;
+          esac
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Klemme15-${{ runner.os }}

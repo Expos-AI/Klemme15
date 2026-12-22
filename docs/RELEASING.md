@@ -25,6 +25,8 @@ Wait for the build of that push on `main` to pass, then release: `gh workflow ru
 Things that will catch you out:
 
 - The macOS test and publish jobs sometimes get cancelled waiting for a runner. That isn't a failure of the code: rerun only the failed jobs (`gh run rerun <id> --failed`).
+- A release doesn't repeat the macOS test when the same commit already passed it in the build of its push to `main` (the "What to test" job decides, and says so in the run). If it didn't pass, was cancelled or can't be looked up, the test runs as usual and the release waits for it.
+- Before anything is published, each platform's zip is unpacked and started (`scripts/check-download.sh`): a quick test on the demo car, and on Windows and macOS the app itself. The Intel Mac build is the exception, because GitHub's Macs are Apple silicon.
 - After a release, the packaging job pushes a commit to `main` (Scoop, winget and the website's download links). Pull before your next push.
 - The tests and screenshots never open the real window. The "The window opens on Linux" step does, on a virtual screen, and "The window opens on Windows and macOS" does on those runners: each fails if the app closes by itself within 30 seconds.
 - Avalonia 11 needs `Tmds.DBus.Protocol` 0.21. Dependabot is told not to move it, and moving it by hand crashes the app on Linux at startup (issue #39).
