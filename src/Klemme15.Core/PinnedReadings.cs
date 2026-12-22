@@ -46,14 +46,14 @@ public static class PinnedReadings
         var values = new List<LiveValue>(parameters.Count);
         var parsed = parameters.Select(p => (p, at: Parse(p.Source))).ToList();
         foreach (var (p, _) in parsed.Where(x => x.at is null))
-            values.Add(new LiveValue(p, null, "not a module reading", DateTimeOffset.Now));
+            values.Add(new LiveValue(p, null, CoreText.T("not a module reading"), DateTimeOffset.Now));
 
         foreach (var forModule in parsed.Where(x => x.at is not null).GroupBy(x => x.at!.Value.Ecu, StringComparer.OrdinalIgnoreCase))
         {
             var ecu = modules.FirstOrDefault(m => m.Id.Equals(forModule.Key, StringComparison.OrdinalIgnoreCase));
             if (ecu is null)
             {
-                values.AddRange(forModule.Select(x => new LiveValue(x.p, null, "this car doesn't have that module", DateTimeOffset.Now)));
+                values.AddRange(forModule.Select(x => new LiveValue(x.p, null, CoreText.T("this car doesn't have that module"), DateTimeOffset.Now)));
                 continue;
             }
             var jobs = forModule.Select(x => x.at!.Value.Job).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
@@ -77,7 +77,7 @@ public static class PinnedReadings
                     ? list.FirstOrDefault(v => v.Name.Equals(result, StringComparison.OrdinalIgnoreCase)) ?? (list.Count == 1 ? list[0] : null)
                     : null;
                 values.Add(value is null
-                    ? new LiveValue(p, null, problem ?? "not reported by this module", DateTimeOffset.Now)
+                    ? new LiveValue(p, null, problem ?? CoreText.T("not reported by this module"), DateTimeOffset.Now)
                     : new LiveValue(p, value.Number, value.Number is null ? value.Text : null, DateTimeOffset.Now));
             }
         }

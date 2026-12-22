@@ -181,16 +181,16 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
                 break;
             }
             if (mapsUrl is null || sumsUrl is null || !IsReleaseFile(mapsUrl) || !IsReleaseFile(sumsUrl))
-                throw new DiagnosticException("No release has published the community maps yet. Try again after the next update.");
+                throw new DiagnosticException(CoreText.T("No release has published the community maps yet. Try again after the next update."));
 
             var bytes = await http.GetByteArrayAsync(mapsUrl, ct);
-            if (bytes.Length > 4 << 20) throw new DiagnosticException("The community maps file is larger than it should be, so it wasn't used.");
+            if (bytes.Length > 4 << 20) throw new DiagnosticException(CoreText.T("The community maps file is larger than it should be, so it wasn't used."));
             var sumsText = await http.GetStringAsync(sumsUrl, ct);
             var expected = sumsText.Split('\n').Select(l => l.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries))
                 .FirstOrDefault(p => p.Length == 2 && p[1].TrimStart('*') == CommunityMapsAsset)?[0];
             var actual = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes));
             if (expected is null || !actual.Equals(expected, StringComparison.OrdinalIgnoreCase))
-                throw new DiagnosticException("The downloaded community maps don't match the checksum published with the release, so they weren't used.");
+                throw new DiagnosticException(CoreText.T("The downloaded community maps don't match the checksum published with the release, so they weren't used."));
 
             var downloaded = Klemme15.Core.Coding.VerifiedCodingLibrary.Load(System.Text.Encoding.UTF8.GetString(bytes)).Entries;
             return CommunityMapsUpdate.Compare(tag ?? "", downloaded, CurrentCommunityMaps());
@@ -467,7 +467,7 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
             OfficialText = officialText,
             ModuleVariant = match?.Variant ?? (fault.Confidence == "official" ? identity?.Variant : null),
             VariantConfirmed = match?.VariantConfirmed ?? (fault.Confidence == "official" && identity?.Variant is not null),
-            OfficialSource = match?.SourceName ?? (officialText is not null ? "your BMW files (EDIABAS)" : null),
+            OfficialSource = match?.SourceName ?? (officialText is not null ? CoreText.T("your BMW files (EDIABAS)") : null),
             Alternatives = match?.Alternatives ?? [],
         };
     }

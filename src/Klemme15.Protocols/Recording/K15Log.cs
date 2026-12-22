@@ -226,12 +226,12 @@ public sealed class K15Log
     {
         Span<byte> magic = stackalloc byte[5];
         if (file.ReadAtLeast(magic, 5, throwOnEndOfStream: false) < 5 || !magic[..4].SequenceEqual(K15LogRecorder.Magic))
-            throw new DiagnosticException("That file isn't a Klemme15 recording (.k15log).");
+            throw new DiagnosticException(CoreText.T("That file isn't a Klemme15 recording (.k15log)."));
         if (magic[4] != K15LogRecorder.Version)
-            throw new DiagnosticException("That recording was made by a newer Klemme15. Update Klemme15 to play it.");
-        if (!TryReadVarint(file, out var infoLength) || infoLength > 4096) throw new DiagnosticException("That recording's header is damaged.");
+            throw new DiagnosticException(CoreText.T("That recording was made by a newer Klemme15. Update Klemme15 to play it."));
+        if (!TryReadVarint(file, out var infoLength) || infoLength > 4096) throw new DiagnosticException(CoreText.T("That recording's header is damaged."));
         var json = new byte[(int)infoLength];
-        if (file.ReadAtLeast(json, json.Length, throwOnEndOfStream: false) < json.Length) throw new DiagnosticException("That recording's header is damaged.");
+        if (file.ReadAtLeast(json, json.Length, throwOnEndOfStream: false) < json.Length) throw new DiagnosticException(CoreText.T("That recording's header is damaged."));
         var info = ParseInfo(json);
 
         var exchanges = new List<Exchange>();
@@ -302,7 +302,7 @@ public sealed class K15Log
             return new K15LogInfo(Text("app"), Text("vehicle"), model.Length > 0 ? model : null, Text("cable"),
                 r.TryGetProperty("started", out var s) && s.TryGetDateTimeOffset(out var t) ? t : default);
         }
-        catch (JsonException) { throw new DiagnosticException("That recording's header is damaged."); }
+        catch (JsonException) { throw new DiagnosticException(CoreText.T("That recording's header is damaged.")); }
     }
 
     public static int WriteVarint(Span<byte> to, ulong value)

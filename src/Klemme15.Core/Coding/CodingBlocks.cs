@@ -110,14 +110,14 @@ public static class CodingProtocol
     /// <summary>Reads one block. Null when the module says the block doesn't exist (request out of range / not supported).</summary>
     public static async Task<byte[]?> ReadBlockAsync(IRawRequests raw, EcuDefinition ecu, ushort id, CancellationToken ct = default)
     {
-        if (!IsCodingBlock(id)) throw new ArgumentOutOfRangeException(nameof(id), "Only coding blocks 3000-3EFF are read.");
+        if (!IsCodingBlock(id)) throw new ArgumentOutOfRangeException(nameof(id), CoreText.T("Only coding blocks 3000-3EFF are read."));
         var reply = await raw.RequestAsync(ecu, [0x22, (byte)(id >> 8), (byte)id], ct);
-        if (reply is null) throw new DiagnosticException($"{ecu.Name} didn't answer the coding read.");
+        if (reply is null) throw new DiagnosticException(CoreText.F($"{ecu.Name} didn't answer the coding read."));
         if (reply.Length >= 3 && reply[0] == 0x7F)
             return reply[2] is 0x31 or 0x12 or 0x11 ? null
-                : throw new DiagnosticException($"{ecu.Name} refused to read its coding (code 0x{reply[2]:X2}).");
+                : throw new DiagnosticException(CoreText.F($"{ecu.Name} refused to read its coding (code 0x{reply[2]:X2})."));
         if (reply.Length < 3 || reply[0] != 0x62 || reply[1] != (byte)(id >> 8) || reply[2] != (byte)id)
-            throw new DiagnosticException($"{ecu.Name} sent an unexpected reply to the coding read.");
+            throw new DiagnosticException(CoreText.F($"{ecu.Name} sent an unexpected reply to the coding read."));
         return reply[3..];
     }
 
@@ -130,7 +130,7 @@ public static class CodingProtocol
         for (var i = 0; i < all.Count; i++)
         {
             ct.ThrowIfCancellationRequested();
-            progress?.Report($"Reading coding block {all[i]:X4} ({i + 1} of {all.Count})");
+            progress?.Report(CoreText.F($"Reading coding block {all[i]:X4} ({i + 1} of {all.Count})"));
             if (await ReadBlockAsync(raw, ecu, all[i], ct) is { } data) list.Add(new CodingBlock(all[i], data));
         }
         return list;
@@ -151,7 +151,7 @@ public static class CodingProtocol
             {
                 ct.ThrowIfCancellationRequested();
                 var id = (ushort)(page << 8 | low);
-                progress?.Report($"Looking for coding blocks: {id:X4} ({list.Count} found)");
+                progress?.Report(CoreText.F($"Looking for coding blocks: {id:X4} ({list.Count} found)"));
                 var data = await ReadBlockAsync(raw, ecu, id, ct);
                 if (data is null) { misses++; continue; }
                 misses = 0;
@@ -164,21 +164,21 @@ public static class CodingProtocol
     /// <summary>Writes one block and reads it back. Throws if the module refuses or the read-back differs.</summary>
     public static async Task WriteBlockAsync(IRawRequests raw, EcuDefinition ecu, CodingBlock block, CancellationToken ct = default)
     {
-        if (!IsCodingBlock(block.Id)) throw new ArgumentOutOfRangeException(nameof(block), "Only coding blocks 3000-3EFF are written.");
-        if (!IsCodable(ecu)) throw new InvalidOperationException($"Klemme15 doesn't code {ecu.Name}.");
+        if (!IsCodingBlock(block.Id)) throw new ArgumentOutOfRangeException(nameof(block), CoreText.T("Only coding blocks 3000-3EFF are written."));
+        if (!IsCodable(ecu)) throw new InvalidOperationException(CoreText.F($"Klemme15 doesn't code {ecu.Name}."));
         var request = new byte[3 + block.Data.Length];
         request[0] = 0x2E;
         request[1] = (byte)(block.Id >> 8);
         request[2] = (byte)block.Id;
         block.Data.CopyTo(request, 3);
-        var reply = await raw.RequestAsync(ecu, request, ct) ?? throw new DiagnosticException($"{ecu.Name} didn't answer the coding write.");
+        var reply = await raw.RequestAsync(ecu, request, ct) ?? throw new DiagnosticException(CoreText.F($"{ecu.Name} didn't answer the coding write."));
         if (reply.Length >= 3 && reply[0] == 0x7F)
-            throw new DiagnosticException($"{ecu.Name} refused the coding write ({reply[2] switch { 0x22 => "conditions not correct", 0x33 => "security access needed", 0x31 => "block out of range", 0x72 => "memory write failed", _ => $"code 0x{reply[2]:X2}" }}).");
+            throw new DiagnosticException(CoreText.F($"{ecu.Name} refused the coding write ({reply[2] switch { 0x22 => CoreText.T("conditions not correct"), 0x33 => CoreText.T("security access needed"), 0x31 => CoreText.T("block out of range"), 0x72 => CoreText.T("memory write failed"), _ => $"code 0x{reply[2]:X2}" }})."));
         if (reply.Length < 3 || reply[0] != 0x6E || reply[1] != (byte)(block.Id >> 8) || reply[2] != (byte)block.Id)
-            throw new DiagnosticException($"{ecu.Name} sent an unexpected reply to the coding write.");
+            throw new DiagnosticException(CoreText.F($"{ecu.Name} sent an unexpected reply to the coding write."));
         var back = await ReadBlockAsync(raw, ecu, block.Id, ct);
         if (back is null || !back.AsSpan().SequenceEqual(block.Data))
-            throw new DiagnosticException($"{ecu.Name} accepted block {block.IdHex} but reads back something different.");
+            throw new DiagnosticException(CoreText.F($"{ecu.Name} accepted block {block.IdHex} but reads back something different."));
     }
 
     /// <summary>The bytes that differ between two codings of the same module (blocks missing from either side are skipped).</summary>
@@ -202,15 +202,15 @@ public static class CodingProtocol
     public static string? Mismatch(CodingBackup backup, EcuDefinition ecu, EcuIdentity? identity)
     {
         if (!backup.ModuleId.Equals(ecu.Id, StringComparison.OrdinalIgnoreCase))
-            return $"This backup is from {backup.ModuleName}, not {ecu.Name}.";
+            return CoreText.F($"This backup is from {backup.ModuleName}, not {ecu.Name}.");
         if (backup.PartNumber is null || identity?.PartNumber is null)
-            return "Klemme15 can't confirm this backup belongs to this module (part number unknown). Run the quick test so the module is identified.";
+            return CoreText.T("Klemme15 can't confirm this backup belongs to this module (part number unknown). Run the quick test so the module is identified.");
         if (!backup.PartNumber.Equals(identity.PartNumber, StringComparison.OrdinalIgnoreCase))
-            return $"This backup is from a module with part number {backup.PartNumber}; the car's module is {identity.PartNumber}.";
+            return CoreText.F($"This backup is from a module with part number {backup.PartNumber}; the car's module is {identity.PartNumber}.");
         if (backup.CodingIndex is null || identity.CodingIndex is null)
-            return "Klemme15 can't confirm the coding index of this backup or module, so it won't restore it.";
+            return CoreText.T("Klemme15 can't confirm the coding index of this backup or module, so it won't restore it.");
         if (!backup.CodingIndex.Equals(identity.CodingIndex, StringComparison.OrdinalIgnoreCase))
-            return $"This backup has coding index {backup.CodingIndex}; the module now reports {identity.CodingIndex}. Its coding layout may differ.";
+            return CoreText.F($"This backup has coding index {backup.CodingIndex}; the module now reports {identity.CodingIndex}. Its coding layout may differ.");
         return null;
     }
 
@@ -235,17 +235,17 @@ public static class CodingProtocol
         IProgress<string>? progress = null, CancellationToken ct = default)
     {
         if (Mismatch(backup, ecu, identity) is { } why) throw new InvalidOperationException(why);
-        if (backup.Blocks.Any(b => !IsCodingBlock(b.Id))) throw new InvalidOperationException("The backup contains blocks outside the coding range.");
+        if (backup.Blocks.Any(b => !IsCodingBlock(b.Id))) throw new InvalidOperationException(CoreText.T("The backup contains blocks outside the coding range."));
         var current = await ReadBlocksAsync(raw, ecu, backup.Blocks.Select(b => b.Id), progress, ct);
         var now = current.ToDictionary(b => b.Id);
         foreach (var block in backup.Blocks)
             if (!now.TryGetValue(block.Id, out var have) || have.Data.Length != block.Data.Length)
-                throw new InvalidOperationException($"Block {block.IdHex} in the backup doesn't match the module's layout. Nothing was written.");
+                throw new InvalidOperationException(CoreText.F($"Block {block.IdHex} in the backup doesn't match the module's layout. Nothing was written."));
         var changed = backup.Blocks.Where(b => !now[b.Id].Data.AsSpan().SequenceEqual(b.Data)).ToList();
         var done = new List<CodingBlock>();
         foreach (var block in changed)
         {
-            progress?.Report($"Restoring block {block.IdHex}");
+            progress?.Report(CoreText.F($"Restoring block {block.IdHex}"));
             try
             {
                 await WriteBlockAsync(raw, ecu, block, CancellationToken.None); // a restore is never left half done by a cancel
@@ -254,8 +254,8 @@ public static class CodingProtocol
             catch (Exception e)
             {
                 var failed = await WriteAllAsync(raw, ecu, done.Select(b => now[b.Id]));
-                throw new DiagnosticException($"Restoring block {block.IdHex} failed ({e.Message}). "
-                    + (failed.Count == 0 ? "The module was put back to how it was before the restore." : $"Putting back block(s) {string.Join(", ", failed)} also failed."));
+                throw new DiagnosticException(CoreText.F($"Restoring block {block.IdHex} failed ({e.Message}). ")
+                    + (failed.Count == 0 ? CoreText.T("The module was put back to how it was before the restore.") : CoreText.F($"Putting back block(s) {string.Join(", ", failed)} also failed.")));
             }
         }
         return done.Count;

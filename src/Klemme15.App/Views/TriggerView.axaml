@@ -90,8 +90,8 @@
               <ComboBox.ItemTemplate>
                 <DataTemplate x:DataType="gh:TriggerTemplate">
                   <StackPanel Spacing="1" Margin="0,2">
-                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
-                    <TextBlock Classes="muted small" Text="{Binding WhenToUse}" TextWrapping="Wrap" MaxWidth="520" />
+                    <TextBlock Text="{Binding ShownTitle}" FontWeight="SemiBold" />
+                    <TextBlock Classes="muted small" Text="{Binding ShownWhenToUse}" TextWrapping="Wrap" MaxWidth="520" />
                   </StackPanel>
                 </DataTemplate>
               </ComboBox.ItemTemplate>

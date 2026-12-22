@@ -244,7 +244,7 @@
                 <ComboBox ItemsSource="{Binding LearnOptions}" SelectedItem="{Binding LearnOption}" PlaceholderText="{l:T coding.learn.pick}" MinWidth="300" MaxWidth="520" Margin="0,0,12,6">
                   <ComboBox.ItemTemplate>
                     <DataTemplate x:DataType="core:CodingToggle">
-                      <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Text="{Binding ShownTitle}" TextTrimming="CharacterEllipsis" />
                     </DataTemplate>
                   </ComboBox.ItemTemplate>
                 </ComboBox>

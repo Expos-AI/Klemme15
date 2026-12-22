@@ -38,16 +38,16 @@ public static class RuleProgress
 {
     public static RuleProgressLine Describe(TriggerRule rule, IReadOnlyDictionary<string, double> values)
     {
-        var missing = rule.Conditions.Where(c => !values.ContainsKey(c.Parameter)).Select(c => SignalLabels.Name(c.Parameter)).Distinct().ToList();
+        var missing = rule.Conditions.Where(c => !values.ContainsKey(c.Parameter)).Select(c => SignalLabels.Inline(c.Parameter)).Distinct().ToList();
         if (missing.Count > 0)
-            return new(rule.Id, rule.Title, RuleReadiness.NoReading, $"No reading yet for {string.Join(", ", missing).ToLowerInvariant()}.");
+            return new(rule.Id, rule.Title, RuleReadiness.NoReading, CoreText.F($"No reading yet for {string.Join(", ", missing)}."));
 
         var unmet = rule.Conditions.Where(c => !c.Test(values[c.Parameter])).ToList();
         if (unmet.Count == 0)
         {
             var hold = rule.Conditions.Max(c => c.HoldDuration);
             return new(rule.Id, rule.Title, RuleReadiness.Holding,
-                hold > TimeSpan.Zero ? $"Happening now: caught if it lasts {hold.TotalSeconds:0.#} s." : "Happening now: caught.");
+                hold > TimeSpan.Zero ? CoreText.F($"Happening now: caught if it lasts {hold.TotalSeconds:0.#} s.") : CoreText.T("Happening now: caught."));
         }
 
         // The fault is the last condition; the earlier ones are the setting it has to happen in.
@@ -55,27 +55,27 @@ public static class RuleProgress
         var scene = unmet.Where(c => !ReferenceEquals(c, fault)).ToList();
         if (scene.Count == 0)
             return new(rule.Id, rule.Title, RuleReadiness.Ready,
-                $"Ready. {Now(fault.Parameter, values[fault.Parameter])}, caught if it goes {Op(fault.Operator)} {Value(fault.Parameter, fault.Threshold)}.");
+                CoreText.F($"Ready. {Now(fault.Parameter, values[fault.Parameter])}, caught if it goes {Op(fault.Operator)} {Value(fault.Parameter, fault.Threshold)}."));
         return new(rule.Id, rule.Title, RuleReadiness.Waiting,
-            "Waiting for " + string.Join(" and ", scene.Select(c => $"{SignalLabels.Name(c.Parameter).ToLowerInvariant()} {Op(c.Operator)} {Value(c.Parameter, c.Threshold)} (now {Value(c.Parameter, values[c.Parameter])})")) + ".");
+            CoreText.T("Waiting for ") + string.Join(CoreText.T(" and "), scene.Select(c => CoreText.F($"{SignalLabels.Inline(c.Parameter)} {Op(c.Operator)} {Value(c.Parameter, c.Threshold)} (now {Value(c.Parameter, values[c.Parameter])})"))) + ".");
     }
 
-    private static string Now(string id, double value) => $"{SignalLabels.Name(id)} is {Value(id, value)}";
+    private static string Now(string id, double value) => CoreText.F($"{SignalLabels.Shown(id)} is {Value(id, value)}");
 
     public static string Value(string id, double v)
     {
-        var unit = SignalLabels.Unit(id);
+        var unit = DisplayUnits.Name(SignalLabels.Unit(id));
         var n = v.ToString(Math.Abs(v) >= 100 ? "0" : "0.#", CultureInfo.CurrentCulture);
         return unit switch { "" => n, "×" => n + "×", "%" => n + " %", _ => $"{n} {unit}" };
     }
 
     private static string Op(TriggerOperator op) => op switch
     {
-        TriggerOperator.Above => "above",
-        TriggerOperator.AtOrAbove => "to or above",
-        TriggerOperator.Below => "below",
-        TriggerOperator.AtOrBelow => "to or below",
-        TriggerOperator.Equal => "to",
-        _ => "away from",
+        TriggerOperator.Above => CoreText.T("above"),
+        TriggerOperator.AtOrAbove => CoreText.T("to or above"),
+        TriggerOperator.Below => CoreText.T("below"),
+        TriggerOperator.AtOrBelow => CoreText.T("to or below"),
+        TriggerOperator.Equal => CoreText.T("to"),
+        _ => CoreText.T("away from"),
     };
 }

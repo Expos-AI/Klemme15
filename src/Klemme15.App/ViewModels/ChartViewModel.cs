@@ -24,7 +24,7 @@ public sealed class ChartViewModel(string unit, IReadOnlyList<TestTrace> traces)
     public string Title => Unit switch
     {
         "rpm" => Tr.Get("tests.chart.rpm"),
-        "%" => Traces.Any(t => t.Name.Contains("trim", StringComparison.OrdinalIgnoreCase)) ? Tr.Get("tests.chart.trim") : Tr.Get("tests.chart.command"),
+        "%" => Traces.Any(IsTrim) ? Tr.Get("tests.chart.trim") : Tr.Get("tests.chart.command"),
         "°" => Tr.Get("tests.chart.cam"),
         "V" => Tr.Get("tests.chart.voltage"),
         "pump" => Tr.Get("tests.chart.pump"),
@@ -33,6 +33,11 @@ public sealed class ChartViewModel(string unit, IReadOnlyList<TestTrace> traces)
         "°C" => Tr.Get("tests.chart.temp"),
         _ => Unit,
     };
+
+    // The test names its lines in the app's language, and a snapshot keeps the language it was saved in.
+    private static bool IsTrim(TestTrace t) =>
+        t.Name.Contains("trim", StringComparison.OrdinalIgnoreCase) || t.Name.Contains("adaption", StringComparison.OrdinalIgnoreCase)
+        || t.Name == Klemme15.Core.CoreText.T("Bank 1 total trim") || t.Name == Klemme15.Core.CoreText.T("Bank 2 total trim");
 
     public static IReadOnlyList<ChartViewModel> From(IReadOnlyList<TestTrace>? traces) =>
         traces is null ? [] : traces.GroupBy(t => t.Unit).Select(g => new ChartViewModel(g.Key, g.ToList())).ToList();

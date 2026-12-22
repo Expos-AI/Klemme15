@@ -45,6 +45,7 @@ public static class DbText
         _table = Language == "en" ? new(StringComparer.Ordinal) : TableFor(Language);
         // Klemme15.Core sits below this project, so it's handed the lookup for its own sentences.
         Core.CoreText.Lookup = Translated ? text => T(text) : null;
+        Core.CoreText.Language = Language;
     }
 
     /// <summary>True when database texts are shown in a language other than English.</summary>

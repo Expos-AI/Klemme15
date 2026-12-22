@@ -68,13 +68,13 @@ public static class RetrofitAdvisor
             var firstSeen = history.Where(h => h.Time > before.Time && h.Parts.TryGetValue(module, out var p2) && p2 == part).Select(h => h.Time).DefaultIfEmpty(scan.Started).Min();
             if (scan.Started - firstSeen > TimeSpan.FromDays(30)) continue;
             var name = answered.First(e => Short(e.Ecu) == module).Ecu.Name;
-            findings.Add(new($"{name} was replaced", $"Part number {before.Parts[module]} at the scan on {before.Time.LocalDateTime:d MMM yyyy}, now {part}. A new or used module usually has to be coded to the car before it behaves.", GuideFor(module)));
+            findings.Add(new(CoreText.F($"{name} was replaced"), CoreText.F($"Part number {before.Parts[module]} at the scan on {before.Time.LocalDateTime:d MMM yyyy}, now {part}. A new or used module usually has to be coded to the car before it behaves."), GuideFor(module)));
         }
 
         // 2. Modules answering that this model doesn't list: added, or the model chosen in the Garage is a different spec.
         if (model is { ModuleIds.Count: > 0 })
             foreach (var e in answered.Where(e => !model.ModuleIds.Contains(e.Ecu.Id)))
-                findings.Add(new($"{e.Ecu.Name} is fitted", $"The {model.Name} doesn't usually have it. Either it was retrofitted, or your car has an option the model list doesn't show.", GuideFor(Short(e.Ecu))));
+                findings.Add(new(CoreText.F($"{e.Ecu.Name} is fitted"), CoreText.F($"The {model.Name} doesn't usually have it. Either it was retrofitted, or your car has an option the model list doesn't show."), GuideFor(Short(e.Ecu))));
 
         // 3. The footwell module's generation, which decides how careful coding must be.
         if (answered.FirstOrDefault(e => Short(e.Ecu) == "FRM") is { } frm && FrmGuard.Assess(frm.Identity) is { Generation: not FrmGeneration.None } a)
@@ -87,7 +87,7 @@ public static class RetrofitAdvisor
     {
         var remaining = new List<string>();
         foreach (var m in scan.CheckControl.Where(m => m.Active && guide.WatchMessages.Contains(m.Id)))
-            remaining.Add($"Dash message {m.Code}: {m.Title}");
+            remaining.Add(CoreText.F($"Dash message {m.Code}: {m.Title}"));
         foreach (var e in scan.Ecus.Where(e => e.Faults.Count > 0 && (guide.Modules.Count == 0 || guide.Modules.Contains(Short(e.Ecu), StringComparer.OrdinalIgnoreCase))))
             foreach (var f in e.Faults.Where(f => FaultTriage.Assess(f).Priority != FaultPriority.Background))
             {

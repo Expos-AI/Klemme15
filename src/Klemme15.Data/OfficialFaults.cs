@@ -176,7 +176,7 @@ public sealed class UnifiedDbSource(string folder) : IOfficialFaultSource
     private readonly Dictionary<string, Variant?> _cache = new(StringComparer.OrdinalIgnoreCase);
     private readonly object _lock = new();
 
-    public string Name => "bmw-unified-db (BMW data, downloaded by you)";
+    public string Name => CoreText.T("bmw-unified-db (BMW data, downloaded by you)");
     public string Folder { get; } = folder;
 
     private string PathOf(string variant) => System.IO.Path.Combine(Folder, "variants", variant.ToLowerInvariant() + ".json");
@@ -319,7 +319,7 @@ public sealed class SgbdFolderSource : IOfficialFaultSource, ICheckControlTextSo
     }
 
     public string Folder { get; }
-    public string Name => "your BMW files";
+    public string Name => CoreText.T("your BMW files");
     public int VariantCount => _files.Count;
 
     public bool HasVariant(string variant) => _files.ContainsKey(variant);

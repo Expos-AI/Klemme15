@@ -79,10 +79,10 @@ public sealed class RuleItem : ViewModelBase
     public TriggerRule Rule { get; }
     public bool IsPreset { get; }
     public TriggerTemplate? Template => IsPreset ? TriggerPresets.For(Rule.Id) : null;
-    public string Title => Template?.Title ?? Rule.Title;
-    public string? WhenToUse => Template?.WhenToUse;
+    public string Title => CoreText.T(Template?.Title ?? Rule.Title);
+    public string? WhenToUse => Template?.ShownWhenToUse;
     public bool HasWhenToUse => WhenToUse is not null;
-    public string? DriveTip => Template is { } t ? Tr.F("trigger.driveTip", t.DriveTip) : null;
+    public string? DriveTip => Template is { } t ? Tr.F("trigger.driveTip", CoreText.T(t.DriveTip)) : null;
     public bool HasDriveTip => DriveTip is not null;
     public string Describe => Tr.F("trigger.describe", TriggerViewModel.Plain(Rule), Rule.Before.TotalSeconds.ToString("0", CultureInfo.CurrentCulture), Rule.After.TotalSeconds.ToString("0", CultureInfo.CurrentCulture));
     public bool IsArmed { get => _armed; set => Set(ref _armed, value); }
@@ -96,7 +96,7 @@ public sealed class RuleItem : ViewModelBase
 /// <summary>One line of the "Right now" list.</summary>
 public sealed class RightNowItem(RuleProgressLine line)
 {
-    public string Title { get; } = TriggerPresets.For(line.RuleId)?.Title ?? line.Title;
+    public string Title { get; } = CoreText.T(TriggerPresets.For(line.RuleId)?.Title ?? line.Title);
     public string Text { get; } = line.Text;
     public bool IsReady => line.State == RuleReadiness.Ready;
     public bool IsWaiting => line.State is RuleReadiness.Waiting or RuleReadiness.NoReading;
@@ -141,10 +141,10 @@ public sealed class TriggerViewModel : PageViewModel
     /// <summary>A rule in words: "Engine speed above 1500 rpm and Short-term trim, leaner bank above 15 % for 2 s".</summary>
     public static string Plain(TriggerRule rule) => string.Join($" {Tr.Get("trigger.and")} ", rule.Conditions.Select(c =>
     {
-        var unit = SignalLabels.Unit(c.Parameter);
+        var unit = DisplayUnits.Name(SignalLabels.Unit(c.Parameter));
         var op = Operators.First(o => o.Value == c.Operator).Label;
         var value = c.Threshold.ToString("0.##", CultureInfo.CurrentCulture) + (unit.Length == 0 ? "" : unit is "%" or "×" ? (unit == "%" ? " %" : "×") : " " + unit);
-        return $"{SignalLabels.Name(c.Parameter)} {op} {value}" + (c.HoldDuration > TimeSpan.Zero ? " " + Tr.F("trigger.forSeconds", c.HoldDuration.TotalSeconds.ToString("0.#", CultureInfo.CurrentCulture)) : "");
+        return $"{SignalLabels.Shown(c.Parameter)} {op} {value}" + (c.HoldDuration > TimeSpan.Zero ? " " + Tr.F("trigger.forSeconds", c.HoldDuration.TotalSeconds.ToString("0.#", CultureInfo.CurrentCulture)) : "");
     }));
 
     /// <summary>Ready-made rules to start from: picking one fills the builder.</summary>
@@ -171,7 +171,7 @@ public sealed class TriggerViewModel : PageViewModel
     {
         var rule = template.Rule;
         BuilderError = "";
-        NewTitle = rule.Title;
+        NewTitle = CoreText.T(rule.Title);
         Before = rule.Before.TotalSeconds.ToString("0", CultureInfo.InvariantCulture);
         After = rule.After.TotalSeconds.ToString("0", CultureInfo.InvariantCulture);
         NewConditions.Clear();
@@ -181,9 +181,9 @@ public sealed class TriggerViewModel : PageViewModel
             var option = Signals.FirstOrDefault(o => o.Id == c.Parameter);
             if (option is null)
             {
-                if (_available is not null) missing.Add(SignalLabels.Name(c.Parameter));
+                if (_available is not null) missing.Add(SignalLabels.Shown(c.Parameter));
                 // Not checked against the car yet (or not reported): offer it so the row still reads right.
-                option = new SignalOption(c.Parameter, SignalLabels.Header(c.Parameter));
+                option = new SignalOption(c.Parameter, SignalLabels.ShownHeader(c.Parameter));
                 Signals.Add(option);
             }
             var row = new ConditionRow(Operators, Signals, r => { NewConditions.Remove(r); })
@@ -195,7 +195,7 @@ public sealed class TriggerViewModel : PageViewModel
             };
             NewConditions.Add(row);
         }
-        TemplateHint = $"{template.WhenToUse} {template.DriveTip}" +
+        TemplateHint = $"{template.ShownWhenToUse} {CoreText.T(template.DriveTip)}" +
             " " + (missing.Count > 0 ? Tr.F("trigger.templateMissing", string.Join(", ", missing)) : Tr.Get("trigger.templateAdjust"));
     }
 
@@ -318,13 +318,13 @@ public sealed class TriggerViewModel : PageViewModel
             _available = read.Keys.ToHashSet();
             if (source is DerivedSignals { ReportsRoughness: true }) _available.UnionWith([DerivedSignals.RoughRatio, DerivedSignals.RoughCylinder]);
             Signals.Clear();
-            foreach (var id in Candidates.Where(_available.Contains)) Signals.Add(new SignalOption(id, SignalLabels.Header(id)));
+            foreach (var id in Candidates.Where(_available.Contains)) Signals.Add(new SignalOption(id, SignalLabels.ShownHeader(id)));
             SignalsText = _available.Count == 0 ? Tr.Get("trigger.noValues") : Tr.F("trigger.valuesFound", _available.Count);
             foreach (var r in Rules)
             {
                 var missing = r.Rule.Parameters.Where(p => !_available.Contains(p)).ToList();
                 r.IsAvailable = missing.Count == 0;
-                r.Unavailable = missing.Count == 0 ? null : Tr.F("trigger.notReported", string.Join(", ", missing.Select(SignalLabels.Name)));
+                r.Unavailable = missing.Count == 0 ? null : Tr.F("trigger.notReported", string.Join(", ", missing.Select(SignalLabels.Shown)));
                 if (!r.IsAvailable) r.IsArmed = false;
             }
             var refreshed = Rules.ToList();
@@ -441,8 +441,8 @@ public sealed class TriggerViewModel : PageViewModel
         // Worked-out values (the roughest cylinder) come from others the car reports, so they're never filtered out.
         var ids = TriggerMonitor.SignalsFor(rules).Where(id => _available is null || _available.Contains(id) || DerivedSignals.Ids.Contains(id)).ToList();
         var monitor = new TriggerMonitor(rules, (capture, ct) => SaveCaptureAsync(capture, baseSnapshot));
-        monitor.Fired += ev => OnUi(() => Banner = Tr.F("trigger.caught", ev.At.LocalDateTime.ToString("HH:mm:ss", CultureInfo.CurrentCulture), ev.Title, rules.First(r => r.Id == ev.RuleId).After.TotalSeconds.ToString("0", CultureInfo.CurrentCulture)));
-        monitor.Captured += c => OnUi(() => { LoadCaptures(); Banner = Tr.F("trigger.saved", c.Event.At.LocalDateTime.ToString("HH:mm:ss", CultureInfo.CurrentCulture), c.Event.Title); });
+        monitor.Fired += ev => OnUi(() => Banner = Tr.F("trigger.caught", ev.At.LocalDateTime.ToString("HH:mm:ss", CultureInfo.CurrentCulture), CoreText.T(ev.Title), rules.First(r => r.Id == ev.RuleId).After.TotalSeconds.ToString("0", CultureInfo.CurrentCulture)));
+        monitor.Captured += c => OnUi(() => { LoadCaptures(); Banner = Tr.F("trigger.saved", c.Event.At.LocalDateTime.ToString("HH:mm:ss", CultureInfo.CurrentCulture), CoreText.T(c.Event.Title)); });
         var lastShown = DateTime.MinValue;
         monitor.FrameSeen += frame =>
         {
@@ -524,7 +524,7 @@ public sealed class TriggerViewModel : PageViewModel
                 foreach (var f in new DirectoryInfo(CapturesFolder).GetFiles("*" + SnapshotFile.Extension).OrderByDescending(f => f.LastWriteTime).Take(50))
                 {
                     var title = f.Name;
-                    try { if (SnapshotFile.Read(File.ReadAllBytes(f.FullName)).Manifest.Trigger is { } t) title = t.Partial ? Tr.F("trigger.stoppedEarly", t.Title) : t.Title; }
+                    try { if (SnapshotFile.Read(File.ReadAllBytes(f.FullName)).Manifest.Trigger is { } t) title = t.Partial ? Tr.F("trigger.stoppedEarly", CoreText.T(t.Title)) : CoreText.T(t.Title); }
                     catch (SnapshotException) { title = Tr.F("trigger.unreadable", title); }
                     var path = f.FullName;
                     Captures.Add(new CaptureItem(path, title, f.LastWriteTime.ToString("d MMM yyyy HH:mm:ss", CultureInfo.CurrentCulture),

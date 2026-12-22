@@ -791,7 +791,7 @@ public sealed class GarageViewModel : PageViewModel
             // Pre-flight: a port another program holds can't work, so say so instead of timing out against the car.
             // Klemme15's own connection holds the port: let go of it first, or the check would blame "another program".
             if (!demo && !UsesNetwork) await _session.DisconnectAsync();
-            if (!demo && !UsesNetwork && !_elm327 && (await CheckCableAsync(tryOpen: true)).FirstOrDefault(f => f.Title.Contains("in use", StringComparison.Ordinal)) is { } busy)
+            if (!demo && !UsesNetwork && !_elm327 && (await CheckCableAsync(tryOpen: true)).FirstOrDefault(f => f.PortInUse) is { } busy)
             {
                 Error = $"{busy.Title}. {busy.Detail}";
                 return;

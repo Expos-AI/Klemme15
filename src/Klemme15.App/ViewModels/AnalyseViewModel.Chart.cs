@@ -22,7 +22,8 @@ public sealed class ChartChannelViewModel(LogChannel channel, Action changed) : 
 {
     private bool _shown;
     public LogChannel Channel { get; } = channel;
-    public string Label => Channel.Unit.Length > 0 ? $"{Channel.Name} ({Channel.Unit})" : Channel.Name;
+    public string Name => Klemme15.Core.GhostHunter.SignalLabels.ShownColumn(Channel.Name);
+    public string Label => Channel.Unit.Length > 0 ? $"{Name} ({DisplayUnits.Name(Channel.Unit)})" : Name;
     public bool IsShown { get => _shown; set { if (Set(ref _shown, value)) changed(); } }
 }
 
@@ -93,9 +94,9 @@ public sealed partial class AnalyseViewModel
             var other = _compare?.Channel(c.Channel.Name);
             var values = c.Channel.Samples.Concat(other?.Samples ?? []).Where(v => v is not null).Select(v => v!.Value).ToList();
             double min = values.Count > 0 ? values.Min() : 0, max = values.Count > 0 ? values.Max() : 1;
-            series.Add(new TimeSeries(c.Channel.Name, c.Channel.Unit, Seconds(_log), c.Channel.Samples, colour, false, min, max));
+            series.Add(new TimeSeries(c.Name, DisplayUnits.Name(c.Channel.Unit), Seconds(_log), c.Channel.Samples, colour, false, min, max));
             if (other is { HasData: true } && _compare is { } compare)
-                series.Add(new TimeSeries(c.Channel.Name, c.Channel.Unit, Seconds(compare), other.Samples, colour, true, min, max));
+                series.Add(new TimeSeries(c.Name, DisplayUnits.Name(c.Channel.Unit), Seconds(compare), other.Samples, colour, true, min, max));
             colour++;
         }
         ChartSeries = series;

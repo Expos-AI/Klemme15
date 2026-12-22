@@ -103,16 +103,17 @@ public sealed class OperationJournal(string path)
 
     /// <summary>The banner's title: what was interrupted.</summary>
     public static string Headline(RunningOperation op) =>
-        $"'{op.Title}' was interrupted ({op.Started.ToLocalTime().ToString("d MMM HH:mm", CultureInfo.CurrentCulture)})";
+        CoreText.F($"'{op.Title}' was interrupted ({op.Started.ToLocalTime().ToString("d MMM HH:mm", CultureInfo.CurrentCulture)})");
 
     /// <summary>What it means and what to do next, in two or three short sentences.</summary>
     public static string Advice(RunningOperation op) => op.Kind switch
     {
         OperationKind.PartTest =>
-            $"Nothing is stuck: the {op.ModuleName} ends the session by itself. When you reconnect, Klemme15 sends the switch-off for the part again. Then run the test again if you need its result.",
+            CoreText.F($"Nothing is stuck: the {op.ModuleName} ends the session by itself. When you reconnect, Klemme15 sends the switch-off for the part again. Then run the test again if you need its result."),
         OperationKind.CodingWrite =>
-            $"The {op.ModuleName}'s coding may be only partly written. Reconnect, put the battery on a charger and restore the backup taken just before" +
-            (op.BackupTaken is { } b ? $" ({b.ToLocalTime().ToString("HH:mm", CultureInfo.CurrentCulture)})" : "") + " on the Coding page.",
-        _ => $"Nothing is stuck: the {op.ModuleName} ends the session by itself, and an interrupted procedure just doesn't complete. Reconnect, run a quick test, then start '{op.Title}' again. Done for now? Switch the ignition off so the battery doesn't drain.",
+            op.BackupTaken is { } b
+                ? CoreText.F($"The {op.ModuleName}'s coding may be only partly written. Reconnect, put the battery on a charger and restore the backup taken just before ({b.ToLocalTime():HH:mm}) on the Coding page.")
+                : CoreText.F($"The {op.ModuleName}'s coding may be only partly written. Reconnect, put the battery on a charger and restore the backup taken just before on the Coding page."),
+        _ => CoreText.F($"Nothing is stuck: the {op.ModuleName} ends the session by itself, and an interrupted procedure just doesn't complete. Reconnect, run a quick test, then start '{op.Title}' again. Done for now? Switch the ignition off so the battery doesn't drain."),
     };
 }

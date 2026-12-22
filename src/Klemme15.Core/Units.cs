@@ -71,8 +71,13 @@ public static class DisplayUnits
         };
     }
 
-    /// <summary>The unit as shown ("°C" → "°F" in US units).</summary>
-    public static string Unit(string? unit) => Convert(0, unit).Unit;
+    /// <summary>The unit as shown ("°C" → "°F" in US units), in the app's language.</summary>
+    public static string Unit(string? unit) => Name(Convert(0, unit).Unit);
+
+    /// <summary>A unit's name in the app's language ("rpm" is "U/min" in German). Logs and rules keep the English one.</summary>
+    public static string Name(string unit) => Named.Contains(unit) ? CoreText.T(unit) : unit;
+
+    private static readonly string[] Named = [CoreText.Key("rpm"), CoreText.Key("° crank")];
 
     /// <summary>"98,120 km" or "60,969 mi".</summary>
     public static string Distance(long km) => IsUs ? $"{km / KmPerMile:N0} mi" : $"{km:N0} km";

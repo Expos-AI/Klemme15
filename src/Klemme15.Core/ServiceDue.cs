@@ -33,26 +33,26 @@ public sealed record ServiceDueItem(string Key, string Name, int? Percent, long?
 
     /// <summary>"March 2027" for items the cluster tracks by date (brake fluid, vehicle check), or empty.</summary>
     public string DueDate => DueMonth is >= 1 and <= 12 && DueYear is { } y
-        ? new DateTime(y, DueMonth.Value, 1).ToString("MMMM yyyy", CultureInfo.InvariantCulture) : "";
+        ? new DateTime(y, DueMonth.Value, 1).ToString("MMMM yyyy", CoreText.Dates) : "";
 
     public string LevelText => Level switch
     {
-        ServiceDueLevel.Due => "Due now",
-        ServiceDueLevel.Soon => "Due soon",
+        ServiceDueLevel.Due => CoreText.T("Due now"),
+        ServiceDueLevel.Soon => CoreText.T("Due soon"),
         ServiceDueLevel.Ok => "OK",
-        _ => "Not reported",
+        _ => CoreText.T("Not reported"),
     };
 
     /// <summary>One line: "62 % of the interval left, 14,000 km, by March 2027, reset 3 times".</summary>
     public string Summary()
     {
         var parts = new List<string>();
-        if (Percent is { } p) parts.Add($"{Math.Max(0, p)} % of the interval left");
+        if (Percent is { } p) parts.Add(CoreText.F($"{Math.Max(0, p)} % of the interval left"));
         if (Remaining is { } r && Unit.Trim().Equals("km", StringComparison.OrdinalIgnoreCase))
-            parts.Add(r < 0 ? $"overdue by {DisplayUnits.Distance(-r)}" : $"{DisplayUnits.Distance(r)} to go");
-        if (DueDate.Length > 0) parts.Add($"by {DueDate}");
-        if (Resets is > 0) parts.Add($"reset {Resets} time{(Resets == 1 ? "" : "s")}");
-        return parts.Count == 0 ? "The cluster didn't report a figure for this item." : string.Join(", ", parts);
+            parts.Add(r < 0 ? CoreText.F($"overdue by {DisplayUnits.Distance(-r)}") : CoreText.F($"{DisplayUnits.Distance(r)} to go"));
+        if (DueDate.Length > 0) parts.Add(CoreText.F($"by {DueDate}"));
+        if (Resets is > 0) parts.Add(Resets == 1 ? CoreText.T("reset 1 time") : CoreText.F($"reset {Resets} times"));
+        return parts.Count == 0 ? CoreText.T("The cluster didn't report a figure for this item.") : string.Join(", ", parts);
     }
 }
 
@@ -72,21 +72,21 @@ public static class ServiceDue
     /// <summary>BMW's short names for the items, in plain English (from the cluster's own item table).</summary>
     public static readonly IReadOnlyDictionary<string, string> Names = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
     {
-        ["Oel"] = "Engine oil",
-        ["Br_v"] = "Front brake pads",
-        ["Br_h"] = "Rear brake pads",
-        ["Brfl"] = "Brake fluid",
-        ["Filt"] = "Cabin microfilter",
-        ["CSF"] = "Diesel particulate filter",
-        ["Batt"] = "Battery",
-        ["VTG"] = "Transfer case oil",
-        ["ZKrz"] = "Spark plugs",
-        ["Sic"] = "Vehicle check",
-        ["Kfl"] = "Coolant",
-        ["Ueb"] = "Pre-delivery check",
-        ["DAD"] = "Particulate filter additive",
-        ["TUV"] = "Statutory vehicle inspection",
-        ["AU"] = "Statutory emissions inspection",
+        ["Oel"] = CoreText.Key("Engine oil"),
+        ["Br_v"] = CoreText.Key("Front brake pads"),
+        ["Br_h"] = CoreText.Key("Rear brake pads"),
+        ["Brfl"] = CoreText.Key("Brake fluid"),
+        ["Filt"] = CoreText.Key("Cabin microfilter"),
+        ["CSF"] = CoreText.Key("Diesel particulate filter"),
+        ["Batt"] = CoreText.Key("Battery"),
+        ["VTG"] = CoreText.Key("Transfer case oil"),
+        ["ZKrz"] = CoreText.Key("Spark plugs"),
+        ["Sic"] = CoreText.Key("Vehicle check"),
+        ["Kfl"] = CoreText.Key("Coolant"),
+        ["Ueb"] = CoreText.Key("Pre-delivery check"),
+        ["DAD"] = CoreText.Key("Particulate filter additive"),
+        ["TUV"] = CoreText.Key("Statutory vehicle inspection"),
+        ["AU"] = CoreText.Key("Statutory emissions inspection"),
     };
 
     /// <summary>
@@ -173,7 +173,7 @@ public static class ServiceDue
             var remaining = Long(Get("RMMI_*_WERT"));
             var unit = Int(Get("ST_UN_*_WERT"));
             var km = remaining is { } r && r != -32768 && r != 32768 && unit == 1 ? r * 10 : (long?)null;
-            items.Add(new(key, Names.TryGetValue(key, out var name) ? name : key,
+            items.Add(new(key, Names.TryGetValue(key, out var name) ? CoreText.T(name) : key,
                 Int(Get("AVAI_*_WERT")) is { } p and >= -100 and <= 100 ? p : null,
                 km, km is null ? "" : "km", Int(Get("COU_RSTG_*_MESS_WERT")) is { } n and >= 0 and < 255 ? n : null,
                 dated ? month : null, dated ? year : null));
@@ -184,13 +184,12 @@ public static class ServiceDue
     /// <summary>"2 items are due now: Engine oil, Brake fluid." and so on.</summary>
     public static string Headline(IReadOnlyList<ServiceDueItem> items)
     {
-        if (items.Count == 0) return "The cluster didn't report any service items.";
+        if (items.Count == 0) return CoreText.T("The cluster didn't report any service items.");
         var due = items.Where(i => i.Level == ServiceDueLevel.Due).ToList();
         var soon = items.Where(i => i.Level == ServiceDueLevel.Soon).ToList();
-        if (due.Count > 0) return $"{Count(due.Count)} due now: {string.Join(", ", due.Select(i => i.Name))}.";
-        if (soon.Count > 0) return $"Nothing is due yet. {Count(soon.Count)} due soon: {string.Join(", ", soon.Select(i => i.Name))}.";
-        return "Nothing is due.";
-        static string Count(int n) => n == 1 ? "1 item is" : $"{n} items are";
+        if (due.Count > 0) return due.Count == 1 ? CoreText.F($"1 item is due now: {due[0].Name}.") : CoreText.F($"{due.Count} items are due now: {string.Join(", ", due.Select(i => i.Name))}.");
+        if (soon.Count > 0) return soon.Count == 1 ? CoreText.F($"Nothing is due yet. 1 item is due soon: {soon[0].Name}.") : CoreText.F($"Nothing is due yet. {soon.Count} items are due soon: {string.Join(", ", soon.Select(i => i.Name))}.");
+        return CoreText.T("Nothing is due.");
     }
 
     private static int? Int(string? s) => Long(s) is { } v and >= int.MinValue and <= int.MaxValue ? (int)v : null;

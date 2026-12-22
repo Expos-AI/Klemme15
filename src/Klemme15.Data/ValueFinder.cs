@@ -45,7 +45,7 @@ public static class ValueFinder
     {
         var own = $"{f.Title} {f.Reading.Job} {f.Reading.Comment} {(f.Reading.Comment is { } c ? GermanGlossary.Translate(c) : null)}";
         if (words.All(w => own.Contains(w, StringComparison.OrdinalIgnoreCase))) return 0;
-        var all = own + " " + f.Group;
+        var all = $"{own} {f.Group} {CoreText.T(f.Group)}";
         return words.All(w => all.Contains(w, StringComparison.OrdinalIgnoreCase)) ? 1 : -1;
     }
 }

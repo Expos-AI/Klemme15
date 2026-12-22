@@ -100,18 +100,18 @@ public sealed record EcuIdentity
         {
             var parsed = string.Join("  ", new[]
             {
-                Variant is null ? null : $"Variant {Variant}",
-                PartNumber is null ? null : $"Part {PartNumber}",
-                HardwareVersion is null ? null : $"HW {HardwareVersion}",
-                SoftwareVersion is null ? null : $"SW {SoftwareVersion}",
-                CodingIndex is null ? null : $"CI {CodingIndex}",
-                ProductionDate is null ? null : $"made {ProductionDate}",
+                Variant is null ? null : CoreText.F($"Variant {Variant}"),
+                PartNumber is null ? null : CoreText.F($"Part {PartNumber}"),
+                HardwareVersion is null ? null : CoreText.F($"HW {HardwareVersion}"),
+                SoftwareVersion is null ? null : CoreText.F($"SW {SoftwareVersion}"),
+                CodingIndex is null ? null : CoreText.F($"CI {CodingIndex}"),
+                ProductionDate is null ? null : CoreText.F($"made {ProductionDate}"),
             }.Where(s => s is not null));
             if (parsed.Length > 0) return parsed;
             // Not decoded yet: show the start of the raw reply so it can be studied.
             if (Raw.TryGetValue("hex", out var hex) && hex.Length > 0)
                 return "ID " + string.Join(" ", hex.Chunk(2).Take(12).Select(c => new string(c))) + (hex.Length > 24 ? " ..." : "");
-            if (Raw.TryGetValue("negative", out var neg)) return $"Answered, ident refused ({neg})";
+            if (Raw.TryGetValue("negative", out var neg)) return CoreText.F($"Answered, ident refused ({neg})");
             return "";
         }
     }
@@ -193,12 +193,22 @@ public sealed record Fault
     /// <summary>Everything that says what the fault is, for keyword matching in any language: the meaning, its English and BMW's wording.</summary>
     public string MatchText => string.Join(" | ", new[] { Description, EnglishDescription, OfficialText }.Where(t => t is not null));
 
-    public string DisplayDescription => Description ?? "No description in database yet (please contribute one)";
+    public string DisplayDescription => Description ?? CoreText.T("No description in database yet (please contribute one)");
+
+    /// <summary><see cref="DisplayDescription"/> for reading: the ". Tip: " that marks the advice is in the app's language too.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string ShownDescription => DisplayDescription.Replace(". Tip: ", $". {CoreText.T("Tip")}: ", StringComparison.Ordinal);
 
     /// <summary>"Shadow / Info memory" for background entries, otherwise the fault state.</summary>
-    public string MemoryLabel => IsInfo || IsShadow ? InfoMemoryLabel : State.ToString();
+    public string MemoryLabel => IsInfo || IsShadow ? CoreText.T(InfoMemoryLabel) : State switch
+    {
+        FaultState.Present => CoreText.T("Present"),
+        FaultState.Stored => CoreText.T("Stored"),
+        FaultState.Intermittent => CoreText.T("Intermittent"),
+        _ => CoreText.T(State.ToString()),
+    };
 
-    public const string InfoMemoryLabel = "Shadow / Info memory";
+    public static readonly string InfoMemoryLabel = CoreText.Key("Shadow / Info memory");
 }
 
 public enum EcuScanStatus { Ok, Faults, NoResponse, Error, Skipped }
@@ -266,9 +276,10 @@ public sealed record VehicleScanResult
             var extras = silent.Count(e => e.Ecu.Optional);
             if (extras == 0) return null;
             if (extras == silent.Count)
-                return silent.Count == 1 ? "The one that didn't answer is an extra not every car has." : $"The {silent.Count} that didn't answer are all extras not every car has.";
+                return silent.Count == 1 ? CoreText.T("The one that didn't answer is an extra not every car has.") : CoreText.F($"The {silent.Count} that didn't answer are all extras not every car has.");
             var others = silent.Where(e => !e.Ecu.Optional).Select(e => e.Ecu.Name).ToList();
-            return $"{extras} of the {silent.Count} that didn't answer are extras not every car has; {(others.Count == 1 ? "the other is" : "the others are")} {string.Join(", ", others)}.";
+            return others.Count == 1 ? CoreText.F($"{extras} of the {silent.Count} that didn't answer are extras not every car has; the other is {others[0]}.")
+                : CoreText.F($"{extras} of the {silent.Count} that didn't answer are extras not every car has; the others are {string.Join(", ", others)}.");
         }
     }
 
@@ -279,8 +290,8 @@ public sealed record VehicleScanResult
     public string? UnreadNote => UnreadEcus switch
     {
         0 => null,
-        1 => "1 module answered but its fault memory couldn't be read, so its faults aren't shown: without BMW files Klemme15 can't decode it yet, and EDIABAS mode reads it in full. A warning light for it can still mean a stored fault.",
-        var n => $"{n} modules answered but their fault memory couldn't be read, so their faults aren't shown: without BMW files Klemme15 can't decode them yet, and EDIABAS mode reads them in full. A warning light for one of them can still mean a stored fault.",
+        1 => CoreText.T("1 module answered but its fault memory couldn't be read, so its faults aren't shown: without BMW files Klemme15 can't decode it yet, and EDIABAS mode reads it in full. A warning light for it can still mean a stored fault."),
+        var n => CoreText.F($"{n} modules answered but their fault memory couldn't be read, so their faults aren't shown: without BMW files Klemme15 can't decode them yet, and EDIABAS mode reads them in full. A warning light for one of them can still mean a stored fault."),
     };
     public int TotalFaults => Ecus.Sum(e => e.Faults.Count(f => !f.IsInfo));
     public int InfoEntries => Ecus.Sum(e => e.Faults.Count(f => f.IsInfo));

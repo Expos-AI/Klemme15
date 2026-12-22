@@ -12,6 +12,7 @@
 
 using System.Diagnostics;
 using System.IO.Ports;
+using Klemme15.Core;
 using Klemme15.Protocols.Transport;
 
 namespace Klemme15.Serial;
@@ -60,12 +61,12 @@ public sealed class SerialPortTransport(string portName) : ITransport
         catch (UnauthorizedAccessException e)
         {
             throw new Klemme15.Core.DiagnosticException(OperatingSystem.IsLinux()
-                ? $"Linux won't let Klemme15 open {portName}. Add yourself to the group that may use serial ports (Ubuntu, Debian, Fedora: sudo usermod -aG dialout $USER; Arch: uucp), then log out and back in."
-                : $"{portName} is in use by another program (INPA, ISTA, NCS Expert, a terminal). Close it and try again.", e);
+                ? CoreText.F($"Linux won't let Klemme15 open {portName}. Add yourself to the group that may use serial ports (Ubuntu, Debian, Fedora: sudo usermod -aG dialout $USER; Arch: uucp), then log out and back in.")
+                : CoreText.F($"{portName} is in use by another program (INPA, ISTA, NCS Expert, a terminal). Close it and try again."), e);
         }
         catch (Exception e) when (e is IOException or ArgumentException)
         {
-            throw new Klemme15.Core.DiagnosticException($"{portName} can't be opened: the cable may have been unplugged. Plug it back in, press Refresh and pick its port again. ({e.Message})", e);
+            throw new Klemme15.Core.DiagnosticException(CoreText.F($"{portName} can't be opened: the cable may have been unplugged. Plug it back in, press Refresh and pick its port again. ({e.Message})"), e);
         }
         _port.DtrEnable = false;
         _port.RtsEnable = false;
@@ -196,15 +197,15 @@ public static class PortDiscovery
             if (OperatingSystem.IsLinux() && CableInspector.SysfsDirs(Path.GetFileName(name)).Usb is { } usb)
             {
                 var vendor = File.ReadAllText(Path.Combine(usb, "idVendor")).Trim();
-                var product = File.Exists(Path.Combine(usb, "product")) ? File.ReadAllText(Path.Combine(usb, "product")).Trim() : "USB serial";
+                var product = File.Exists(Path.Combine(usb, "product")) ? File.ReadAllText(Path.Combine(usb, "product")).Trim() : CoreText.T("USB serial");
                 return (product, vendor == "0403");
             }
             if (OperatingSystem.IsMacOS())
-                return ("USB serial", name.Contains("usbserial", StringComparison.OrdinalIgnoreCase) && !name.Contains("wchusbserial", StringComparison.OrdinalIgnoreCase));
+                return (CoreText.T("USB serial"), name.Contains("usbserial", StringComparison.OrdinalIgnoreCase) && !name.Contains("wchusbserial", StringComparison.OrdinalIgnoreCase));
             if (OperatingSystem.IsWindows() && CableInspector.IsFtdiOnWindows(name))
-                return ("USB Serial Port (FTDI)", true);
+                return (CoreText.T("USB Serial Port (FTDI)"), true);
         }
         catch (Exception) { /* description is cosmetic */ }
-        return ("Serial port", false);
+        return (CoreText.T("Serial port"), false);
     }
 }

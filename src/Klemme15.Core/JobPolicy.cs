@@ -34,13 +34,13 @@ public static partial class JobPolicy
         var j = job.Trim().ToUpperInvariant();
         var s = sgbd.Trim().ToUpperInvariant();
         if (Flash().IsMatch(j))
-            return $"Klemme15 never flashes or reprograms a module's software, so it won't run {job}.";
+            return CoreText.F($"Klemme15 never flashes or reprograms a module's software, so it won't run {job}.");
         if (Immobiliser().IsMatch(j))
-            return $"Klemme15 never reads or changes keys or the immobiliser, so it won't run {job}.";
+            return CoreText.F($"Klemme15 never reads or changes keys or the immobiliser, so it won't run {job}.");
         if (Mileage().IsMatch(j) && !IsRead(j))
-            return $"Klemme15 only ever reads mileage, so it won't run {job}.";
+            return CoreText.F($"Klemme15 only ever reads mileage, so it won't run {job}.");
         if ((s.StartsWith("CAS", StringComparison.Ordinal) || s == "D_0040") && !IsRead(j) && !KeyModuleWrites.Contains(j))
-            return $"Klemme15 doesn't write to the key module (CAS), apart from clearing the steering lock's counters, so it won't run {job}.";
+            return CoreText.F($"Klemme15 doesn't write to the key module (CAS), apart from clearing the steering lock's counters, so it won't run {job}.");
         return null;
     }
 

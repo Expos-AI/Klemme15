@@ -25,13 +25,13 @@ public sealed record OfficialStatus(SgbdFolderSource? BmwFiles, UnifiedDbSource?
         get
         {
             var parts = new List<string>();
-            if (BmwFiles is not null) parts.Add($"your BMW files ({BmwFiles.VariantCount} modules, {BmwFiles.Folder})");
+            if (BmwFiles is not null) parts.Add(CoreText.F($"your BMW files ({BmwFiles.VariantCount} modules, {BmwFiles.Folder})"));
             if (Downloaded is not null)
-                parts.Add($"bmw-unified-db {Manifest?.Release ?? ""} ({Downloaded.VariantCount} modules, downloaded {Manifest?.Downloaded.ToString("yyyy-MM-dd") ?? "earlier"})".Replace("  ", " "));
-            var tables = Tables is { Count: > 0 } t ? $" Engine readings without BMW files: {t.Count} engine computers." : "";
+                parts.Add(CoreText.F($"bmw-unified-db {Manifest?.Release ?? ""} ({Downloaded.VariantCount} modules, downloaded {Manifest?.Downloaded.ToString("yyyy-MM-dd") ?? CoreText.T("earlier")})").Replace("  ", " "));
+            var tables = Tables is { Count: > 0 } t ? CoreText.F($" Engine readings without BMW files: {t.Count} engine computers.") : "";
             return parts.Count == 0
-                ? "Not set up: BMW codes use Klemme15's researched meanings only." + tables
-                : "Official BMW fault texts from " + string.Join(" and ", parts) + "." + tables;
+                ? CoreText.T("Not set up: BMW codes use Klemme15's researched meanings only.") + tables
+                : CoreText.T("Official BMW fault texts from ") + string.Join(CoreText.T(" and "), parts) + "." + tables;
         }
     }
 }

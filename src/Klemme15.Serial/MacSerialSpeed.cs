@@ -13,6 +13,7 @@
 using System.IO.Ports;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using Klemme15.Core;
 
 namespace Klemme15.Serial;
 
@@ -39,7 +40,7 @@ public static class MacSerialSpeed
         var fd = FileDescriptor(port);
         if (fd < 0 || !(TrySet(fd, IossioSpeed8, (ulong)baud) || TrySet(fd, IossioSpeed4, (uint)baud)))
             throw new PlatformNotSupportedException(
-                $"macOS wouldn't set the cable to {baud} baud. That's the speed generic OBD-II uses on K-line cars (E46 and older), so the engine's faults and live data can't be read this way on this Mac. Windows and Linux aren't affected. Please tell us in an issue, with your Mac model and cable.");
+                CoreText.F($"macOS wouldn't set the cable to {baud} baud. That's the speed generic OBD-II uses on K-line cars (E46 and older), so the engine's faults and live data can't be read this way on this Mac. Windows and Linux aren't affected. Please tell us in an issue, with your Mac model and cable."));
     }
 
     // .NET keeps the descriptor in SerialStream's private _handle; fall back to its first SafeHandle field.

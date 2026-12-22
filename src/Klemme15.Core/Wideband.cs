@@ -76,8 +76,8 @@ public static partial class WidebandLine
     }
 
     /// <summary>The two values a wideband adds to the Live data page.</summary>
-    public static readonly LiveParameter LambdaParameter = new() { Id = "wideband:lambda", Name = "Wideband lambda", Unit = "λ", Source = "wideband:lambda" };
-    public static readonly LiveParameter AfrParameter = new() { Id = "wideband:afr", Name = "Wideband AFR", Unit = ":1", Source = "wideband:afr" };
+    public static readonly LiveParameter LambdaParameter = new() { Id = "wideband:lambda", Name = CoreText.Key("Wideband lambda"), Unit = "λ", Source = "wideband:lambda" };
+    public static readonly LiveParameter AfrParameter = new() { Id = "wideband:afr", Name = CoreText.Key("Wideband AFR"), Unit = ":1", Source = "wideband:afr" };
 
     public static bool IsWidebandSource(string source) => source.StartsWith("wideband:", StringComparison.Ordinal);
 }

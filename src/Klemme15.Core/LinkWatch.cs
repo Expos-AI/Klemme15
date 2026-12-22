@@ -65,9 +65,9 @@ public sealed class LinkWatch
     {
         var quiet = now - _last;
         if (quiet >= Quiet)
-            return $"The car hasn't answered for {(int)quiet.TotalSeconds} seconds. Check that the ignition is still on and that the cable is pushed in at both ends. If this keeps happening, the cable may be failing: try another one (the cable guide has more). Klemme15 keeps trying.";
+            return CoreText.F($"The car hasn't answered for {(int)quiet.TotalSeconds} seconds. Check that the ignition is still on and that the cable is pushed in at both ends. If this keeps happening, the cable may be failing: try another one (the cable guide has more). Klemme15 keeps trying.");
         if (_empty >= EmptyUpdates)
-            return "The car stopped sending values. Check that the ignition is still on and that the cable is pushed in at both ends. If this keeps happening, the cable may be failing: try another one (the cable guide has more). Klemme15 keeps trying.";
+            return CoreText.T("The car stopped sending values. Check that the ignition is still on and that the cable is pushed in at both ends. If this keeps happening, the cable may be failing: try another one (the cable guide has more). Klemme15 keeps trying.");
         return null;
     }
 }

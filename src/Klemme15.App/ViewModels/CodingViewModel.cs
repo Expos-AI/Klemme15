@@ -55,7 +55,7 @@ public sealed class CodingToggleItem(string title, string description, string? c
     ToggleState state, int count, bool canWrite, Action<CodingToggleItem, bool> request, bool isPreset = false) : ViewModelBase
 {
     public CodingToggleItem(CodingToggle toggle, ToggleState state, int count, bool canWrite, Action<CodingToggleItem, bool> request)
-        : this(toggle.Title, toggle.Description, toggle.Caveat, [toggle], state, count, canWrite, request) { }
+        : this(CoreText.T(toggle.Title), CoreText.T(toggle.Description), toggle.Caveat is { } c ? CoreText.T(c) : null, [toggle], state, count, canWrite, request) { }
 
     /// <summary>The options this item switches (one for a single option).</summary>
     public IReadOnlyList<CodingToggle> Toggles { get; } = toggles;
@@ -73,7 +73,7 @@ public sealed class CodingToggleItem(string title, string description, string? c
         ToggleState.Unknown => Tr.Get("coding.state.unknown"),
         _ => Tr.Get("coding.state.unavailable"),
     };
-    public string IncludesText => IsPreset ? Tr.F("coding.preset.includes", string.Join(", ", Toggles.Select(t => t.Title.Split(':')[0]))) : "";
+    public string IncludesText => IsPreset ? Tr.F("coding.preset.includes", string.Join(", ", Toggles.Select(t => CoreText.T(t.Title).Split(':')[0]))) : "";
     public bool Available => State is not ToggleState.Unavailable;
     public bool CanTurnOn => canWrite && State is ToggleState.Off or ToggleState.Mixed;
     public bool CanTurnOff => canWrite && State is ToggleState.On or ToggleState.Mixed;
@@ -152,7 +152,7 @@ public sealed partial class CodingViewModel : PageViewModel
         get
         {
             if (_selected is not { } m || HasPresets) return "";
-            var names = CodingPresets.All.Where(p => p.Module.Equals(CodingProtocol.ShortName(m.Ecu), StringComparison.OrdinalIgnoreCase)).Select(p => p.Title).ToList();
+            var names = CodingPresets.All.Where(p => p.Module.Equals(CodingProtocol.ShortName(m.Ecu), StringComparison.OrdinalIgnoreCase)).Select(p => CoreText.T(p.Title)).ToList();
             if (names.Count == 0) return "";
             return Tr.F("coding.presets.locked", string.Join("; ", names), m.Identity?.PartNumber ?? Tr.Get("coding.unknown"));
         }
@@ -414,7 +414,7 @@ public sealed partial class CodingViewModel : PageViewModel
                 var members = preset.Toggles.Where(t => states.TryGetValue(t.Id, out var st) && st.State != ToggleState.Unavailable).ToList();
                 if (members.Count < 2) continue;   // a preset of one is just the option itself
                 var combined = CodingPresets.Combine(members.Select(t => states[t.Id].State));
-                Presets.Add(new CodingToggleItem(preset.Title, preset.Description, preset.Caveat, members, combined,
+                Presets.Add(new CodingToggleItem(CoreText.T(preset.Title), CoreText.T(preset.Description), preset.Caveat is { } caveat ? CoreText.T(caveat) : null, members, combined,
                     members.Sum(t => states[t.Id].Count), canWrite, (item, on) => Pending = (item, on), isPreset: true));
             }
         }

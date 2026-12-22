@@ -31,9 +31,16 @@ public enum MileageKind
     Reference,
 }
 
-/// <summary>One mileage figure a module remembers.</summary>
+/// <summary>Whose running count a figure is, so the two that matter can be compared in any language.</summary>
+public enum MileageOwner { Other, Engine, Cluster }
+
+/// <summary>One mileage figure a module remembers. <paramref name="What"/> is shown, so it's in the app's language.</summary>
 public sealed record MileageRecord(string Module, string What, MileageKind Kind, long Km)
 {
+    public MileageOwner Owner { get; init; } =
+        What.StartsWith("Engine", StringComparison.Ordinal) ? MileageOwner.Engine
+        : What.StartsWith("Cluster", StringComparison.Ordinal) ? MileageOwner.Cluster : MileageOwner.Other;
+
     /// <summary>Whether the figure takes part in the verdict (reference figures are only shown).</summary>
     public bool CountsForVerdict => Kind != MileageKind.Reference;
 }
@@ -53,16 +60,16 @@ public static class MileageJobs
     public static readonly IReadOnlyList<Job> All =
     [
         // The engine computer's own count ($22 40 22, "Batterie Powermanagement lesen"): survives a wound-back cluster.
-        new("STATUS_SYSTEMCHECK_PM_INFO_1", "", "STAT_KM_STAND_AKTUELL_WERT", MileageKind.Current, "Engine computer's own mileage count", e => e.IsEngine),
+        new("STATUS_SYSTEMCHECK_PM_INFO_1", "", "STAT_KM_STAND_AKTUELL_WERT", MileageKind.Current, CoreText.Key("Engine computer's own mileage count"), e => e.IsEngine),
         // The cluster's stored mileage from its service data ($21 B0), in 20 km steps (E6x, E7x, E8x, E9x clusters).
-        new("STATUS_BETRIEBSDATEN_HEADER", "", "STAT_AKT_KM_STAND_WERT", MileageKind.Current, "Cluster's stored mileage", IsCluster),
+        new("STATUS_BETRIEBSDATEN_HEADER", "", "STAT_AKT_KM_STAND_WERT", MileageKind.Current, CoreText.Key("Cluster's stored mileage"), IsCluster),
         // The E46-era cluster's total mileage.
-        new("STATUS_CAN_SIGNALE_LESEN", "", "STAT_KILOMETERSTAND_WERT", MileageKind.Current, "Cluster's total mileage", IsCluster),
+        new("STATUS_CAN_SIGNALE_LESEN", "", "STAT_KILOMETERSTAND_WERT", MileageKind.Current, CoreText.Key("Cluster's total mileage"), IsCluster),
         // Mileage when the module was last programmed ($23 ReadMemoryByAddress, the "Anwender-Info-Feld"), any module.
-        new("AIF_LESEN", "0", "AIF_KM", MileageKind.Programmed, "Mileage when last programmed", _ => true),
-        new("AIF_LESEN", "0", "AIF_KM_STAND", MileageKind.Programmed, "Mileage when last programmed", _ => true),
+        new("AIF_LESEN", "0", "AIF_KM", MileageKind.Programmed, CoreText.Key("Mileage when last programmed"), _ => true),
+        new("AIF_LESEN", "0", "AIF_KM_STAND", MileageKind.Programmed, CoreText.Key("Mileage when last programmed"), _ => true),
         // The key module's vehicle state ($22 1015). Shown only: its unit is pending validation.
-        new("STATUS_FZG_ZUSTAND", "", "MILE_KM", MileageKind.Reference, "Key module's vehicle state", IsKeyModule),
+        new("STATUS_FZG_ZUSTAND", "", "MILE_KM", MileageKind.Reference, CoreText.Key("Key module's vehicle state"), IsKeyModule),
     ];
 
     /// <summary>Values from Klemme15's own engine value tables (no BMW files), where the engine lists one.</summary>
@@ -97,19 +104,22 @@ public static class MileageReader
         {
             foreach (var ecu in modules)
             {
-                progress?.Report($"Reading the mileage {ecu.Name} remembers...");
+                progress?.Report(CoreText.F($"Reading the mileage {ecu.Name} remembers..."));
                 var sgbd = readings?.VariantOf(ecu) ?? ecu.Sgbd.FirstOrDefault() ?? $"D_{ecu.Address:X4}";
                 foreach (var job in MileageJobs.All.Where(j => j.AppliesTo(ecu)))
                 {
                     ct.ThrowIfCancellationRequested();
                     if (!MileageJobs.IsReadOnly(job.Name)) continue;   // belt and braces: never run anything else
-                    if (records.Any(r => r.Module == ecu.Name && r.What == job.What)) continue;   // AIF_KM or AIF_KM_STAND, not both
+                    if (records.Any(r => r.Module == ecu.Name && r.What == CoreText.T(job.What))) continue;   // AIF_KM or AIF_KM_STAND, not both
                     IReadOnlyList<IReadOnlyDictionary<string, string>> sets;
                     try { sets = await jobs.RunJobAsync(sgbd, job.Name, job.Arguments, ct); }
                     catch (OperationCanceledException) { throw; }
                     catch (Exception) { continue; }   // the module doesn't have this job
                     var value = sets.SelectMany(s => s).FirstOrDefault(kv => kv.Key.Equals(job.Result, StringComparison.OrdinalIgnoreCase)).Value;
-                    if (Parse(value) is { } km) records.Add(new(ecu.Name, job.What, job.Kind, km));
+                    if (Parse(value) is { } km) records.Add(new(ecu.Name, CoreText.T(job.What), job.Kind, km)
+                    {
+                        Owner = job.Kind != MileageKind.Current ? MileageOwner.Other : ecu.IsEngine ? MileageOwner.Engine : MileageOwner.Cluster,
+                    });
                 }
             }
         }
@@ -121,7 +131,7 @@ public static class MileageReader
                 {
                     var values = await readings.ReadAsync(engine, result, ct);
                     if (values.FirstOrDefault() is { } v && Parse(v.Number?.ToString(CultureInfo.InvariantCulture) ?? v.Text) is { } km)
-                        records.Add(new(engine.Name, "Engine computer's own mileage count", MileageKind.Current, km));
+                        records.Add(new(engine.Name, CoreText.T("Engine computer's own mileage count"), MileageKind.Current, km) { Owner = MileageOwner.Engine });
                 }
                 catch (OperationCanceledException) { throw; }
                 catch (Exception) { /* not in this engine's table */ }
@@ -151,9 +161,9 @@ public static class MileageAnalysis
         foreach (var e in scan.Ecus.Where(e => e.Status is EcuScanStatus.Ok or EcuScanStatus.Faults))
             foreach (var f in e.Faults)
                 if (f.Details.TryGetValue("Mileage", out var text) && MileageReader.Parse(text) is { } km)
-                    records.Add(new(e.Ecu.Name, $"Fault {f.Code} recorded", MileageKind.Event, km));
+                    records.Add(new(e.Ecu.Name, CoreText.F($"Fault {f.Code} recorded"), MileageKind.Event, km));
         foreach (var m in scan.CheckControl.Where(m => m.MileageKm is > 0 and < MileageReader.MaxPlausibleKm))
-            records.Add(new("Instrument cluster", $"Dash message {m.Code} ({m.Title}) shown", MileageKind.Event, m.MileageKm!.Value));
+            records.Add(new(CoreText.T("Instrument cluster"), CoreText.F($"Dash message {m.Code} ({m.Title}) shown"), MileageKind.Event, m.MileageKm!.Value));
         return records;
     }
 
@@ -167,11 +177,10 @@ public static class MileageAnalysis
         var current = counted.Where(r => r.Kind == MileageKind.Current).ToList();
 
         if (current.Count == 0)
-            notChecked.Add("The modules' own mileage counts (engine computer and cluster) weren't read. Use \"Read the mileage from every module\" " +
-                           "(or klemme15 mileage) with your BMW files (EDIABAS mode); without them, only engines whose value tables list it give a figure.");
+            notChecked.Add(CoreText.T("The modules' own mileage counts (engine computer and cluster) weren't read. Use \"Read the mileage from every module\" (or klemme15 mileage) with your BMW files (EDIABAS mode); without them, only engines whose value tables list it give a figure."));
         if (counted.Count == 0)
         {
-            notChecked.Add("Mileage cross-check: no module reported a mileage figure on this connection.");
+            notChecked.Add(CoreText.T("Mileage cross-check: no module reported a mileage figure on this connection."));
             return (items, notChecked);
         }
 
@@ -182,45 +191,48 @@ public static class MileageAnalysis
             if (above.Count > 0)
             {
                 var top = above[0];
-                var engine = above.FirstOrDefault(r => r.Kind == MileageKind.Current && r.What.StartsWith("Engine", StringComparison.Ordinal));
+                var engine = above.FirstOrDefault(r => r is { Kind: MileageKind.Current, Owner: MileageOwner.Engine });
                 var lead = engine is not null
-                    ? $"The engine computer has counted {F(engine.Km)}, but the odometer shows {F(odo)}. The engine computer keeps its own count, so this is the strongest sign that the odometer was wound back or the cluster was replaced."
-                    : $"{top.Module}: {Lower(top.What)} at {F(top.Km)}, but the odometer shows {F(odo)}.";
-                var more = above.Count > 1 ? $" {above.Count} figures in all are higher than the odometer." : "";
-                items.Add(new(CheckLevel.Warn, "Mileage doesn't add up",
-                    lead + more + " Either the odometer was wound back, or a module came from a higher-mileage car. Ask for the service history and for any cluster or module replacement; if neither explains it, walk away."));
+                    ? CoreText.F($"The engine computer has counted {F(engine.Km)}, but the odometer shows {F(odo)}. The engine computer keeps its own count, so this is the strongest sign that the odometer was wound back or the cluster was replaced.")
+                    : CoreText.F($"{top.Module}: {Lower(top.What)} at {F(top.Km)}, but the odometer shows {F(odo)}.");
+                var more = above.Count > 1 ? CoreText.F($" {above.Count} figures in all are higher than the odometer.") : "";
+                items.Add(new(CheckLevel.Warn, CoreText.T("Mileage doesn't add up"),
+                    lead + more + CoreText.T(" Either the odometer was wound back, or a module came from a higher-mileage car. Ask for the service history and for any cluster or module replacement; if neither explains it, walk away.")));
             }
         }
 
         // 2. The running counts against each other: a cluster far below the engine computer is the classic rollback.
-        var engineCount = current.Where(r => r.What.StartsWith("Engine", StringComparison.Ordinal)).MaxBy(r => r.Km);
-        var clusterCount = current.Where(r => r.What.StartsWith("Cluster", StringComparison.Ordinal)).MaxBy(r => r.Km);
+        var engineCount = current.Where(r => r.Owner == MileageOwner.Engine).MaxBy(r => r.Km);
+        var clusterCount = current.Where(r => r.Owner == MileageOwner.Cluster).MaxBy(r => r.Km);
         if (engineCount is not null && clusterCount is not null)
         {
             var gap = engineCount.Km - clusterCount.Km;
             if (gap > Tolerance)
-                items.Add(new(CheckLevel.Warn, "The engine computer has counted more than the cluster",
-                    $"Engine computer {F(engineCount.Km)}, cluster {F(clusterCount.Km)}: {F(gap)} apart. Either the cluster's mileage was wound back, or the cluster came from another car. Ask why."));
+                items.Add(new(CheckLevel.Warn, CoreText.T("The engine computer has counted more than the cluster"),
+                    CoreText.F($"Engine computer {F(engineCount.Km)}, cluster {F(clusterCount.Km)}: {F(gap)} apart. Either the cluster's mileage was wound back, or the cluster came from another car. Ask why.")));
             else if (-gap > ReplacedBelow)
-                items.Add(new(CheckLevel.Info, "The engine computer has counted less than the cluster",
-                    $"Engine computer {F(engineCount.Km)}, cluster {F(clusterCount.Km)}. That usually means the engine computer was replaced or reset at some point, not a wound-back odometer. Ask for the repair history."));
+                items.Add(new(CheckLevel.Info, CoreText.T("The engine computer has counted less than the cluster"),
+                    CoreText.F($"Engine computer {F(engineCount.Km)}, cluster {F(clusterCount.Km)}. That usually means the engine computer was replaced or reset at some point, not a wound-back odometer. Ask for the repair history.")));
         }
         if (odometerKm is { } o && engineCount is not null && o - engineCount.Km > ReplacedBelow && clusterCount is null)
-            items.Add(new(CheckLevel.Info, "The engine computer has counted less than the odometer",
-                $"Engine computer {F(engineCount.Km)}, odometer {F(o)}. That usually means the engine computer was replaced or reset at some point. Ask for the repair history."));
+            items.Add(new(CheckLevel.Info, CoreText.T("The engine computer has counted less than the odometer"),
+                CoreText.F($"Engine computer {F(engineCount.Km)}, odometer {F(o)}. That usually means the engine computer was replaced or reset at some point. Ask for the repair history.")));
 
         // 3. Nothing out of line.
         if (!items.Any(i => i.Level == CheckLevel.Warn))
         {
             var highest = counted.MaxBy(r => r.Km)!;
-            var kinds = current.Count > 0 ? $"{counted.Count} mileage figures, including {current.Count} running count{(current.Count == 1 ? "" : "s")}, agree" : $"{counted.Count} mileage figures agree";
-            items.Add(new(CheckLevel.Good, "Mileage records are consistent",
-                $"{kinds}. The highest is {F(highest.Km)} ({highest.Module}: {Lower(highest.What)})." +
-                (odometerKm is null ? " Enter the odometer reading to compare: it should be the same or a little higher." : $" The odometer shows {F(odometerKm.Value)}.") +
-                " This is a strong check, not proof: a professional rollback that also resets the engine computer can pass."));
+            var kinds = current.Count == 0 ? CoreText.F($"{counted.Count} mileage figures agree")
+                : current.Count == 1 ? CoreText.F($"{counted.Count} mileage figures, including 1 running count, agree")
+                : CoreText.F($"{counted.Count} mileage figures, including {current.Count} running counts, agree");
+            items.Add(new(CheckLevel.Good, CoreText.T("Mileage records are consistent"),
+                kinds + CoreText.F($". The highest is {F(highest.Km)} ({highest.Module}: {Lower(highest.What)}).") +
+                (odometerKm is null ? CoreText.T(" Enter the odometer reading to compare: it should be the same or a little higher.") : CoreText.F($" The odometer shows {F(odometerKm.Value)}.")) +
+                CoreText.T(" This is a strong check, not proof: a professional rollback that also resets the engine computer can pass.")));
         }
         return (items, notChecked);
     }
 
-    private static string Lower(string s) => s.Length > 0 ? char.ToLowerInvariant(s[0]) + s[1..] : s;
+    // In the middle of an English sentence only: a German noun keeps its capital.
+    private static string Lower(string s) => s.Length > 0 && !CoreText.Translated ? char.ToLowerInvariant(s[0]) + s[1..] : s;
 }

@@ -24,11 +24,37 @@ public static class CoreText
     /// <summary>English text to the current language, or null while everything is shown in English.</summary>
     public static Func<string, string>? Lookup { get; set; }
 
+    /// <summary>The language <see cref="Lookup"/> gives, for a report's lang attribute and for month names.</summary>
+    public static string Language { get; set; } = "en";
+
+    /// <summary>Month and day names in the app's language, whatever the computer's region ("März 2027").</summary>
+    public static CultureInfo Dates => Language == "en" ? CultureInfo.InvariantCulture : CultureInfo.GetCultureInfo(Language);
+
     /// <summary>True when texts are shown in a language other than English.</summary>
-    public static bool Translated => Lookup is not null;
+    public static bool Translated => Lookup is not null && !_english;
 
     /// <summary>The translation of an English text, or the English when there is none.</summary>
-    public static string T(string english) => Lookup?.Invoke(english) ?? english;
+    public static string T(string english) => (_english ? null : Lookup?.Invoke(english)) ?? english;
+
+    [ThreadStatic] private static bool _english;
+
+    /// <summary>Runs <paramref name="write"/> with English texts: a data file reads the same whatever language it was saved in.</summary>
+    public static T InEnglish<T>(Func<T> write)
+    {
+        var before = _english;
+        _english = true;
+        try { return write(); }
+        finally { _english = before; }
+    }
+
+    /// <summary>
+    /// Marks an English text that code compares, saves or keeps in a table, so it stays English there. Whatever shows
+    /// it passes it through <see cref="T"/>; the tests find it here and check that it has a translation.
+    /// </summary>
+    public static string Key(string english) => english;
+
+    /// <summary>A name in the middle of a sentence: lower case in English, as it is in a language that capitalises nouns.</summary>
+    public static string Inline(string english) => Translated ? T(english) : english.ToLowerInvariant();
 
     /// <summary>
     /// The same for a sentence with values in it. $"Coolant is {x:0} V" is looked up as "Coolant is {0:0} V".

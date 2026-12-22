@@ -39,12 +39,12 @@ public static partial class VehicleSearch
             var upper = code.ToUpperInvariant();
             return ([], upper[0] switch
             {
-                'F' or 'G' => $"{upper} is an F- or G-series car. They use an Ethernet (ENET) cable and aren't supported yet.",
-                'R' => $"{upper} is a Mini. Minis aren't supported yet.",
-                _ => $"{upper} isn't supported yet. Supported cars are listed below.",
+                'F' or 'G' => CoreText.F($"{upper} is an F- or G-series car. They use an Ethernet (ENET) cable and aren't supported yet."),
+                'R' => CoreText.F($"{upper} is a Mini. Minis aren't supported yet."),
+                _ => CoreText.F($"{upper} isn't supported yet. Supported cars are listed below."),
             });
         }
-        return ([], "No car matches that. Try the model and year, like \"2011 328i\", or the chassis code from the door jamb sticker, like \"E92\".");
+        return ([], CoreText.T("No car matches that. Try the model and year, like \"2011 328i\", or the chassis code from the door jamb sticker, like \"E92\"."));
     }
 
     private static bool Matches(VehicleMatch x, string token)

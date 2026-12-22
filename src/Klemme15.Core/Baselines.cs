@@ -39,7 +39,7 @@ public sealed record BaselineCurve
     /// <summary>A name when one profile has several curves of the same value ("Air mass at full throttle").</summary>
     public string? Name { get; init; }
 
-    public string Title => Name ?? $"{BaselineSignals.Label(Y)} across {BaselineSignals.Label(X).ToLowerInvariant()}";
+    public string Title => Name is not null ? CoreText.T(Name) : CoreText.F($"{CoreText.T(BaselineSignals.Label(Y))} across {CoreText.Inline(BaselineSignals.Label(X))}");
 }
 
 /// <summary>
@@ -64,10 +64,10 @@ public sealed record BaselineProfile
     public IReadOnlyList<string> Sources { get; init; } = [];
     public required IReadOnlyList<BaselineCurve> Curves { get; init; }
 
-    public string Trust => IsExample ? "Example from the demo car: not a real engine"
-        : IsModel ? "Physics model, not measured on a car: a wide band that catches big problems only"
-        : Cars >= 3 ? $"Built from {Cars} healthy cars"
-        : $"Built from {Cars} car{(Cars == 1 ? "" : "s")}: treat it as a hint";
+    public string Trust => IsExample ? CoreText.T("Example from the demo car: not a real engine")
+        : IsModel ? CoreText.T("Physics model, not measured on a car: a wide band that catches big problems only")
+        : Cars >= 3 ? CoreText.F($"Built from {Cars} healthy cars")
+        : Cars == 1 ? CoreText.T("Built from 1 car: treat it as a hint") : CoreText.F($"Built from {Cars} cars: treat it as a hint");
 
     public bool Fits(string? engineCode) => Engines.Count == 0 || engineCode is null
         || Engines.Any(e => engineCode.StartsWith(e, StringComparison.OrdinalIgnoreCase));
@@ -123,7 +123,7 @@ public static class BaselineSignals
 
     public static string Label(string id) => id switch
     {
-        "stft1+ltft1" => "Total trim bank 1", "stft2+ltft2" => "Total trim bank 2",
+        "stft1+ltft1" => CoreText.Key("Total trim bank 1"), "stft2+ltft2" => CoreText.Key("Total trim bank 2"),
         _ => GhostHunter.SignalLabels.Name(id),
     };
 
@@ -181,8 +181,8 @@ public static class BaselineAligner
             if (y >= r.P10 && y <= r.P90) inside++;
         }
         if (counted == 0 && filteredOut > 0)
-            return new(bins, 0, 0, 0, $"This baseline only counts readings where {curve.Filter}, and none of your log does (a cold engine runs richer on purpose). Record a drive once the engine is warm.");
-        if (counted == 0) return new(bins, 0, 0, 0, $"None of your log falls in the range this baseline covers ({curve.Points[0].X:0}-{curve.Points[^1].X:0} {Unit(curve.X)}).");
+            return new(bins, 0, 0, 0, CoreText.F($"This baseline only counts readings where {curve.Filter}, and none of your log does (a cold engine runs richer on purpose). Record a drive once the engine is warm."));
+        if (counted == 0) return new(bins, 0, 0, 0, CoreText.F($"None of your log falls in the range this baseline covers ({curve.Points[0].X:0}-{curve.Points[^1].X:0} {Unit(curve.X)})."));
         var share = (double)inside / counted;
         var offset = offsets.Count > 0 ? offsets.Average() : 0;
         return new(bins, share, offset, counted, Summarise(curve, bins, share, offset));
@@ -286,25 +286,26 @@ public static class BaselineAligner
         return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
     }
 
-    private static string Unit(string id) => GhostHunter.SignalLabels.Unit(id);
+    private static string Unit(string id) => DisplayUnits.Name(GhostHunter.SignalLabels.Unit(id));
 
     private static string Summarise(BaselineCurve curve, IReadOnlyList<BaselinePoint> yours, double share, double offset)
     {
-        var y = BaselineSignals.Label(curve.Y).ToLowerInvariant();
+        var y = CoreText.Inline(BaselineSignals.Label(curve.Y));
         var unit = Unit(curve.Y.Split('+')[0]);
         string V(double v) => v.ToString(Math.Abs(v) < 20 ? "0.0" : "0", CultureInfo.CurrentCulture) + (unit.Length > 0 ? (unit == "%" ? " %" : " " + unit) : "");
-        var head = $"{share:P0} of your readings sit inside the healthy range.";
+        var head = CoreText.F($"{share:P0} of your readings sit inside the healthy range.");
         // The stretch where you're furthest from the median, measured against the healthy spread there.
         var matched = yours.Select(b => (b, r: Nearest(curve, b.X))).Where(t => t.r is not null)
             .Select(t => (t.b, r: t.r!, dev: (t.b.Median - t.r!.Median) / Math.Max(1e-6, (t.r.P90 - t.r.P10) / 2))).ToList();
         if (matched.Count == 0) return head;
         var worst = matched.MaxBy(t => Math.Abs(t.dev));
-        if (Math.Abs(worst.dev) < 1) return head + $" Your {y} follows the healthy curve.";
-        var direction = worst.dev < 0 ? "below" : "above";
-        var text = head + $" Your {y} reads {direction} the healthy range around {worst.b.X:0} {Unit(curve.X)}: {V(worst.b.Median)} where healthy engines read {V(worst.r.Median)}.";
+        if (Math.Abs(worst.dev) < 1) return head + CoreText.F($" Your {y} follows the healthy curve.");
+        var text = head + (worst.dev < 0
+            ? CoreText.F($" Your {y} reads below the healthy range around {worst.b.X:0} {Unit(curve.X)}: {V(worst.b.Median)} where healthy engines read {V(worst.r.Median)}.")
+            : CoreText.F($" Your {y} reads above the healthy range around {worst.b.X:0} {Unit(curve.X)}: {V(worst.b.Median)} where healthy engines read {V(worst.r.Median)}."));
         // Mention the whole-curve shift too when it's large compared with the typical healthy spread.
         var spread = matched.Average(t => (t.r.P90 - t.r.P10) / 2);
-        if (Math.Abs(offset) >= spread) text += $" Across the whole range it's {V(Math.Abs(offset))} {(offset < 0 ? "lower" : "higher")} on average.";
+        if (Math.Abs(offset) >= spread) text += offset < 0 ? CoreText.F($" Across the whole range it's {V(Math.Abs(offset))} lower on average.") : CoreText.F($" Across the whole range it's {V(Math.Abs(offset))} higher on average.");
         return text;
     }
 }

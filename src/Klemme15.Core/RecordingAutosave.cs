@@ -97,5 +97,5 @@ public sealed class RecordingAutosave : IDisposable
     /// <summary>"12 November 2026, 14:05" from the file's name, for the offer to recover it.</summary>
     public static string When(string path) =>
         DateTime.TryParseExact(System.IO.Path.GetFileNameWithoutExtension(path)[Prefix.Length..], "yyyyMMdd-HHmmss", CultureInfo.InvariantCulture, DateTimeStyles.None, out var t)
-            ? t.ToString("d MMMM yyyy, HH:mm", CultureInfo.InvariantCulture) : "an earlier session";
+            ? t.ToString("d MMMM yyyy, HH:mm", CoreText.Dates) : CoreText.T("an earlier session");
 }

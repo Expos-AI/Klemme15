@@ -32,7 +32,12 @@ public sealed class LiveParameterViewModel(LiveParameter parameter) : ViewModelB
     private IReadOnlyList<double> _points = [];
 
     public LiveParameter Parameter { get; } = parameter;
-    public string Name => Parameter.Name;
+    /// <summary>The name as shown. Recordings and formulas keep <see cref="LiveParameter.Name"/>, which is the same in every language.</summary>
+    public string Name => CoreText.T(Parameter.Name);
+
+    /// <summary>Whether a formula means this value: by its name as shown or as recorded.</summary>
+    public bool IsCalled(string name) =>
+        Parameter.Name.Equals(name, StringComparison.OrdinalIgnoreCase) || Name.Equals(name, StringComparison.OrdinalIgnoreCase);
 
     /// <summary>A value the owner added (from the search here, the Readings page or the Expert page), which they can remove again.</summary>
     public bool IsAdded { get; init; }
@@ -57,7 +62,7 @@ public sealed class LiveParameterViewModel(LiveParameter parameter) : ViewModelB
     /// <summary>"Healthy, engine warm at idle: 700-800 rpm", one line per condition, in the units shown.</summary>
     public string NormalText => string.Join("\n", Normal.Select(n =>
     {
-        var (low, unit) = DisplayUnits.Convert(n.Low, n.Unit);
+        var (low, unit) = (DisplayUnits.Convert(n.Low, n.Unit).Value, DisplayUnits.Unit(n.Unit));
         var lo = low.ToString("0.##", CultureInfo.CurrentCulture);
         var range = n.High is { } h
             ? $"{lo}\u2013{DisplayUnits.Convert(h, n.Unit).Value.ToString("0.##", CultureInfo.CurrentCulture)} {unit}"
@@ -118,7 +123,7 @@ public sealed class FoundValueViewModel : ViewModelBase
     public FoundValue Found { get; }
     public string Job => Found.Reading.Job;
     public string Title => Found.Title;
-    public string Group => Found.Group;
+    public string Group => CoreText.T(Found.Group);
     public string Tooltip => Found.Reading.Comment is { } c ? $"{Job}: {c}" : Job;
     public bool IsAdded => _isAdded(Job);
     public bool IsBusy { get => _busy; private set { if (Set(ref _busy, value)) AddCommand.RaiseCanExecuteChanged(); } }
@@ -158,7 +163,7 @@ public sealed partial class LiveViewModel : PageViewModel
     {
         if (_recording is not { Length: 0 }) return;
         _columns = Selected.ToList();
-        Row("time," + string.Join(",", _columns.Select(p => $"\"{p.Name} ({p.Parameter.Unit})\"")));
+        Row("time," + string.Join(",", _columns.Select(p => $"\"{p.Parameter.Name} ({p.Parameter.Unit})\"")));
     }
 
     /// <summary>A copy of the recording on disk while it runs, so a crash or a flat laptop battery doesn't lose it.</summary>
@@ -548,7 +553,7 @@ public sealed partial class LiveViewModel : PageViewModel
                 // Two modules can both report "Battery voltage (V)": the first one ticked keeps the column.
                 var shown = new Dictionary<string, double?>();
                 foreach (var p in selected)
-                    shown.TryAdd(string.IsNullOrEmpty(p.Parameter.Unit) ? p.Name : $"{p.Name} ({p.Parameter.Unit})", p.Latest);
+                    shown.TryAdd(string.IsNullOrEmpty(p.Parameter.Unit) ? p.Parameter.Name : $"{p.Parameter.Name} ({p.Parameter.Unit})", p.Latest);
                 _session.LiveBuffer.Add(DateTimeOffset.Now, shown);
                 if (_recording is not null)
                     Row((DateTime.UtcNow - _recordingStarted).TotalSeconds.ToString("0.000", CultureInfo.InvariantCulture) + "," +

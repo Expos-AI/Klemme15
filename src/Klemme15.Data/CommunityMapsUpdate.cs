@@ -11,6 +11,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 using System.Text.Json;
+using Klemme15.Core;
 using Klemme15.Core.Coding;
 
 namespace Klemme15.Data;
@@ -38,21 +39,21 @@ public sealed record CommunityMapsUpdate(string Release, IReadOnlyList<VerifiedC
     /// <summary>What the owner reads before agreeing: one line per map, in plain words.</summary>
     public string Describe()
     {
-        if (!HasChanges) return $"The community maps in {Release} are the same as the ones you have. Nothing changes.";
-        var lines = new List<string> { $"Community maps from Klemme15 {Release}:" };
+        if (!HasChanges) return CoreText.F($"The community maps in {Release} are the same as the ones you have. Nothing changes.");
+        var lines = new List<string> { CoreText.F($"Community maps from Klemme15 {Release}:") };
         void List(string heading, IReadOnlyList<VerifiedCoding> maps)
         {
             if (maps.Count == 0) return;
             lines.Add("");
             lines.Add(heading);
-            lines.AddRange(maps.Take(20).Select(m => $"  {m.Chassis} {m.Module}, part {m.PartNumber}, coding index {m.CodingIndex}: {string.Join(", ", m.Toggles.Keys.Order())}"));
-            if (maps.Count > 20) lines.Add($"  and {maps.Count - 20} more");
+            lines.AddRange(maps.Take(20).Select(m => CoreText.F($"  {m.Chassis} {m.Module}, part {m.PartNumber}, coding index {m.CodingIndex}: {string.Join(", ", m.Toggles.Keys.Order())}")));
+            if (maps.Count > 20) lines.Add(CoreText.F($"  and {maps.Count - 20} more"));
         }
-        List("New:", Added);
-        List("Changed (these options now write something different):", Changed);
-        List("No longer included:", Removed);
+        List(CoreText.T("New:"), Added);
+        List(CoreText.T("Changed (these options now write something different):"), Changed);
+        List(CoreText.T("No longer included:"), Removed);
         lines.Add("");
-        lines.Add("Klemme15 backs up a module before using any map and puts the original back if anything reads back wrong. Maps can only change the comfort modules Klemme15 is allowed to code.");
+        lines.Add(CoreText.T("Klemme15 backs up a module before using any map and puts the original back if anything reads back wrong. Maps can only change the comfort modules Klemme15 is allowed to code."));
         return string.Join("\n", lines);
     }
 

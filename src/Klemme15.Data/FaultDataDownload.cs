@@ -37,13 +37,8 @@ public static class FaultDataDownload
     /// Said before every first download (app and command line): what this data is, whose it is, and that using it is
     /// the user's choice and responsibility. Klemme15 only fetches it from the project, on request.
     /// </summary>
-    public const string Notice =
-        "This download comes from bmw-unified-db, an independent community project (github.com/gediz/bmw-unified-db), " +
-        "not from Klemme15 and not from BMW. It contains fault texts and engine values derived from BMW's own diagnostic " +
-        "data, which that project says is copyrighted by BMW and published for interoperability and right to repair. " +
-        "Klemme15 doesn't include or host it: it downloads it from that project only when you ask, checks its checksum, " +
-        "and keeps it on your computer. Whether you may use it where you live, and on what terms, is your responsibility; " +
-        "the project's own terms apply. You don't need it: Klemme15 works without it, with its own researched meanings.";
+    public static string Notice =>
+        CoreText.T("This download comes from bmw-unified-db, an independent community project (github.com/gediz/bmw-unified-db), not from Klemme15 and not from BMW. It contains fault texts and engine values derived from BMW's own diagnostic data, which that project says is copyrighted by BMW and published for interoperability and right to repair. Klemme15 doesn't include or host it: it downloads it from that project only when you ask, checks its checksum, and keeps it on your computer. Whether you may use it where you live, and on what terms, is your responsibility; the project's own terms apply. You don't need it: Klemme15 works without it, with its own researched meanings.");
 
     /// <summary>Chassis the kept variants must be listed for (E9x is filed under E89 in BMW's data).</summary>
     private static readonly HashSet<string> Chassis = new(StringComparer.OrdinalIgnoreCase)
@@ -81,7 +76,7 @@ public static class FaultDataDownload
             var expected = sums.Split('\n')
                 .Select(l => l.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries))
                 .FirstOrDefault(p => p.Length == 2 && p[1].TrimStart('*') == AssetName)?[0]
-                ?? throw new DiagnosticException($"The fault database release does not list {AssetName}. Try again later or download it by hand from {ProjectUrl}.");
+                ?? throw new DiagnosticException(CoreText.F($"The fault database release does not list {AssetName}. Try again later or download it by hand from {ProjectUrl}."));
 
             using var response = await http.GetAsync(assetUrl, HttpCompletionOption.ResponseHeadersRead, ct);
             response.EnsureSuccessStatusCode();
@@ -104,7 +99,7 @@ public static class FaultDataDownload
             progress?.Report(1);
             var actual = await Task.Run(() => Convert.ToHexString(SHA256.HashData(buffer.GetBuffer().AsSpan(0, (int)buffer.Length))).ToLowerInvariant(), ct).ConfigureAwait(false);
             if (!actual.Equals(expected, StringComparison.OrdinalIgnoreCase))
-                throw new DiagnosticException("The downloaded fault database failed its checksum, so it was not used. Please try again.");
+                throw new DiagnosticException(CoreText.T("The downloaded fault database failed its checksum, so it was not used. Please try again."));
 
             buffer.Position = 0;
             // Checksum and unpacking take a second or two: keep them off the caller's (UI) thread.
@@ -173,7 +168,7 @@ public static class FaultDataDownload
                 count++;
             }
         }
-        if (count == 0) throw new DiagnosticException("The fault database archive had no usable module data.");
+        if (count == 0) throw new DiagnosticException(CoreText.T("The fault database archive had no usable module data."));
 
         if (Directory.Exists(folder)) Directory.Delete(folder, recursive: true);
         Directory.Move(staging, folder);

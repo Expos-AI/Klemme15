@@ -78,11 +78,12 @@ public static class BaselineDrift
             if (from is null && (detector.High || detector.Low)) from = log.Times[i] - log.Times[0];
         }
         if (detector.Samples == 0) return null;
-        var name = BaselineSignals.Label(curve.Y).ToLowerInvariant();
+        var name = CoreText.Inline(BaselineSignals.Label(curve.Y));
         var summary = from is { } t
-            ? $"Sustained drift: your {name} stayed {(above ? "above" : "below")} the healthy range from {t:m\\:ss} into the log (drift score {peak.ToString("0.0", CultureInfo.CurrentCulture)}; 1.0 is where drift counts as sustained)."
-            : peak >= 0.5 ? $"Your {name} left the healthy range for short stretches, not long enough to count as sustained drift."
-            : "No sustained drift from the healthy range.";
+            ? above ? CoreText.F($"Sustained drift: your {name} stayed above the healthy range from {t.ToString(@"m\:ss", CultureInfo.InvariantCulture)} into the log (drift score {peak:0.0}; 1.0 is where drift counts as sustained).")
+                : CoreText.F($"Sustained drift: your {name} stayed below the healthy range from {t.ToString(@"m\:ss", CultureInfo.InvariantCulture)} into the log (drift score {peak:0.0}; 1.0 is where drift counts as sustained).")
+            : peak >= 0.5 ? CoreText.F($"Your {name} left the healthy range for short stretches, not long enough to count as sustained drift.")
+            : CoreText.T("No sustained drift from the healthy range.");
         return new DriftResult(peak, above, from, detector.Samples, summary);
     }
 }

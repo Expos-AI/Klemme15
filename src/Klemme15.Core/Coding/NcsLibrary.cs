@@ -120,12 +120,12 @@ public sealed class NcsLibrary
             {
                 var names = module.Supported.Select(s => s.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
                 var overlap = (double)trace.Keys.Count(names.Contains) / trace.Count;
-                list.Add(new(f, overlap, $"{overlap:P0} of NCS Expert's settings are in this file"));
+                list.Add(new(f, overlap, CoreText.F($"{overlap:P0} of NCS Expert's settings are in this file")));
             }
             else
             {
                 var best = NcsLayout.Candidates.Max(l => NcsDecoder.Plausibility(module, l, blocks));
-                list.Add(new(f, best, $"{best:P0} of its multi-value settings decode to a known value"));
+                list.Add(new(f, best, CoreText.F($"{best:P0} of its multi-value settings decode to a known value")));
             }
         }
         return list.OrderByDescending(c => c.Score).ToList();

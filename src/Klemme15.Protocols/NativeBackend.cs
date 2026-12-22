@@ -131,10 +131,10 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
         }
         catch (Exception e) when (e is not DiagnosticException)
         {
-            throw new DiagnosticException($"Could not open {_transport.Name}: {e.Message}", e);
+            throw new DiagnosticException(CoreText.F($"Could not open {_transport.Name}: {e.Message}"), e);
         }
         if (_options.RequireIgnition && _transport.IgnitionOn == false)
-            throw new DiagnosticException("Ignition appears to be OFF (cable reports no terminal 15). Turn the key to position 2 and try again.");
+            throw new DiagnosticException(CoreText.T("Ignition appears to be OFF (cable reports no terminal 15). Turn the key to position 2 and try again."));
         if (_options.Mode == CableMode.DCan) UseFast();
         else UseDs2();
         return true;
@@ -219,7 +219,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
             {
                 UseFast();
                 var r = _fast.Request(ecu.Address, [Kwp2000.ReadDtcByStatus, 0x02, 0xFF, 0xFF], ct: ct);
-                BmwFastChannel.EnsurePositive(r, Kwp2000.ReadDtcByStatus, $"Reading faults from {ecu.Name}");
+                BmwFastChannel.EnsurePositive(r, Kwp2000.ReadDtcByStatus, CoreText.F($"Reading faults from {ecu.Name}"));
                 var count = r![1];
                 for (int i = 2, n = 0; i + 2 < r.Length && n < count; i += 3, n++)
                 {
@@ -271,7 +271,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                 }
                 UseDs2();
                 faults.AddRange(Ds2FaultMemory.Read(ecu, request => _ds2.Request(ecu.Address, request, ct: ct), Ds2Part(ecu, ct))
-                    ?? throw new DiagnosticException($"{ecu.Name} answered neither OBD-II on the K-line nor Klemme15's DS2 fault request. If the car has the round 20-pin plug and the 16-pin socket, try the other one."));
+                    ?? throw new DiagnosticException(CoreText.F($"{ecu.Name} answered neither OBD-II on the K-line nor Klemme15's DS2 fault request. If the car has the round 20-pin plug and the 16-pin socket, try the other one.")));
                 break;
             }
             case BusProtocol.Ds2 when !ecu.IsEngine:
@@ -285,8 +285,8 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                 var raw = _ds2.Request(ecu.Address, [Ds2.ReadFaultMemory], ct: ct);
                 var answered = raw is { Data.Length: > 0 } && raw.Data[0] == Ds2Frame.StatusOk;
                 throw new NotSupportedException(answered
-                    ? $"Klemme15 read this module's fault memory ({raw!.Data.Length - 1} bytes, kept in the traffic log) but can't decode it yet. EDIABAS mode reads it in full. To help decode it, share a snapshot with the traffic log, and say which faults or warning lights the car has."
-                    : "This module refused both ways Klemme15 asks for DS2 faults. Use EDIABAS mode, or share a snapshot with the traffic log so a decoder can be written.");
+                    ? CoreText.F($"Klemme15 read this module's fault memory ({raw!.Data.Length - 1} bytes, kept in the traffic log) but can't decode it yet. EDIABAS mode reads it in full. To help decode it, share a snapshot with the traffic log, and say which faults or warning lights the car has.")
+                    : CoreText.T("This module refused both ways Klemme15 asks for DS2 faults. Use EDIABAS mode, or share a snapshot with the traffic log so a decoder can be written."));
             }
             default:
             {
@@ -305,19 +305,19 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
         {
             case BusProtocol.BmwFast:
                 UseFast();
-                BmwFastChannel.EnsurePositive(_fast.Request(ecu.Address, [Kwp2000.ClearDtc, 0xFF, 0xFF], ct: ct), Kwp2000.ClearDtc, $"Clearing faults in {ecu.Name}");
+                BmwFastChannel.EnsurePositive(_fast.Request(ecu.Address, [Kwp2000.ClearDtc, 0xFF, 0xFF], ct: ct), Kwp2000.ClearDtc, CoreText.F($"Clearing faults in {ecu.Name}"));
                 if (ecu.IsEngine) _fast.Request(ecu.Address, [0x04], ct: ct);
                 ClearInfoMemory(ecu, ct);
                 break;
             case BusProtocol.Ds2 when !ecu.IsEngine || _noObd.Contains(ecu.Address):
                 // An engine computer that didn't answer OBD-II had its faults read over DS2, so they're cleared there too.
                 UseDs2();
-                Ds2Channel.EnsureOk(_ds2.Request(ecu.Address, [Ds2.ClearFaultMemory], ct: ct), $"Clearing faults in {ecu.Name}");
+                Ds2Channel.EnsureOk(_ds2.Request(ecu.Address, [Ds2.ClearFaultMemory], ct: ct), CoreText.F($"Clearing faults in {ecu.Name}"));
                 break;
             default:
                 UseObd();
                 if (!_obd.Request([0x04], ct).Any(p => p.Length > 0 && p[0] == 0x44))
-                    throw new DiagnosticException("Clearing the engine codes: the engine computer didn't confirm it. Switch the engine off, leave the ignition on, and try again.");
+                    throw new DiagnosticException(CoreText.T("Clearing the engine codes: the engine computer didn't confirm it. Switch the engine off, leave the ignition on, and try again."));
                 break;
         }
         return true;
@@ -337,7 +337,9 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
         // so with "not supported". That's the module's choice, not a failure: its fault memory was still cleared.
         if (InfoMemory.Declined(reply)) return;
         if (!InfoMemory.Cleared(reply))
-            throw new DiagnosticException($"Clearing the background entries in {ecu.Name}: {(reply is { Length: > 2 } && reply[0] == 0x7F ? "the module refused (" + Kwp2000.NegativeResponseText(reply[2]) + ")" : "the module didn't confirm it")}. Its fault memory was cleared.");
+            throw new DiagnosticException(reply is { Length: > 2 } && reply[0] == 0x7F
+                ? CoreText.F($"Clearing the background entries in {ecu.Name}: the module refused ({Kwp2000.NegativeResponseText(reply[2])}). Its fault memory was cleared.")
+                : CoreText.F($"Clearing the background entries in {ecu.Name}: the module didn't confirm it. Its fault memory was cleared."));
     }
 
     /// <summary>
@@ -361,7 +363,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
     public Task<byte[]?> RequestAsync(EcuDefinition ecu, byte[] request, CancellationToken ct = default) => OnBus<byte[]?>(() =>
     {
         if (ProtocolFor(ecu) != BusProtocol.BmwFast)
-            throw new NotSupportedException($"{ecu.Name} uses the older DS2 protocol; module readings for it need EDIABAS mode for now.");
+            throw new NotSupportedException(CoreText.F($"{ecu.Name} uses the older DS2 protocol; module readings for it need EDIABAS mode for now."));
         UseFast();
         return _fast.Request(ecu.Address, request, TimeSpan.FromMilliseconds(400), ct);
     }, ct);
@@ -381,11 +383,11 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
             if (ds2.Count > 0) values.AddRange(ReadDs2Engine(ecu, ds2, ct));
             var obd = parameters.Where(p => !Ds2EngineValues.IsDs2(p)).ToList();
             if (obd.Count == 0) return values;
-            const string NoObd = "the engine computer doesn't answer OBD-II here; see the (DS2) values";
+            var noObd = CoreText.T("the engine computer doesn't answer OBD-II here; see the (DS2) values");
             if (_noObd.Contains(ecu.Address) && ds2.Count > 0)
             {
                 // This engine computer didn't answer OBD-II; its DS2 values are read instead, so don't wait on it again.
-                values.AddRange(obd.Select(p => new LiveValue(p, null, NoObd, DateTimeOffset.Now)));
+                values.AddRange(obd.Select(p => new LiveValue(p, null, noObd, DateTimeOffset.Now)));
                 return values;
             }
             HashSet<byte>? supported;
@@ -393,7 +395,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
             catch (DiagnosticException) when (ds2.Count > 0)
             {
                 _noObd.Add(ecu.Address);
-                values.AddRange(obd.Select(p => new LiveValue(p, null, NoObd, DateTimeOffset.Now)));
+                values.AddRange(obd.Select(p => new LiveValue(p, null, noObd, DateTimeOffset.Now)));
                 return values;
             }
             foreach (var p in obd)
@@ -403,7 +405,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                 string? note = null;
                 if (!Obd2.TryGetPid(p, out var pid)) { }
                 else if (supported is not null && !supported.Contains(pid.Id))
-                    note = "not reported by this engine computer";
+                    note = CoreText.T("not reported by this engine computer");
                 else if (!Silenced((ecu.Address, pid.Id)))
                 {
                     value = ObdRequest(ecu, [0x01, pid.Id], ct).Select(r => Obd2.DecodeResponse(r, pid)).FirstOrDefault(v => v is not null);
@@ -412,7 +414,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                     _silentPids[key] = value is null ? _silentPids.GetValueOrDefault(key) + 1 : 0;
                     if (_silentPids[key] == SilentLimit) _silentSince[key] = DateTime.UtcNow;
                 }
-                values.Add(new LiveValue(p, value, value is null ? note ?? "no data" : null, DateTimeOffset.Now));
+                values.Add(new LiveValue(p, value, value is null ? note ?? CoreText.T("no data") : null, DateTimeOffset.Now));
             }
             return values;
         }, ct);
@@ -442,12 +444,12 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
             if (ident is not null) _ds2Parts[ecu.Address] = part;
         }
         if (part is null || !Ds2EngineValues.KnownParts.Contains(part))
-            return parameters.Select(p => new LiveValue(p, null, part is null ? "the engine computer didn't identify itself" : Ds2EngineValues.UnknownEngine, DateTimeOffset.Now)).ToList();
+            return parameters.Select(p => new LiveValue(p, null, part is null ? CoreText.T("the engine computer didn't identify itself") : Ds2EngineValues.UnknownEngine, DateTimeOffset.Now)).ToList();
         var reply = _ds2.Request(ecu.Address, Ds2EngineValues.Request, ct: ct);
         var data = reply?.Data ?? [];
         return parameters.Select(p => Ds2EngineValues.Decode(p, data) is { } v
             ? new LiveValue(p, v, null, DateTimeOffset.Now)
-            : new LiveValue(p, null, reply is null ? "no answer" : "no data", DateTimeOffset.Now)).ToList();
+            : new LiveValue(p, null, reply is null ? CoreText.T("no answer") : CoreText.T("no data"), DateTimeOffset.Now)).ToList();
     }
 
     private IEnumerable<byte[]> ObdRequest(EcuDefinition ecu, byte[] request, CancellationToken ct)
@@ -651,20 +653,20 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
             // page stops instead of each one finding out by itself.
             _line = LineState.Closed;
             try { _transport.Close(); } catch (Exception) { /* already gone */ }
-            var message = $"The cable stopped responding ({e.Message}). It may have been unplugged: check the plug at both ends, then connect again.";
+            var message = CoreText.F($"The cable stopped responding ({e.Message}). It may have been unplugged: check the plug at both ends, then connect again.");
             if (Interlocked.Exchange(ref _lostReported, 1) == 0 && ConnectionLost is { } lost) _ = Task.Run(() => lost(message));
             throw new DiagnosticException(message, e);
         }
         catch (TimeoutException e)
         {
             _line = LineState.Closed;
-            throw new DiagnosticException($"Cable error: {e.Message}. Is the cable still plugged in?", e);
+            throw new DiagnosticException(CoreText.F($"Cable error: {e.Message}. Is the cable still plugged in?"), e);
         }
         catch (Exception e) when (e is IndexOutOfRangeException or ArgumentException or FormatException or OverflowException or KeyNotFoundException or InvalidOperationException)
         {
             // The last line of defence against a damaged or unexpected answer: a clear message, never a crash.
             _line = LineState.Closed;
-            throw new DiagnosticException($"Klemme15 couldn't read the module's answer: it was damaged or in a layout it doesn't know ({e.GetType().Name}). Try again; the traffic log (Log page) has the bytes.", e);
+            throw new DiagnosticException(CoreText.F($"Klemme15 couldn't read the module's answer: it was damaged or in a layout it doesn't know ({e.GetType().Name}). Try again; the traffic log (Log page) has the bytes."), e);
         }
         finally
         {
