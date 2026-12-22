@@ -113,8 +113,7 @@
      "text": "Do not swap the piezo injectors between cylinders without recoding them: each is calibrated for its position. If a misfire stays on one cylinder after coil and plug, the injector is a common cause.",
      "engines": [
       "N54",
-      "N53",
-      "N55"
+      "N53"
      ]
     },
     {
