@@ -1,0 +1,2117 @@
+[
+ {
+  "module": "E9x.DME",
+  "code": "2A59",
+  "text": "The first eccentric shaft position sensor of the Valvetronic (variable valve lift) gives an implausible signal.",
+  "hint": "Check for oil in the sensor's connector before replacing the sensor.",
+  "engines": [
+   "N46"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=2184387",
+   "https://www.e90-forum.de/forum/thread/75669-n46-valvetronic-probleme/",
+   "https://www.motor-talk.de/forum/exzenterwellensensor-oder-stellmotor-tauschen-t3993355.html?page=1",
+   "https://www.e90-forum.de/forum/thread/58964-bmw-320i-e90-stellmotor-einabuen/"
+  ],
+  "notes": "Valvetronic numbering of the Bosch ME9/MEV9 engine computer."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2A5B",
+  "text": "The second (reference) eccentric shaft position sensor of the Valvetronic gives an implausible signal.",
+  "hint": "Check for oil in the sensor's connector before replacing the sensor.",
+  "engines": [
+   "N46"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=2184387",
+   "https://www.e90-forum.de/forum/thread/75669-n46-valvetronic-probleme/",
+   "https://www.motor-talk.de/forum/exzenterwellensensor-oder-stellmotor-tauschen-t3993355.html?page=1",
+   "https://www.e90-forum.de/forum/thread/58964-bmw-320i-e90-stellmotor-einabuen/"
+  ],
+  "notes": "Valvetronic numbering of the Bosch ME9/MEV9 engine computer."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2A5D",
+  "text": "The two Valvetronic eccentric shaft signals don't agree with each other.",
+  "engines": [
+   "N46"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1569388#post1569388",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1569396#post1569396",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1569782#post1569782"
+  ],
+  "notes": "Valvetronic numbering of the Bosch ME9/MEV9 engine computer."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2A61",
+  "text": "The Valvetronic couldn't learn its end stops.",
+  "hint": "Repeat the learning with a healthy battery first. If it fails again, look at the motor, its relay and the eccentric shaft.",
+  "engines": [
+   "N46"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/70975-bmw-e90-n46-bj-2006-not-lauf-stromversorgung-stellmotor/"
+  ],
+  "notes": "Valvetronic numbering of the Bosch ME9/MEV9 engine computer."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2A63",
+  "text": "The Valvetronic motor doesn't bring the eccentric shaft to the position it's told to.",
+  "engines": [
+   "N46"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.motor-talk.de/forum/exzenterwellensensor-oder-stellmotor-tauschen-t3993355.html?page=1"
+  ],
+  "notes": "Valvetronic numbering of the Bosch ME9/MEV9 engine computer."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2A67",
+  "text": "The engine computer has a problem driving the Valvetronic motor.",
+  "hint": "Check the motor's relay, supply voltage and connector before replacing the motor.",
+  "engines": [
+   "N46"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=2184387",
+   "https://www.e90-forum.de/forum/thread/75669-n46-valvetronic-probleme/",
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic350518_Fehlermeldung_2A70__2A67__2A6B_3er_BMW_-_E90___E91___E92___E93.html"
+  ],
+  "notes": "Valvetronic numbering of the Bosch ME9/MEV9 engine computer."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2A6B",
+  "text": "The Valvetronic is running with limited power, and the engine may be down on performance.",
+  "hint": "It normally comes with another Valvetronic fault such as 2A67 or 2A70. Fix that one first.",
+  "engines": [
+   "N46"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic350518_Fehlermeldung_2A70__2A67__2A6B_3er_BMW_-_E90___E91___E92___E93.html"
+  ],
+  "notes": "Valvetronic numbering of the Bosch ME9/MEV9 engine computer."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2A6F",
+  "text": "The smallest valve lift learned by the Valvetronic is outside its limit.",
+  "hint": "Often shows as a rough idle.",
+  "engines": [
+   "N46"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1590355#post1590355",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1357720#post1357720",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1357730#post1357730"
+  ],
+  "notes": "Valvetronic numbering of the Bosch ME9/MEV9 engine computer."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2A70",
+  "text": "The current drawn by the Valvetronic motor isn't plausible.",
+  "hint": "Check the motor's relay, supply and connector first. After that, a worn motor or a stiff eccentric shaft is the usual cause.",
+  "engines": [
+   "N46"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic350518_Fehlermeldung_2A70__2A67__2A6B_3er_BMW_-_E90___E91___E92___E93.html",
+   "https://www.e90post.com/forums/showthread.php?t=2158673",
+   "https://www.e90-forum.de/forum/thread/70975-bmw-e90-n46-bj-2006-not-lauf-stromversorgung-stellmotor/",
+   "https://www.motor-talk.de/forum/exzenterwellensensor-oder-stellmotor-tauschen-t3993355.html?page=1"
+  ],
+  "notes": "Valvetronic numbering of the Bosch ME9/MEV9 engine computer. Reported by an owner of a 320i with the N46B20 (Klemme15 issue 41)."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2F9E",
+  "text": "The oil level sensor in the sump gives an implausible signal.",
+  "hint": "The electronic oil level reading can't be trusted while this is stored. Check the oil another way, then the sensor and its connector.",
+  "engines": [
+   "N46"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://autoexplain.com/bmw-code-2f9e/",
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90post.com/forums/showthread.php?t=2158673",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1357720#post1357720"
+  ],
+  "notes": "Reported by an owner of a 320i with the N46B20 (Klemme15 issue 41)."
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2A83",
+  "text": "The intake VANOS (camshaft timing) doesn't reach the position it's told to.",
+  "hint": "Check oil level and condition first, then clean or swap the VANOS solenoid valve.",
+  "component": "vanos",
+  "engines": [
+   "N46"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=2158673"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2A84",
+  "text": "The intake VANOS (camshaft timing) doesn't reach the position it's told to.",
+  "hint": "Check oil level and condition first, then clean or swap the VANOS solenoid valve.",
+  "component": "vanos",
+  "engines": [
+   "N46"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=2158673"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2A88",
+  "text": "The exhaust VANOS (camshaft timing) doesn't reach the position it's told to.",
+  "hint": "Check oil level and condition first, then clean or swap the VANOS solenoid valve.",
+  "component": "vanos",
+  "engines": [
+   "N46"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=2144317",
+   "https://www.e90post.com/forums/showthread.php?t=2158673"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2E7C",
+  "text": "The engine computer sees a fault on the BSD line, the data wire shared by the alternator, battery sensor and oil level sensor.",
+  "hint": "Unplug those parts one at a time to find the one pulling the line down.",
+  "engines": [
+   "N46"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1793114#post1793114"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2EBE",
+  "text": "The engine computer gets no message from the alternator on the BSD line.",
+  "component": "battery",
+  "engines": [
+   "N46"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1793114#post1793114"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2F17",
+  "text": "The engine oil temperature reading was too high or isn't plausible.",
+  "engines": [
+   "N46"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1569388#post1569388",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1569396#post1569396",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1569782#post1569782"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "30E9",
+  "text": "The NOx storage catalytic converter no longer stores as much as it should.",
+  "hint": "Rule out fuel mixture, injector and NOx sensor faults first. They can make a healthy converter look worn.",
+  "component": "cat",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/hpfp/",
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1657378#post1657378",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1658450#post1658450"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "30EA",
+  "text": "The NOx storage catalytic converter is loaded with sulphur from the fuel.",
+  "hint": "The engine usually burns it off on a long, steady motorway drive, unless another fault blocks that.",
+  "component": "cat",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/hpfp/",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1613347#post1613347",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1373389#post1373389",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1473303#post1473303"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2AEC",
+  "text": "The NOx sensor's self-test has failed.",
+  "hint": "The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://bimmerprofs.com/nox-system-error-messages/",
+   "https://bimmerprofs.com/problems-performance-check-nox-sensor/",
+   "https://bimmerprofs.com/uneven-operation-trim-errors-rough-idle-hidden-cause/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2B05",
+  "text": "The NOx sensor's heater isn't working correctly.",
+  "hint": "The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/n43n53-operation-modes-check/",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1389052#post1389052",
+   "https://bimmerprofs.com/nox-system-error-messages/",
+   "https://bimmerprofs.com/problems-performance-check-nox-sensor/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "30DC",
+  "text": "The NOx sensor's heater isn't working correctly.",
+  "hint": "The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/n43n53-operation-modes-check/",
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90post.com/forums/showthread.php?t=2024476",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1613347#post1613347"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "30DA",
+  "text": "The NOx sensor takes too long to reach its working temperature.",
+  "hint": "The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/n43n53-operation-modes-check/",
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://bimmerprofs.com/nox-system-error-messages/",
+   "https://bimmerprofs.com/problems-performance-check-nox-sensor/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2AF2",
+  "text": "The NOx sensor's wide-band oxygen signal is faulty.",
+  "hint": "The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1320092#post1320092",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1613347#post1613347",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1675754#post1675754"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2B09",
+  "text": "The NOx sensor's wide-band oxygen signal is faulty.",
+  "hint": "The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/n43n53-operation-modes-check/",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1579067#post1579067",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1606660#post1606660",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1606682#post1606682"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2AF4",
+  "text": "The NOx sensor has an electrical fault in its wiring or inside the sensor.",
+  "hint": "The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1320092#post1320092",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1613347#post1613347",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1675754#post1675754"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2B0A",
+  "text": "The NOx sensor has an electrical fault in its wiring or inside the sensor.",
+  "hint": "The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/n43n53-operation-modes-check/",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1579067#post1579067",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1606660#post1606660",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1606682#post1606682"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2AF6",
+  "text": "The NOx sensor's narrow-band oxygen signal is faulty.",
+  "hint": "The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1613347#post1613347",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1675754#post1675754",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1805469#post1805469"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2B0B",
+  "text": "The NOx sensor's narrow-band oxygen signal is faulty.",
+  "hint": "The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/n43n53-operation-modes-check/",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1579067#post1579067",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1606660#post1606660",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1606682#post1606682"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2AF8",
+  "text": "The NOx sensor's wide-band oxygen signal is wrong while the car coasts with the fuel cut off.",
+  "hint": "The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1311395#post1311395",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1522998#post1522998",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1523020#post1523020"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2AFD",
+  "text": "The NOx sensor's narrow-band oxygen signal is wrong while the car coasts with the fuel cut off.",
+  "hint": "The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1675754#post1675754",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1522998#post1522998",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1523020#post1523020"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2AF9",
+  "text": "The NOx sensor still reports NOx while the car coasts with the fuel cut off.",
+  "hint": "The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/n43n53-operation-modes-check/",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1675754#post1675754",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1373389#post1373389",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1444497#post1444497"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "30E2",
+  "text": "The NOx sensor failed its check while the car coasts with the fuel cut off.",
+  "hint": "The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/n43n53-operation-modes-check/",
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://bimmerprofs.com/nox-system-error-messages/",
+   "https://bimmerprofs.com/problems-performance-check-nox-sensor/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2EAE",
+  "text": "The engine computer gets no message from the NOx sensor.",
+  "hint": "Check the sensor's 12 V supply, ground and data wires before replacing it.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/n43n53-operation-modes-check/",
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90post.com/forums/showthread.php?t=2024476",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1564646#post1564646"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "30D6",
+  "text": "The NOx sensor's reading isn't plausible.",
+  "hint": "It can also appear when a new sensor hasn't been taught to the engine computer.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/n43n53-operation-modes-check/",
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://bimmerprofs.com/nox-system-error-messages/",
+   "https://bimmerprofs.com/problems-performance-check-nox-sensor/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "30D8",
+  "text": "The engine computer considers the NOx sensor damaged.",
+  "hint": "The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/n43n53-operation-modes-check/",
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://bimmerprofs.com/nox-system-error-messages/",
+   "https://bimmerprofs.com/problems-performance-check-nox-sensor/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "30DE",
+  "text": "The NOx sensor and the oxygen sensors before the catalytic converter disagree about the mixture.",
+  "hint": "An exhaust leak between the sensors can cause this. Look for one before replacing the sensor.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/n43n53-operation-modes-check/",
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1522998#post1522998",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1523020#post1523020"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "30E0",
+  "text": "The NOx sensor's zero point has drifted too far.",
+  "hint": "The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/n43n53-operation-modes-check/",
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1518546#post1518546",
+   "https://bimmerprofs.com/nox-system-error-messages/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "30E4",
+  "text": "The NOx sensor is worn out by age.",
+  "hint": "The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/n43n53-operation-modes-check/",
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://bimmerprofs.com/nox-system-error-messages/",
+   "https://bimmerprofs.com/problems-performance-check-nox-sensor/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "30E6",
+  "text": "The NOx sensor reacts too slowly.",
+  "hint": "The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/n43n53-operation-modes-check/",
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1373389#post1373389",
+   "https://bimmerprofs.com/nox-system-error-messages/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2A2B",
+  "text": "The engine computer has reached the limit of its fuel mixture correction on bank 1.",
+  "hint": "Common causes: a leaking or worn injector, an air leak, or a wrong reading from an oxygen, pressure or air mass sensor.",
+  "component": "intake",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/nox-system-error-messages/",
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90post.com/forums/showthread.php?t=2024476",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1571496#post1571496"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2A2C",
+  "text": "The engine computer has reached the limit of its fuel mixture correction on bank 2.",
+  "hint": "Common causes: a leaking or worn injector, an air leak, or a wrong reading from an oxygen, pressure or air mass sensor.",
+  "component": "intake",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/nox-system-error-messages/",
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90post.com/forums/showthread.php?t=2024476",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1657378#post1657378"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "29F4",
+  "text": "The catalytic converter on bank 1 cleans the exhaust less well than it should.",
+  "hint": "Check for exhaust leaks and misfires first; both can damage a converter or make a good one look bad.",
+  "component": "cat",
+  "engines": [
+   "N43",
+   "N53",
+   "N51",
+   "N52",
+   "N52N",
+   "N54"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/nox-system-error-messages/",
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90post.com/forums/showthread.php?t=2024476",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1557331#post1557331"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "29F5",
+  "text": "The catalytic converter on bank 2 cleans the exhaust less well than it should.",
+  "hint": "Check for exhaust leaks and misfires first; both can damage a converter or make a good one look bad.",
+  "component": "cat",
+  "engines": [
+   "N43",
+   "N53",
+   "N51",
+   "N52",
+   "N52N",
+   "N54"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/nox-system-error-messages/",
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1557331#post1557331",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1557343#post1557343"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "29F1",
+  "text": "Measured high-pressure fuel rail pressure does not make sense compared with what the pump control expects.",
+  "hint": "Often stored together with 29F2 or 29DC; diagnose the fuel supply (HPFP, low-pressure pump, rail pressure sensor) as a whole.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/hpfp/",
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic372907w2_kraftstoffpumpe___kraftstoffdruck___Kat_Alterung_3er_BMW_-_E90___E91___E92___E93.html",
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1571496#post1571496"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "29F2",
+  "text": "High-pressure fuel rail pressure dropped below the target the engine computer asked for.",
+  "hint": "Common cause: failing HPFP; also check the low-pressure supply (in-tank pump, filter) since either side can trigger it.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/hpfp/",
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic372907w2_kraftstoffpumpe___kraftstoffdruck___Kat_Alterung_3er_BMW_-_E90___E91___E92___E93.html",
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1462490#post1462490"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2AAF",
+  "text": "The low-pressure (in-tank) fuel supply did not reach the pressure the engine computer requested.",
+  "hint": "Common on tuned cars. If it appears with other fuel codes, check the in-tank fuel pump, fuel filter and the fuel pump control module (EKPS).",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/hpfp/",
+   "https://obdthink.com/en/blog/bmw-5f3a-transfer-case-vtg-malfunction",
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic373868_Kraftstoffpumpe_Plausibilitaet_3er_BMW_-_E90___E91___E92___E93.html",
+   "https://www.e90post.com/forums/showthread.php?t=1345540"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "29F3",
+  "text": "Electrical fault in the low-pressure fuel sensor circuit.",
+  "hint": "This is a wiring/sensor fault, not a pressure problem: check the low-pressure sensor and its plug first.",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1560162#post1560162",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1575209#post1575209",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1580115#post1580115"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2FCA",
+  "text": "High fuel pressure was too low at the moment injection was about to start.",
+  "hint": "Common causes: a worn high-pressure pump, a weak in-tank pump, or a wrong reading from the rail pressure sensor.",
+  "component": "fuel_rail",
+  "engines": [
+   "N43",
+   "N53",
+   "N54"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/hpfp/",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1457669#post1457669",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1457683#post1457683"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2FDA",
+  "text": "High fuel pressure dropped too far while the injectors were working.",
+  "hint": "Common causes: a worn high-pressure pump, a weak in-tank pump, or a wrong reading from the rail pressure sensor.",
+  "component": "fuel_rail",
+  "engines": [
+   "N43",
+   "N53",
+   "N54"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://bimmerprofs.com/hpfp/",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1457669#post1457669",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1457683#post1457683"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "30C1",
+  "text": "The engine computer can't get the oil pressure control to the pressure it wants (oil pressure control fault).",
+  "hint": "Check the oil level and that the oil is the right specification first; then the oil pressure sensor and its wiring.",
+  "engines": [
+   "N43"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1320092#post1320092",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1777302#post1777302",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1444497#post1444497",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1311395#post1311395"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2E85",
+  "text": "Communication with the electric coolant pump failed, possibly due to its power supply.",
+  "hint": "Check the pump's fuse, power and ground wiring and connector; if they are good, the pump is the usual culprit.",
+  "engines": [
+   "N43",
+   "N54"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1613347#post1613347",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1626064#post1626064",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1628571#post1628571",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1636511#post1636511"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2D2A",
+  "text": "The learned correction for the intake manifold pressure sensor is outside its limits.",
+  "component": "intake",
+  "engines": [
+   "N43",
+   "N53"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1593169#post1593169",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1648486#post1648486",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1744595#post1744595"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2A0F",
+  "text": "The engine computer couldn't learn the end positions of the EGR valve.",
+  "hint": "Common cause: soot in the valve.",
+  "component": "intake",
+  "engines": [
+   "N43"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1651278#post1651278",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1651281#post1651281"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2AA1",
+  "text": "The exhaust camshaft sensor's signal is missing or wrong.",
+  "component": "cam_sensor",
+  "engines": [
+   "N43"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1623090#post1623090",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1623095#post1623095",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1623340#post1623340"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2A43",
+  "text": "The Valvetronic motor is close to overheating, so the engine computer is protecting it.",
+  "hint": "Common causes: a tired motor or a stiff eccentric shaft. If it returns, have the motor's current checked.",
+  "engines": [
+   "N51",
+   "N52",
+   "N52N"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=814611",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1557331#post1557331",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1557343#post1557343",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1557357#post1557357"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2A7A",
+  "text": "The exhaust VANOS (camshaft timing) didn't move correctly during a cold start.",
+  "hint": "On some of these engines the bolts of the VANOS unit work loose, and BMW replaces the bolts or the unit. Check oil and solenoid valves first.",
+  "component": "vanos",
+  "engines": [
+   "N51",
+   "N52",
+   "N52N"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10149287-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2A7C",
+  "text": "The intake VANOS (camshaft timing) didn't move correctly during a cold start.",
+  "hint": "On some of these engines the bolts of the VANOS unit work loose, and BMW replaces the bolts or the unit. Check oil and solenoid valves first.",
+  "component": "vanos",
+  "engines": [
+   "N51",
+   "N52",
+   "N52N"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146779-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147123-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147758-9999.pdf",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10149279-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2A1A",
+  "text": "The fuel tank vent system isn't drawing fuel vapour the way it should.",
+  "hint": "Common cause: a sticking tank vent valve or a split hose.",
+  "component": "evap",
+  "engines": [
+   "N51",
+   "N52",
+   "N52N"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://static.nhtsa.gov/odi/tsbs/2012/SB-10039765-6607.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2E19",
+  "text": "The ignition circuit for cylinder 2 has a fault.",
+  "hint": "Swap the coil with another cylinder. If the fault moves, the coil is bad; if not, check plug and wiring.",
+  "component": "cyl2",
+  "engines": [
+   "N51",
+   "N52",
+   "N52N"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1629102#post1629102",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1629132#post1629132",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1713046#post1713046"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2E68",
+  "text": "The signal from knock sensor 1 isn't valid.",
+  "hint": "Check the sensor's connector and mounting bolt before replacing it.",
+  "component": "knock",
+  "engines": [
+   "N51",
+   "N52",
+   "N52N"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1308914#post1308914",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1308922#post1308922",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1309068#post1309068"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2E77",
+  "text": "The supply voltage to the ignition coils was missing or too low.",
+  "hint": "Check the relay, fuses and wiring that feed the coils.",
+  "engines": [
+   "N51",
+   "N52",
+   "N52N"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1702372#post1702372",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1735030#post1735030",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1735037#post1735037"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2EF5",
+  "text": "The circuit of the electrically heated thermostat has a fault.",
+  "hint": "Common cause: the thermostat's heater has failed, so the thermostat is replaced as a unit.",
+  "component": "thermostat",
+  "engines": [
+   "N51",
+   "N52",
+   "N52N"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1628118#post1628118",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1648019#post1648019",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1648035#post1648035"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2F0D",
+  "text": "The circuit that drives the radiator shutter behind the grille has a fault.",
+  "component": "fan",
+  "engines": [
+   "N51",
+   "N52",
+   "N52N"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1676105#post1676105",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1676129#post1676129",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1706405#post1706405"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2F71",
+  "text": "The circuit of the small fan that cools the engine computer's box has a fault.",
+  "hint": "Usually the fan itself. The box can overheat without it, so replace it.",
+  "engines": [
+   "N51",
+   "N52",
+   "N52N",
+   "N54"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1629102#post1629102",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1629132#post1629132",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1364402#post1364402"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2F6C",
+  "text": "The circuit that drives the exhaust flap has a fault.",
+  "hint": "Common after an exhaust swap or when the flap's plug has been pulled on purpose.",
+  "engines": [
+   "N51",
+   "N52",
+   "N52N",
+   "N54"
+  ],
+  "usually_harmless": true,
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1660607#post1660607",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1499810#post1499810",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1502595#post1502595"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2C3D",
+  "text": "The oxygen sensor before the catalytic converter on bank 1 has a wiring fault.",
+  "component": "o2_b1s1",
+  "engines": [
+   "N51",
+   "N52",
+   "N52N"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1648076#post1648076",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1648078#post1648078",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1648286#post1648286"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2C9D",
+  "text": "The heater circuit of the oxygen sensor before the catalytic converter on bank 2 has a fault.",
+  "component": "o2_b2s1",
+  "engines": [
+   "N51",
+   "N52",
+   "N52N",
+   "N54"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1553688#post1553688",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1650711#post1650711",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1650712#post1650712"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2F63",
+  "text": "The brake light switch gives signals that don't agree.",
+  "hint": "Common cause: a worn brake light switch above the pedal. Check that the brake lights work.",
+  "engines": [
+   "N54"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1627127#post1627127"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2C57",
+  "text": "Boost pressure is lower than the engine computer asked for.",
+  "hint": "Check the charge pipe, hoses and wastegate before the turbo.",
+  "component": "turbo",
+  "engines": [
+   "N55"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1151688",
+   "https://www.e90post.com/forums/showthread.php?t=1180247",
+   "https://www.e90post.com/forums/showthread.php?t=2103660",
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10151257-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2C58",
+  "text": "The engine computer has switched boost off to protect the engine.",
+  "hint": "Another fault caused it. Fix the boost or fuel fault stored with it first.",
+  "component": "turbo",
+  "engines": [
+   "N55"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1126183",
+   "https://www.e90post.com/forums/showthread.php?t=1560261"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2DCE",
+  "text": "The Valvetronic (variable valve lift) can't be adjusted.",
+  "hint": "Common causes: the Valvetronic motor, its wiring, or a stiff eccentric shaft.",
+  "engines": [
+   "N20",
+   "N55"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10151257-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "36AE",
+  "text": "The current drawn by the Valvetronic motor isn't plausible.",
+  "engines": [
+   "N20",
+   "N55"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147595-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2DE2",
+  "text": "One of the Valvetronic motor's three phase wires is open.",
+  "hint": "Check the motor's connector and harness before replacing the motor.",
+  "engines": [
+   "N20",
+   "N55"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/printthread.php?t=1827173",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147595-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2DE3",
+  "text": "One of the Valvetronic motor's three phase wires is open.",
+  "hint": "Check the motor's connector and harness before replacing the motor.",
+  "engines": [
+   "N20",
+   "N55"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147595-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2DE4",
+  "text": "One of the Valvetronic motor's three phase wires is open.",
+  "hint": "Check the motor's connector and harness before replacing the motor.",
+  "engines": [
+   "N20",
+   "N55"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/printthread.php?t=1827173",
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147595-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "3164",
+  "text": "The second inlet of the fuel tank vent system isn't working correctly.",
+  "component": "evap",
+  "engines": [
+   "N20",
+   "N55"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10151257-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2775",
+  "text": "Less air reaches the engine than the engine computer expects.",
+  "component": "intake",
+  "engines": [
+   "N20",
+   "N55"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2016/MC-10151257-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2D54",
+  "text": "The exhaust VANOS (camshaft timing) couldn't be controlled during a cold start.",
+  "hint": "Check oil and solenoid valves first. On some of these engines the bolts of the VANOS unit work loose.",
+  "component": "vanos",
+  "engines": [
+   "N55"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10149287-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2D55",
+  "text": "The intake VANOS (camshaft timing) couldn't be controlled during a cold start.",
+  "hint": "Check oil and solenoid valves first. On some of these engines the bolts of the VANOS unit work loose.",
+  "component": "vanos",
+  "engines": [
+   "N55"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1560261",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10149287-9999.pdf"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2CF4",
+  "text": "The oxygen sensor before the catalytic converter reacts too slowly.",
+  "component": "o2_b1s1",
+  "engines": [
+   "N55"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=2103660"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "387F",
+  "text": "The car drew too much current while it was parked.",
+  "hint": "Look for whatever kept the car awake before replacing the battery.",
+  "component": "battery",
+  "engines": [
+   "N55"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/printthread.php?t=1827173",
+   "https://www.e90post.com/forums/showthread.php?t=1151688",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1680528#post1680528",
+   "https://www.e90-forum.de/forum/thread/49650-fehlerspeicher-analyse-thread-bimmer-dtc-com/?postID=1684035#post1684035"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2B21",
+  "text": "The throttle actuator on bank 1 failed the check made before it starts moving.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S65"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.ecutesting.com/common-faults/bmw/m3-m5-throttle-actuator-rebuild/",
+   "https://www.m-community.net/forum/thread/1368-fehler-drosselklappensteller-nach-tausch/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2B22",
+  "text": "The throttle actuator on bank 2 failed the check made before it starts moving.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S65"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.ecutesting.com/common-faults/bmw/m3-m5-throttle-actuator-rebuild/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2B14",
+  "text": "The throttle actuator on bank 1 couldn't complete its start-up routine.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S65"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.m-community.net/forum/thread/1433-e92-m3-problem-mit-drosselklappenstellern-trotz-austausch-rebuild-uk-sporadische/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2B2D",
+  "text": "The throttle actuator on bank 2 couldn't complete its start-up routine.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S65"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.m-community.net/forum/thread/1368-fehler-drosselklappensteller-nach-tausch/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2B15",
+  "text": "The throttle actuator on bank 1 doesn't follow the position it's told to.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S65"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.ecutesting.com/common-faults/bmw/m3-m5-throttle-actuator-rebuild/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2B16",
+  "text": "The throttle actuator on bank 2 doesn't follow the position it's told to.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S65"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.ecutesting.com/common-faults/bmw/m3-m5-throttle-actuator-rebuild/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2B25",
+  "text": "The engine computer's monitoring of the throttles on bank 1 found a fault.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S65"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.ecutesting.com/common-faults/bmw/m3-m5-throttle-actuator-rebuild/",
+   "https://www.m-community.net/forum/thread/1433-e92-m3-problem-mit-drosselklappenstellern-trotz-austausch-rebuild-uk-sporadische/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2B26",
+  "text": "The engine computer's monitoring of the throttles on bank 2 found a fault.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S65"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.ecutesting.com/common-faults/bmw/m3-m5-throttle-actuator-rebuild/",
+   "https://www.m-community.net/forum/thread/1433-e92-m3-problem-mit-drosselklappenstellern-trotz-austausch-rebuild-uk-sporadische/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "27A1",
+  "text": "The enable wire to the throttle actuator on bank 1 has a fault.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S65"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.ecutesting.com/common-faults/bmw/m3-m5-throttle-actuator-rebuild/",
+   "https://www.m-community.net/forum/thread/71-drosselklappenstellmotor/?pageNo=3",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "27A2",
+  "text": "The enable wire to the throttle actuator on bank 2 has a fault.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S65"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.ecutesting.com/common-faults/bmw/m3-m5-throttle-actuator-rebuild/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "CDBF",
+  "text": "The engine computer gets no valid message from the throttle actuator on bank 1.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S65"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic362447_Drosselklappen_Fehlermeldung_3er_BMW_-_E90___E91___E92___E93.html",
+   "https://www.m-community.net/forum/thread/1433-e92-m3-problem-mit-drosselklappenstellern-trotz-austausch-rebuild-uk-sporadische/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "CDC0",
+  "text": "The engine computer gets no valid message from the throttle actuator on bank 2.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S65"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.m-community.net/forum/thread/1368-fehler-drosselklappensteller-nach-tausch/",
+   "https://www.m-community.net/forum/thread/1433-e92-m3-problem-mit-drosselklappenstellern-trotz-austausch-rebuild-uk-sporadische/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "CD93",
+  "text": "The data bus between the engine computer and the throttle actuators has failed.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S65"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic362447_Drosselklappen_Fehlermeldung_3er_BMW_-_E90___E91___E92___E93.html",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E9x.DME",
+  "code": "2B57",
+  "text": "The engine computer has switched to its emergency programme and limits power.",
+  "hint": "This is a result, not the cause. Look for a throttle actuator fault stored with it.",
+  "component": "throttle",
+  "engines": [
+   "S65"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.ecutesting.com/common-faults/bmw/m3-m5-throttle-actuator-rebuild/"
+  ]
+ },
+ {
+  "module": "E60.DME",
+  "code": "2B21",
+  "text": "The throttle actuator on bank 1 failed the check made before it starts moving.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S85"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.ecutesting.com/common-faults/bmw/m3-m5-throttle-actuator-rebuild/",
+   "https://www.m-community.net/forum/thread/1368-fehler-drosselklappensteller-nach-tausch/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E60.DME",
+  "code": "2B22",
+  "text": "The throttle actuator on bank 2 failed the check made before it starts moving.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S85"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.ecutesting.com/common-faults/bmw/m3-m5-throttle-actuator-rebuild/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E60.DME",
+  "code": "2B14",
+  "text": "The throttle actuator on bank 1 couldn't complete its start-up routine.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S85"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.m-community.net/forum/thread/1433-e92-m3-problem-mit-drosselklappenstellern-trotz-austausch-rebuild-uk-sporadische/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E60.DME",
+  "code": "2B2D",
+  "text": "The throttle actuator on bank 2 couldn't complete its start-up routine.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S85"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.m-community.net/forum/thread/1368-fehler-drosselklappensteller-nach-tausch/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E60.DME",
+  "code": "2B15",
+  "text": "The throttle actuator on bank 1 doesn't follow the position it's told to.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S85"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.ecutesting.com/common-faults/bmw/m3-m5-throttle-actuator-rebuild/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E60.DME",
+  "code": "2B16",
+  "text": "The throttle actuator on bank 2 doesn't follow the position it's told to.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S85"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.ecutesting.com/common-faults/bmw/m3-m5-throttle-actuator-rebuild/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E60.DME",
+  "code": "2B25",
+  "text": "The engine computer's monitoring of the throttles on bank 1 found a fault.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S85"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.ecutesting.com/common-faults/bmw/m3-m5-throttle-actuator-rebuild/",
+   "https://www.m-community.net/forum/thread/1433-e92-m3-problem-mit-drosselklappenstellern-trotz-austausch-rebuild-uk-sporadische/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E60.DME",
+  "code": "2B26",
+  "text": "The engine computer's monitoring of the throttles on bank 2 found a fault.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S85"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.ecutesting.com/common-faults/bmw/m3-m5-throttle-actuator-rebuild/",
+   "https://www.m-community.net/forum/thread/1433-e92-m3-problem-mit-drosselklappenstellern-trotz-austausch-rebuild-uk-sporadische/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E60.DME",
+  "code": "27A1",
+  "text": "The enable wire to the throttle actuator on bank 1 has a fault.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S85"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.ecutesting.com/common-faults/bmw/m3-m5-throttle-actuator-rebuild/",
+   "https://www.m-community.net/forum/thread/71-drosselklappenstellmotor/?pageNo=3",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E60.DME",
+  "code": "27A2",
+  "text": "The enable wire to the throttle actuator on bank 2 has a fault.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S85"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.ecutesting.com/common-faults/bmw/m3-m5-throttle-actuator-rebuild/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E60.DME",
+  "code": "CDBF",
+  "text": "The engine computer gets no valid message from the throttle actuator on bank 1.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S85"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic362447_Drosselklappen_Fehlermeldung_3er_BMW_-_E90___E91___E92___E93.html",
+   "https://www.m-community.net/forum/thread/1433-e92-m3-problem-mit-drosselklappenstellern-trotz-austausch-rebuild-uk-sporadische/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E60.DME",
+  "code": "CDC0",
+  "text": "The engine computer gets no valid message from the throttle actuator on bank 2.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S85"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.m-community.net/forum/thread/1368-fehler-drosselklappensteller-nach-tausch/",
+   "https://www.m-community.net/forum/thread/1433-e92-m3-problem-mit-drosselklappenstellern-trotz-austausch-rebuild-uk-sporadische/",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E60.DME",
+  "code": "CD93",
+  "text": "The data bus between the engine computer and the throttle actuators has failed.",
+  "hint": "Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first.",
+  "component": "throttle",
+  "engines": [
+   "S85"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.bmw-syndikat.de/bmwsyndikatforum/topic362447_Drosselklappen_Fehlermeldung_3er_BMW_-_E90___E91___E92___E93.html",
+   "https://www.rebuild.org.uk/articles/fault-codes/"
+  ]
+ },
+ {
+  "module": "E60.DME",
+  "code": "2B57",
+  "text": "The engine computer has switched to its emergency programme and limits power.",
+  "hint": "This is a result, not the cause. Look for a throttle actuator fault stored with it.",
+  "component": "throttle",
+  "engines": [
+   "S85"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://www.ecutesting.com/common-faults/bmw/m3-m5-throttle-actuator-rebuild/"
+  ]
+ },
+ {
+  "module": "E60.DME",
+  "code": "2A8A",
+  "text": "The learned end stop of the intake VANOS on bank 1 is outside its limits.",
+  "hint": "If it stays after the VANOS or timing has been repaired, the engine computer's stored values have to be cleared with a BMW service function.",
+  "component": "vanos",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147598-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E60.DME",
+  "code": "2A8B",
+  "text": "The learned end stop of the intake VANOS on bank 2 is outside its limits.",
+  "hint": "If it stays after the VANOS or timing has been repaired, the engine computer's stored values have to be cleared with a BMW service function.",
+  "component": "vanos",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147598-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E60.DME",
+  "code": "2A8C",
+  "text": "The learned end stop of the exhaust VANOS on bank 1 is outside its limits.",
+  "hint": "If it stays after the VANOS or timing has been repaired, the engine computer's stored values have to be cleared with a BMW service function.",
+  "component": "vanos",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147598-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E60.DME",
+  "code": "2A8D",
+  "text": "The learned end stop of the exhaust VANOS on bank 2 is outside its limits.",
+  "hint": "If it stays after the VANOS or timing has been repaired, the engine computer's stored values have to be cleared with a BMW service function.",
+  "component": "vanos",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147598-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E60.DME",
+  "code": "2A8E",
+  "text": "The intake camshaft on bank 1 looks out of step with the crankshaft.",
+  "hint": "Have the valve timing checked. If it stays after a repair, the engine computer's stored values have to be cleared with a BMW service function.",
+  "component": "cam_sensor",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147598-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E60.DME",
+  "code": "2A8F",
+  "text": "The intake camshaft on bank 2 looks out of step with the crankshaft.",
+  "hint": "Have the valve timing checked. If it stays after a repair, the engine computer's stored values have to be cleared with a BMW service function.",
+  "component": "cam_sensor",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147598-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E60.DME",
+  "code": "2A90",
+  "text": "The exhaust camshaft on bank 1 looks out of step with the crankshaft.",
+  "hint": "Have the valve timing checked. If it stays after a repair, the engine computer's stored values have to be cleared with a BMW service function.",
+  "component": "cam_sensor",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147598-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E60.DME",
+  "code": "2A91",
+  "text": "The exhaust camshaft on bank 2 looks out of step with the crankshaft.",
+  "hint": "Have the valve timing checked. If it stays after a repair, the engine computer's stored values have to be cleared with a BMW service function.",
+  "component": "cam_sensor",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147598-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E60.DME",
+  "code": "2CF8",
+  "text": "The throttle's position sensor gives a wrong or missing signal, and power may be reduced.",
+  "hint": "BMW's fix is a repair kit for the wiring at the throttle, so check that harness before replacing the throttle.",
+  "component": "throttle",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10148166-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E60.DME",
+  "code": "2CF9",
+  "text": "The throttle's position sensor gives a wrong or missing signal, and power may be reduced.",
+  "hint": "BMW's fix is a repair kit for the wiring at the throttle, so check that harness before replacing the throttle.",
+  "component": "throttle",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10148166-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E60.DME",
+  "code": "2CFA",
+  "text": "The throttle's position sensor gives a wrong or missing signal, and power may be reduced.",
+  "hint": "BMW's fix is a repair kit for the wiring at the throttle, so check that harness before replacing the throttle.",
+  "component": "throttle",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10148166-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E70.DME",
+  "code": "2A8A",
+  "text": "The learned end stop of the intake VANOS on bank 1 is outside its limits.",
+  "hint": "If it stays after the VANOS or timing has been repaired, the engine computer's stored values have to be cleared with a BMW service function.",
+  "component": "vanos",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147598-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E70.DME",
+  "code": "2A8B",
+  "text": "The learned end stop of the intake VANOS on bank 2 is outside its limits.",
+  "hint": "If it stays after the VANOS or timing has been repaired, the engine computer's stored values have to be cleared with a BMW service function.",
+  "component": "vanos",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147598-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E70.DME",
+  "code": "2A8C",
+  "text": "The learned end stop of the exhaust VANOS on bank 1 is outside its limits.",
+  "hint": "If it stays after the VANOS or timing has been repaired, the engine computer's stored values have to be cleared with a BMW service function.",
+  "component": "vanos",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147598-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E70.DME",
+  "code": "2A8D",
+  "text": "The learned end stop of the exhaust VANOS on bank 2 is outside its limits.",
+  "hint": "If it stays after the VANOS or timing has been repaired, the engine computer's stored values have to be cleared with a BMW service function.",
+  "component": "vanos",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147598-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E70.DME",
+  "code": "2A8E",
+  "text": "The intake camshaft on bank 1 looks out of step with the crankshaft.",
+  "hint": "Have the valve timing checked. If it stays after a repair, the engine computer's stored values have to be cleared with a BMW service function.",
+  "component": "cam_sensor",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147598-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E70.DME",
+  "code": "2A8F",
+  "text": "The intake camshaft on bank 2 looks out of step with the crankshaft.",
+  "hint": "Have the valve timing checked. If it stays after a repair, the engine computer's stored values have to be cleared with a BMW service function.",
+  "component": "cam_sensor",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147598-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E70.DME",
+  "code": "2A90",
+  "text": "The exhaust camshaft on bank 1 looks out of step with the crankshaft.",
+  "hint": "Have the valve timing checked. If it stays after a repair, the engine computer's stored values have to be cleared with a BMW service function.",
+  "component": "cam_sensor",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147598-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E70.DME",
+  "code": "2A91",
+  "text": "The exhaust camshaft on bank 2 looks out of step with the crankshaft.",
+  "hint": "Have the valve timing checked. If it stays after a repair, the engine computer's stored values have to be cleared with a BMW service function.",
+  "component": "cam_sensor",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2015/MC-10147598-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E70.DME",
+  "code": "2CF8",
+  "text": "The throttle's position sensor gives a wrong or missing signal, and power may be reduced.",
+  "hint": "BMW's fix is a repair kit for the wiring at the throttle, so check that harness before replacing the throttle.",
+  "component": "throttle",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10148166-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E70.DME",
+  "code": "2CF9",
+  "text": "The throttle's position sensor gives a wrong or missing signal, and power may be reduced.",
+  "hint": "BMW's fix is a repair kit for the wiring at the throttle, so check that harness before replacing the throttle.",
+  "component": "throttle",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10148166-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E70.DME",
+  "code": "2CFA",
+  "text": "The throttle's position sensor gives a wrong or missing signal, and power may be reduced.",
+  "hint": "BMW's fix is a repair kit for the wiring at the throttle, so check that harness before replacing the throttle.",
+  "component": "throttle",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://www.e90post.com/forums/showthread.php?t=1345540",
+   "https://static.nhtsa.gov/odi/tsbs/2014/MC-10148166-9999.pdf"
+  ],
+  "notes": "N62TU"
+ },
+ {
+  "module": "E60.DME",
+  "code": "274E",
+  "text": "The engine computer recorded a misfire fault that isn't tied to one cylinder.",
+  "hint": "On N62 engines built between mid 2004 and early 2005 BMW links it to uneven Valvetronic levers. Rule out coils, plugs and air leaks first.",
+  "engines": [
+   "N62"
+  ],
+  "confidence": "high",
+  "sources": [
+   "https://5series.net/forums/e60-discussion-2/car-has-been-service-two-weeks-now-39723/",
+   "https://5series.net/forums/e60-discussion-2/need-help-n62-engine-multiple-codes-142938/",
+   "https://xoutpost.com/bmw-sav-forums/x5-e53-forum/96231-intermediate-levers.html",
+   "https://xoutpost.com/x5-e53-forum/98833-x5-e53-4-4-misfire-rough-idle-print.html"
+  ]
+ }
+]

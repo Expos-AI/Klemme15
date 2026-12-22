@@ -63,6 +63,25 @@ What it covers (release v1.2.0, measured):
 | E90/E91/E92/E93 | engine (petrol and diesel), DSC, airbag, CAS, KOMBI, FRM, JBE, IHKA, EGS, EPS, fuel pump, PDC, CCC/CIC and most others | About half of the texts have BMW's own English |
 | E46 | engine (MS42, MS43, MS45, ME9, diesels), DSC, IKE, GM5, LCM, IHKA, EWS and others | Almost all German, so the glossary and Translate do the work |
 
+## What Klemme15's own meanings cover on the D-CAN cars
+
+These work without any download. An engine meaning is stored with the engines it was researched on. If the only
+meaning on file is for another engine, Klemme15 says so next to the text, because engine computers reuse numbers.
+
+| Area | What has meanings |
+|---|---|
+| Diesels (M47, M57, N47, N57) | Glow plugs, particulate filter, EGR, swirl flaps, boost, rail pressure, injectors, sensors, and AdBlue on the US 335d and X5 35d |
+| Petrol fours and sixes | N46 (Valvetronic, VANOS, oil level sensor), N43 and N53 (NOx sensor and converter, mixture, high-pressure fuel), N51 and N52, N54, N55, a few for the N20 |
+| V8 and V10 | S65 and S85 throttle actuators, N62 VANOS and throttle |
+| Gearbox and drive | Automatic gearbox (slip, parking lock), xDrive transfer case, fuel pump module |
+| Chassis | Stability control, tyre pressure control, active steering, the X5's electric parking brake, E61 air suspension |
+| Body | Airbag, heating flaps, junction box, footwell module, roof console, cluster, alarm siren |
+
+Diesels change numbers between generations: a glow plug on cylinder 1 is `4212` on an M57 and `4A6E` on an N47. The
+sources are owners' published readouts, workshop articles and BMW's service bulletins on the US road safety agency's
+public site. Where sources disagree the code is left out. Still thin: the N20, the N45, misfires by cylinder on the N62
+and S85, the double-clutch gearbox, and air suspension.
+
 ## Your own BMW files
 
 Klemme15 finds ISTA, INPA and EDIABAS installs on Windows automatically, and an Ecu folder copied into your home, Documents, Desktop or Downloads folder on a Mac or Linux (Garage → *Official BMW fault meanings*,

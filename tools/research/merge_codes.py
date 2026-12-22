@@ -9,7 +9,7 @@ import json, re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 RESEARCH = ROOT / "tools" / "research"
 OUT = ROOT / "src" / "Klemme15.Data" / "db" / "bmw-codes.json"
-FILES = ["dme-n52.json", "dme-n54-n55.json", "chassis.json", "body.json", "e46.json", "manual.json"]
+FILES = ["dme-n52.json", "dme-n54-n55.json", "chassis.json", "body.json", "e46.json", "dme-diesel.json", "dme-n62-n46.json", "body2.json", "manual.json"]
 KNOWN_MODULES = {m["id"] for m in json.loads((ROOT / "src/Klemme15.Data/db/modules.json").read_text())["modules"]}
 COMPONENTS = set(json.loads((ROOT / "src/Klemme15.Data/db/components.json").read_text())["components"])
 
