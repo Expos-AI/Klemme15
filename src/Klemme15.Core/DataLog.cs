@@ -111,25 +111,33 @@ public sealed class DataLog
     public static DataLog Parse(string csv)
     {
         // Lines starting with # are comments (a baseline contribution carries its engine and version that way).
-        var lines = csv.Replace("\r\n", "\n").Split('\n').Where(l => l.Length > 0 && !l.StartsWith('#')).ToList();
+        var lines = csv.TrimStart('\uFEFF').Replace("\r\n", "\n").Split('\n').Where(l => l.Length > 0 && !l.StartsWith('#')).ToList();
         if (lines.Count < 2) return new DataLog([], []);
-        var header = SplitCsv(lines[0]);
+        // A German Excel saves "0,5;750,25": semicolons between the cells and a comma for the decimals.
+        var separator = SplitCsv(lines[0], ',').Count == 1 && SplitCsv(lines[0], ';').Count > 1 ? ';' : ',';
+        string Number(string cell) => separator == ';' && !cell.Contains('.') ? cell.Replace(',', '.') : cell;
+        var header = SplitCsv(lines[0], separator);
         var channelCount = header.Count - 1;
         var times = new List<TimeSpan>();
         var columns = new List<double?>[channelCount];
         for (var c = 0; c < channelCount; c++) columns[c] = [];
 
         TimeSpan? first = null;
+        TimeSpan last = default, midnights = default;
         for (var r = 1; r < lines.Count; r++)
         {
-            var cells = SplitCsv(lines[r]);
-            if (cells.Count == 0 || !TryTime(cells[0], out var t)) continue;
+            var cells = SplitCsv(lines[r], separator);
+            if (cells.Count == 0 || !TryTime(Number(cells[0]), out var t)) continue;
+            // A clock that jumps back by most of a day passed midnight during the drive.
+            t += midnights;
+            if (first is not null && cells[0].Contains(':') && last - t > TimeSpan.FromHours(12)) { t += TimeSpan.FromDays(1); midnights += TimeSpan.FromDays(1); }
+            last = t;
             first ??= t;
             times.Add(t - first.Value);
             for (var c = 0; c < channelCount; c++)
             {
                 var cell = c + 1 < cells.Count ? cells[c + 1].Trim() : "";
-                columns[c].Add(double.TryParse(cell, NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : null);
+                columns[c].Add(double.TryParse(Number(cell), NumberStyles.Float, CultureInfo.InvariantCulture, out var v) && double.IsFinite(v) ? v : null);
             }
         }
         var channels = new List<LogChannel>();
@@ -146,7 +154,7 @@ public sealed class DataLog
         cell = cell.Trim().Trim('"');
         if (TimeSpan.TryParseExact(cell, [@"hh\:mm\:ss\.fff", @"hh\:mm\:ss", @"mm\:ss\.fff", @"mm\:ss"], CultureInfo.InvariantCulture, out t))
             return true;
-        if (double.TryParse(cell, NumberStyles.Float, CultureInfo.InvariantCulture, out var seconds)) { t = TimeSpan.FromSeconds(seconds); return true; }
+        if (double.TryParse(cell, NumberStyles.Float, CultureInfo.InvariantCulture, out var seconds) && Math.Abs(seconds) < 1e9) { t = TimeSpan.FromSeconds(seconds); return true; }
         t = default;
         return false;
     }
@@ -160,8 +168,8 @@ public sealed class DataLog
         return (name, "");
     }
 
-    /// <summary>A minimal CSV splitter: commas separate, double quotes group and "" is an escaped quote.</summary>
-    private static List<string> SplitCsv(string line)
+    /// <summary>A minimal CSV splitter: the separator splits cells, double quotes group and "" is an escaped quote.</summary>
+    private static List<string> SplitCsv(string line, char separator)
     {
         var cells = new List<string>();
         var cell = new System.Text.StringBuilder();
@@ -176,7 +184,7 @@ public sealed class DataLog
                 else cell.Append(ch);
             }
             else if (ch == '"') quoted = true;
-            else if (ch == ',') { cells.Add(cell.ToString()); cell.Clear(); }
+            else if (ch == separator) { cells.Add(cell.ToString()); cell.Clear(); }
             else cell.Append(ch);
         }
         cells.Add(cell.ToString());

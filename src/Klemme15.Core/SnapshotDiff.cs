@@ -89,7 +89,7 @@ public static class SnapshotDiff
                 var text = (n ?? o)!.DisplayDescription ?? "No description for this code yet";
                 if (o is null) items.Add(new(DiffKind.New, "Fault", name, $"{code}  {text}", n!.State == FaultState.Present ? "Active now." : "Stored."));
                 else if (n is null) items.Add(new(DiffKind.Gone, "Fault", name, $"{code}  {text}",
-                    now ? "" : "The module doesn't answer in the second snapshot, so this isn't proof the fault is fixed."));
+                    now && y!.FaultsUnread ? "The module's fault memory couldn't be read in the second snapshot, so this isn't proof the fault is fixed." : now ? "" : "The module doesn't answer in the second snapshot, so this isn't proof the fault is fixed."));
                 else if (o.State != n.State) items.Add(new(DiffKind.Changed, "Fault", name, $"{code}  {text}", $"{Label(o.State)} before, {Label(n.State).ToLowerInvariant()} now."));
                 else items.Add(new(DiffKind.Same, "Fault", name, $"{code}  {text}", Label(n.State) + "."));
             }

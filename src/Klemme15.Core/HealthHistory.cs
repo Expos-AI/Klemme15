@@ -46,6 +46,12 @@ public sealed record HealthSnapshot
     /// <summary>"E9x.FZD:A670" for every fault that isn't background.</summary>
     public IReadOnlyList<string> Faults { get; init; } = [];
 
+    /// <summary>
+    /// The modules whose fault memory was read ("E9x.DME"), so a fault isn't called gone when its module just didn't
+    /// answer. Null in summaries from before Klemme15 kept this.
+    /// </summary>
+    public IReadOnlyList<string>? FaultsReadFrom { get; init; }
+
     /// <summary>Check Control IDs showing at the time.</summary>
     public IReadOnlyList<int> DashMessages { get; init; } = [];
 
@@ -105,6 +111,7 @@ public sealed record HealthSnapshot
             CheckIt = all.Count(x => x.Verdict.Priority == FaultPriority.CheckIt),
             Background = all.Count(x => x.Verdict.Priority == FaultPriority.Background),
             Faults = all.Where(x => x.Verdict.Priority != FaultPriority.Background).Select(x => $"{x.Ecu.Id}:{x.Fault.Code}").Distinct().ToList(),
+            FaultsReadFrom = scan.Ecus.Where(e => e.Status is EcuScanStatus.Ok or EcuScanStatus.Faults && !e.FaultsUnread).Select(e => e.Ecu.Id).ToList(),
             DashMessages = scan.CheckControl.Where(m => m.Active).Select(m => m.Id).ToList(),
             Parts = scan.Ecus.Where(e => e.Identity?.PartNumber is { Length: > 0 })
                 .GroupBy(e => e.Ecu.Id.Contains('.') ? e.Ecu.Id[(e.Ecu.Id.LastIndexOf('.') + 1)..] : e.Ecu.Id)
@@ -232,11 +239,13 @@ public static class HealthTrends
         // New since the previous scan.
         if (snapshots.Count >= 2)
         {
-            var fresh = latest.Faults.Except(snapshots[^2].Faults).ToList();
+            // Only modules read in both quick tests: one that didn't answer says nothing about its faults.
+            static bool Read(HealthSnapshot s, string fault) => s.FaultsReadFrom is not { } from || from.Contains(fault[..Math.Max(0, fault.LastIndexOf(':'))]);
+            var fresh = latest.Faults.Except(snapshots[^2].Faults).Where(f => Read(snapshots[^2], f)).ToList();
             if (fresh.Count > 0)
                 list.Add(new(TrendLevel.Info, fresh.Count == 1 ? CoreText.T("New since the last quick test") : CoreText.F($"{fresh.Count} new since the last quick test"), string.Join(", ", fresh.Select(Short))));
             // Gone since the previous scan: the proof a repair (or a clear) held.
-            var gone = snapshots[^2].Faults.Except(latest.Faults).ToList();
+            var gone = snapshots[^2].Faults.Except(latest.Faults).Where(f => Read(latest, f)).ToList();
             if (gone.Count > 0)
                 list.Add(new(TrendLevel.Info, gone.Count == 1 ? CoreText.T("Gone since the last quick test") : CoreText.F($"{gone.Count} gone since the last quick test"),
                     CoreText.F($"{string.Join(", ", gone.Select(Short))}. Stored on {snapshots[^2].Time.LocalDateTime:d MMM yyyy}, not there now. {(gone.Count == 1 ? CoreText.T("If you cleared it, drive a few days and test again to be sure.") : CoreText.T("If you cleared them, drive a few days and test again to be sure."))}")));

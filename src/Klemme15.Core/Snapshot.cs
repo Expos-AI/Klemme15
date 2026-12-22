@@ -180,7 +180,10 @@ public static class SnapshotFile
         {
             Format = SnapshotManifest.FormatName,
             Version = SnapshotManifest.CurrentVersion,
-            Note = snapshot.Manifest.Note is { } n ? Scrub(n, vin) : null,
+            // Typed by people, so in any case ("wbavb13586pt12345").
+            Note = snapshot.Manifest.Note is { } n ? ScrubTyped(n, vin) : null,
+            ModelName = snapshot.Manifest.ModelName is { } mn ? ScrubTyped(mn, vin) : null,
+            Trigger = snapshot.Manifest.Trigger is { } t2 ? t2 with { Title = ScrubTyped(t2.Title, vin), Rule = ScrubTyped(t2.Rule, vin) } : null,
             Sections = entries.Select(e => new SnapshotSection(e.Name, Hash(e.Data), e.Data.Length)).ToList(),
         };
 
@@ -206,10 +209,33 @@ public static class SnapshotFile
     public static CarSnapshot Read(byte[] file)
     {
         if (file.Length > MaxFileBytes) throw new SnapshotException($"This file is {file.Length / 1024 / 1024} MB; snapshots are at most {MaxFileBytes / 1024 / 1024} MB.");
-        ZipArchive zip;
-        try { zip = new ZipArchive(new MemoryStream(file), ZipArchiveMode.Read); }
-        catch (InvalidDataException) { throw new SnapshotException("This isn't a Klemme15 snapshot (it isn't a valid .k15 file)."); }
-        using (zip)
+        try { return Clean(ReadZip(file)); }
+        // The zip's own structure is damaged, or a part holds "null" where a list or a name belongs.
+        catch (Exception e) when (e is InvalidDataException or EndOfStreamException) { throw new SnapshotException("This isn't a Klemme15 snapshot (it isn't a valid .k15 file)."); }
+        catch (Exception e) when (e is NullReferenceException or ArgumentException or InvalidOperationException or NotSupportedException or IOException)
+        {
+            throw new SnapshotException("The snapshot is damaged: something it needs is missing.");
+        }
+    }
+
+    /// <summary>Refuses a snapshot with holes where every page expects something, so none of them has to check again.</summary>
+    private static CarSnapshot Clean(CarSnapshot s)
+    {
+        static void Need(bool there) { if (!there) throw new SnapshotException("The snapshot is damaged: something it needs is missing."); }
+        Need(s.Scan.Ecus is not null && s.Scan.CheckControl is not null && s.Scan.Backend is not null && s.Scan.CheckControl.All(c => c is { Title: not null }));
+        Need(s.Scan.Ecus!.All(e => e is { Ecu: { Id: not null, Name: not null }, Faults: not null } && e.Faults.All(f => f is { Code: not null, Details: not null })));
+        Need(s.Scan.Ecus!.Select(e => e.Ecu.Id).Distinct(StringComparer.OrdinalIgnoreCase).Count() == s.Scan.Ecus!.Count);
+        Need(s.Scan.Story is not { } story || story.Events is not null && story.Events.All(e => e is { Title: not null, Explanation: not null, Messages: not null }));
+        Need(s.Scan.Health is not { } health || health.Trends is not null && health.Trends.All(t => t is { Title: not null, Detail: not null }));
+        Need(s.Tests.All(t => t is { Title: not null, Report: { Findings: not null, Values: not null, Traces: not null } } && t.Report.Findings.All(f => f is not null)));
+        Need(s.Manifest.Trigger is not { } trigger || trigger is { Title: not null, Rule: not null, ValuesAtTrigger: not null });
+        Need(s.Coding.All(c => c.Module is not null));
+        return s;
+    }
+
+    private static CarSnapshot ReadZip(byte[] file)
+    {
+        using (var zip = new ZipArchive(new MemoryStream(file), ZipArchiveMode.Read))
         {
             if (zip.Entries.Count > MaxEntries) throw new SnapshotException("The file has too many parts to be a Klemme15 snapshot.");
             var data = new Dictionary<string, byte[]>();
@@ -286,6 +312,12 @@ public static class SnapshotFile
         text = VinPattern.Replace(text, m => m.Value.Any(char.IsLetter) && m.Value.Any(char.IsDigit) ? "[VIN removed]" : m.Value);
         return ShortVinPattern.Replace(text, "[VIN removed]");
     }
+
+    private static readonly Regex TypedVin = new(@"\b[A-HJ-NPR-Z0-9]{17}\b", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+    /// <summary><see cref="Scrub"/> for words a person typed, where a VIN may be in small letters.</summary>
+    private static string ScrubTyped(string text, string? vin) =>
+        Scrub(TypedVin.Replace(text, m => m.Value.Any(char.IsLetter) && m.Value.Any(char.IsDigit) ? "[VIN removed]" : m.Value), vin);
 
     private static readonly Regex SpacedHex = new(@"\b[0-9A-Fa-f]{2}(?: [0-9A-Fa-f]{2}){6,}\b", RegexOptions.Compiled);
     private static readonly Regex PlainHex = new(@"\b(?:[0-9A-Fa-f]{2}){7,}\b", RegexOptions.Compiled);
