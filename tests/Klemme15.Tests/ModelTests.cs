@@ -178,8 +178,12 @@ public class ModelTests
             {
                 count++;
                 Assert.Matches("^([0-9A-F]{2}|[0-9A-F]{4})$", code.Name);   // the older DS2 modules use one byte
-                Assert.True(code.Value.GetProperty("sources").GetArrayLength() > 0, $"{module.Name} {code.Name} has no source");
-                Assert.Contains(code.Value.GetProperty("confidence").GetString(), new[] { "high", "medium" });
+                // One meaning, or a list with one per module version.
+                foreach (var meaning in code.Value.ValueKind == System.Text.Json.JsonValueKind.Array ? code.Value.EnumerateArray().ToArray() : [code.Value])
+                {
+                    Assert.True(meaning.GetProperty("sources").GetArrayLength() > 0, $"{module.Name} {code.Name} has no source");
+                    Assert.Contains(meaning.GetProperty("confidence").GetString(), new[] { "high", "medium" });
+                }
             }
         }
         Assert.True(count >= 150, $"only {count} researched codes");

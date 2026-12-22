@@ -372,8 +372,7 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
     private CodeInfo? LookupBmw(string ecuId, string code, string? engine, bool local, string? variant)
     {
         string? Tx(string? s) => local ? DbText.T(s) : s;
-        if (!_bmw.TryGetValue($"{ecuId}/{code}", out var all)) return null;
-        var list = all.Where(e => e.IsFor(variant)).ToList();
+        var list = MeaningsFor(ecuId, code, variant);
         if (list.Count == 0) return null;
         static bool Matches(BmwCodeEntry e, string eng) => e.Engines!.Any(x => eng.StartsWith(x, StringComparison.OrdinalIgnoreCase) || x.StartsWith(eng, StringComparison.OrdinalIgnoreCase));
         var pick = engine is not null ? list.FirstOrDefault(e => e.Engines is not null && Matches(e, engine)) : null;
@@ -388,6 +387,24 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
                 : Format(local, "{0} (meaning recorded for {1}; may differ on your {2})", Tx(pick.Text), engines, engine);
         }
         return new CodeInfo(text!, Tx(pick.Hint), pick.Confidence, pick.Sources, pick.Component, pick.Harmless);
+    }
+
+    /// <summary>
+    /// The researched meanings that apply to this module: its own, or, once the module has proven its version, those of
+    /// the same version in another K-line family (an MS43 is the same computer in an E46 and an E39).
+    /// </summary>
+    private List<BmwCodeEntry> MeaningsFor(string ecuId, string code, string? variant)
+    {
+        _modules.TryGetValue(ecuId, out var ecu);
+        // EDIABAS mode writes a DS2 module's one-byte code with four digits (00A8), the K-line reading with two (A8).
+        if (ecu?.Protocol == BusProtocol.Ds2 && code.Length == 4 && code.StartsWith("00", StringComparison.Ordinal)
+            && !_bmw.ContainsKey($"{ecuId}/{code}")) code = code[2..];
+        var own = _bmw.TryGetValue($"{ecuId}/{code}", out var all) ? all.Where(e => e.IsFor(variant)).ToList() : [];
+        if (own.Count > 0 || variant is null || ecu?.Protocol != BusProtocol.Ds2) return own;
+        var kind = ecuId[ecuId.IndexOf('.')..];
+        return _modules.Values.Where(m => m.Protocol == BusProtocol.Ds2 && m.Id.EndsWith(kind, StringComparison.OrdinalIgnoreCase))
+            .SelectMany(m => _bmw.GetValueOrDefault($"{m.Id}/{code}") ?? [])
+            .Where(e => e.Variants is not null && e.IsFor(variant)).ToList();
     }
 
     private static string Format(bool local, string format, params object?[] args) =>
@@ -526,8 +543,8 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
         string? componentId = null;
         if (demoModel is not null)
             componentId = demoModel.DemoFaults.FirstOrDefault(d => d.ModuleId == ecu.Id && d.Code.Equals(fault.Code, StringComparison.OrdinalIgnoreCase))?.Component;
-        if (componentId is null && fault.Source == FaultSource.Bmw && _bmw.TryGetValue($"{ecu.Id}/{fault.Code}", out var known))
-            componentId = known.Where(k => k.IsFor(fault.ProvenVariant)).Select(k => k.Component).FirstOrDefault(c => c is not null);
+        if (componentId is null && fault.Source == FaultSource.Bmw)
+            componentId = MeaningsFor(ecu.Id, fault.Code, fault.ProvenVariant).Select(k => k.Component).FirstOrDefault(c => c is not null);
         if (componentId is null && fault.Source == FaultSource.Obd2)
         {
             foreach (var (match, component) in _rules)

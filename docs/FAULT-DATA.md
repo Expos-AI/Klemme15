@@ -35,6 +35,34 @@ Klemme15 combines four sources, and tells you on every fault which one it used.
    Klemme15's glossary (`db/glossary-de-en.txt`, marked *approximate*) → BMW's German as is (with a Translate button).
 3. Always attach BMW's original wording, the module version, our tip on what to check, and source links.
 
+### Older K-line cars: the part number decides
+
+The computers in an E46, E39, E38, E53 or E85 number their faults from 00 to FF and reuse the numbers. `8E` is the tank
+leak test module on an MS43 and a stuck contact in the leak test pump on an MS42. Klemme15 shows its own meaning
+only when the module's part number is on its list for that version (`variantParts` in `modules.json`), or when the
+module names its version in EDIABAS mode. Otherwise you get the bare code and a general tip. The same version counts in
+every car it was fitted to.
+
+| Module version | Cars | Part numbers known | Meanings | Confirmed by |
+|---|---|---|---|---|
+| MS42 engine computer (M52TU) | E46, E39, E36 | 1 | 128 | DS2PlusPlus |
+| MS43 engine computer (M54) | E46, E39, E53, E85 | 33 | 142 | OpenMS41 and EndTuning lists; 7 also by an owner's readout |
+| MSS54 engine computer (S54) | E46 M3 | 8 | 153 | Two lists that agree: NA M3 Forums and EndTuning |
+| GS 8.60.2 gearbox computer (ZF 5HP24) | E39, E38, E53 | 1 | 40 | DS2PlusPlus |
+| MRS3 airbag module | E46, E39, E53 | 3 | 46 | DS2PlusPlus; some also by the car in issue #40 |
+| EWS 3.3 immobiliser | E46, E83, E85 | 1 | 48 | DS2PlusPlus |
+
+The MS43 and MSS54 part numbers come from repair shops' lists, and a number is used only when at least two shops
+name it for that version. A code whose sources disagree is left out, like `A8` on the MS43. Most engine
+computers answer the K-line with standard P-codes, and then these meanings aren't needed; they're for the ones that don't,
+and for EDIABAS mode.
+
+[DS2PlusPlus](https://github.com/inferiorhumanorgans/DS2PlusPlus) is an open-source project under the LGPL 3. Klemme15
+takes the facts from it (which number is which part, and the part numbers) and writes its own text.
+
+Not covered yet, because the sources for the meanings or the part numbers were missing or unclear: MS45, BMS46, ME9, the E46's gearbox
+computers, DSC, instrument cluster, light module, climate control, PDC and the MRS4.
+
 You can try this without a car:
 
 ```
