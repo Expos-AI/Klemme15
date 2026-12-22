@@ -78,6 +78,10 @@ internal static class Cli
                                         Apply a community reading map to a recording (or to one reply: --reply <hex>)
           mapped --map <map.json> --module <id>
                                         Read a module's values with a community reading map (read-only; pending field validation)
+          explore --module <id> [--minutes 15] [--out file.csv]
+                                        Find where a module keeps a value, without BMW files: reads every local
+                                        identifier it answers during a warm-up and lists the bytes that follow
+                                        coolant temperature or engine speed (read-only; D-CAN modules)
 
         Options
           --vehicle <id>     E46, E39, E53, E38, E85, E83 beta, E36 beta (K-line) or E9x, E8x, E60, E70, E84, E89 (D-CAN); default E9x
@@ -187,6 +191,85 @@ internal static class Cli
             if (values.Count == 0) { Console.WriteLine($"  {map.Request}: {(reply is null ? "no reply" : "the module answered " + Convert.ToHexString(reply) + ", which isn't what the map describes")}"); continue; }
             foreach (var value in values) Console.WriteLine($"  {ReadingMaps.Format(value)}");
         }
+        return 0;
+    }
+
+    /// <summary>
+    /// klemme15 explore --module ID: finds where a module keeps values, without BMW files (docs/READING-MAPS.md). Sends
+    /// only "21 xx" (read data by local identifier) to the module, and OBD-II reads to the engine for the references.
+    /// </summary>
+    private static async Task<int> Explore(IDiagnosticBackend backend, VehicleFamily vehicle, EcuDefinition ecu, Args a, CancellationToken ct)
+    {
+        if (backend is not IRawRequests raw) { Console.Error.WriteLine("Exploring needs Klemme15's own connection (not --ediabas)."); return 2; }
+        if (ecu.Protocol != BusProtocol.BmwFast) { Console.Error.WriteLine($"{ecu.Name} isn't a D-CAN (KWP2000) module; exploring works on D-CAN modules only."); return 2; }
+        var minutes = double.TryParse(a.Get("minutes"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var m) && m > 0 ? Math.Min(m, 60) : 15;
+
+        Console.WriteLine($"Exploring {ecu.Name}. Only read requests are sent: '21 xx' to the module, OBD-II to the engine.");
+        Console.WriteLine("Step 1: which local identifiers does it answer?");
+        var answering = new List<byte>();
+        for (var id = 1; id <= 0xFE && !ct.IsCancellationRequested; id++)
+        {
+            var reply = await raw.RequestAsync(ecu, [ValueExplorer.ReadByLocalId, (byte)id], ct);
+            if (ValueExplorer.IsAnswer((byte)id, reply)) answering.Add((byte)id);
+        }
+        if (answering.Count == 0)
+        {
+            Console.WriteLine($"{ecu.Name} answered none. It doesn't read values this way, so a map for it needs other requests.");
+            return 1;
+        }
+        Console.WriteLine($"  It answers {answering.Count}: {string.Join(" ", answering.Select(i => i.ToString("X2")))}");
+
+        var engine = vehicle.Modules.First(x => x.IsEngine);
+        var references = backend.GetLiveParameters(engine).Where(p => p.Id is "coolant" or "rpm" or "iat").ToList();
+        Console.WriteLine($"Step 2: recording for {minutes:0} minutes. Start the engine cold if you can and let it idle, with a few");
+        Console.WriteLine("        revs now and then. Ctrl+C stops early; what's recorded is still analysed.");
+        var samples = new List<ExploreSample>();
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        var lastNote = -10.0;
+        try
+        {
+            while (clock.Elapsed.TotalMinutes < minutes && !ct.IsCancellationRequested)
+            {
+                var refs = new Dictionary<string, double>();
+                if (references.Count > 0)
+                    foreach (var v in await backend.ReadLiveAsync(engine, references, ct))
+                        if (v.Value is { } value) refs[v.Parameter.Id] = value;
+                var replies = new Dictionary<byte, byte[]>();
+                foreach (var id in answering)
+                    if (await raw.RequestAsync(ecu, [ValueExplorer.ReadByLocalId, id], ct) is { } reply && ValueExplorer.IsAnswer(id, reply))
+                        replies[id] = reply;
+                var seconds = clock.Elapsed.TotalSeconds;
+                samples.Add(new ExploreSample(seconds, refs, replies));
+                if (seconds - lastNote >= 30)
+                {
+                    lastNote = seconds;
+                    Console.WriteLine($"  {TimeSpan.FromSeconds(seconds):mm\\:ss}  coolant {(refs.TryGetValue("coolant", out var c) ? $"{c:0} °C" : "--")}  engine {(refs.TryGetValue("rpm", out var r) ? $"{r:0} rpm" : "--")}  samples {samples.Count}");
+                }
+                await Task.Delay(500, ct);
+            }
+        }
+        catch (OperationCanceledException) { }
+
+        var file = a.Get("out") ?? $"explore-{ecu.Id.Replace('.', '-')}-{DateTime.Now:yyyyMMdd-HHmm}.csv";
+        File.WriteAllText(file, ValueExplorer.ToCsv(samples));
+        Console.WriteLine($"Saved {samples.Count} samples to {file}. It has no VIN, only the module's replies and the reference values.");
+
+        Console.WriteLine("Step 3: bytes that moved with a reference value");
+        var any = false;
+        foreach (var reference in new[] { "coolant", "rpm", "iat" })
+        {
+            var found = ValueExplorer.Analyse(samples, reference);
+            if (found.Count == 0) continue;
+            any = true;
+            Console.WriteLine($"  With {references.FirstOrDefault(p => p.Id == reference)?.Name ?? reference}:");
+            foreach (var c in found)
+                Console.WriteLine($"    {c.Request}  byte {c.Byte}{(c.Bits == 16 ? "-" + (c.Byte + 1) : "")}  r = {c.Correlation:0.000}  raw {c.FirstRaw:0} -> {c.LastRaw:0}  (fits as raw x {c.Factor} {(c.Offset < 0 ? "-" : "+")} {Math.Abs(c.Offset)})");
+        }
+        if (!any) Console.WriteLine("  None moved clearly with them. A longer warm-up, or a cold start, gives the values room to move.");
+        Console.WriteLine();
+        Console.WriteLine("These are candidates, not answers. A byte that follows the coolant may be the oil temperature, an intake or");
+        Console.WriteLine("coolant model, or something else that warms up. Confirm one against something you can measure, then");
+        Console.WriteLine("write it up as a reading map with what you observed (docs/READING-MAPS.md) and share it.");
         return 0;
     }
 
@@ -468,6 +551,7 @@ internal static class Cli
                 "mileage" => await Mileage(backend, codes, vehicle, model, settings.Demo ? null : backend as IModuleReadings, a, cts.Token),
                 "coding" => await Coding(backend, db, vehicle, settings.Demo, log, a, cts.Token),
                 "mapped" => await Mapped(backend, Module(vehicle, a), a, cts.Token),
+                "explore" => await Explore(backend, vehicle, Module(vehicle, a), a, cts.Token),
                 "jobs" => await Jobs(backend, a, cts.Token),
                 "job" => await Job(backend, a, cts.Token),
                 _ => Unknown(a.Command),

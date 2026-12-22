@@ -47,6 +47,7 @@ Only when you ask, and only to these:
 - A buyer's report (**Save buyer's report**) holds the pre-purchase check, including every mileage figure the modules remember and the odometer you typed. It leaves the VIN out. The mileage figures are only read when you press **Read the mileage from every module**, and aren't kept after you close Klemme15.
 - A healthy baseline (**Share as a healthy baseline**) saves a `.csv` with only engine values (engine speed, load, coolant, air mass, fuel trims, intake air, throttle), the engine code, the model and the Klemme15 version, and opens a GitHub form. Nothing is uploaded unless you attach it there yourself; then it's public, with your GitHub username as the contributor.
 - A service capture (**Save what it sent**, after a service function in EDIABAS mode) holds the function, the module and its version, the BMW jobs that ran, and the requests sent to that module with its answers, as hex. Anything shaped like a VIN is blanked before the file is written. It's saved where you choose and only shared if you attach it to a GitHub issue yourself; then it's public ([how](docs/CAPTURES.md)).
+- An exploration (`klemme15 explore`) saves a `.csv` on your computer with the replies of the module you explored and the engine's coolant temperature, engine speed and intake air temperature over time. It has no VIN. It goes nowhere unless you share it.
 - Coding maps (**Share this map**) hold a module's part number, coding index and option positions, no VIN. They're shared through a GitHub issue you submit.
 
 ## Your BMW files
