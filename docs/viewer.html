@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Klemme15 · Open a snapshot</title>
   <meta name="description" content="Open a Klemme15 snapshot (.k15) in your browser, without installing anything. The file is read on your own device and never uploaded.">
+  <!-- The browser itself stops this page sending anything anywhere: the file you open stays on your device. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="brand/klemme15-icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -153,8 +155,7 @@
         const name = new TextDecoder().decode(new Uint8Array(buffer, at + 46, nameLen));
         at += 46 + nameLen + extraLen + commentLen;
         if (!ALLOWED.test(name)) continue; // anything unexpected is ignored
-        total += usize;
-        if (usize > MAX_ENTRY || total > MAX_TOTAL) throw new Error("This file is larger than a snapshot can be.");
+        if (usize > MAX_ENTRY || csize > MAX_ENTRY) throw new Error("This file is larger than a snapshot can be.");
         if (local + 30 > n || v.getUint32(local, true) !== 0x04034b50) throw new Error("This snapshot is damaged.");
         const start = local + 30 + v.getUint16(local + 26, true) + v.getUint16(local + 28, true);
         if (start + csize > n) throw new Error("This snapshot is damaged.");
@@ -162,6 +163,8 @@
         if (method === 0) files.set(name, raw);
         else if (method === 8) files.set(name, await inflate(raw));
         else throw new Error("This snapshot uses a compression this page can't read.");
+        total += files.get(name).length; // what it really unpacked to, not what the file claims
+        if (total > MAX_TOTAL) throw new Error("This file is larger than a snapshot can be.");
       }
       return files;
     }
@@ -252,7 +255,7 @@
         f.append(el("p", "hint", "If the person who sent the file also posted its fingerprint, compare the two. They match only if this is the same, unchanged file.")); body.append(f); }
       if (m.Trigger && str(m.Trigger.Title)) { const n = el("div", "card note"); n.append(el("div", "meta", "Saved by the Ghost Hunter")); n.append(el("p", "", m.Trigger.Title)); body.append(n); }
 
-      const ecus = list(scan.Ecus), answered = ecus.filter(e => e.Status !== "NoResponse");
+      const ecus = list(scan.Ecus), answered = ecus.filter(e => e.Status === "Ok" || e.Status === "Faults"), failed = ecus.filter(e => e.Status === "Error");
       const faults = answered.flatMap(e => list(e.Faults).filter(f => !f.IsInfo && !f.IsShadow));
       const stats = el("div", "stats");
       const stat = (n, label) => { const s = el("div", "stat"); s.append(el("b", "", n), el("span", "", label)); stats.append(s); };
@@ -265,7 +268,10 @@
 
       body.append(el("h2", "", "Faults"));
       const withFaults = answered.filter(e => list(e.Faults).length);
-      if (!withFaults.length) body.append(el("p", "hint", "No faults were stored when this snapshot was saved."));
+      // A module whose fault memory couldn't be read has an empty list too: never show that as "no faults".
+      const unread = answered.filter(e => e.FaultsUnread).concat(failed);
+      if (!withFaults.length) body.append(el("p", "hint", unread.length ? "No faults were found in the modules that could be read." : "No faults were stored when this snapshot was saved."));
+      if (unread.length) body.append(el("p", "hint", "The fault memory couldn't be read in: " + unread.map(e => str(e.Ecu && e.Ecu.Name)).join(", ") + ". They may have faults stored."));
       for (const e of withFaults) {
         body.append(el("div", "module", str(e.Ecu && e.Ecu.Name)));
         const all = list(e.Faults), main = all.filter(f => !f.IsInfo && !f.IsShadow), other = all.filter(f => f.IsInfo || f.IsShadow);
@@ -325,13 +331,13 @@
 
       body.append(el("h2", "", "Modules"));
       const t = el("table"), hr = el("tr"); hr.append(el("th", "", "Module"), el("th", "", "Part number"), el("th", "", "Made"), el("th", "", "Result")); t.append(hr);
-      for (const e of answered) {
+      for (const e of answered.concat(failed)) {
         const tr = el("tr"), n = list(e.Faults).filter(f => !f.IsInfo && !f.IsShadow).length, id = e.Identity || {};
-        tr.append(el("td", "", str(e.Ecu && e.Ecu.Name)), el("td", "num", str(id.PartNumber)), el("td", "num", str(id.ProductionDate)), el("td", "", n ? `${n} fault${n === 1 ? "" : "s"}` : "No faults"));
+        tr.append(el("td", "", str(e.Ecu && e.Ecu.Name)), el("td", "num", str(id.PartNumber)), el("td", "num", str(id.ProductionDate)), el("td", "", n ? `${n} fault${n === 1 ? "" : "s"}` : unread.includes(e) ? "Not read" : "No faults"));
         t.append(tr);
       }
       const s = el("div", "scroll"); s.append(t); body.append(s);
-      const silent = ecus.length - answered.length;
+      const silent = ecus.filter(e => e.Status === "NoResponse").length;
       if (silent) body.append(el("p", "hint", `${silent} other module${silent === 1 ? "" : "s"} Klemme15 knows for this car didn't answer. Most are optional equipment the car doesn't have.`));
 
       const extra = [];

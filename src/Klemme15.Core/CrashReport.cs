@@ -32,19 +32,34 @@ public static class CrashReport
         try
         {
             Directory.CreateDirectory(folder);
-            var path = Path.Combine(folder, $"{FilePrefix}{DateTime.Now:yyyyMMdd-HHmmss}.txt");
+            var path = Path.Combine(folder, FormattableString.Invariant($"{FilePrefix}{DateTime.Now:yyyyMMdd-HHmmss}.txt"));
             var text = new StringBuilder()
                 .AppendLine($"Klemme15 {version} closed because of an error.")
                 .AppendLine($"When: {DateTimeOffset.Now:yyyy-MM-dd HH:mm:ss zzz}")
                 .AppendLine($"System: {System.Runtime.InteropServices.RuntimeInformation.OSDescription} ({System.Runtime.InteropServices.RuntimeInformation.OSArchitecture})");
             if (context is not null) text.AppendLine($"Where: {context}");
             text.AppendLine().AppendLine(e.ToString());
-            File.WriteAllText(path, text.ToString());
+            File.WriteAllText(path, Anonymous(text.ToString()));
             // Keep the newest few.
-            foreach (var old in new DirectoryInfo(folder).GetFiles(FilePrefix + "*.txt").OrderByDescending(f => f.Name).Skip(5)) old.Delete();
+            foreach (var old in new DirectoryInfo(folder).GetFiles(FilePrefix + "*.txt").OrderByDescending(f => f.Name).Skip(5))
+            {
+                old.Delete();
+                File.Delete(old.FullName + ".seen");
+            }
             return path;
         }
         catch (Exception) { return null; }
+    }
+
+    /// <summary>
+    /// The report without what an error's message can carry: a VIN (from a file's name, or from what a module answered) and
+    /// the user's folder, which is usually their name. People attach these reports to public issues.
+    /// </summary>
+    private static string Anonymous(string text)
+    {
+        text = SnapshotFile.Scrub(text, null);
+        var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        return home.Length > 3 ? text.Replace(home, "~", OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal) : text;
     }
 
     /// <summary>The newest report the user hasn't seen yet, or null.</summary>

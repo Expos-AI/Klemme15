@@ -3,6 +3,6 @@
   "log.clear": "Leeren",
   "log.save": "Protokoll speichern...",
   "log.title": "Kommunikationsprotokoll",
-  "log.intro": "Jedes Byte, das an das Auto gesendet und von ihm empfangen wird. Hängen Sie ein gespeichertes Protokoll an Fehlerberichte an.",
+  "log.intro": "Jedes Byte, das an das Auto gesendet und von ihm empfangen wird. Hängen Sie ein gespeichertes Protokoll an Fehlerberichte an: Die Fahrgestellnummer wird beim Speichern entfernt.",
   "log.saveTitle": "Kommunikationsprotokoll speichern"
 }

@@ -71,5 +71,6 @@ public sealed class LogViewModel : PageViewModel
     }
 
     private Task SaveAsync() =>
-        _dialogs.SaveTextAsync(Tr.Get("log.saveTitle"), $"klemme15-traffic-{DateTime.Now:yyyyMMdd-HHmm}.txt", "txt", _session.Log.Export());
+        _dialogs.SaveTextAsync(Tr.Get("log.saveTitle"), $"klemme15-traffic-{DateTime.Now:yyyyMMdd-HHmm}.txt", "txt",
+            SnapshotFile.Scrub(_session.Log.Export(), _session.LastScan?.Vin));   // people attach it to public bug reports
 }

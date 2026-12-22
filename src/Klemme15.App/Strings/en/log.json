@@ -3,6 +3,6 @@
   "log.clear": "Clear",
   "log.save": "Save log...",
   "log.title": "Traffic log",
-  "log.intro": "Every byte sent to and received from the car. Attach a saved log to bug reports.",
+  "log.intro": "Every byte sent to and received from the car. Attach a saved log to bug reports: the VIN is removed when you save it.",
   "log.saveTitle": "Save traffic log"
 }

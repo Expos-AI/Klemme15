@@ -25,7 +25,11 @@ A small web server runs on port 8080 (change it with `--http`):
   { "time": "...", "values": { "rpm": { "value": 820, "unit": "rpm", "name": "Engine speed" }, ... } }
   ```
 - `http://<pi>:8080/faults`: the current faults with their triage priority.
-- `http://<pi>:8080/health`: read count, error count and the last error, for monitoring.
+- `http://<pi>:8080/health`: read count, error count, the last error and the last problem with the MQTT broker, for monitoring.
+
+The server answers when you open it by its address (`192.168.1.20`), a name without a dot (`raspberrypi`) or a home network name (`raspberrypi.local`, `.lan`, `.home`, `.home.arpa`, `.internal`, `.fritz.box` and similar). Any other name gets a refusal, because a web page elsewhere could point its own name at your Pi to read your car. If you open the dashboard by a name of your own, pass it: `--host car.example.org` (several with commas).
+
+On Windows only an administrator may serve other devices, so without that Klemme15 serves this computer only and says so when it starts, with the command that allows it for good.
 
 Choose the values with `--pids` (default: rpm, speed, coolant, iat, load, throttle, fuel trims, MAF, voltage) and the poll rate with `--interval` (seconds).
 
@@ -50,7 +54,7 @@ klemme15 serve --port /dev/ttyUSB0 --mqtt 192.168.1.10 --mqtt-topic car/e90
 # publishes car/e90/rpm, car/e90/coolant, ...
 ```
 
-`--mqtt-user` and `--mqtt-pass` (or the `KLEMME15_MQTT_PASS` environment variable) set credentials. Klemme15 publishes at QoS 0 and sends a keep-alive ping every 30 seconds. The MQTT client is built in, so no extra software is needed on the Pi.
+`--mqtt-user` and `--mqtt-pass` (or the `KLEMME15_MQTT_PASS` environment variable) set credentials. Klemme15 publishes at QoS 0 and sends a keep-alive ping when there has been nothing new for 30 seconds. If the broker can't be reached or restarts, readings and the dashboard carry on and Klemme15 connects again every 10 seconds. The MQTT client is built in, so no extra software is needed on the Pi.
 
 ## Grafana
 

@@ -52,6 +52,23 @@ public class PageTests : AppTest
         foreach (var name in main.Live.PresetNames) main.Live.Preset = name;
     });
 
+    // ---------------------------------------------------------------- traffic log
+
+    [Fact]
+    public Task ASavedTrafficLogHasNoVin() => OnUi(async () =>
+    {
+        var dialogs = new FakeDialogs();
+        var main = Main(dialogs);
+        const string vin = "WBAVB13586PT12345";   // made up
+        main.Session.Log.Add(TrafficDirection.Rx, [0x5A, 0x90, .. System.Text.Encoding.ASCII.GetBytes(vin)]);
+        main.Session.Log.Note($"VIN {vin}");
+        main.Log.SaveCommand.Execute(null);
+        await Until(() => dialogs.Saved is not null, "the log to be saved");
+        Assert.Contains("[VIN removed]", dialogs.Saved);
+        Assert.DoesNotContain(vin, dialogs.Saved);
+        Assert.DoesNotContain("57 42 41 56 42", dialogs.Saved);
+    });
+
     // ---------------------------------------------------------------- live data
 
     [Fact]

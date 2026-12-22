@@ -85,9 +85,14 @@ public sealed class RecordingAutosave : IDisposable
             foreach (var file in Directory.GetFiles(folder, Prefix + "*.csv").OrderByDescending(f => f, StringComparer.Ordinal))
             {
                 if (file == except) continue;
-                // A header alone (or nothing) isn't worth offering back.
-                if (new FileInfo(file).Length < 40 || File.ReadLines(file).Take(3).Count() < 3) { try { File.Delete(file); } catch (IOException) { } continue; }
-                found.Add(file);
+                try
+                {
+                    // A header alone (or nothing) isn't worth offering back.
+                    if (new FileInfo(file).Length >= 40 && File.ReadLines(file).Take(3).Count() == 3) found.Add(file);
+                    else File.Delete(file);
+                }
+                // Another Klemme15 window is recording to this one right now: not left behind, and no reason to hide the others.
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
             }
             return found;
         }

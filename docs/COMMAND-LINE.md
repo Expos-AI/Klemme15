@@ -29,8 +29,28 @@ klemme15 capture capture.json                    # check a shared service captur
 klemme15 mapped --map my-map.json --module DME --port COM3   # read values with a map (read-only)
 klemme15 explore --module DME --port COM3 --minutes 15      # find where a value sits, for a new reading map (read-only)
 klemme15 discover --port COM3                    # look for modules the database doesn't list
-klemme15 scan --port COM3 --log traffic.txt      # save the raw cable traffic for a bug report
+klemme15 scan --port COM3 --log traffic.txt      # save the cable traffic for a bug report (VIN removed)
 ```
+
+What you type is checked before anything is sent to the car: an unknown command, option, module or test, or an option without its value, stops there and says what's wrong. If a value itself starts with `--`, write it as `--note=--text`.
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Done |
+| 1 | It didn't work, no module answered, nothing was changed because you said no or a check failed, or `mileage` found figures that don't add up |
+| 2 | The command was typed wrong or needs another option |
+| 3 | A guided test found a problem |
+| 130 | Stopped with Ctrl+C |
+
+## Commands that change the car
+
+- `clear` reads each module again straight after clearing it, and lists the faults that are there again already. It says so if the module kept its background (Shadow / Info) entries or couldn't be read again.
+- `coding ... set` and `coding ... restore` need `--experimental`. They save a backup first, never over an older one, in the `coding-backups` folder the app uses, so the app's Coding page lists it too. The battery, the engine and the module are checked again after the backup, right before writing. `--out` chooses another folder or a new file for the backup `set` makes.
+- `service` measures the car again after your last answer, and doesn't start if the engine was started or the battery dropped meanwhile.
+- `job` runs reading jobs straight away. A job that writes or drives something needs `--experimental`, asks you to confirm, and checks the battery first. Klemme15 must be able to tell which module the file belongs to, so pass `--vehicle`.
+- If the cable or the computer stops in the middle of one of these, Klemme15 says what to do, then and the next time you connect with the app or the command line. `klemme15 dismiss` removes the note once you've dealt with it.
+
+`KLEMME15_HOME` (an environment variable) puts Klemme15's own `Klemme15` folder inside another folder, for example when it runs as a service.
 
 `--vehicle` takes the car family: E46, E39, E53, E38, E85, E83 and E36 (K-line; the E83 and E36 are betas), or E9x, E8x, E60, E70, E84 and E89 (D-CAN). `klemme15 vehicles` lists each family's models and modules. Without `--vehicle`, Klemme15 assumes E9x.
 

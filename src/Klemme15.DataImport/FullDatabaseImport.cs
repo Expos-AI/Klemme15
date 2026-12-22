@@ -84,13 +84,34 @@ public static class FullDatabaseImport
     public static int ImportFromFile(string path, VehicleDatabase db, string? folder = null)
     {
         folder ??= FaultDataDownload.DefaultFolder;
+        try { return Import(path, db, folder); }
+        catch (Exception e) when (e is SqliteException or InvalidDataException or JsonException)
+        {
+            throw new DiagnosticException($"{Path.GetFileName(path)} isn't the bmw-unified-db database, or it's damaged. What was installed before is still there.", e);
+        }
+    }
+
+    // The database unpacks to well under this; more is a damaged or hostile file filling the disk.
+    private const long MaxUnpackedBytes = 8L * 1024 * 1024 * 1024;
+
+    private static int Import(string path, VehicleDatabase db, string folder)
+    {
         if (!path.EndsWith(".gz", StringComparison.OrdinalIgnoreCase)) return ImportTables(path, db, folder);
         var sqlite = Path.Combine(Path.GetTempPath(), $"klemme15-{Guid.NewGuid():N}.sqlite");
         try
         {
             using (var input = new GZipStream(File.OpenRead(path), CompressionMode.Decompress))
             using (var output = File.Create(sqlite))
-                input.CopyTo(output);
+            {
+                var buffer = new byte[1 << 16];
+                long done = 0;
+                int n;
+                while ((n = input.Read(buffer)) > 0)
+                {
+                    if ((done += n) > MaxUnpackedBytes) throw new InvalidDataException("it unpacks to more than the database holds");
+                    output.Write(buffer, 0, n);
+                }
+            }
             return ImportTables(sqlite, db, folder);
         }
         finally { TryDelete(sqlite); }
@@ -124,6 +145,11 @@ public static class FullDatabaseImport
             }
         }
         SqliteConnection.ClearAllPools();
+        if (count == 0)
+        {
+            Directory.Delete(staging, true);
+            throw new InvalidDataException("no engine tables in it");   // keep the tables that are there
+        }
 
         var target = Path.Combine(folder, "tables");
         if (Directory.Exists(target)) Directory.Delete(target, true);

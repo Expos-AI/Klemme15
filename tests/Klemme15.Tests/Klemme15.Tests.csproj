@@ -18,5 +18,6 @@
     <ProjectReference Include="..\..\src\Klemme15.Data\Klemme15.Data.csproj" />
     <ProjectReference Include="..\..\src\Klemme15.Dashboard\Klemme15.Dashboard.csproj" />
     <ProjectReference Include="..\..\src\Klemme15.DataImport\Klemme15.DataImport.csproj" />
+    <ProjectReference Include="..\..\src\Klemme15.Cli\Klemme15.Cli.csproj" />
   </ItemGroup>
 </Project>
