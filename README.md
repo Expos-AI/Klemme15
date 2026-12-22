@@ -183,7 +183,7 @@ What Klemme15 reads from your car stays on your computer. There's no account, no
 
 ## Getting help
 
-For cable or connection problems, start with the [cable guide](docs/CABLE.md). For a bug or a question, [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose); a snapshot of your car (Faults page, Share snapshot) usually shows what happened. Security problems should be reported privately, as described in [SECURITY.md](SECURITY.md).
+For cable or connection problems, start with the [cable guide](docs/CABLE.md). Ask anything else in [Discussions](https://github.com/Expos-AI/Klemme15/discussions), in English or German. For a bug, [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose); a snapshot of your car (Faults page, Share snapshot) usually shows what happened. Security problems should be reported privately, as described in [SECURITY.md](SECURITY.md).
 
 ## Contributing
 
