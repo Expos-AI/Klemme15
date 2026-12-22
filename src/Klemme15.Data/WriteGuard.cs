@@ -98,20 +98,30 @@ public static class WriteGuard
         // A write with its own floor (coding, a fragile footwell module) gets a fresh reading. The dead-battery floor
         // alone accepts a reading up to a minute old, so clearing every module doesn't re-read the voltage each time.
         var maxAge = FloorFor(target, identity, kind) is null ? TimeSpan.FromSeconds(60) : TimeSpan.FromSeconds(3);
-        return Decide(target, identity, kind, await VoltageAsync(backend, engine, measurements, maxAge, ct));
+        var state = await StateAsync(backend, engine, measurements, maxAge, ct);
+        var check = Decide(target, identity, kind, state.Voltage);
+        // Coding restarts lights, wipers or the instrument cluster: never on a moving car or with the engine running.
+        if (check.Allowed && kind == WriteKind.Coding)
+        {
+            if (state.Speed > 0)
+                return check with { Allowed = false, Reason = DbText.F("The car is moving ({0:0} km/h). Park it, switch the engine off and leave the ignition on before coding.", state.Speed) };
+            if (state.Rpm > 0)
+                return check with { Allowed = false, Reason = DbText.F("The engine is running ({0:0} rpm). Switch it off and leave the ignition on before coding.", state.Rpm) };
+        }
+        return check;
     }
 
-    private sealed class Sample { public double? Voltage; public DateTime At; }
+    private sealed class Sample { public VehicleState? State; public DateTime At; }
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<IDiagnosticBackend, Sample> Recent = [];
 
-    /// <summary>The battery voltage through the engine computer, read again when the last reading is older than <paramref name="maxAge"/>.</summary>
-    private static async Task<double?> VoltageAsync(IDiagnosticBackend backend, EcuDefinition? engine, IMeasurementReader? measurements, TimeSpan maxAge, CancellationToken ct)
+    /// <summary>The car's state (battery voltage first of all) through the engine computer, read again when the last reading is older than <paramref name="maxAge"/>.</summary>
+    private static async Task<VehicleState> StateAsync(IDiagnosticBackend backend, EcuDefinition? engine, IMeasurementReader? measurements, TimeSpan maxAge, CancellationToken ct)
     {
         var sample = Recent.GetOrCreateValue(backend);
         lock (sample)
-            if (sample.Voltage is not null && DateTime.UtcNow - sample.At <= maxAge) return sample.Voltage;
-        var voltage = (await ServiceRunner.ReadStateAsync(backend, engine, measurements, ct)).Voltage;
-        lock (sample) { sample.Voltage = voltage; sample.At = DateTime.UtcNow; }
-        return voltage;
+            if (sample.State is { Voltage: not null } recent && DateTime.UtcNow - sample.At <= maxAge) return recent;
+        var state = await ServiceRunner.ReadStateAsync(backend, engine, measurements, ct);
+        lock (sample) { sample.State = state; sample.At = DateTime.UtcNow; }
+        return state;
     }
 }

@@ -47,9 +47,10 @@ public sealed record VerifiedCoding
         && identity.CodingIndex is { } c && c.Equals(CodingIndex, StringComparison.OrdinalIgnoreCase);
 
     /// <summary>Every op in the entry points at a real coding block and stores distinct, in-mask bytes.</summary>
+    // (Files can say null anywhere, whatever the types promise.)
     public bool WellFormed => !string.IsNullOrWhiteSpace(PartNumber) && !string.IsNullOrWhiteSpace(CodingIndex)
-        && CodingProtocol.CodableModules.Contains(Module) && !CodingProtocol.NeverCoded.Contains(Module)
-        && Toggles.Count > 0 && Toggles.Values.All(ops => ops.Count > 0 && ops.All(o => o.Valid));
+        && Module is not null && CodingProtocol.CodableModules.Contains(Module) && !CodingProtocol.NeverCoded.Contains(Module)
+        && Toggles is { Count: > 0 } && Toggles.Values.All(ops => ops is { Count: > 0 } && ops.All(o => o is { Valid: true }));
 }
 
 /// <summary>
@@ -192,6 +193,7 @@ public static class VerifiedWriter
                     return new(false, $"Safety stop: writing block {id:X4} would change bits outside the option. Nothing was written.", [], false);
         }
 
+        var diffs = changed.SelectMany(c => CodingProtocol.Compare([current[c.Key]], [new CodingBlock(c.Key, c.Value)])).ToList();
         var written = new List<CodingBlock>();
         try
         {
@@ -207,7 +209,6 @@ public static class VerifiedWriter
             foreach (var op in ops)
                 if (!after.TryGetValue(op.Block, out var b) || (byte)(b.Data[op.Offset] & op.Mask) != (on ? op.OnByte : op.OffByte))
                     throw new DiagnosticException($"After writing, block {op.Block:X4} didn't read back as expected.");
-            var diffs = changed.SelectMany(c => CodingProtocol.Compare([current[c.Key]], [new CodingBlock(c.Key, c.Value)])).ToList();
             return new(true, "Coded and checked: read back as expected. Switch the ignition off, wait 10 seconds and switch it on again.", diffs, false);
         }
         catch (Exception e)
@@ -221,7 +222,7 @@ public static class VerifiedWriter
             var failed = await CodingProtocol.WriteAllAsync(raw, ecu, written);
             return failed.Count == 0
                 ? new(false, $"{e.Message} The original coding was put back.", [], true)
-                : new(false, $"{e.Message} Putting back block(s) {string.Join(", ", failed)} also failed. Restore your backup.", [], false);
+                : new(false, $"{e.Message} Putting back block(s) {string.Join(", ", failed)} also failed. Restore your backup.", diffs, false);
         }
     }
 }

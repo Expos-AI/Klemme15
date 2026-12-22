@@ -471,7 +471,8 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
         {
             var sgbd = SgbdFor(ecu);
             RunJobCore(sgbd, "FS_LOESCHEN", "", ct);
-            if (JobExists("IS_LOESCHEN")) RunJobCore(sgbd, "IS_LOESCHEN", "", ct);
+            try { if (JobExists("IS_LOESCHEN")) RunJobCore(sgbd, "IS_LOESCHEN", "", ct); }
+            catch (DiagnosticException e) { throw new BackgroundNotClearedException($"{e.Message}. Its fault memory was cleared.", e); }
             return true;
         }, ct);
 
@@ -490,6 +491,11 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
         foreach (var group in parameters.Select(p => (p, loc: Parse(p))).Where(x => x.loc is not null).GroupBy(x => (x.loc!.Value.Sgbd, x.loc.Value.Job, x.loc.Value.Args)))
         {
             Dictionary<string, string> results;
+            if (!JobPolicy.CanRepeat(group.Key.Job))
+            {
+                values.AddRange(group.Select(x => new LiveValue(x.p, null, "this job does more than read, so it isn't run as a live value", DateTimeOffset.Now)));
+                continue;
+            }
             try { results = Merge(await RunJobAsync(group.Key.Sgbd, group.Key.Job, group.Key.Args, ct)); }
             catch (DiagnosticException e)
             {
@@ -644,7 +650,7 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
 
     public Task<IReadOnlyList<IReadOnlyDictionary<string, string>>> RunJobAsync(string sgbd, string job, string arguments, CancellationToken ct = default) =>
         // Every job goes through here, so the refusals hold for the Expert page, the command line and service functions alike.
-        JobPolicy.Refusal(sgbd, job) is { } refusal
+        JobPolicy.Refusal(sgbd, job, arguments) is { } refusal
             ? Task.FromException<IReadOnlyList<IReadOnlyDictionary<string, string>>>(new DiagnosticException(refusal))
             : Locked<IReadOnlyList<IReadOnlyDictionary<string, string>>>(() => RunJobCore(sgbd, job, arguments, ct), ct);
 
@@ -661,12 +667,16 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
             var ediabas = _ediabas ?? throw new DiagnosticException("Not connected");
             _jobToken = ct;
             lock (_aliases) if (_aliases.TryGetValue(sgbd, out var answered)) sgbd = answered;
-            if (job != "IDENT" && _silent.TryGetValue(sgbd, out var since) && DateTime.UtcNow - since < SilentFor)
+            // Only reads skip a module that was silent a moment ago. A switch-off or a write is always sent: the part may be
+            // running even though the answer to switching it on got lost.
+            if (job != "IDENT" && JobPolicy.IsRead(job) && _silent.TryGetValue(sgbd, out var since) && DateTime.UtcNow - since < SilentFor)
                 throw new DiagnosticException($"{sgbd} {job}: the module didn't answer a moment ago (EDIABAS_IFH_0009), so Klemme15 didn't ask again.");
             try
             {
                 options.Log?.Note($"Job {sgbd} {job} {arguments}".TrimEnd());
                 ediabas.ResolveSgbdFile(sgbd);
+                // A group file stands for whichever module answered: check again with the file it turned out to be.
+                if (JobPolicy.Refusal(ediabas.SgbdFileName ?? sgbd, job, arguments) is { } refusal) throw new DiagnosticException(refusal);
                 ediabas.ArgString = arguments ?? "";
                 ediabas.ArgBinaryStd = null;
                 ediabas.ResultsRequests = "";

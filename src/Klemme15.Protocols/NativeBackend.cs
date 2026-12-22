@@ -337,7 +337,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
         // so with "not supported". That's the module's choice, not a failure: its fault memory was still cleared.
         if (InfoMemory.Declined(reply)) return;
         if (!InfoMemory.Cleared(reply))
-            throw new DiagnosticException($"Clearing the background entries in {ecu.Name}: {(reply is { Length: > 2 } && reply[0] == 0x7F ? "the module refused (" + Kwp2000.NegativeResponseText(reply[2]) + ")" : "the module didn't confirm it")}. Its fault memory was cleared.");
+            throw new BackgroundNotClearedException($"Clearing the background entries in {ecu.Name}: {(reply is { Length: > 2 } && reply[0] == 0x7F ? "the module refused (" + Kwp2000.NegativeResponseText(reply[2]) + ")" : "the module didn't confirm it")}. Its fault memory was cleared.");
     }
 
     /// <summary>
@@ -360,6 +360,8 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
     /// <summary>One raw request to a BMW-FAST (D-CAN or KWP on K-line) module; the reply as received, or null on no reply.</summary>
     public Task<byte[]?> RequestAsync(EcuDefinition ecu, byte[] request, CancellationToken ct = default) => OnBus<byte[]?>(() =>
     {
+        // Whoever asks (a service function, coding, a contributed reading map): the forbidden requests never reach the cable.
+        if (JobPolicy.RequestRefusal(ecu, request) is { } refusal) throw new DiagnosticException(refusal);
         if (ProtocolFor(ecu) != BusProtocol.BmwFast)
             throw new NotSupportedException($"{ecu.Name} uses the older DS2 protocol; module readings for it need EDIABAS mode for now.");
         UseFast();

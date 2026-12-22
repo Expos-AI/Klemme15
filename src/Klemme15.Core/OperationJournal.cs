@@ -60,8 +60,8 @@ public sealed class OperationJournal(string path)
     public RunningOperation? CutOff()
     {
         if (Read(Path) is not { } op) return Pending();
-        Write(InterruptedPath, op);
-        Delete(Path);
+        // Only forget the running entry once the copy is safely written, or the advice would be lost at the next start.
+        if (Write(InterruptedPath, op)) Delete(Path);
         return op;
     }
 
@@ -75,14 +75,15 @@ public sealed class OperationJournal(string path)
         Delete(Path);
     }
 
-    private static void Write(string path, RunningOperation op)
+    private static bool Write(string path, RunningOperation op)
     {
         try
         {
             Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path)!);
-            File.WriteAllText(path, JsonSerializer.Serialize(op, Json));
+            SafeFile.Write(path, JsonSerializer.Serialize(op, Json), overwrite: true);
+            return true;
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return false; }
     }
 
     private static void Delete(string path)

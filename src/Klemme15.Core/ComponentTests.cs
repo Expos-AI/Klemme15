@@ -109,6 +109,7 @@ public static partial class GuidedTests
         var graph = new TraceRecorder();
         var steps = new List<(double, double)>();
         var clock = 0;
+        var off = false;
         try
         {
             for (var i = 0; i < commands.Length; i++)
@@ -132,9 +133,10 @@ public static partial class GuidedTests
         finally
         {
             using var stopCts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
-            try { await actuator.StopAsync(stopCts.Token); } catch (Exception) { /* the job's own duration ends it anyway */ }
+            try { await actuator.StopAsync(stopCts.Token); off = true; } catch (Exception) { /* the job's own duration ends it anyway */ }
         }
-        progress?.Report(new(CoreText.T("Done. The pump has been switched off."), "", 1, graph.Snapshot()));
+        progress?.Report(new(off ? CoreText.T("Done. The pump has been switched off.")
+            : CoreText.T("Done. The engine computer didn't confirm the switch-off, but each step has a time limit, so the pump should stop by itself within a few seconds. If it keeps running, switch the ignition off."), "", 1, graph.Snapshot()));
         var values = steps.Select(s => new KeyValuePair<string, double>(CoreText.F($"Actual at {s.Item1:P0}"), Math.Round(s.Item2, 0))).ToList();
         return new TestReport([PumpAnalysis.Sweep(steps)], values) { Traces = graph.Snapshot() };
     }

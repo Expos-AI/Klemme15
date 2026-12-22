@@ -34,6 +34,16 @@ public static class ClearCheck
         }).ToList();
     }
 
+    /// <summary>
+    /// The modules that were cleared but gave no fault memory in the quick test afterwards. Nothing can be said about
+    /// their faults: an empty list from a module that didn't answer isn't a clean one.
+    /// </summary>
+    public static IReadOnlyList<EcuDefinition> NotReadAgain(IEnumerable<EcuDefinition> cleared, VehicleScanResult after)
+    {
+        var read = after.Ecus.Where(e => e.Status is EcuScanStatus.Ok or EcuScanStatus.Faults).Select(e => e.Ecu.Id).ToHashSet();
+        return cleared.Where(e => !read.Contains(e.Id)).ToList();
+    }
+
     /// <summary>The same for a whole quick test: faults that were in <paramref name="before"/> on the same module.</summary>
     public static VehicleScanResult Mark(VehicleScanResult after, IReadOnlySet<(string Ecu, string Code)> before) => after with
     {

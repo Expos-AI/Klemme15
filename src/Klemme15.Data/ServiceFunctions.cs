@@ -293,6 +293,22 @@ public static class ServiceRunner
         return list;
     }
 
+    /// <summary>
+    /// Whether the car still meets the requirements at the moment a function starts; the reason when it doesn't. Between
+    /// the check and the start someone may have started the engine, or the battery may have dropped.
+    /// </summary>
+    /// <param name="now">The requirements evaluated again just before starting.</param>
+    /// <param name="confirmed">The requirements Klemme15 couldn't measure and the owner confirmed by hand.</param>
+    public static string? NoLongerReady(IEnumerable<CheckResult> now, IReadOnlySet<string> confirmed)
+    {
+        foreach (var c in now)
+        {
+            if (c.State == CheckState.Fail) return c.Detail is null ? DbText.F("{0}: this has changed since the check. Check the car again.", c.Text) : $"{c.Text}: {c.Detail}";
+            if (c.State == CheckState.Unknown && !confirmed.Contains(c.Text)) return DbText.F("{0}: this has changed since the check. Check the car again.", c.Text);
+        }
+        return null;
+    }
+
     /// <summary>Unverified functions run only when the user has switched on experimental service functions.</summary>
     public static bool Allowed(ServiceFunction f, bool experimentalEnabled) => f.Verified || experimentalEnabled;
 
@@ -355,8 +371,27 @@ public static class ServiceRunner
         return outcome with { Capture = shared };
     }
 
+    /// <summary>Whether the requests that switch a part off and hand it back were confirmed.</summary>
+    private sealed class HandBack { public bool Unconfirmed, CutOff; }
+
     private static async Task<ServiceOutcome> RunCoreAsync(ServiceFunction f, ServiceAvailability plan, IDiagnosticBackend backend, EcuDefinition ecu,
         IReadOnlyDictionary<string, string> inputs, IProgress<string>? progress, TrafficLog? log, CancellationToken ct)
+    {
+        var end = new HandBack();
+        var warning = DbText.T("The module didn't confirm the last step, which switches the part off and hands it back. If something is still running, switch the ignition off.");
+        try
+        {
+            var outcome = await RunStepsAsync(f, plan, backend, ecu, inputs, progress, log, end, ct);
+            return end.Unconfirmed ? outcome with { Message = $"{outcome.Message} {warning}", CutOff = outcome.CutOff || end.CutOff } : outcome;
+        }
+        catch (OperationCanceledException) when (end.Unconfirmed)
+        {
+            return new(false, $"{DbText.T("Stopped.")} {warning}", [], end.CutOff);
+        }
+    }
+
+    private static async Task<ServiceOutcome> RunStepsAsync(ServiceFunction f, ServiceAvailability plan, IDiagnosticBackend backend, EcuDefinition ecu,
+        IReadOnlyDictionary<string, string> inputs, IProgress<string>? progress, TrafficLog? log, HandBack end, CancellationToken ct)
     {
         if (!plan.Available || plan.Implementation is not { } impl || plan.Variant is null)
             return new(false, plan.Reason, []);
@@ -464,30 +499,46 @@ public static class ServiceRunner
             // Always hand the part back to the module, even after a failure or when the user stopped the test.
             if (started && plan.Mode == ServiceMode.Native && backend is IRawRequests stopRaw)
                 foreach (var stop in impl.NativeStopRequests)
-                {
-                    try
+                    await SendStopAsync(Convert.ToHexString(stop), async () =>
                     {
                         var reply = await stopRaw.RequestAsync(ecu, stop, CancellationToken.None);
                         log?.Note($"  -> ended with {Convert.ToHexString(stop)} (reply {(reply is null ? "none" : Convert.ToHexString(reply))})");
-                    }
-                    catch (Exception e) when (e is DiagnosticException or NotSupportedException or TimeoutException)
-                    {
-                        log?.Note($"  -> {Convert.ToHexString(stop)} failed: {e.Message}");
-                    }
-                }
+                        return reply is null ? RefusalKind.NoAnswer : reply.Length >= 3 && reply[0] == 0x7F ? RefusalKind.GeneralReject : RefusalKind.None;
+                    }, end, log, ct.IsCancellationRequested);
             if (started && jobs is not null && plan.Mode == ServiceMode.Ediabas)
                 foreach (var stop in impl.Stop)
-                {
-                    try
+                    await SendStopAsync(stop.Job, async () =>
                     {
                         await jobs.RunJobAsync(plan.Variant, Fill(stop.Job, impl, inputs), Fill(stop.Args, impl, inputs), CancellationToken.None);
                         log?.Note($"  -> ended with {stop.Job}");
-                    }
-                    catch (Exception e) when (e is DiagnosticException or NotSupportedException or TimeoutException)
-                    {
-                        log?.Note($"  -> {stop.Job} failed: {e.Message}");
-                    }
-                }
+                        return RefusalKind.None;
+                    }, end, log, ct.IsCancellationRequested);
+        }
+    }
+
+    /// <summary>
+    /// Sends one switch-off, a second time when nothing came back. Notes when it wasn't confirmed: always when there was
+    /// no answer, and after Stop also when the module refused. (A module that refuses it after the job ended normally, or
+    /// never started, has nothing left to switch off.)
+    /// </summary>
+    private static async Task SendStopAsync(string name, Func<Task<RefusalKind>> send, HandBack end, TrafficLog? log, bool stopped)
+    {
+        for (var attempt = 1; ; attempt++)
+        {
+            RefusalKind answer;
+            var cutOff = false;
+            try { answer = await send(); }
+            catch (Exception e) when (e is DiagnosticException or NotSupportedException or TimeoutException)
+            {
+                log?.Note($"  -> {name} failed: {e.Message}");
+                cutOff = ServiceOutcome.IsCutOff(e);
+                answer = cutOff ? RefusalKind.NoAnswer : ModuleRefusals.Classify(e.Message) is var kind and not RefusalKind.None ? kind : RefusalKind.GeneralReject;
+            }
+            if (answer == RefusalKind.None) return;
+            if (answer == RefusalKind.NoAnswer && attempt == 1) continue;
+            end.Unconfirmed |= stopped || answer == RefusalKind.NoAnswer;
+            end.CutOff |= cutOff;
+            return;
         }
     }
 

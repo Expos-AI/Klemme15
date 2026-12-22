@@ -45,8 +45,44 @@ public sealed record CodingBackup
 
     public string ToJson() => JsonSerializer.Serialize(this, Json);
 
-    public static CodingBackup FromJson(string json) =>
-        JsonSerializer.Deserialize<CodingBackup>(json, Json) ?? throw new InvalidDataException("Not a Klemme15 coding backup.");
+    /// <summary>Reads a backup. Throws <see cref="InvalidDataException"/> for anything that isn't a complete one.</summary>
+    public static CodingBackup FromJson(string json)
+    {
+        CodingBackup? backup;
+        try { backup = JsonSerializer.Deserialize<CodingBackup>(json, Json); }
+        catch (Exception e) when (e is JsonException or FormatException or ArgumentException or OverflowException or InvalidOperationException or KeyNotFoundException or NullReferenceException)
+        {
+            throw new InvalidDataException("Not a Klemme15 coding backup.", e);
+        }
+        if (backup is not { ModuleId: not null, ModuleName: not null, Blocks: not null } || backup.Blocks.Any(b => b is null)
+            || backup.Blocks.DistinctBy(b => b.Id).Count() != backup.Blocks.Count)
+            throw new InvalidDataException("Not a Klemme15 coding backup.");
+        return backup;
+    }
+
+    /// <summary>
+    /// Saves the backup in a folder and returns the file. Only returns once the disk has it and it reads back the same,
+    /// because a write to the module follows. An older backup is never replaced.
+    /// </summary>
+    public string Save(string folder)
+    {
+        try
+        {
+            Directory.CreateDirectory(folder);
+            var path = Path.Combine(folder, FileName);
+            for (var n = 2; File.Exists(path); n++) path = Path.Combine(folder, FileName.Replace(".k15coding.json", $" ({n}).k15coding.json"));
+            SafeFile.Write(path, ToJson(), overwrite: false);
+            var back = FromJson(File.ReadAllText(path));
+            if (back.ModuleId != ModuleId || back.Blocks.Count != Blocks.Count
+                || !back.Blocks.Zip(Blocks).All(p => p.First.Id == p.Second.Id && p.First.Data.AsSpan().SequenceEqual(p.Second.Data)))
+                throw new InvalidDataException("it reads back differently");
+            return path;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or NotSupportedException)
+        {
+            throw new DiagnosticException(CoreText.F($"The coding backup couldn't be saved ({e.Message}), so nothing was written to the module."), e);
+        }
+    }
 
     /// <summary>A file name like "E9x.FRM 2026-10-28 1432.k15coding.json".</summary>
     public string FileName => $"{ModuleId} {Taken.LocalDateTime:yyyy-MM-dd HHmmss}.k15coding.json";
@@ -212,6 +248,18 @@ public static class CodingProtocol
         if (!backup.CodingIndex.Equals(identity.CodingIndex, StringComparison.OrdinalIgnoreCase))
             return $"This backup has coding index {backup.CodingIndex}; the module now reports {identity.CodingIndex}. Its coding layout may differ.";
         return null;
+    }
+
+    /// <summary>
+    /// Whether the module on the cable right now is still the one the quick test found; null when it is. The cable may
+    /// have been moved to another car, or the module swapped, since then.
+    /// </summary>
+    public static string? Changed(EcuDefinition ecu, EcuIdentity? scanned, EcuIdentity? now)
+    {
+        static bool Same(string? a, string? b) => string.Equals(a?.Trim(), b?.Trim(), StringComparison.OrdinalIgnoreCase);
+        if (now is null) return CoreText.F($"{ecu.Name} didn't answer when Klemme15 checked it again just before writing.");
+        return Same(scanned?.PartNumber, now.PartNumber) && Same(scanned?.CodingIndex, now.CodingIndex) ? null
+            : CoreText.F($"{ecu.Name} isn't the module the quick test found (part number {scanned?.PartNumber ?? "?"}, now {now.PartNumber ?? "?"}). Run the quick test again.");
     }
 
     /// <summary>Writes every block, carrying on past failures; returns the blocks that failed.</summary>

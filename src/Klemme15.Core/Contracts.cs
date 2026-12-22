@@ -210,6 +210,9 @@ public interface IPresenceProbe
 /// <summary>Raised when the diagnostic link fails in a way the user must fix (cable, ignition, port).</summary>
 public class DiagnosticException(string message, Exception? inner = null) : Exception(message, inner);
 
+/// <summary>A module's fault memory was cleared, but its background (Shadow / Info) entries couldn't be.</summary>
+public sealed class BackgroundNotClearedException(string message, Exception? inner = null) : DiagnosticException(message, inner);
+
 /// <summary>Raw traffic log so every session can be inspected and attached to bug reports.</summary>
 public sealed class TrafficLog
 {
