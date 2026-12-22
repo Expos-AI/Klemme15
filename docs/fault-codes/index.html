@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Written by scripts/build-code-pages.py from the app's own data. Change the data, not this file. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BMW E90, E60 and E70 fault codes in plain words | Klemme15</title>
+  <meta name="description" content="567 BMW fault codes for the E90 family, E60 and E70 explained in plain words, with what to check first: engine, DSC, FRM, airbag, gearbox and more.">
+  <link rel="canonical" href="https://expos-ai.github.io/Klemme15/fault-codes/">
+  <link rel="alternate" hreflang="en" href="https://expos-ai.github.io/Klemme15/fault-codes/">
+  <link rel="alternate" hreflang="de" href="https://expos-ai.github.io/Klemme15/de/fault-codes/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://expos-ai.github.io/Klemme15/fault-codes/">
+  <meta property="og:title" content="BMW E90, E60 and E70 fault codes in plain words">
+  <meta property="og:description" content="567 BMW fault codes for the E90 family, E60 and E70 explained in plain words, with what to check first: engine, DSC, FRM, airbag, gearbox and more.">
+  <meta property="og:image" content="https://expos-ai.github.io/Klemme15/brand/klemme15-social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#EDEFEA">
+  <link rel="icon" href="../brand/klemme15-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper: #EDEFEA; --paper-deep: #E1E5DD; --ink: #14233A; --ink-soft: #4B576A; --rule: #B9C0BC; --wire15: #1D7546;
+      --wide: "Archivo", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace; }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 150px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--wide); font-size: 18px; line-height: 1.55; }
+    a { color: var(--wire15); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--wire15); outline-offset: 3px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    h1, h2 { font-stretch: 125%; font-weight: 800; letter-spacing: -0.01em; line-height: 1.08; margin: 0; }
+    h1 { font-size: clamp(34px, 5vw, 60px); max-width: 18ch; }
+    h2 { font-size: clamp(23px, 2.6vw, 30px); }
+    p { margin: 0 0 1em; max-width: 70ch; }
+    .lede { font-size: 20px; color: var(--ink-soft); margin-top: 18px; }
+    .small { font-size: 15px; color: var(--ink-soft); }
+    header { border-bottom: 2px solid var(--ink); }
+    header .wrap { display: flex; align-items: center; gap: 10px 24px; min-height: 58px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-stretch: 125%; font-weight: 800; font-size: 20px; }
+    header nav { margin-left: auto; display: flex; gap: 20px; font-size: 16px; }
+    header nav a { color: var(--ink); text-decoration: none; padding: 6px 0; }
+    header nav a.get { color: var(--wire15); font-weight: 700; }
+    .top { padding-top: 48px; padding-bottom: 26px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 8px; }
+    .tabs [aria-current] { font-weight: 700; color: var(--ink); }
+    .find { position: sticky; top: 0; z-index: 5; background: var(--paper); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 14px 0; }
+    .find .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+    .find label { font-weight: 700; }
+    .find input { font: inherit; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 3px; padding: 9px 12px; width: 300px; max-width: 100%; }
+    .jump { columns: 3 260px; column-gap: 36px; list-style: none; margin: 14px 0 0; padding: 0; font-size: 16px; }
+    .jump li { margin-bottom: 5px; break-inside: avoid; }
+    .module { padding: 40px 0 0; }
+    .module > p { margin: 6px 0 12px; }
+    .code { display: grid; grid-template-columns: 92px minmax(0, 1fr); border-top: 1px solid var(--rule); padding: 11px 0; }
+    .code > b { font-family: var(--mono); font-weight: 500; font-size: 18px; }
+    .code p { margin: 0; }
+    .code p + p { font-size: 16px; color: var(--ink-soft); margin-top: 3px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 560px) { .code { grid-template-columns: 66px minmax(0, 1fr); } .find input { width: 100%; } }
+    .read { margin-top: 56px; padding: 44px 0 34px; background: var(--paper-deep); border-top: 2px solid var(--ink); }
+    .read h2 { margin-bottom: 12px; }
+    .button { display: inline-block; padding: 12px 20px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 700; border-radius: 3px; margin-right: 18px; }
+    .button:hover { background: var(--wire15); }
+    .read h2 ~ h2 { margin-top: 40px; }
+    footer { border-top: 2px solid var(--ink); padding: 28px 0 44px; font-size: 15px; color: var(--ink-soft); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../brand/klemme15-icon.svg" alt="" width="30" height="30">Klemme15</a>
+      <nav aria-label="Main"><a href="../de/fault-codes/" lang="de" hreflang="de">Deutsch</a><a class="get" href="../#download">Download</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="wrap top">
+      <h1>BMW E90, E60 and E70 fault codes in plain words</h1>
+      <p class="lede">The four-digit codes a BMW from about 2006 on keeps in its own modules, like 2A82 or 5E1A. Ordinary OBD readers usually don't show them.</p>
+      <div class="tabs"><a href="./" aria-current="page">E90, E60 and E70 (four digits)</a><a href="e46.html">E46 and E39 (two digits)</a></div>
+    </div>
+    <div class="find"><div class="wrap"><label for="q">Code or word</label><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="2A82, or VANOS"></div></div>
+    <div class="wrap">
+    <div id="start" class="module">
+      <h2>Modules</h2>
+      <ul class="jump"><li><a href="#e9x-dme">Engine (DME), E90 family</a></li><li><a href="#e9x-acsm">Airbag (ACSM), E90 family</a></li><li><a href="#e9x-afs">Active front steering (AFS), E90 family</a></li><li><a href="#e9x-cas">Car access system (CAS), E90 family</a></li><li><a href="#e9x-cic">Head unit (CCC / CIC), E90 family</a></li><li><a href="#e9x-dsc">Stability control (DSC), E90 family</a></li><li><a href="#e9x-egs">Automatic transmission (EGS), E90 family</a></li><li><a href="#e9x-ekps">Fuel pump control (EKPS), E90 family</a></li><li><a href="#e9x-frm">Footwell module (FRM), E90 family</a></li><li><a href="#e9x-fzd">Roof function centre (FZD), E90 family</a></li><li><a href="#e9x-ihka">Climate control (IHKA), E90 family</a></li><li><a href="#e9x-jbe">Junction box (JBE), E90 family</a></li><li><a href="#e9x-kombi">Instrument cluster (KOMBI), E90 family</a></li><li><a href="#e9x-pdc">Park distance control (PDC), E90 family</a></li><li><a href="#e9x-rdc">Tyre pressure control (RDC), E90 family</a></li><li><a href="#e9x-sine">Alarm siren with tilt sensor (SINE), E90 family</a></li><li><a href="#e9x-vgsg">Transfer case control (VGSG), E90 family</a></li><li><a href="#e60-dme">Engine (DME), E60 family</a></li><li><a href="#e60-afs">Active front steering (AFS), E60 family</a></li><li><a href="#e60-ehc">Rear air suspension / self-levelling (EHC), E60 family</a></li><li><a href="#e60-ekps">Fuel pump control (EKPS), E60 family</a></li><li><a href="#e60-rdc">Tyre pressure control (RDC), E60 family</a></li><li><a href="#e60-sine">Alarm siren with tilt sensor (SINE), E60 family</a></li><li><a href="#e60-szl">Steering column switches (SZL), E60 family</a></li><li><a href="#e70-dme">Engine (DME), E70 family</a></li><li><a href="#e70-emf">Electric parking brake (EMF), E70 family</a></li><li><a href="#e70-rdc">Tyre pressure control (RDC), E70 family</a></li><li><a href="#e70-sine">Alarm siren with tilt sensor (SINE), E70 family</a></li><li><a href="#e70-vgsg">Transfer case control (VGSG), E70 family</a></li></ul>
+    </div>
+    <p id="none" class="module" aria-live="polite" hidden>Nothing here matches that. The app also knows the 2,066 standard OBD-II codes (the ones that start with P, B, C or U) and gives any other BMW code a meaning from its number range.</p>
+    <section class="module" id="e9x-dme">
+      <h2>Engine (DME), E90 family</h2>
+      <p class="small">284 meanings.</p>
+      <div class="code"><b>2775</b><div><p>Less air reaches the engine than the engine computer expects.</p><p>Engines: N20, N55, one source so far.</p></div></div>
+      <div class="code"><b>27A1</b><div><p>The enable wire to the throttle actuator on bank 1 has a fault.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S65.</p></div></div>
+      <div class="code"><b>27A2</b><div><p>The enable wire to the throttle actuator on bank 2 has a fault.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S65.</p></div></div>
+      <div class="code"><b>29CC</b><div><p>Misfires were detected on more than one cylinder.</p><p>Check the single-cylinder misfire codes stored with it; common causes are worn plugs, coils, vacuum leaks or Valvetronic/injector problems. Engines: N43, N45, N46, N51, N52, N52N, N53, N54, N55.</p></div></div>
+      <div class="code"><b>29CD</b><div><p>The engine computer detected misfiring on cylinder 1.</p><p>Swap the cylinder 1 ignition coil with a neighbour and see if the fault follows it; spark plug, injector and vacuum leaks are other common causes. Engines: N43, N45, N46, N51, N52, N52N, N53, N54, N55.</p></div></div>
+      <div class="code"><b>29CE</b><div><p>The engine computer detected misfiring on cylinder 2.</p><p>Swap the cylinder 2 ignition coil with a neighbour and see if the fault follows it; spark plug, injector and vacuum leaks are other common causes. Engines: N43, N45, N46, N51, N52, N52N, N53, N54, N55.</p></div></div>
+      <div class="code"><b>29CF</b><div><p>The engine computer detected combustion misfires on cylinder 3.</p><p>Common causes: worn spark plug or failing ignition coil on that cylinder; swap the coil to another cylinder to see if the misfire follows it. Leaking injectors and intake-valve carbon are known N54 causes too. Engines: N43, N45, N46, N51, N52, N52N, N53, N54, N55.</p></div></div>
+      <div class="code"><b>29D0</b><div><p>The engine computer detected misfiring on cylinder 4.</p><p>Swap the cylinder 4 ignition coil with a neighbour and see if the fault follows it; spark plug, injector and vacuum leaks are other common causes. Engines: N43, N45, N46, N51, N52, N52N, N53, N54, N55.</p></div></div>
+      <div class="code"><b>29D1</b><div><p>The engine computer detected combustion misfires on cylinder 5.</p><p>Common causes: worn spark plug or failing ignition coil on that cylinder; swap the coil to another cylinder to see if the misfire follows it. Leaking injectors and intake-valve carbon are known N54 causes too. Engines: N43, N45, N46, N51, N52, N52N, N53, N54, N55.</p></div></div>
+      <div class="code"><b>29D2</b><div><p>The engine computer detected combustion misfires on cylinder 6.</p><p>Common causes: worn spark plug or failing ignition coil on that cylinder; swap the coil to another cylinder to see if the misfire follows it. Leaking injectors and intake-valve carbon are known N54 causes too. Engines: N43, N45, N46, N51, N52, N52N, N53, N54, N55.</p></div></div>
+      <div class="code"><b>29D9</b><div><p>Misfires were detected while the fuel tank was nearly empty.</p><p>Refuel and clear the code before chasing ignition or injector faults. Engines: N54.</p></div></div>
+      <div class="code"><b>29DC</b><div><p>Fuel injection on one or more cylinders was cut because high-pressure fuel rail pressure was too low.</p><p>Classic N54 high-pressure fuel pump (HPFP) code, but a weak in-tank low-pressure pump or clogged filter can cause it too; check low-side pressure before buying an HPFP. BMW extended HPFP coverage on many N54 cars (SI B12 55 06). Engines: N54.</p></div></div>
+      <div class="code"><b>29E0</b><div><p>Fuel mixture control for cylinders 1-3 is out of range, usually because the engine is running lean.</p><p>Common causes are unmetered air (crankcase vent valve, oil filler cap, intake gaskets), a weak fuel supply or a dirty air-mass sensor. Engines: N51, N52, N52N, N54.</p></div></div>
+      <div class="code"><b>29E1</b><div><p>Fuel mixture control for cylinders 4-6 is out of range, usually because the engine is running lean.</p><p>Usually appears together with 29E0; look for vacuum leaks (crankcase vent valve is a common cause) before replacing sensors. Engines: N51, N52, N52N, N54.</p></div></div>
+      <div class="code"><b>29E2</b><div><p>The fuel rail pressure sensor signal is faulty or implausible.</p><p>Can be the rail pressure sensor or wiring, but often logged alongside 29DC when rail pressure genuinely collapses from a failing pump. Engines: N54.</p></div></div>
+      <div class="code"><b>29F1</b><div><p>Measured high-pressure fuel rail pressure does not make sense compared with what the pump control expects.</p><p>Often stored together with 29F2 or 29DC; diagnose the fuel supply (HPFP, low-pressure pump, rail pressure sensor) as a whole. Engines: N43, N53, N54.</p></div></div>
+      <div class="code"><b>29F2</b><div><p>High-pressure fuel rail pressure dropped below the target the engine computer asked for.</p><p>Common cause: failing HPFP; also check the low-pressure supply (in-tank pump, filter) since either side can trigger it. Engines: N43, N53, N54.</p></div></div>
+      <div class="code"><b>29F3</b><div><p>Electrical fault in the low-pressure fuel sensor circuit.</p><p>This is a wiring/sensor fault, not a pressure problem: check the low-pressure sensor and its plug first. Engines: N43, N53, N54.</p></div></div>
+      <div class="code"><b>29F4</b><div><p>The catalytic converter on bank 1 cleans the exhaust less well than it should.</p><p>Check for exhaust leaks and misfires first; both can damage a converter or make a good one look bad. Engines: N43, N53, N51, N52, N52N, N54.</p></div></div>
+      <div class="code"><b>29F5</b><div><p>The catalytic converter on bank 2 cleans the exhaust less well than it should.</p><p>Check for exhaust leaks and misfires first; both can damage a converter or make a good one look bad. Engines: N43, N53, N51, N52, N52N, N54.</p></div></div>
+      <div class="code"><b>2A0F</b><div><p>The engine computer couldn&#x27;t learn the end positions of the EGR valve.</p><p>Common cause: soot in the valve. Engines: N43, one source so far.</p></div></div>
+      <div class="code"><b>2A1A</b><div><p>The fuel tank vent system isn&#x27;t drawing fuel vapour the way it should.</p><p>Common cause: a sticking tank vent valve or a split hose. Engines: N51, N52, N52N.</p></div></div>
+      <div class="code"><b>2A2B</b><div><p>The engine computer has reached the limit of its fuel mixture correction on bank 1.</p><p>Common causes: a leaking or worn injector, an air leak, or a wrong reading from an oxygen, pressure or air mass sensor. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>2A2C</b><div><p>The engine computer has reached the limit of its fuel mixture correction on bank 2.</p><p>Common causes: a leaking or worn injector, an air leak, or a wrong reading from an oxygen, pressure or air mass sensor. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>2A2E</b><div><p>Fuel mixture adaptation for cylinders 1-3 has reached its limit (reported generically as P0172).</p><p>Often logged together with 2A2F and the air-mass code 2D06; check for intake leaks and the air-mass sensor. Engines: N52, one source so far.</p></div></div>
+      <div class="code"><b>2A2F</b><div><p>Fuel mixture adaptation for cylinders 4-6 has reached its limit (reported generically as P0175).</p><p>Usually seen with 2A2E; check for intake leaks and the air-mass sensor. Engines: N52, one source so far.</p></div></div>
+      <div class="code"><b>2A37</b><div><p>The Valvetronic eccentric shaft position sensor reports values that do not make sense.</p><p>Unplug the eccentric shaft sensor under the valve cover and check for engine oil in the connector; an oil-soaked harness (and sometimes DME connector) is a known cause. Engines: N51, N52, N52N.</p></div></div>
+      <div class="code"><b>2A38</b><div><p>The Valvetronic motor is moving sluggishly or its circuit appears open.</p><p>Check the Valvetronic motor wiring and connector; a failed or seized Valvetronic motor (or a sticking eccentric shaft) is the common cause. Engines: N52, N52N, N51.</p></div></div>
+      <div class="code"><b>2A3F</b><div><p>The Valvetronic servo motor is not getting a proper power supply.</p><p>Usually causes limp mode. Check battery/charging voltage and the Valvetronic power feed (relay, fuse, wiring) before replacing the motor. Engines: N52, N52N, N51.</p></div></div>
+      <div class="code"><b>2A43</b><div><p>The Valvetronic motor is close to overheating, so the engine computer is protecting it.</p><p>Common causes: a tired motor or a stiff eccentric shaft. If it returns, have the motor&#x27;s current checked. Engines: N51, N52, N52N.</p></div></div>
+      <div class="code"><b>2A47</b><div><p>The Valvetronic eccentric shaft position signal is implausible.</p><p>Same known cause as 2A37: oil leaking past the eccentric shaft sensor gasket into its wiring; the valve cover gasket is often leaking too. Engines: N51, N52, N52N.</p></div></div>
+      <div class="code"><b>2A59</b><div><p>The first eccentric shaft position sensor of the Valvetronic (variable valve lift) gives an implausible signal.</p><p>Check for oil in the sensor&#x27;s connector before replacing the sensor. Engines: N46.</p></div></div>
+      <div class="code"><b>2A5B</b><div><p>The second (reference) eccentric shaft position sensor of the Valvetronic gives an implausible signal.</p><p>Check for oil in the sensor&#x27;s connector before replacing the sensor. Engines: N46.</p></div></div>
+      <div class="code"><b>2A5D</b><div><p>The two Valvetronic eccentric shaft signals don&#x27;t agree with each other.</p><p>Engines: N46, one source so far.</p></div></div>
+      <div class="code"><b>2A61</b><div><p>The Valvetronic couldn&#x27;t learn its end stops.</p><p>Repeat the learning with a healthy battery first. If it fails again, look at the motor, its relay and the eccentric shaft. Engines: N46, one source so far.</p></div></div>
+      <div class="code"><b>2A63</b><div><p>The Valvetronic motor doesn&#x27;t bring the eccentric shaft to the position it&#x27;s told to.</p><p>Engines: N46, one source so far.</p></div></div>
+      <div class="code"><b>2A67</b><div><p>The engine computer has a problem driving the Valvetronic motor.</p><p>Check the motor&#x27;s relay, supply voltage and connector before replacing the motor. Engines: N46.</p></div></div>
+      <div class="code"><b>2A6B</b><div><p>The Valvetronic is running with limited power, and the engine may be down on performance.</p><p>It normally comes with another Valvetronic fault such as 2A67 or 2A70. Fix that one first. Engines: N46, one source so far.</p></div></div>
+      <div class="code"><b>2A6F</b><div><p>The smallest valve lift learned by the Valvetronic is outside its limit.</p><p>Often shows as a rough idle. Engines: N46, one source so far.</p></div></div>
+      <div class="code"><b>2A70</b><div><p>The current drawn by the Valvetronic motor isn&#x27;t plausible.</p><p>Check the motor&#x27;s relay, supply and connector first. After that, a worn motor or a stiff eccentric shaft is the usual cause. Engines: N46.</p></div></div>
+      <div class="code"><b>2A7A</b><div><p>The exhaust VANOS (camshaft timing) didn&#x27;t move correctly during a cold start.</p><p>On some of these engines the bolts of the VANOS unit work loose, and BMW replaces the bolts or the unit. Check oil and solenoid valves first. Engines: N51, N52, N52N, one source so far.</p></div></div>
+      <div class="code"><b>2A7C</b><div><p>The intake VANOS (camshaft timing) didn&#x27;t move correctly during a cold start.</p><p>On some of these engines the bolts of the VANOS unit work loose, and BMW replaces the bolts or the unit. Check oil and solenoid valves first. Engines: N51, N52, N52N, one source so far.</p></div></div>
+      <div class="code"><b>2A80</b><div><p>Activation fault on the intake VANOS solenoid circuit.</p><p>Check the intake VANOS solenoid connector and wiring, then the solenoid itself. Engines: N51, one source so far.</p></div></div>
+      <div class="code"><b>2A82</b><div><p>The intake VANOS (camshaft timing) unit is stiff or mechanically stuck.</p><p>Common cause: a sticking or dirty intake VANOS solenoid; BMW&#x27;s service bulletin also called for a DME software update on affected cars. Check oil level and condition too. Engines: N51, N52, N52N, N54.</p></div></div>
+      <div class="code"><b>2A83</b><div><p>The intake VANOS (camshaft timing) doesn&#x27;t reach the position it&#x27;s told to.</p><p>Check oil level and condition first, then clean or swap the VANOS solenoid valve. Engines: N46, one source so far.</p></div></div>
+      <div class="code"><b>2A84</b><div><p>The intake VANOS (camshaft timing) doesn&#x27;t reach the position it&#x27;s told to.</p><p>Check oil level and condition first, then clean or swap the VANOS solenoid valve. Engines: N46, one source so far.</p></div></div>
+      <div class="code"><b>2A87</b><div><p>The exhaust VANOS (camshaft timing) unit is stiff or mechanically stuck.</p><p>Common cause: a sticking or dirty exhaust VANOS solenoid; swapping intake and exhaust solenoids shows whether the fault follows the part. Engines: N51, N52, N52N, N54.</p></div></div>
+      <div class="code"><b>2A88</b><div><p>The exhaust VANOS (camshaft timing) doesn&#x27;t reach the position it&#x27;s told to.</p><p>Check oil level and condition first, then clean or swap the VANOS solenoid valve. Engines: N46.</p></div></div>
+      <div class="code"><b>2A94</b><div><p>The engine computer reports a problem with the crankshaft position sensor signal.</p><p>Check the crankshaft sensor connector and wiring at the back of the block before replacing the sensor. Engines: N52, N52N, N51, one source so far.</p></div></div>
+      <div class="code"><b>2A98</b><div><p>The intake camshaft position relative to the crankshaft is outside the expected range.</p><p>Common causes are a sticking intake VANOS solenoid or low/dirty oil; on high-mileage engines also consider timing chain stretch. Engines: N52, N52N, N51.</p></div></div>
+      <div class="code"><b>2A99</b><div><p>The exhaust camshaft position relative to the crankshaft is outside the expected range.</p><p>Common cause is a sticking exhaust VANOS solenoid; low oil level and timing chain wear are other possibilities. Engines: N51, N52, N52N, N54.</p></div></div>
+      <div class="code"><b>2A9A</b><div><p>The intake camshaft sensor signal cannot be used to synchronise the engine.</p><p>Can cause long cranking or no-start. Check the intake camshaft sensor and its wiring; a stuck intake VANOS solenoid can also set it. Engines: N51, N52, N52N, N54.</p></div></div>
+      <div class="code"><b>2A9B</b><div><p>The exhaust camshaft sensor signal cannot be used to synchronise the engine.</p><p>Check the exhaust camshaft sensor and wiring; a stuck exhaust VANOS solenoid is another known cause. Engines: N52, N52N, N51, one source so far.</p></div></div>
+      <div class="code"><b>2AA1</b><div><p>The exhaust camshaft sensor&#x27;s signal is missing or wrong.</p><p>Engines: N43, one source so far.</p></div></div>
+      <div class="code"><b>2AA9</b><div><p>Activation fault on DISA intake-manifold flap servo motor 2.</p><p>Check the DISA valve connector and wiring, then the DISA valve itself before considering the intake manifold. Engines: N52, N52N, N51.</p></div></div>
+      <div class="code"><b>2AAB</b><div><p>The DME&#x27;s self-test of the DISA variable intake system failed.</p><p>Common cause: a worn or broken DISA valve (flap rattling or stuck); symptoms include rough idle and low power. Engines: N52, N52N, N51.</p></div></div>
+      <div class="code"><b>2AAC</b><div><p>The DME&#x27;s self-test of DISA variable intake system 2 failed.</p><p>Common cause: a failed DISA valve; owners often find both valves worn when one code appears. Engines: N52, N52N, N51.</p></div></div>
+      <div class="code"><b>2AAF</b><div><p>The low-pressure (in-tank) fuel supply did not reach the pressure the engine computer requested.</p><p>Common on tuned cars. If it appears with other fuel codes, check the in-tank fuel pump, fuel filter and the fuel pump control module (EKPS). Engines: N43, N53, N54.</p></div></div>
+      <div class="code"><b>2AEC</b><div><p>The NOx sensor&#x27;s self-test has failed.</p><p>The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode. Engines: N43, N53, one source so far.</p></div></div>
+      <div class="code"><b>2AF2</b><div><p>The NOx sensor&#x27;s wide-band oxygen signal is faulty.</p><p>The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>2AF4</b><div><p>The NOx sensor has an electrical fault in its wiring or inside the sensor.</p><p>The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>2AF6</b><div><p>The NOx sensor&#x27;s narrow-band oxygen signal is faulty.</p><p>The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>2AF8</b><div><p>The NOx sensor&#x27;s wide-band oxygen signal is wrong while the car coasts with the fuel cut off.</p><p>The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode. Engines: N43, N53, one source so far.</p></div></div>
+      <div class="code"><b>2AF9</b><div><p>The NOx sensor still reports NOx while the car coasts with the fuel cut off.</p><p>The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>2AFD</b><div><p>The NOx sensor&#x27;s narrow-band oxygen signal is wrong while the car coasts with the fuel cut off.</p><p>The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode. Engines: N43, N53, one source so far.</p></div></div>
+      <div class="code"><b>2B05</b><div><p>The NOx sensor&#x27;s heater isn&#x27;t working correctly.</p><p>The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>2B09</b><div><p>The NOx sensor&#x27;s wide-band oxygen signal is faulty.</p><p>The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>2B0A</b><div><p>The NOx sensor has an electrical fault in its wiring or inside the sensor.</p><p>The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>2B0B</b><div><p>The NOx sensor&#x27;s narrow-band oxygen signal is faulty.</p><p>The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>2B14</b><div><p>The throttle actuator on bank 1 couldn&#x27;t complete its start-up routine.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S65.</p></div></div>
+      <div class="code"><b>2B15</b><div><p>The throttle actuator on bank 1 doesn&#x27;t follow the position it&#x27;s told to.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S65.</p></div></div>
+      <div class="code"><b>2B16</b><div><p>The throttle actuator on bank 2 doesn&#x27;t follow the position it&#x27;s told to.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S65.</p></div></div>
+      <div class="code"><b>2B21</b><div><p>The throttle actuator on bank 1 failed the check made before it starts moving.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S65.</p></div></div>
+      <div class="code"><b>2B22</b><div><p>The throttle actuator on bank 2 failed the check made before it starts moving.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S65.</p></div></div>
+      <div class="code"><b>2B25</b><div><p>The engine computer&#x27;s monitoring of the throttles on bank 1 found a fault.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S65.</p></div></div>
+      <div class="code"><b>2B26</b><div><p>The engine computer&#x27;s monitoring of the throttles on bank 2 found a fault.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S65.</p></div></div>
+      <div class="code"><b>2B2D</b><div><p>The throttle actuator on bank 2 couldn&#x27;t complete its start-up routine.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S65.</p></div></div>
+      <div class="code"><b>2B57</b><div><p>The engine computer has switched to its emergency programme and limits power.</p><p>This is a result, not the cause. Look for a throttle actuator fault stored with it. Engines: S65, one source so far.</p></div></div>
+      <div class="code"><b>2C2B</b><div><p>The pre-catalyst oxygen sensor for cylinders 1-3 failed its plausibility/system check.</p><p>Check for exhaust leaks ahead of the sensor and intake air leaks before replacing the sensor. Engines: N52, N52N, N51, one source so far.</p></div></div>
+      <div class="code"><b>2C31</b><div><p>The pre-catalyst oxygen sensor for cylinders 1-3 has reached its control/trim limit.</p><p>Check for intake or exhaust leaks; an ageing sensor is another common cause. Engines: N52, N52N, N51, one source so far.</p></div></div>
+      <div class="code"><b>2C3D</b><div><p>The oxygen sensor before the catalytic converter on bank 1 has a wiring fault.</p><p>Engines: N51, N52, N52N.</p></div></div>
+      <div class="code"><b>2C57</b><div><p>Boost pressure is lower than the engine computer asked for.</p><p>Check the charge pipe, hoses and wastegate before the turbo. Engines: N55.</p></div></div>
+      <div class="code"><b>2C58</b><div><p>The engine computer has switched boost off to protect the engine.</p><p>Another fault caused it. Fix the boost or fuel fault stored with it first. Engines: N55.</p></div></div>
+      <div class="code"><b>2C78</b><div><p>The post-catalyst oxygen sensor for cylinders 4-6 shows no activity (generic P0160).</p><p>Test the sensor heater and signal wiring before replacing the sensor. Engines: N52, N52N, N51, one source so far.</p></div></div>
+      <div class="code"><b>2C7E</b><div><p>The post-catalyst oxygen sensor for cylinders 1-3 reports a trim/plausibility problem.</p><p>The DME could not correct the front sensor using the rear one; check for exhaust leaks and the front sensor as well as the rear sensor. Engines: N52, N52N, N51.</p></div></div>
+      <div class="code"><b>2C7F</b><div><p>The post-catalyst oxygen sensor for cylinders 4-6 reports a trim/plausibility problem.</p><p>Same diagnosis as 2C7E but for the rear sensor on cylinders 4-6. Engines: N52, N52N, N51.</p></div></div>
+      <div class="code"><b>2C9D</b><div><p>The heater circuit of the oxygen sensor before the catalytic converter on bank 2 has a fault.</p><p>Engines: N51, N52, N52N, N54.</p></div></div>
+      <div class="code"><b>2CF4</b><div><p>The oxygen sensor before the catalytic converter reacts too slowly.</p><p>Engines: N55, one source so far.</p></div></div>
+      <div class="code"><b>2D06</b><div><p>The air-mass (intake air metering) system reports implausible values.</p><p>Common cause is unmetered air (vacuum leak, crankcase vent valve, intake boot) rather than the air-mass sensor itself. Engines: N52, N52N, N51.</p></div></div>
+      <div class="code"><b>2D0F</b><div><p>The air-mass sensor signal is faulty or out of range.</p><p>Check the air-mass sensor connector and for intake leaks; replace the sensor if wiring is good. Engines: N52, N52N, N51.</p></div></div>
+      <div class="code"><b>2D2A</b><div><p>The learned correction for the intake manifold pressure sensor is outside its limits.</p><p>Engines: N43, N53, one source so far.</p></div></div>
+      <div class="code"><b>2D54</b><div><p>The exhaust VANOS (camshaft timing) couldn&#x27;t be controlled during a cold start.</p><p>Check oil and solenoid valves first. On some of these engines the bolts of the VANOS unit work loose. Engines: N55, one source so far.</p></div></div>
+      <div class="code"><b>2D55</b><div><p>The intake VANOS (camshaft timing) couldn&#x27;t be controlled during a cold start.</p><p>Check oil and solenoid valves first. On some of these engines the bolts of the VANOS unit work loose. Engines: N55.</p></div></div>
+      <div class="code"><b>2D5A</b><div><p>Intake VANOS control fault: the intake camshaft is sticking.</p><p>BMW bulletin cause on early N55 (2010 build): failed VANOS adjuster units or loose/broken adjuster bolts; also check oil level and the VANOS solenoids. Engines: N55, one source so far.</p></div></div>
+      <div class="code"><b>2D5B</b><div><p>Intake VANOS control fault: the intake camshaft does not reach its target position.</p><p>BMW bulletin cause on early N55 (2010 build): failed VANOS adjuster units or loose/broken adjuster bolts; also check oil level and the VANOS solenoids. Engines: N55, one source so far.</p></div></div>
+      <div class="code"><b>2D60</b><div><p>Exhaust VANOS control fault: the exhaust camshaft is sticking.</p><p>BMW bulletin cause on early N55 (2010 build): failed VANOS adjuster units or loose/broken adjuster bolts; also check oil level and the VANOS solenoids. Engines: N55.</p></div></div>
+      <div class="code"><b>2D61</b><div><p>Exhaust VANOS control fault: the exhaust camshaft does not reach its target position.</p><p>BMW bulletin cause on early N55 (2010 build): failed VANOS adjuster units or loose/broken adjuster bolts; also check oil level and the VANOS solenoids. Engines: N55, one source so far.</p></div></div>
+      <div class="code"><b>2D9F</b><div><p>Intake camshaft position sensor signal is implausible.</p><p>BMW bulletin cause on early N55 (2010 build): failed VANOS adjuster units or loose/broken adjuster bolts; also check oil level and the VANOS solenoids. Engines: N55, one source so far.</p></div></div>
+      <div class="code"><b>2DA1</b><div><p>Exhaust camshaft position sensor signal is implausible.</p><p>BMW bulletin cause on early N55 (2010 build): failed VANOS adjuster units or loose/broken adjuster bolts; also check oil level and the VANOS solenoids. Engines: N55, one source so far.</p></div></div>
+      <div class="code"><b>2DCE</b><div><p>The Valvetronic (variable valve lift) can&#x27;t be adjusted.</p><p>Common causes: the Valvetronic motor, its wiring, or a stiff eccentric shaft. Engines: N20, N55, one source so far.</p></div></div>
+      <div class="code"><b>2DE2</b><div><p>One of the Valvetronic motor&#x27;s three phase wires is open.</p><p>Check the motor&#x27;s connector and harness before replacing the motor. Engines: N20, N55.</p></div></div>
+      <div class="code"><b>2DE3</b><div><p>One of the Valvetronic motor&#x27;s three phase wires is open.</p><p>Check the motor&#x27;s connector and harness before replacing the motor. Engines: N20, N55, one source so far.</p></div></div>
+      <div class="code"><b>2DE4</b><div><p>One of the Valvetronic motor&#x27;s three phase wires is open.</p><p>Check the motor&#x27;s connector and harness before replacing the motor. Engines: N20, N55.</p></div></div>
+      <div class="code"><b>2DEB</b><div><p>Power management in the engine computer logged an on-board electrical system (voltage) fault.</p><p>Check battery condition and alternator output; one video ties it to alternator over-voltage. Engines: N52, N52N, N51, one source so far.</p></div></div>
+      <div class="code"><b>2DEC</b><div><p>Engine computer&#x27;s power management logged a battery problem.</p><p>Test the battery and make sure a replacement was registered with the right type/capacity. Engines: N43, N45, N46, N51, N52, N52N, N53, N54, N55.</p></div></div>
+      <div class="code"><b>2DED</b><div><p>Power management detected too much current draw while the car was asleep (parasitic drain).</p><p>Look for a module keeping the car awake; in that thread the tailgate wiring harness was damaged. Engines: N43, N45, N46, N51, N52, N52N, N53, N54, N55, one source so far.</p></div></div>
+      <div class="code"><b>2E19</b><div><p>The ignition circuit for cylinder 2 has a fault.</p><p>Swap the coil with another cylinder. If the fault moves, the coil is bad; if not, check plug and wiring. Engines: N51, N52, N52N.</p></div></div>
+      <div class="code"><b>2E68</b><div><p>The signal from knock sensor 1 isn&#x27;t valid.</p><p>Check the sensor&#x27;s connector and mounting bolt before replacing it. Engines: N51, N52, N52N.</p></div></div>
+      <div class="code"><b>2E77</b><div><p>The supply voltage to the ignition coils was missing or too low.</p><p>Check the relay, fuses and wiring that feed the coils. Engines: N51, N52, N52N.</p></div></div>
+      <div class="code"><b>2E7C</b><div><p>The engine computer sees a fault on the BSD line, the data wire shared by the alternator, battery sensor and oil level sensor.</p><p>Unplug those parts one at a time to find the one pulling the line down. Engines: N46, one source so far.</p></div></div>
+      <div class="code"><b>2E81</b><div><p>The electric coolant pump is not running at the speed the engine computer asked for.</p><p>Usually the electric water pump is failing; low coolant or air in the system can also set it. Bleed the system before condemning the pump. Engines: N51, N52, N52N, N54, N55.</p></div></div>
+      <div class="code"><b>2E82</b><div><p>The engine computer has switched the electric coolant pump off.</p><p>Commonly means the electric water pump has failed (e.g. drawing too much current); replacing pump and thermostat together is common practice. Engines: N51, N52, N52N, N54, N55.</p></div></div>
+      <div class="code"><b>2E83</b><div><p>The electric coolant pump is running in reduced-power mode.</p><p>Early sign of a failing electric water pump; also check coolant level and air in the system. Engines: N51, N52, N52N, N54.</p></div></div>
+      <div class="code"><b>2E84</b><div><p>The engine computer cannot communicate with the electric coolant pump.</p><p>Check the pump&#x27;s connector (corroded pins are common) and the data wire; otherwise the pump is likely faulty. Engines: N51, N52, N52N, N54.</p></div></div>
+      <div class="code"><b>2E85</b><div><p>Communication with the electric coolant pump failed, possibly due to its power supply.</p><p>Check the pump&#x27;s fuse, power and ground wiring and connector; if they are good, the pump is the usual culprit. Engines: N43, N51, N52, N52N, N54.</p></div></div>
+      <div class="code"><b>2E8B</b><div><p>The engine computer is not getting a valid signal from the intelligent battery sensor (IBS).</p><p>Check the IBS on the battery negative terminal and its wiring; it often appears after battery work. Engines: N52, N52N, N51.</p></div></div>
+      <div class="code"><b>2E8C</b><div><p>The intelligent battery sensor (IBS) reports an internal function fault.</p><p>Check the IBS connector and wiring at the battery negative terminal before replacing the sensor. Engines: N52, N52N, N51, one source so far.</p></div></div>
+      <div class="code"><b>2E8D</b><div><p>Signal transmission from the intelligent battery sensor (IBS) is faulty.</p><p>Check the IBS data wire and connector at the battery negative terminal. Engines: N52, N52N, N51.</p></div></div>
+      <div class="code"><b>2E8E</b><div><p>The engine computer has lost communication with the intelligent battery sensor (IBS).</p><p>Check the IBS and its wiring; a weak battery or poor connection at the terminal is a common trigger. Engines: N43, N45, N46, N51, N52, N52N, N53, N54, N55.</p></div></div>
+      <div class="code"><b>2E98</b><div><p>The engine computer cannot communicate properly with the alternator.</p><p>Often logged after battery or alternator work; check the alternator&#x27;s data connector and wiring, then the alternator voltage regulator. Engines: N43, N45, N46, N51, N52, N52N, N53, N54, N55.</p></div></div>
+      <div class="code"><b>2E9F</b><div><p>Fault with the oil condition (level/quality) sensor.</p><p>Check the sensor&#x27;s connector and wiring at the bottom of the oil pan; the sensor itself fails often. Verify oil level with a manual reading since the dash level reading will be unreliable. Engines: N52, N52N, N51.</p></div></div>
+      <div class="code"><b>2EAE</b><div><p>The engine computer gets no message from the NOx sensor.</p><p>Check the sensor&#x27;s 12 V supply, ground and data wires before replacing it. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>2EBE</b><div><p>The engine computer gets no message from the alternator on the BSD line.</p><p>Engines: N46, one source so far.</p></div></div>
+      <div class="code"><b>2EF4</b><div><p>The map-controlled (electrically heated) thermostat has a mechanical fault, e.g. stuck open.</p><p>Usual fix is a new thermostat; engine running cold or slow warm-up is the typical symptom. Engines: N52, N52N, N51.</p></div></div>
+      <div class="code"><b>2EF5</b><div><p>The circuit of the electrically heated thermostat has a fault.</p><p>Common cause: the thermostat&#x27;s heater has failed, so the thermostat is replaced as a unit. Engines: N51, N52, N52N.</p></div></div>
+      <div class="code"><b>2EF8</b><div><p>Activation fault on the map-controlled thermostat&#x27;s heating element.</p><p>Check the thermostat connector and wiring; if the code returns after a new thermostat, suspect the harness. Engines: N52, N52N, N51, one source so far.</p></div></div>
+      <div class="code"><b>2EFE</b><div><p>Activation fault on the electric radiator cooling fan.</p><p>Check the fan&#x27;s fuse and large power connector; the fan motor or its built-in controller is the usual failure. Engines: N52, N52N, N51.</p></div></div>
+      <div class="code"><b>2EFF</b><div><p>The electric cooling fan failed its self-diagnosis.</p><p>A fan stuck at full speed is a typical symptom; the fan/controller assembly usually needs replacing. Engines: N52, N52N, N51, one source so far.</p></div></div>
+      <div class="code"><b>2F0D</b><div><p>The circuit that drives the radiator shutter behind the grille has a fault.</p><p>Engines: N51, N52, N52N.</p></div></div>
+      <div class="code"><b>2F17</b><div><p>The engine oil temperature reading was too high or isn&#x27;t plausible.</p><p>Engines: N46, one source so far.</p></div></div>
+      <div class="code"><b>2F63</b><div><p>The brake light switch gives signals that don&#x27;t agree.</p><p>Common cause: a worn brake light switch above the pedal. Check that the brake lights work. Engines: N54.</p></div></div>
+      <div class="code"><b>2F6C</b><div><p>The circuit that drives the exhaust flap has a fault.</p><p>Common after an exhaust swap or when the flap&#x27;s plug has been pulled on purpose. Engines: N51, N52, N52N, N54.</p></div></div>
+      <div class="code"><b>2F71</b><div><p>The circuit of the small fan that cools the engine computer&#x27;s box has a fault.</p><p>Usually the fan itself. The box can overheat without it, so replace it. Engines: N51, N52, N52N, N54.</p></div></div>
+      <div class="code"><b>2F9E</b><div><p>The oil level sensor in the sump gives an implausible signal.</p><p>The electronic oil level reading can&#x27;t be trusted while this is stored. Check the oil another way, then the sensor and its connector. Engines: N46.</p></div></div>
+      <div class="code"><b>2FBC</b><div><p>Problem with the signal to the volume control valve on the high-pressure fuel pump.</p><p>Not a pressure code itself; check the valve&#x27;s connector and wiring on the HPFP before replacing parts. Engines: N54, one source so far.</p></div></div>
+      <div class="code"><b>2FBE</b><div><p>Fuel rail pressure fell away abnormally after the engine was switched off.</p><p>A single occurrence is often harmless and can be cleared; if it returns with long cranks, suspect the HPFP or a leaking injector. Engines: N54.</p></div></div>
+      <div class="code"><b>2FBF</b><div><p>Fuel rail pressure was too low at the moment injection was enabled during start-up.</p><p>Usually shows as long cranking. BMW&#x27;s first fix was a DME software update; persistent cases point to the HPFP or low-pressure supply. Engines: N54.</p></div></div>
+      <div class="code"><b>2FCA</b><div><p>High fuel pressure was too low at the moment injection was about to start.</p><p>Common causes: a worn high-pressure pump, a weak in-tank pump, or a wrong reading from the rail pressure sensor. Engines: N43, N53, N54.</p></div></div>
+      <div class="code"><b>2FDA</b><div><p>High fuel pressure dropped too far while the injectors were working.</p><p>Common causes: a worn high-pressure pump, a weak in-tank pump, or a wrong reading from the rail pressure sensor. Engines: N43, N53, N54.</p></div></div>
+      <div class="code"><b>300C</b><div><p>Intake camshaft position sensor signal is too high (electrical).</p><p>Check the sensor connector and wiring; the BMW bulletin links it to VANOS adjuster failure on early N55. Engines: N55, one source so far.</p></div></div>
+      <div class="code"><b>300D</b><div><p>Intake camshaft position sensor signal is too low (electrical).</p><p>Check the sensor connector and wiring; the BMW bulletin links it to VANOS adjuster failure on early N55. Engines: N55, one source so far.</p></div></div>
+      <div class="code"><b>300E</b><div><p>Exhaust camshaft position sensor signal is too high (electrical).</p><p>Check the sensor connector and wiring; the BMW bulletin links it to VANOS adjuster failure on early N55. Engines: N55, one source so far.</p></div></div>
+      <div class="code"><b>300F</b><div><p>Exhaust camshaft position sensor signal is too low (electrical).</p><p>Check the sensor connector and wiring; the BMW bulletin links it to VANOS adjuster failure on early N55. Engines: N55, one source so far.</p></div></div>
+      <div class="code"><b>30BE</b><div><p>Injector calibration values stored in the engine computer are implausible.</p><p>Typical after injector replacement: the new injectors&#x27; calibration (IMA) codes must be entered into the DME. Engines: N54.</p></div></div>
+      <div class="code"><b>30C1</b><div><p>The engine computer can&#x27;t get the oil pressure control to the pressure it wants (oil pressure control fault).</p><p>Check the oil level and that the oil is the right specification first; then the oil pressure sensor and its wiring. Engines: N43, N52.</p></div></div>
+      <div class="code"><b>30CF</b><div><p>Problem with the wastegate control input signal.</p><p>Most often an unplugged wastegate/boost solenoid connector or loose wiring, sometimes caused by a piggyback tuning module. Engines: N54, one source so far.</p></div></div>
+      <div class="code"><b>30D6</b><div><p>The NOx sensor&#x27;s reading isn&#x27;t plausible.</p><p>It can also appear when a new sensor hasn&#x27;t been taught to the engine computer. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>30D8</b><div><p>The engine computer considers the NOx sensor damaged.</p><p>The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>30DA</b><div><p>The NOx sensor takes too long to reach its working temperature.</p><p>The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>30DC</b><div><p>The NOx sensor&#x27;s heater isn&#x27;t working correctly.</p><p>The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>30DE</b><div><p>The NOx sensor and the oxygen sensors before the catalytic converter disagree about the mixture.</p><p>An exhaust leak between the sensors can cause this. Look for one before replacing the sensor. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>30E0</b><div><p>The NOx sensor&#x27;s zero point has drifted too far.</p><p>The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>30E2</b><div><p>The NOx sensor failed its check while the car coasts with the fuel cut off.</p><p>The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>30E4</b><div><p>The NOx sensor is worn out by age.</p><p>The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>30E6</b><div><p>The NOx sensor reacts too slowly.</p><p>The NOx sensor is a common failure on these engines. The engine keeps running, but without its lean fuel-saving mode. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>30E9</b><div><p>The NOx storage catalytic converter no longer stores as much as it should.</p><p>Rule out fuel mixture, injector and NOx sensor faults first. They can make a healthy converter look worn. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>30EA</b><div><p>The NOx storage catalytic converter is loaded with sulphur from the fuel.</p><p>The engine usually burns it off on a long, steady motorway drive, unless another fault blocks that. Engines: N43, N53.</p></div></div>
+      <div class="code"><b>30FC</b><div><p>The engine computer sees less boost pressure than it asked for, as if boost is leaking away.</p><p>Common cause: a split charge pipe, loose intercooler or throttle body connection, or wastegates that no longer close fully. Pressure-test the intake side before replacing turbos. Engines: N54.</p></div></div>
+      <div class="code"><b>30FE</b><div><p>Boost (charge-air) pressure is higher than the engine computer expects (overboost).</p><p>Common causes: tuning, or boost solenoids/vacuum control letting the wastegates close too much. Engines: N54.</p></div></div>
+      <div class="code"><b>30FF</b><div><p>Boost (charge-air) pressure is lower than the engine computer expects (underboost).</p><p>Common causes: boost leaks in charge pipe/intercooler/diverter valves, cracked wastegate vacuum lines, faulty boost solenoids, worn or rattling wastegates, or a failing turbo. Engines: N54.</p></div></div>
+      <div class="code"><b>3100</b><div><p>Boost pressure control has been switched off, so the engine runs without boost.</p><p>Usually a follow-on fault: read the other stored codes (VANOS, overheating, boost faults) and fix those first; alone it may just need clearing. Engines: N54.</p></div></div>
+      <div class="code"><b>3164</b><div><p>The second inlet of the fuel tank vent system isn&#x27;t working correctly.</p><p>Engines: N20, N55, one source so far.</p></div></div>
+      <div class="code"><b>36AE</b><div><p>The current drawn by the Valvetronic motor isn&#x27;t plausible.</p><p>Engines: N20, N55, one source so far.</p></div></div>
+      <div class="code"><b>387F</b><div><p>The car drew too much current while it was parked.</p><p>Look for whatever kept the car awake before replacing the battery. Engines: N55.</p></div></div>
+      <div class="code"><b>3EC0</b><div><p>The camshaft sensor&#x27;s signal is missing or wrong.</p><p>Check the sensor and its connector. On an N47 with chain noise, have the timing chain checked before driving on. Engines: M57, N47.</p></div></div>
+      <div class="code"><b>3EED</b><div><p>The car drew too much current while it was parked.</p><p>Look for whatever kept the car awake before replacing the battery. Engines: M57, N47.</p></div></div>
+      <div class="code"><b>3EFC</b><div><p>The oil level sensor in the sump has a wiring or sensor fault.</p><p>The electronic dipstick can&#x27;t be trusted while this is stored. Engines: M57, N47, one source so far.</p></div></div>
+      <div class="code"><b>3F01</b><div><p>The boost pressure sensor&#x27;s signal is missing or outside its valid range.</p><p>Check the sensor&#x27;s connector first; it&#x27;s easily left unplugged after work on the intake. Engines: M57.</p></div></div>
+      <div class="code"><b>3F25</b><div><p>The engine computer thinks a charge-air hose has come off or is leaking badly.</p><p>Check every charge-air hose and clamp between the turbo, intercooler and intake. Engines: M57, N47, one source so far.</p></div></div>
+      <div class="code"><b>3F35</b><div><p>The engine computer noticed a leak or loose pipe in the charge-air system while idling.</p><p>Check the seals and clips of the charge-air pipes, especially if they were off recently. Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>3FF0</b><div><p>The air mass meter&#x27;s reading doesn&#x27;t fit the running engine.</p><p>Check for leaks between the air filter and the turbo before replacing the meter. Engines: M57, N47.</p></div></div>
+      <div class="code"><b>3FF1</b><div><p>The engine computer reports a fault with the air mass meter.</p><p>Check for leaks between the air filter and the turbo before replacing the meter. Engines: M57, N47.</p></div></div>
+      <div class="code"><b>4010</b><div><p>The exhaust back-pressure sensor&#x27;s reading is missing or isn&#x27;t plausible.</p><p>Check the sensor&#x27;s hose and pipe for soot and splits first. While this is stored the particulate filter may not regenerate. Engines: N47, one source so far.</p></div></div>
+      <div class="code"><b>40A4</b><div><p>The low-pressure EGR valve&#x27;s position has drifted from its learned value.</p><p>Engines: N47, one source so far.</p></div></div>
+      <div class="code"><b>40E9</b><div><p>The EGR valve doesn&#x27;t reach the position it&#x27;s told to.</p><p>Common cause: soot in the valve. Cleaning can help; otherwise the valve or its actuator has to be replaced. Engines: M57, N47.</p></div></div>
+      <div class="code"><b>416F</b><div><p>The neutral-gear position of the manual gearbox hasn&#x27;t been taught to the engine computer.</p><p>Stop-start won&#x27;t work until it&#x27;s taught. It&#x27;s usually left over from a new sensor or engine computer. Engines: N47, one source so far.</p></div></div>
+      <div class="code"><b>419A</b><div><p>The outside air pressure sensor inside the engine computer gives an invalid reading.</p><p>Engines: N47, one source so far.</p></div></div>
+      <div class="code"><b>41A2</b><div><p>The circuit that drives the boost pressure actuator is open or faulty.</p><p>Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>41AA</b><div><p>The engine computer reports a fault with the boost pressure sensor.</p><p>Engines: N47, one source so far.</p></div></div>
+      <div class="code"><b>41BA</b><div><p>The exhaust back-pressure sensor&#x27;s reading is missing or isn&#x27;t plausible.</p><p>Check the sensor&#x27;s hose and pipe for soot and splits first. While this is stored the particulate filter may not regenerate. Engines: N47.</p></div></div>
+      <div class="code"><b>41BB</b><div><p>The exhaust back-pressure sensor&#x27;s reading is missing or isn&#x27;t plausible.</p><p>Check the sensor&#x27;s hose and pipe for soot and splits first. While this is stored the particulate filter may not regenerate. Engines: N47.</p></div></div>
+      <div class="code"><b>41F2</b><div><p>The circuit that drives the electric cooling fan has a fault.</p><p>Watch the temperature in traffic and test the fan. Engines: M47, M57, N47.</p></div></div>
+      <div class="code"><b>41F9</b><div><p>The AdBlue system has a fault or the fluid&#x27;s quality is poor.</p><p>Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4207</b><div><p>The heater circuit of the oxygen sensor has a fault.</p><p>Engines: M57.</p></div></div>
+      <div class="code"><b>4212</b><div><p>The glow plug circuit for cylinder 1 has a fault.</p><p>Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug&#x27;s resistance before ordering parts. Engines: M47, M57.</p></div></div>
+      <div class="code"><b>4222</b><div><p>The glow plug circuit for cylinder 2 has a fault.</p><p>Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug&#x27;s resistance before ordering parts. Engines: M47, M57.</p></div></div>
+      <div class="code"><b>4232</b><div><p>The glow plug circuit for cylinder 3 has a fault.</p><p>Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug&#x27;s resistance before ordering parts. Engines: M47, M57.</p></div></div>
+      <div class="code"><b>4242</b><div><p>The glow plug circuit for cylinder 4 has a fault.</p><p>Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug&#x27;s resistance before ordering parts. Engines: M47, M57.</p></div></div>
+      <div class="code"><b>4252</b><div><p>The glow plug circuit for cylinder 5 has a fault.</p><p>Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug&#x27;s resistance before ordering parts. Engines: M47, M57.</p></div></div>
+      <div class="code"><b>4262</b><div><p>The glow plug circuit for cylinder 6 has a fault.</p><p>Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug&#x27;s resistance before ordering parts. Engines: M47, M57.</p></div></div>
+      <div class="code"><b>428B</b><div><p>Boost from the large (low-pressure) turbo is higher than the engine computer asked for.</p><p>Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>429A</b><div><p>Boost from the large (low-pressure) turbo doesn&#x27;t match what the engine computer asked for.</p><p>On the twin-turbo 335d and X5 35d, check charge-air hoses, vacuum lines and the turbine valve actuator. Engines: M57.</p></div></div>
+      <div class="code"><b>42DE</b><div><p>The engine computer can&#x27;t communicate with the glow plug control unit over the BSD line.</p><p>Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4302</b><div><p>The circuit of the fuel metering valve on the high-pressure pump has a fault.</p><p>Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4390</b><div><p>The charge-air temperature sensor&#x27;s signal is missing or outside its valid range.</p><p>Engines: M47, N47.</p></div></div>
+      <div class="code"><b>43F2</b><div><p>The electric auxiliary cabin heater reports a fault.</p><p>Engines: M47, one source so far.</p></div></div>
+      <div class="code"><b>447B</b><div><p>The oxygen sensor&#x27;s reading isn&#x27;t plausible.</p><p>An exhaust leak before the sensor gives the same fault, so look for soot marks first. Engines: M57, N47.</p></div></div>
+      <div class="code"><b>44CC</b><div><p>The turbo&#x27;s boost pressure actuator reports an electrical or mechanical fault.</p><p>Check that the actuator arm moves freely and that the connector is clean and dry before replacing the turbo. Engines: M47, N47.</p></div></div>
+      <div class="code"><b>4501</b><div><p>Fresh air flow doesn&#x27;t match what the engine computer expects from exhaust gas recirculation (EGR).</p><p>Common causes: a sooted or sticking EGR valve, an air leak, or a tired air mass meter. Engines: M57, N47.</p></div></div>
+      <div class="code"><b>4507</b><div><p>Fresh air flow doesn&#x27;t match what the engine computer expects from exhaust gas recirculation (EGR).</p><p>Common causes: a sooted or sticking EGR valve, an air leak, or a tired air mass meter. Engines: N47.</p></div></div>
+      <div class="code"><b>4521</b><div><p>Boost pressure is higher than the engine computer asked for.</p><p>Common causes: sticking turbo vanes or actuator, or a wrong reading from the boost pressure sensor. Engines: M47, M57, N47.</p></div></div>
+      <div class="code"><b>452A</b><div><p>The engine computer calculates that the particulate filter is close to the end of its service life.</p><p>This is a calculated distance, not a measurement. Check the soot and ash values before replacing the filter. Engines: N47.</p></div></div>
+      <div class="code"><b>4530</b><div><p>Boost pressure is lower than the engine computer asked for.</p><p>Common causes: a split or loose charge-air hose, leaking vacuum lines, or a sticking turbo actuator. Engines: M47, M57, N47.</p></div></div>
+      <div class="code"><b>4560</b><div><p>Measured fuel rail pressure doesn&#x27;t match what the engine computer expects.</p><p>Common causes: a clogged fuel filter, a weak in-tank pump, a worn pressure or volume control valve, or leaking injectors. Read rail pressure under load before buying parts. Engines: M47, M57, N47, N57.</p></div></div>
+      <div class="code"><b>4570</b><div><p>Measured fuel rail pressure doesn&#x27;t match what the engine computer expects.</p><p>Common causes: a clogged fuel filter, a weak in-tank pump, a worn pressure or volume control valve, or leaking injectors. Read rail pressure under load before buying parts. Engines: M47, M57, N47.</p></div></div>
+      <div class="code"><b>4587</b><div><p>The engine computer sees a restricted fuel filter.</p><p>If the filter is new, check for the correct part, air in the fuel line or a weak in-tank pump. Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4592</b><div><p>Cylinder 4 runs unevenly, and the engine computer has reached the limit of its correction.</p><p>Common cause: a worn or leaking injector. Low compression gives the same fault, so test it before replacing injectors. Engines: M57.</p></div></div>
+      <div class="code"><b>4593</b><div><p>Cylinder 2 runs unevenly, and the engine computer has reached the limit of its correction.</p><p>Common cause: a worn or leaking injector. Low compression gives the same fault, so test it before replacing injectors. Engines: M57.</p></div></div>
+      <div class="code"><b>4595</b><div><p>Cylinder 6 runs unevenly, and the engine computer has reached the limit of its correction.</p><p>Common cause: a worn or leaking injector. Low compression gives the same fault, so test it before replacing injectors. Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4596</b><div><p>Cylinder 3 runs unevenly, and the engine computer has reached the limit of its correction.</p><p>Common cause: a worn or leaking injector. Low compression gives the same fault, so test it before replacing injectors. Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>459B</b><div><p>Cylinder 5 runs unevenly, and the engine computer has reached the limit of its correction.</p><p>Common cause: a worn or leaking injector. Low compression gives the same fault, so test it before replacing injectors. Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>459C</b><div><p>Cylinder 1 runs unevenly, and the engine computer has reached the limit of its correction.</p><p>Common cause: a worn or leaking injector. Low compression gives the same fault, so test it before replacing injectors. Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4610</b><div><p>The valve that controls fuel pressure or quantity at the high-pressure system isn&#x27;t working correctly.</p><p>Engines: N47, one source so far.</p></div></div>
+      <div class="code"><b>46A4</b><div><p>The NOx sensor after the catalytic converter gives an implausible reading.</p><p>Engines: M57.</p></div></div>
+      <div class="code"><b>46C4</b><div><p>The heater circuit of the AdBlue pressure line has a fault.</p><p>Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>46CF</b><div><p>The circuit of the AdBlue changeover valve has a fault.</p><p>Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>46E4</b><div><p>The heater circuit of the active AdBlue tank has a fault.</p><p>Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4748</b><div><p>The AdBlue system is counting down to the point where the engine won&#x27;t restart.</p><p>Fix the AdBlue fault stored with it and top up the tank soon. Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>474C</b><div><p>The AdBlue system is counting down to the point where the engine won&#x27;t restart.</p><p>Fix the AdBlue fault stored with it and top up the tank soon. Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>47E9</b><div><p>The AdBlue delivery pump reports a fault.</p><p>Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>47FE</b><div><p>The circuit of the AdBlue metering valve at the exhaust has a fault.</p><p>Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>480A</b><div><p>The diesel particulate filter isn&#x27;t cleaning itself as expected, or its soot load is too high.</p><p>Look for the reason regeneration stopped first: a cold thermostat, glow plug, back-pressure sensor or boost fault can all block it. Engines: M57, N47, N57.</p></div></div>
+      <div class="code"><b>480F</b><div><p>The engine computer reports a fault with the NOx sensor after the catalytic converter.</p><p>Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>481A</b><div><p>The diesel particulate filter isn&#x27;t cleaning itself as expected, or its soot load is too high.</p><p>Look for the reason regeneration stopped first: a cold thermostat, glow plug, back-pressure sensor or boost fault can all block it. Engines: M57, N47, N57.</p></div></div>
+      <div class="code"><b>483D</b><div><p>The throttle flap actuator in the intake reports a fault.</p><p>On a diesel this flap mainly helps EGR and particulate filter cleaning, so expect regeneration to stop. Engines: M57, N47, one source so far.</p></div></div>
+      <div class="code"><b>4944</b><div><p>The low-pressure fuel sensor&#x27;s signal is missing or outside its valid range.</p><p>Engines: N47, one source so far.</p></div></div>
+      <div class="code"><b>498E</b><div><p>The engine computer reports a fault with the oil level sensor.</p><p>The electronic dipstick can&#x27;t be trusted while this is stored. Engines: M57, N47.</p></div></div>
+      <div class="code"><b>4990</b><div><p>The exhaust pressure sensor before the turbo gives an implausible reading.</p><p>Engines: N47, one source so far.</p></div></div>
+      <div class="code"><b>4A3F</b><div><p>The glow plug control unit, or its link to the engine computer, reports a fault.</p><p>It often comes with glow plug faults. If the plugs measure well, check the control unit&#x27;s power supply and connector. Engines: N57.</p></div></div>
+      <div class="code"><b>4A44</b><div><p>The glow plug circuit for cylinder 3 has a fault.</p><p>Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug&#x27;s resistance before ordering parts. Engines: M57.</p></div></div>
+      <div class="code"><b>4A4E</b><div><p>The glow plug circuit for cylinder 3 has a fault.</p><p>Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug&#x27;s resistance before ordering parts. Engines: N47, one source so far.</p></div></div>
+      <div class="code"><b>4A54</b><div><p>The glow plug circuit for cylinder 2 has a fault.</p><p>Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug&#x27;s resistance before ordering parts. Engines: N47, one source so far.</p></div></div>
+      <div class="code"><b>4A5E</b><div><p>The glow plug circuit for cylinder 2 has a fault.</p><p>Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug&#x27;s resistance before ordering parts. Engines: N47, one source so far.</p></div></div>
+      <div class="code"><b>4A5F</b><div><p>The glow plug control unit, or its link to the engine computer, reports a fault.</p><p>It often comes with glow plug faults. If the plugs measure well, check the control unit&#x27;s power supply and connector. Engines: N47, N57.</p></div></div>
+      <div class="code"><b>4A64</b><div><p>The glow plug circuit for cylinder 1 has a fault.</p><p>Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug&#x27;s resistance before ordering parts. Engines: N47, N57.</p></div></div>
+      <div class="code"><b>4A66</b><div><p>Power management saw the car&#x27;s electrical system under strain or outside its normal voltage.</p><p>Engines: N57, one source so far.</p></div></div>
+      <div class="code"><b>4A6E</b><div><p>The glow plug circuit for cylinder 1 has a fault.</p><p>Common cause: a worn glow plug, less often its connector or the glow control unit. Measure the plug&#x27;s resistance before ordering parts. Engines: M57, N47, N57.</p></div></div>
+      <div class="code"><b>4A6F</b><div><p>The glow plug control unit, or its link to the engine computer, reports a fault.</p><p>It often comes with glow plug faults. If the plugs measure well, check the control unit&#x27;s power supply and connector. Engines: M57, N57.</p></div></div>
+      <div class="code"><b>4A74</b><div><p>The engine computer gets no valid message from the glow plug control unit on the LIN bus.</p><p>Common cause: a failed glow control unit, or its wiring or power supply. Engines: N47, one source so far.</p></div></div>
+      <div class="code"><b>4A79</b><div><p>The engine computer gets no valid message from the glow plug control unit on the LIN bus.</p><p>Common cause: a failed glow control unit, or its wiring or power supply. Engines: N47, one source so far.</p></div></div>
+      <div class="code"><b>4AD5</b><div><p>The learned small-quantity correction for the injector on cylinder 1 is outside its limits.</p><p>Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it. Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4AD6</b><div><p>The learned small-quantity correction for the injector on cylinder 1 is outside its limits.</p><p>Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it. Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4AE5</b><div><p>The learned small-quantity correction for the injector on cylinder 2 is outside its limits.</p><p>Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it. Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4AE6</b><div><p>The learned small-quantity correction for the injector on cylinder 2 is outside its limits.</p><p>Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it. Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4AF5</b><div><p>The learned small-quantity correction for the injector on cylinder 3 is outside its limits.</p><p>Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it. Engines: M57, N47.</p></div></div>
+      <div class="code"><b>4AF6</b><div><p>The learned small-quantity correction for the injector on cylinder 3 is outside its limits.</p><p>Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it. Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4B05</b><div><p>The learned small-quantity correction for the injector on cylinder 4 is outside its limits.</p><p>Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it. Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4B06</b><div><p>The learned small-quantity correction for the injector on cylinder 4 is outside its limits.</p><p>Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it. Engines: M57, N47, one source so far.</p></div></div>
+      <div class="code"><b>4B15</b><div><p>The learned small-quantity correction for the injector on cylinder 5 is outside its limits.</p><p>Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it. Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4B16</b><div><p>The learned small-quantity correction for the injector on cylinder 5 is outside its limits.</p><p>Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it. Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4B1C</b><div><p>The circuit of the fuel filter heater has a fault.</p><p>The heater only matters in cold weather, when it stops the diesel from thickening in the filter. Engines: M57, N47.</p></div></div>
+      <div class="code"><b>4B25</b><div><p>The learned small-quantity correction for the injector on cylinder 6 is outside its limits.</p><p>Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it. Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4B26</b><div><p>The learned small-quantity correction for the injector on cylinder 6 is outside its limits.</p><p>Common cause: a worn injector on that cylinder. A relearn after an injector or software change can also clear it. Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4B37</b><div><p>The oil condition sensor in the sump has a wiring or sensor fault.</p><p>Engines: N47, one source so far.</p></div></div>
+      <div class="code"><b>4B6C</b><div><p>The heater circuit of the crankcase breather has a fault.</p><p>Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4B90</b><div><p>Fuel rail pressure doesn&#x27;t build up properly while the engine is being started.</p><p>Expect long cranking or no start. Check the in-tank pump, the fuel filter and injector leak-back. Engines: M57, N47.</p></div></div>
+      <div class="code"><b>4BAB</b><div><p>The level sensor in the active AdBlue tank reports a fault.</p><p>Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4BC9</b><div><p>The electrical circuit of the injector on cylinder 2 has a fault.</p><p>Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4BCB</b><div><p>The level sensor in the passive (reserve) AdBlue tank reports a fault.</p><p>Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4BCF</b><div><p>The electrical circuit of the injector on cylinder 4 has a fault.</p><p>Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4BDA</b><div><p>The low-pressure fuel supply to the high-pressure pump is too weak for what the engine needs.</p><p>Start with the fuel filter, then the in-tank pump and its control module. Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4BDB</b><div><p>The low-pressure fuel supply to the high-pressure pump is too weak for what the engine needs.</p><p>Start with the fuel filter, then the in-tank pump and its control module. Engines: N47, one source so far.</p></div></div>
+      <div class="code"><b>4BDC</b><div><p>The low-pressure fuel supply to the high-pressure pump is too weak for what the engine needs.</p><p>Start with the fuel filter, then the in-tank pump and its control module. Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4BF5</b><div><p>The NOx sensor before the catalytic converter gave no valid signal for too long.</p><p>Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4C5E</b><div><p>The pressure measured before the particulate filter is lower than the engine computer expects.</p><p>Check the back-pressure sensor and its hose first. An empty or cracked filter also gives a low reading. Engines: M57, N47, one source so far.</p></div></div>
+      <div class="code"><b>4C89</b><div><p>Coolant temperature doesn&#x27;t behave as the engine computer expects.</p><p>Common cause: a thermostat stuck open, which also stops the particulate filter from cleaning itself. Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4C9E</b><div><p>The EGR valve&#x27;s position or effect isn&#x27;t plausible.</p><p>Engines: N47.</p></div></div>
+      <div class="code"><b>4CA0</b><div><p>The oil pressure switch says something that doesn&#x27;t fit the engine&#x27;s running state.</p><p>Usually the switch or its connector. If the red oil lamp comes on while driving, stop and check oil level and pressure. Engines: M47, N47.</p></div></div>
+      <div class="code"><b>4CAE</b><div><p>The position sensor in the EGR actuator gives a missing or invalid signal.</p><p>Engines: N47, N57.</p></div></div>
+      <div class="code"><b>4CD0</b><div><p>The turbo&#x27;s boost pressure actuator reports an electrical or mechanical fault.</p><p>Check that the actuator arm moves freely and that the connector is clean and dry before replacing the turbo. Engines: N47.</p></div></div>
+      <div class="code"><b>4CF3</b><div><p>The exhaust back-pressure sensor&#x27;s reading is missing or isn&#x27;t plausible.</p><p>Check the sensor&#x27;s hose and pipe for soot and splits first. While this is stored the particulate filter may not regenerate. Engines: M47, N47.</p></div></div>
+      <div class="code"><b>4D00</b><div><p>The exhaust back-pressure sensor&#x27;s reading is missing or isn&#x27;t plausible.</p><p>Check the sensor&#x27;s hose and pipe for soot and splits first. While this is stored the particulate filter may not regenerate. Engines: N47, one source so far.</p></div></div>
+      <div class="code"><b>4D03</b><div><p>The exhaust back-pressure sensor&#x27;s reading is missing or isn&#x27;t plausible.</p><p>Check the sensor&#x27;s hose and pipe for soot and splits first. While this is stored the particulate filter may not regenerate. Engines: N47, N57.</p></div></div>
+      <div class="code"><b>4D16</b><div><p>The AdBlue system isn&#x27;t reducing nitrogen oxides (NOx) as much as it should.</p><p>Common causes: old or wrong AdBlue, a tired NOx sensor, or a blocked metering valve. Engines: M57.</p></div></div>
+      <div class="code"><b>4D42</b><div><p>The pump that moves AdBlue between the two tanks reports a fault.</p><p>Engines: M57, one source so far.</p></div></div>
+      <div class="code"><b>4D4A</b><div><p>The particulate filter has passed its calculated maximum service distance.</p><p>This is a calculated distance, not a measurement. Check the soot and ash values before replacing the filter. Engines: N47.</p></div></div>
+      <div class="code"><b>4DFB</b><div><p>The engine computer couldn&#x27;t work out how long the engine had been switched off.</p><p>Often a one-off after a flat or disconnected battery. Clear it and see if it returns. Engines: M57, N47, one source so far.</p></div></div>
+      <div class="code"><b>4DFF</b><div><p>The swirl flaps stay further open than the engine computer asks for.</p><p>Common causes: soot in the manifold, a broken linkage or a failed flap motor. Engines: M57, N57, one source so far.</p></div></div>
+      <div class="code"><b>4E09</b><div><p>The swirl flaps in the intake manifold don&#x27;t move as expected, or their mechanism has failed.</p><p>Common causes: soot in the manifold, a broken linkage or a failed flap motor. Engines: M57, N57, one source so far.</p></div></div>
+      <div class="code"><b>4E0F</b><div><p>The swirl flaps in the intake manifold don&#x27;t move as expected, or their mechanism has failed.</p><p>Common causes: soot in the manifold, a broken linkage or a failed flap motor. Engines: M57, N57.</p></div></div>
+      <div class="code"><b>4F6F</b><div><p>The engine&#x27;s rotation is unusually uneven.</p><p>Look for misfire or injector faults stored with it, and check the crankshaft pulley and dual-mass flywheel or torque converter. Engines: M57.</p></div></div>
+      <div class="code"><b>CD93</b><div><p>The data bus between the engine computer and the throttle actuators has failed.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S65.</p></div></div>
+      <div class="code"><b>CDBF</b><div><p>The engine computer gets no valid message from the throttle actuator on bank 1.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S65.</p></div></div>
+      <div class="code"><b>CDC0</b><div><p>The engine computer gets no valid message from the throttle actuator on bank 2.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S65.</p></div></div>
+    </section>
+    <section class="module" id="e9x-acsm">
+      <h2>Airbag (ACSM), E90 family</h2>
+      <p class="small">15 meanings.</p>
+      <div class="code"><b>93A9</b><div><p>Airbag module reports a fault in the driver&#x27;s seat belt pretensioner igniter circuit.</p><p>Common cause is a loose or damaged connector at the pretensioner (often after seat or trim work). One source so far.</p></div></div>
+      <div class="code"><b>93AB</b><div><p>The igniter circuit for stage 1 of the front passenger airbag has a fault.</p><p>Don&#x27;t measure or unplug airbag parts yourself with the battery connected. Look for a loose plug under the seat, and leave the rest to a workshop.</p></div></div>
+      <div class="code"><b>93AC</b><div><p>The igniter circuit of the side airbag in the left front seat has a fault.</p><p>Don&#x27;t measure or unplug airbag parts yourself with the battery connected. Look for a loose plug under the seat, and leave the rest to a workshop. One source so far.</p></div></div>
+      <div class="code"><b>93AD</b><div><p>The igniter circuit of the side airbag in the right front seat has a fault.</p><p>Don&#x27;t measure or unplug airbag parts yourself with the battery connected. Look for a loose plug under the seat, and leave the rest to a workshop. One source so far.</p></div></div>
+      <div class="code"><b>93AE</b><div><p>The active head restraint in the left front seat has a fault or has been triggered.</p><p>Don&#x27;t measure or unplug airbag parts yourself with the battery connected. Look for a loose plug under the seat, and leave the rest to a workshop. One source so far.</p></div></div>
+      <div class="code"><b>93AF</b><div><p>The active head restraint in the right front seat has a fault or has been triggered.</p><p>Don&#x27;t measure or unplug airbag parts yourself with the battery connected. Look for a loose plug under the seat, and leave the rest to a workshop. One source so far.</p></div></div>
+      <div class="code"><b>93B1</b><div><p>The igniter circuit of the head airbag on the right side has a fault.</p><p>Don&#x27;t measure or unplug airbag parts yourself with the battery connected. Look for a loose plug under the seat, and leave the rest to a workshop. One source so far.</p></div></div>
+      <div class="code"><b>93B2</b><div><p>The circuit of the safety battery terminal, which cuts the starter cable in a crash, has a fault.</p><p>The terminal sits on the battery&#x27;s positive post. Check that its small plug is seated, especially after a battery change.</p></div></div>
+      <div class="code"><b>93B3</b><div><p>The igniter circuit for stage 2 of the front passenger airbag has a fault.</p><p>Don&#x27;t measure or unplug airbag parts yourself with the battery connected. Look for a loose plug under the seat, and leave the rest to a workshop. One source so far.</p></div></div>
+      <div class="code"><b>93BB</b><div><p>The switch in the front passenger&#x27;s seat belt buckle gives a faulty signal.</p><p>Don&#x27;t measure or unplug airbag parts yourself with the battery connected. Look for a loose plug under the seat, and leave the rest to a workshop. One source so far.</p></div></div>
+      <div class="code"><b>93C1</b><div><p>Airbag module reports a fault with the passenger seat occupancy sensor.</p><p>Check the seat occupancy mat/sensor wiring under the passenger seat. One source so far.</p></div></div>
+      <div class="code"><b>93C2</b><div><p>Airbag module reports a fault with the passenger seat occupancy detection.</p><p>In a documented E90 case the occupancy sensor was unplugged and its cable torn; check its connector, power, ground and LIN line. One source so far.</p></div></div>
+      <div class="code"><b>93C3</b><div><p>The airbag module reports a fault in the passenger seat occupancy detection.</p><p>Don&#x27;t measure or unplug airbag parts yourself with the battery connected. Look for a loose plug under the seat, and leave the rest to a workshop. One source so far.</p></div></div>
+      <div class="code"><b>93EB</b><div><p>The airbag module sees a fault in its emergency call line to the telephone module.</p><p>On cars built from August 2005 to April 2006 BMW found the airbag module itself can cause this, even without a phone. One source so far.</p></div></div>
+      <div class="code"><b>93FB</b><div><p>Airbag module is not receiving the vehicle-speed message from the DSC.</p></div></div>
+    </section>
+    <section class="module" id="e9x-afs">
+      <h2>Active front steering (AFS), E90 family</h2>
+      <p class="small">1 meanings.</p>
+      <div class="code"><b>6140</b><div><p>The two signals for the steering wheel angle don&#x27;t agree with each other.</p><p>Check the steering angle sensor in the steering column and its F-CAN wiring.</p></div></div>
+    </section>
+    <section class="module" id="e9x-cas">
+      <h2>Car access system (CAS), E90 family</h2>
+      <p class="small">15 meanings.</p>
+      <div class="code"><b>A0A9</b><div><p>The CAS module has detected an internal fault in its own electronics.</p><p>Often logged together with terminal 15 output faults (A0BE/A0BF/A0C0) and no-start or no-ignition symptoms; common cause is a failing CAS unit, but check battery voltage and CAS power/ground first.</p></div></div>
+      <div class="code"><b>A0AA</b><div><p>CAS internal register-monitoring fault; if it keeps recurring the CAS can block engine start and the steering lock.</p><p>An E90 forum post links it to low voltage during cranking. Clear it, start with a charger/14 V supply connected and see if it returns; then check battery and main cables. Shops reset it with a CAS/ELV reset function.</p></div></div>
+      <div class="code"><b>A0B1</b><div><p>CAS sees an implausible gear-selector position (Park/Neutral) input.</p><p>Often stored without symptoms. If the car won&#x27;t crank in P/N, check the selector/gearbox P-N signal and wiring to the CAS.</p></div></div>
+      <div class="code"><b>A0B2</b><div><p>CAS reports a problem with its own supply voltage (terminal 30 feed).</p><p>Check battery condition, CAS fuses and the main positive cable connections before suspecting the CAS.</p></div></div>
+      <div class="code"><b>A0B3</b><div><p>CAS sees a missing or faulty starter (terminal 50) signal.</p><p>Check the starter solenoid wire, starter and battery cables; low battery voltage while cranking can also set it.</p></div></div>
+      <div class="code"><b>A0B4</b><div><p>CAS reports a fault in the engine start (starter control) function.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A0B5</b><div><p>CAS is not getting a valid road-speed signal.</p><p>The speed comes over the CAN bus from the DSC; look for DSC or CAN faults stored at the same time.</p></div></div>
+      <div class="code"><b>A0BE</b><div><p>CAS reports a fault on one of its terminal 15 (ignition) outputs (output 1).</p><p>Common pattern with A0A9 on a failing CAS, often when warm; check fuses and loads on the terminal 15 circuits first.</p></div></div>
+      <div class="code"><b>A0BF</b><div><p>CAS reports a fault on one of its terminal 15 (ignition) outputs (output 2).</p></div></div>
+      <div class="code"><b>A0C0</b><div><p>CAS reports a fault on one of its terminal 15 (ignition) outputs (output 3).</p></div></div>
+      <div class="code"><b>A114</b><div><p>CAS reports a wiring/line fault to the electric steering lock.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A118</b><div><p>CAS finds the road-speed signal implausible (its different inputs disagree).</p><p>Usually a side effect of DSC/CAN or low-voltage problems; check for speed-related faults in other modules.</p></div></div>
+      <div class="code"><b>A119</b><div><p>CAS reports a problem with the power supply to the electric steering lock.</p><p>Check the steering lock fuse/feed and connector; a weak battery can also trigger steering lock faults. One source so far.</p></div></div>
+      <div class="code"><b>D904</b><div><p>CAS reports a K-CAN low-wire physical bus fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>D907</b><div><p>CAS reports its K-CAN bus controller went bus-off.</p><p>Usually one of many bus-off codes after a K-CAN wiring short or a failing module; check for the same code in other modules. One source so far.</p></div></div>
+    </section>
+    <section class="module" id="e9x-cic">
+      <h2>Head unit (CCC / CIC), E90 family</h2>
+      <p class="small">4 meanings.</p>
+      <div class="code"><b>E184</b><div><p>Head unit reports a K-CAN low-wire fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E187</b><div><p>Head unit reports a K-CAN bus-off/communication fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E18D</b><div><p>Head unit failed to wake the bus/network after three attempts.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E18F</b><div><p>Head unit&#x27;s stored list of fitted modules doesn&#x27;t match the car&#x27;s target configuration.</p><p>Often appears after retrofits or coding; usually harmless if nothing is missing.</p></div></div>
+    </section>
+    <section class="module" id="e9x-dsc">
+      <h2>Stability control (DSC), E90 family</h2>
+      <p class="small">37 meanings.</p>
+      <div class="code"><b>5D90</b><div><p>DSC reports a fault with the front-left wheel speed sensor signal.</p><p>Check the sensor connector and wiring at the front-left hub, then the sensor itself. One source so far.</p></div></div>
+      <div class="code"><b>5D96</b><div><p>DSC reports an implausible direction-of-rotation signal from the front-left wheel speed sensor.</p><p>Common cause is a failing or wrong-type wheel speed sensor at the front left.</p></div></div>
+      <div class="code"><b>5DA0</b><div><p>DSC reports a fault with the front-right wheel speed sensor.</p><p>Inspect the front-right sensor, its wiring and connector.</p></div></div>
+      <div class="code"><b>5DA1</b><div><p>DSC reports a fault with the front-right wheel speed sensor signal.</p><p>Inspect the front-right sensor, its wiring and connector.</p></div></div>
+      <div class="code"><b>5DA6</b><div><p>DSC reports a fault with the front-right wheel speed sensor.</p><p>Common cause is a failing front-right wheel speed sensor.</p></div></div>
+      <div class="code"><b>5DB0</b><div><p>DSC reports a fault with the rear-left wheel speed sensor.</p><p>Inspect the rear-left sensor, wiring and connector. One source so far.</p></div></div>
+      <div class="code"><b>5DB1</b><div><p>DSC reports a fault with the rear-left wheel speed sensor signal.</p><p>Inspect the rear-left sensor, wiring and connector. One source so far.</p></div></div>
+      <div class="code"><b>5DB2</b><div><p>DSC reports a fault with the rear-left wheel speed sensor signal.</p><p>On an E91 335i the cause was a worn rear wheel bearing (the sensor reads the bearing&#x27;s encoder ring). One source so far.</p></div></div>
+      <div class="code"><b>5DB3</b><div><p>DSC reports a fault with the rear-left wheel speed sensor.</p><p>Inspect the rear-left sensor, wiring and connector.</p></div></div>
+      <div class="code"><b>5DB6</b><div><p>DSC reports a fault with the rear-left wheel speed sensor.</p><p>Inspect the rear-left sensor, wiring and connector. One source so far.</p></div></div>
+      <div class="code"><b>5DC0</b><div><p>DSC reports an electrical fault in the power supply of the rear-right wheel speed sensor.</p><p>Check the rear-right sensor wiring for shorts or chafing and measure supply voltage at the connector before replacing the sensor.</p></div></div>
+      <div class="code"><b>5DC1</b><div><p>DSC finds the rear-right wheel speed sensor signal implausible.</p><p>Inspect the rear-right sensor, its encoder ring and wiring.</p></div></div>
+      <div class="code"><b>5DC3</b><div><p>DSC reports a fault with the rear-right wheel speed sensor.</p><p>Inspect the rear-right sensor, wiring and connector. One source so far.</p></div></div>
+      <div class="code"><b>5DC6</b><div><p>DSC reports an implausible direction-of-rotation signal from the rear-right wheel speed sensor.</p><p>Common cause is a failing or incorrect rear-right wheel speed sensor. One source so far.</p></div></div>
+      <div class="code"><b>5DEC</b><div><p>The stability control noted that engine power was being reduced.</p><p>This is a result, not a fault of its own. Look for the cause in the engine computer.</p></div></div>
+      <div class="code"><b>5DF0</b><div><p>The ABS/DSC hydraulic unit reports a fault with its electric pump motor.</p><p>Check the DSC unit&#x27;s ground and power first; common cause is worn pump motor brushes or a failing motor, often fixed by rebuilding or replacing the hydraulic unit.</p></div></div>
+      <div class="code"><b>5DF1</b><div><p>The ABS/DSC hydraulic unit reports a problem at the pump motor&#x27;s electrical connection.</p><p>Common cause is a poor contact or corroded/burnt connector between pump motor and DSC control board; check the unit&#x27;s ground strap before buying parts.</p></div></div>
+      <div class="code"><b>5DF4</b><div><p>The car&#x27;s voltage at the stability control dropped below 9 volts.</p><p>Test the battery and charging system. It&#x27;s often left over from a weak battery at start-up.</p></div></div>
+      <div class="code"><b>5DF5</b><div><p>The ABS/DSC control module reports an internal fault in itself.</p><p>Rule out low battery voltage and a poor ground at the DSC unit first; if it stays, the control module usually needs repair or replacement. One source so far.</p></div></div>
+      <div class="code"><b>5DF7</b><div><p>The car&#x27;s voltage at the stability control rose above 18 volts.</p><p>Have the alternator&#x27;s regulator checked, and think back to any jump start. One source so far.</p></div></div>
+      <div class="code"><b>5E18</b><div><p>DSC is not getting the data it expects from the engine computer over the CAN bus.</p><p>Often logged after a low or disconnected battery or engine computer work; clear it and see if it returns. One source so far.</p></div></div>
+      <div class="code"><b>5E19</b><div><p>DSC has detected a problem in its communication or torque-control interface with the engine computer.</p><p>Often a follow-on of an engine fault that puts the car in limp mode; read and fix the DME codes first.</p></div></div>
+      <div class="code"><b>5E20</b><div><p>The pressure sensor built into the ABS/DSC hydraulic unit has failed or gives an implausible reading.</p><p>The sensor is internal to the hydraulic unit, so the usual fix is repairing or replacing the DSC unit; rule out low battery voltage first.</p></div></div>
+      <div class="code"><b>5E40</b><div><p>On the standard E90-family DSC: the steering angle sensor&#x27;s zero point doesn&#x27;t fit how the car is moving.</p><p>Common after a wheel alignment, steering or suspension work, new wheels or tyres, or a battery disconnect. Park with the wheels dead straight and run Service &gt; Calibrate the steering angle sensor, clear the code, then drive a mile or two; reset the tyre pressure warning too if you changed tyres. If it returns, have the alignment checked. On xDrive cars (DXC module) the same number means the rear-right wheel speed sensor instead: BMW&#x27;s own wording shown with the code tells you which. One source so far.</p></div></div>
+      <div class="code"><b>5E46</b><div><p>The steering angle sensor&#x27;s zero position is off.</p><p>Do a steering angle calibration, ideally after a wheel alignment. One source so far.</p></div></div>
+      <div class="code"><b>5E50</b><div><p>The steering angle sensor needs to be calibrated (zero-point / serial number adjustment) to the DSC.</p><p>Run the steering angle sensor adjustment with wheels straight and steering wheel level; needed after SZL, DSC or alignment work. One source so far.</p></div></div>
+      <div class="code"><b>5EBA</b><div><p>DSC finds the steering angle sensor signal implausible compared with other vehicle data.</p><p>In a documented E90 case the cause was a damaged code disc inside the steering column switch cluster (SZL), not the DSC. One source so far.</p></div></div>
+      <div class="code"><b>5F12</b><div><p>Brake pad wear warning from the front-axle pad wear sensor.</p><p>Check front pad thickness; the wear sensor must be replaced with the pads and the service interval reset.</p></div></div>
+      <div class="code"><b>5F15</b><div><p>DSC finds the rear-axle brake pad wear sensor signal implausible.</p><p>Check rear pad thickness and the rear wear sensor wiring; replace the sensor with new pads. One source so far.</p></div></div>
+      <div class="code"><b>5F39</b><div><p>The stability control was told by the transfer case that the xDrive clutch isn&#x27;t working correctly.</p><p>Read the transfer case module&#x27;s own faults for the exact reason.</p></div></div>
+      <div class="code"><b>5F3A</b><div><p>The stability control was told by the transfer case that the xDrive clutch isn&#x27;t working correctly.</p><p>Read the transfer case module&#x27;s own faults for the exact reason.</p></div></div>
+      <div class="code"><b>5F45</b><div><p>The brake fluid level is too low.</p><p>Check for worn pads and leaks before topping up. Don&#x27;t drive if the pedal feels soft. One source so far.</p></div></div>
+      <div class="code"><b>60AD</b><div><p>The flat tyre monitor&#x27;s reset wasn&#x27;t completed plausibly.</p><p>Set the tyre pressures, reset the flat tyre monitor and drive a few minutes. One source so far.</p></div></div>
+      <div class="code"><b>94B5</b><div><p>DSC logged an internal fault of the steering column switch cluster (SZL).</p><p>Common cause in the documented case was a damaged steering angle code disc in the SZL. One source so far.</p></div></div>
+      <div class="code"><b>94BB</b><div><p>DSC logged an internal fault reported by the steering angle sensor.</p><p>The steering angle sensor sits in the steering column switch cluster (SZL); inspect the SZL before replacing the DSC. One source so far.</p></div></div>
+      <div class="code"><b>D354</b><div><p>The stability control gets no valid torque message from the engine computer.</p><p>Look for engine computer faults or low voltage stored at the same time. One source so far.</p></div></div>
+      <div class="code"><b>D373</b><div><p>The stability control gets no valid steering angle from the steering column module on the F-CAN bus.</p><p>Check the steering column module&#x27;s plug and supply first. One source so far.</p></div></div>
+    </section>
+    <section class="module" id="e9x-egs">
+      <h2>Automatic transmission (EGS), E90 family</h2>
+      <p class="small">18 meanings.</p>
+      <div class="code"><b>4F81</b><div><p>The gearbox computer detected an incorrect gear ratio involving internal clutch A (slip).</p><p>Check fluid level and condition; persistent clutch slip codes may point to worn clutch packs. One source so far.</p></div></div>
+      <div class="code"><b>4F83</b><div><p>The gearbox saw clutch C slipping: input and output speeds don&#x27;t match the gear.</p><p>Check the gearbox oil level and condition first, then the sealing sleeve and adapter seal of the control unit. It can also appear once after a battery or software change.</p></div></div>
+      <div class="code"><b>4F84</b><div><p>The gearbox computer detected an incorrect gear ratio involving internal clutch D (slip).</p><p>Check fluid level and condition; persistent clutch slip codes may point to worn clutch packs. One source so far.</p></div></div>
+      <div class="code"><b>4F85</b><div><p>The gearbox computer detected an incorrect gear ratio involving internal clutch E (slip).</p><p>Can be clutch wear or low hydraulic pressure; check fluid level and condition before condemning the gearbox. One source so far.</p></div></div>
+      <div class="code"><b>4F8A</b><div><p>The gearbox computer saw the wrong gear ratio during the 4th-to-5th upshift.</p><p>Check transmission fluid level and condition; may indicate clutch wear.</p></div></div>
+      <div class="code"><b>4F8C</b><div><p>The gearbox computer saw the wrong gear ratio during the 6th-to-5th downshift.</p><p>Identifies a failed shift event, not necessarily a dead gearbox; check fluid and adaptations. One source so far.</p></div></div>
+      <div class="code"><b>4F8D</b><div><p>The gearbox computer saw the wrong gear ratio during the 5th-to-4th downshift.</p><p>Common causes are old or low transmission fluid, mechatronic sleeve leaks or worn clutches; check fluid level and condition first.</p></div></div>
+      <div class="code"><b>4F8F</b><div><p>The gearbox saw slipping during the shift from 3rd to 2nd gear.</p><p>Check the gearbox oil level and condition first, then the sealing sleeve and adapter seal of the control unit. It can also appear once after a battery or software change. One source so far.</p></div></div>
+      <div class="code"><b>4F97</b><div><p>The gearbox saw slipping in clutches B and D.</p><p>Check the gearbox oil level and condition first, then the sealing sleeve and adapter seal of the control unit. It can also appear once after a battery or software change.</p></div></div>
+      <div class="code"><b>5079</b><div><p>Intermittent gearbox faults and emergency mode caused by an incorrectly fitted mechatronic connector sleeve.</p><p>BMW service bulletin SI B 24 08 06 covers this on ZF 6HP gearboxes; inspect or replace the sleeve and refill fluid. One source so far.</p></div></div>
+      <div class="code"><b>507A</b><div><p>Intermittent gearbox faults and emergency mode caused by an incorrectly fitted mechatronic connector sleeve.</p><p>See BMW SI B 24 08 06; inspect or replace the sleeve and refill fluid. One source so far.</p></div></div>
+      <div class="code"><b>507B</b><div><p>The gearbox&#x27;s parking lock sensor gives an implausible signal.</p><p>Secure the car with the parking brake until this is fixed.</p></div></div>
+      <div class="code"><b>507C</b><div><p>The gearbox&#x27;s parking lock sensor gives an implausible signal.</p><p>Secure the car with the parking brake until this is fixed. One source so far.</p></div></div>
+      <div class="code"><b>507D</b><div><p>The gearbox&#x27;s parking lock didn&#x27;t release correctly.</p></div></div>
+      <div class="code"><b>5087</b><div><p>The switch for manual shifting (M/S gate) gives a faulty signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>5140</b><div><p>The gearbox gets no message from the engine computer on the CAN bus.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>51B0</b><div><p>The brake light signal the gearbox receives from the stability control isn&#x27;t plausible.</p><p>Common cause: a worn brake light switch. One source so far.</p></div></div>
+      <div class="code"><b>578E</b><div><p>The gearbox control calculates that the gearbox oil is worn out.</p><p>An oil and filter change is due. The value is calculated, not measured. One source so far.</p></div></div>
+    </section>
+    <section class="module" id="e9x-ekps">
+      <h2>Fuel pump control (EKPS), E90 family</h2>
+      <p class="small">3 meanings.</p>
+      <div class="code"><b>6292</b><div><p>The control voltage at the fuel pump module is too low.</p><p>Check the module&#x27;s supply, ground and connector for corrosion or heat damage.</p></div></div>
+      <div class="code"><b>6293</b><div><p>The control voltage at the fuel pump module is too high.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>6295</b><div><p>The fuel pump module sees no control current to the pump.</p><p>Check the pump&#x27;s plug and wiring, then the pump itself.</p></div></div>
+    </section>
+    <section class="module" id="e9x-frm">
+      <h2>Footwell module (FRM), E90 family</h2>
+      <p class="small">32 meanings.</p>
+      <div class="code"><b>931D</b><div><p>Footwell module reports the steering column left turn-signal switch input faulty.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>931E</b><div><p>Footwell module reports the steering column right turn-signal switch input faulty.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>931F</b><div><p>Footwell module reports the steering column high-beam/flasher switch input faulty.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>9CAB</b><div><p>Footwell module reports the terminal 15 (ignition on) signal is missing.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>9CAF</b><div><p>Footwell module reports a fault on light switch position 1.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>9CB0</b><div><p>Footwell module reports a fault on light switch position 2.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>9CB4</b><div><p>The rear ride-height sensor for headlight levelling has a fault.</p><p>Check the sensor&#x27;s plug and link rod at the rear axle.</p></div></div>
+      <div class="code"><b>9CB5</b><div><p>Footwell module logged a flat/exhausted battery condition.</p><p>Charge or test the battery; usually set after the car sat or was jump-started.</p></div></div>
+      <div class="code"><b>9CB6</b><div><p>Footwell module found an open circuit in a headlight height (vertical aim) adjuster motor.</p><p>Check the headlight leveling motor and its connector.</p></div></div>
+      <div class="code"><b>9CB8</b><div><p>Footwell module switched off the parking/side lights to protect a discharging battery.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>9CBA</b><div><p>Footwell module lost communication with a LIN-bus control unit (such as the light switch).</p><p>One source so far.</p></div></div>
+      <div class="code"><b>9CC0</b><div><p>The footwell module can&#x27;t communicate with the stepper motor controller in the right headlight.</p><p>Look for water in the headlight and check its plug.</p></div></div>
+      <div class="code"><b>9CC3</b><div><p>Footwell module lost communication with the driver-side mirror.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>9CC4</b><div><p>Footwell module lost communication with the passenger-side mirror.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>9CC5</b><div><p>Footwell module reports the driver-side mirror heater faulty.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>9CCC</b><div><p>The relay for the front passenger&#x27;s window has a fault.</p></div></div>
+      <div class="code"><b>9CCD</b><div><p>Footwell module reports the driver-side mirror adjustment motor faulty.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>9CCE</b><div><p>Footwell module reports the passenger-side mirror adjustment motor faulty.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A8AC</b><div><p>Footwell module reports the front left side-marker/parking light faulty (open circuit).</p></div></div>
+      <div class="code"><b>A8AE</b><div><p>Footwell module reports the left front fog light circuit faulty (left daytime running light on M3).</p><p>Check the bulb and connector first.</p></div></div>
+      <div class="code"><b>A8AF</b><div><p>Footwell module reports the right front fog light circuit faulty (right daytime running light on M3).</p><p>Check the bulb and connector first.</p></div></div>
+      <div class="code"><b>A8B2</b><div><p>Footwell module reports the left rear turn signal faulty.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A8B6</b><div><p>Footwell module reports the left brake light faulty.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A8B7</b><div><p>Footwell module reports the right brake light faulty.</p></div></div>
+      <div class="code"><b>A8C3</b><div><p>Footwell module reports the third brake light / left adaptive brake light faulty.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A8C4</b><div><p>Footwell module reports the third brake light / right adaptive brake light faulty.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A8C5</b><div><p>Footwell module reports the left daytime running light faulty.</p><p>On cars with angel-eye DRLs check the ring bulb/LED and its connector.</p></div></div>
+      <div class="code"><b>A8C6</b><div><p>Footwell module reports the right daytime running light faulty.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E584</b><div><p>Footwell module reports a K-CAN low-wire fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E594</b><div><p>Footwell module is not receiving the steering-angle message.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E597</b><div><p>Footwell module is not receiving messages from the DSC.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E599</b><div><p>Footwell module is not receiving the road-speed message from the DSC.</p><p>One source so far.</p></div></div>
+    </section>
+    <section class="module" id="e9x-fzd">
+      <h2>Roof function centre (FZD), E90 family</h2>
+      <p class="small">7 meanings.</p>
+      <div class="code"><b>A088</b><div><p>Roof function centre reports a fault with the sunroof switch.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A090</b><div><p>Roof function centre reports a sunroof mechanism fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A092</b><div><p>Sunroof needs or failed its normalization (initialization).</p><p>Common after battery disconnects; re-initialize the sunroof by holding the switch. One source so far.</p></div></div>
+      <div class="code"><b>A669</b><div><p>Roof function centre reports a fault in the front interior light circuit.</p><p>Check the front interior/reading lamps and their wiring in the roof console. One source so far.</p></div></div>
+      <div class="code"><b>A66E</b><div><p>The rear interior light circuit has a fault.</p><p>LED bulbs fitted in place of the originals can cause this. One source so far.</p></div></div>
+      <div class="code"><b>A670</b><div><p>Roof function centre reports a fault with the windscreen condensation (fogging) sensor.</p><p>Check the sensor and its connector behind the mirror cover.</p></div></div>
+      <div class="code"><b>A671</b><div><p>The sunroof button in the roof console appears to be stuck.</p><p>One source so far.</p></div></div>
+    </section>
+    <section class="module" id="e9x-ihka">
+      <h2>Climate control (IHKA), E90 family</h2>
+      <p class="small">9 meanings.</p>
+      <div class="code"><b>9C48</b><div><p>The motor of the left air mixing flap (warm/cold) doesn&#x27;t respond or has a fault.</p><p>Check the motor&#x27;s plug behind the dashboard, then replace the motor. Afterwards run the flap motor calibration.</p></div></div>
+      <div class="code"><b>9C4A</b><div><p>The motor of the fresh air and recirculation flap doesn&#x27;t respond or has a fault.</p><p>Check the motor&#x27;s plug behind the dashboard, then replace the motor. Afterwards run the flap motor calibration.</p></div></div>
+      <div class="code"><b>9C4B</b><div><p>The motor of the windscreen defrost flap doesn&#x27;t respond or has a fault.</p><p>Check the motor&#x27;s plug behind the dashboard, then replace the motor. Afterwards run the flap motor calibration.</p></div></div>
+      <div class="code"><b>9C4C</b><div><p>The motor of the footwell flap doesn&#x27;t respond or has a fault.</p><p>Check the motor&#x27;s plug behind the dashboard, then replace the motor. Afterwards run the flap motor calibration.</p></div></div>
+      <div class="code"><b>9C53</b><div><p>The electric auxiliary heater for the cabin has a fault or doesn&#x27;t respond.</p><p>Without it a diesel takes longer to warm the cabin. Cars without this heater can store the code from wrong coding. One source so far.</p></div></div>
+      <div class="code"><b>9C6C</b><div><p>Climate control reports a fault on the 12 V supply to the centre console switch centre.</p></div></div>
+      <div class="code"><b>E704</b><div><p>Climate control reports a K-CAN wiring fault.</p></div></div>
+      <div class="code"><b>E707</b><div><p>Climate control&#x27;s CAN controller went bus-off.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E714</b><div><p>Climate control got a faulty or missing terminal-status message from the CAS.</p></div></div>
+    </section>
+    <section class="module" id="e9x-jbe">
+      <h2>Junction box (JBE), E90 family</h2>
+      <p class="small">14 meanings.</p>
+      <div class="code"><b>A6C8</b><div><p>The relay for the heated rear window has a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A6CD</b><div><p>The rear wiper is blocked or doesn&#x27;t reach its park position.</p><p>Common cause: a seized wiper shaft in the rear window. One source so far.</p></div></div>
+      <div class="code"><b>A6CF</b><div><p>The air quality (AUC) sensor that switches to recirculation in bad air has a fault or isn&#x27;t fitted.</p><p>It doesn&#x27;t affect how the car drives.</p></div></div>
+      <div class="code"><b>A6D0</b><div><p>Junction box reports a fault in the A/C compressor control valve circuit.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A6D1</b><div><p>The circuit of the auxiliary water pump for the heater is open or shorted.</p><p>The pump only feeds the heater with the engine off or idling. Many cars don&#x27;t have one and still store this code.</p></div></div>
+      <div class="code"><b>A6E0</b><div><p>The driver&#x27;s seat heating gives an implausible signal.</p><p>Check the plugs under the seat first. One source so far.</p></div></div>
+      <div class="code"><b>A6E4</b><div><p>The left fuel level sensor in the tank gives a faulty signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A731</b><div><p>Junction box reports a problem with the terminal 30g_f supply circuit.</p><p>The junction box powers some always-on circuits through a latching relay (terminal 30g_f) and opens it when the parked car keeps waking up or draws too much current, to save the battery. This code is common after a flat battery, a long time parked, battery work, or an aftermarket radio install. If nothing has lost power and the battery doesn&#x27;t go flat, clear it and see whether it comes back. With an aftermarket radio: use the proper harness adapter and check the radio&#x27;s constant feed doesn&#x27;t keep the car awake. If the code returns or the battery drains: register the battery (right size and type), then do a parasitic draw test with a DC clamp meter after the car has slept (about 30 minutes, longer with telematics): around 40 mA is normal, much above 50 mA is worth chasing fuse by fuse. Don&#x27;t disconnect the battery before testing: it resets the module causing the drain.</p></div></div>
+      <div class="code"><b>A738</b><div><p>Junction box reports that its power supply was interrupted.</p><p>Logged whenever the junction box loses power: battery disconnected or flat, jump-starting, or fuse work. Stored and not coming back: clear it, nothing to fix. One source so far.</p></div></div>
+      <div class="code"><b>A739</b><div><p>The drive of the tailgate lock has a fault.</p><p>Common cause: broken wires in the rubber sleeve at the tailgate hinge. One source so far.</p></div></div>
+      <div class="code"><b>C907</b><div><p>Junction box reports its K-CAN controller went bus-off.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>C908</b><div><p>Junction box reports PT-CAN bus-off / K-CAN running on a single wire.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>C90B</b><div><p>Junction box reports a PT-CAN communication fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>C91E</b><div><p>Junction box is not receiving the terminal-status message from the CAS.</p></div></div>
+    </section>
+    <section class="module" id="e9x-kombi">
+      <h2>Instrument cluster (KOMBI), E90 family</h2>
+      <p class="small">24 meanings.</p>
+      <div class="code"><b>9315</b><div><p>The mileage stored in the instrument cluster and its backup copy in another module don&#x27;t agree.</p><p>The cluster keeps the mileage and the CAS keeps a backup copy; this code means they disagree. Usual causes: a used cluster or CAS was fitted, or the code was logged during battery work. If no part was swapped and the odometer looks right, clear it. If it comes straight back, the cluster and CAS need their mileage brought back into line by a specialist. Klemme15 never changes mileage.</p></div></div>
+      <div class="code"><b>9319</b><div><p>The cluster reports a fault with the left fuel level sender.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>931A</b><div><p>The cluster reports a fault with the right fuel level sender.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>931B</b><div><p>The cluster reports a fault with the outside temperature sensor.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>931D</b><div><p>The instrument cluster saw supply voltage that was too high or too low.</p><p>Common cause: weak battery or charging problem.</p></div></div>
+      <div class="code"><b>A3AC</b><div><p>The cluster got a faulty or missing distance-travelled message from the DSC.</p></div></div>
+      <div class="code"><b>A3AD</b><div><p>The cluster got a faulty engine-data message from the engine computer.</p></div></div>
+      <div class="code"><b>A3AE</b><div><p>The cluster got a faulty engine-speed (RPM) message from the engine computer.</p></div></div>
+      <div class="code"><b>A3AF</b><div><p>The cluster got a faulty speed set-point (cruise control) message from the engine side.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A3B1</b><div><p>The instrument cluster missed the turn signal message on the CAN bus.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A3B2</b><div><p>The cluster got a faulty terminal-status (ignition state) message from the CAS on the CAN bus.</p><p>Usually a side effect of low battery voltage, a CAS problem or a bus fault; check battery and main power connections and look for CAS faults.</p></div></div>
+      <div class="code"><b>A3B4</b><div><p>The cluster got a faulty lighting-status message from the footwell module (FRM).</p><p>Commonly appears with A3C1 when the FRM has failed or lost its coding/data (lights, indicators and windows dead).</p></div></div>
+      <div class="code"><b>A3B9</b><div><p>The cluster got a faulty or missing stability-control (DSC) status message on the CAN bus.</p><p>Look at the DSC fault memory and its supply/CAN wiring; often appears with other DSC message faults.</p></div></div>
+      <div class="code"><b>A3BB</b><div><p>The cluster got a faulty door-status message from the CAS.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A3BD</b><div><p>The cluster got a faulty message from the junction box (JBE).</p></div></div>
+      <div class="code"><b>A3C0</b><div><p>The cluster got a faulty message from the trailer module.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A3C1</b><div><p>The cluster is not receiving a valid message from the footwell module (FRM).</p><p>Check FRM fuses and power; a failed or corrupted FRM is a common cause.</p></div></div>
+      <div class="code"><b>A54B</b><div><p>The cluster got a faulty electric power steering message.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A550</b><div><p>The cluster got a faulty or missing vehicle-speed message from the DSC.</p></div></div>
+      <div class="code"><b>A559</b><div><p>The instrument cluster logged that its power supply was switched off or interrupted.</p><p>Check battery voltage and the cluster supply; often logged after battery disconnects or low voltage.</p></div></div>
+      <div class="code"><b>A560</b><div><p>The cluster got a faulty or missing gear-shift indicator message from the engine computer.</p></div></div>
+      <div class="code"><b>A562</b><div><p>The cluster got a faulty auto start-stop (MSA) status message from the engine computer.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E104</b><div><p>The cluster reports a K-CAN low-wire fault.</p><p>Usually logged by many modules at once; look for a K-CAN short or a faulty module dragging the bus down.</p></div></div>
+      <div class="code"><b>E107</b><div><p>The cluster&#x27;s CAN controller went bus-off.</p><p>One source so far.</p></div></div>
+    </section>
+    <section class="module" id="e9x-pdc">
+      <h2>Park distance control (PDC), E90 family</h2>
+      <p class="small">2 meanings.</p>
+      <div class="code"><b>E204</b><div><p>Park distance control reports a K-CAN low-wire or interruption fault.</p></div></div>
+      <div class="code"><b>E207</b><div><p>Park distance control reports its CAN controller went bus-off.</p><p>One source so far.</p></div></div>
+    </section>
+    <section class="module" id="e9x-rdc">
+      <h2>Tyre pressure control (RDC), E90 family</h2>
+      <p class="small">8 meanings.</p>
+      <div class="code"><b>604E</b><div><p>The tyre pressure control reports a fault in its own system.</p></div></div>
+      <div class="code"><b>604F</b><div><p>The tyre pressure control can&#x27;t use its transmitter at the front left wheel.</p><p>This is the part in the wheel arch, not the sensor inside the tyre. Check its plug and wiring for corrosion. One source so far.</p></div></div>
+      <div class="code"><b>6050</b><div><p>The tyre pressure control can&#x27;t use its transmitter at the front right wheel.</p><p>This is the part in the wheel arch, not the sensor inside the tyre. Check its plug and wiring for corrosion.</p></div></div>
+      <div class="code"><b>6054</b><div><p>The tyre pressure sensor in the front left wheel isn&#x27;t sending usable data.</p><p>Common cause: the sensor&#x27;s battery is empty after 7 to 10 years. It can&#x27;t be recharged, so the sensor is replaced.</p></div></div>
+      <div class="code"><b>6055</b><div><p>The tyre pressure sensor in the front right wheel isn&#x27;t sending usable data.</p><p>Common cause: the sensor&#x27;s battery is empty after 7 to 10 years. It can&#x27;t be recharged, so the sensor is replaced.</p></div></div>
+      <div class="code"><b>6056</b><div><p>The tyre pressure sensor in the rear left wheel isn&#x27;t sending usable data.</p><p>Common cause: the sensor&#x27;s battery is empty after 7 to 10 years. It can&#x27;t be recharged, so the sensor is replaced.</p></div></div>
+      <div class="code"><b>6057</b><div><p>The tyre pressure sensor in the rear right wheel isn&#x27;t sending usable data.</p><p>Common cause: the sensor&#x27;s battery is empty after 7 to 10 years. It can&#x27;t be recharged, so the sensor is replaced.</p></div></div>
+      <div class="code"><b>6059</b><div><p>One tyre pressure sensor isn&#x27;t sending usable data, and the car can&#x27;t tell which wheel it&#x27;s on.</p><p>Common cause: an empty sensor battery, or winter wheels without matching sensors. One source so far.</p></div></div>
+    </section>
+    <section class="module" id="e9x-sine">
+      <h2>Alarm siren with tilt sensor (SINE), E90 family</h2>
+      <p class="small">1 meanings.</p>
+      <div class="code"><b>9D12</b><div><p>The alarm siren&#x27;s own battery is worn out or has a fault.</p><p>The siren is normally replaced as a unit. The battery inside can also leak and drain the car.</p></div></div>
+    </section>
+    <section class="module" id="e9x-vgsg">
+      <h2>Transfer case control (VGSG), E90 family</h2>
+      <p class="small">10 meanings.</p>
+      <div class="code"><b>5208</b><div><p>The supply voltage to the xDrive transfer case motor is missing or too low.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>539E</b><div><p>The transfer case control reports a general fault in the transfer case.</p><p>Look for a more specific transfer case fault stored with it.</p></div></div>
+      <div class="code"><b>53FD</b><div><p>The transfer case control sees a problem with its switched battery supply (terminal 30g).</p><p>One source so far.</p></div></div>
+      <div class="code"><b>53FE</b><div><p>The transfer case control restarted unexpectedly.</p><p>Often a one-off after low battery voltage. One source so far.</p></div></div>
+      <div class="code"><b>5461</b><div><p>The control module can&#x27;t drive the transfer case motor correctly.</p><p>Common cause: the plastic gear inside the transfer case motor is worn. A repair gear is far cheaper than a transfer case.</p></div></div>
+      <div class="code"><b>5462</b><div><p>The transfer case motor has a fault, or it needs too much force to move the clutch.</p><p>Common cause: the plastic gear inside the transfer case motor is worn. A repair gear is far cheaper than a transfer case.</p></div></div>
+      <div class="code"><b>5463</b><div><p>The mechanism that works the transfer case clutch has a fault.</p><p>Common cause: the plastic gear inside the transfer case motor is worn. A repair gear is far cheaper than a transfer case.</p></div></div>
+      <div class="code"><b>54C4</b><div><p>The transfer case couldn&#x27;t calibrate its clutch.</p><p>Common cause: the plastic gear inside the transfer case motor is worn. A repair gear is far cheaper than a transfer case.</p></div></div>
+      <div class="code"><b>54C6</b><div><p>The control module calculates that the transfer case oil is worn out.</p><p>Change the transfer case oil and reset its wear counter. The value is calculated, not measured.</p></div></div>
+      <div class="code"><b>55C3</b><div><p>The all-wheel drive is in emergency mode because the transfer case gets no torque request from the stability control.</p><p>Read the stability control&#x27;s faults first.</p></div></div>
+    </section>
+    <section class="module" id="e60-dme">
+      <h2>Engine (DME), E60 family</h2>
+      <p class="small">26 meanings.</p>
+      <div class="code"><b>274E</b><div><p>The engine computer recorded a misfire fault that isn&#x27;t tied to one cylinder.</p><p>On N62 engines built between mid 2004 and early 2005 BMW links it to uneven Valvetronic levers. Rule out coils, plugs and air leaks first. Engines: N62.</p></div></div>
+      <div class="code"><b>27A1</b><div><p>The enable wire to the throttle actuator on bank 1 has a fault.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S85.</p></div></div>
+      <div class="code"><b>27A2</b><div><p>The enable wire to the throttle actuator on bank 2 has a fault.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S85.</p></div></div>
+      <div class="code"><b>2A8A</b><div><p>The learned end stop of the intake VANOS on bank 1 is outside its limits.</p><p>If it stays after the VANOS or timing has been repaired, the engine computer&#x27;s stored values have to be cleared with a BMW service function. Engines: N62, one source so far.</p></div></div>
+      <div class="code"><b>2A8B</b><div><p>The learned end stop of the intake VANOS on bank 2 is outside its limits.</p><p>If it stays after the VANOS or timing has been repaired, the engine computer&#x27;s stored values have to be cleared with a BMW service function. Engines: N62, one source so far.</p></div></div>
+      <div class="code"><b>2A8C</b><div><p>The learned end stop of the exhaust VANOS on bank 1 is outside its limits.</p><p>If it stays after the VANOS or timing has been repaired, the engine computer&#x27;s stored values have to be cleared with a BMW service function. Engines: N62, one source so far.</p></div></div>
+      <div class="code"><b>2A8D</b><div><p>The learned end stop of the exhaust VANOS on bank 2 is outside its limits.</p><p>If it stays after the VANOS or timing has been repaired, the engine computer&#x27;s stored values have to be cleared with a BMW service function. Engines: N62, one source so far.</p></div></div>
+      <div class="code"><b>2A8E</b><div><p>The intake camshaft on bank 1 looks out of step with the crankshaft.</p><p>Have the valve timing checked. If it stays after a repair, the engine computer&#x27;s stored values have to be cleared with a BMW service function. Engines: N62, one source so far.</p></div></div>
+      <div class="code"><b>2A8F</b><div><p>The intake camshaft on bank 2 looks out of step with the crankshaft.</p><p>Have the valve timing checked. If it stays after a repair, the engine computer&#x27;s stored values have to be cleared with a BMW service function. Engines: N62, one source so far.</p></div></div>
+      <div class="code"><b>2A90</b><div><p>The exhaust camshaft on bank 1 looks out of step with the crankshaft.</p><p>Have the valve timing checked. If it stays after a repair, the engine computer&#x27;s stored values have to be cleared with a BMW service function. Engines: N62, one source so far.</p></div></div>
+      <div class="code"><b>2A91</b><div><p>The exhaust camshaft on bank 2 looks out of step with the crankshaft.</p><p>Have the valve timing checked. If it stays after a repair, the engine computer&#x27;s stored values have to be cleared with a BMW service function. Engines: N62, one source so far.</p></div></div>
+      <div class="code"><b>2B14</b><div><p>The throttle actuator on bank 1 couldn&#x27;t complete its start-up routine.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S85.</p></div></div>
+      <div class="code"><b>2B15</b><div><p>The throttle actuator on bank 1 doesn&#x27;t follow the position it&#x27;s told to.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S85.</p></div></div>
+      <div class="code"><b>2B16</b><div><p>The throttle actuator on bank 2 doesn&#x27;t follow the position it&#x27;s told to.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S85.</p></div></div>
+      <div class="code"><b>2B21</b><div><p>The throttle actuator on bank 1 failed the check made before it starts moving.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S85.</p></div></div>
+      <div class="code"><b>2B22</b><div><p>The throttle actuator on bank 2 failed the check made before it starts moving.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S85.</p></div></div>
+      <div class="code"><b>2B25</b><div><p>The engine computer&#x27;s monitoring of the throttles on bank 1 found a fault.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S85.</p></div></div>
+      <div class="code"><b>2B26</b><div><p>The engine computer&#x27;s monitoring of the throttles on bank 2 found a fault.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S85.</p></div></div>
+      <div class="code"><b>2B2D</b><div><p>The throttle actuator on bank 2 couldn&#x27;t complete its start-up routine.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S85.</p></div></div>
+      <div class="code"><b>2B57</b><div><p>The engine computer has switched to its emergency programme and limits power.</p><p>This is a result, not the cause. Look for a throttle actuator fault stored with it. Engines: S85, one source so far.</p></div></div>
+      <div class="code"><b>2CF8</b><div><p>The throttle&#x27;s position sensor gives a wrong or missing signal, and power may be reduced.</p><p>BMW&#x27;s fix is a repair kit for the wiring at the throttle, so check that harness before replacing the throttle. Engines: N62, one source so far.</p></div></div>
+      <div class="code"><b>2CF9</b><div><p>The throttle&#x27;s position sensor gives a wrong or missing signal, and power may be reduced.</p><p>BMW&#x27;s fix is a repair kit for the wiring at the throttle, so check that harness before replacing the throttle. Engines: N62.</p></div></div>
+      <div class="code"><b>2CFA</b><div><p>The throttle&#x27;s position sensor gives a wrong or missing signal, and power may be reduced.</p><p>BMW&#x27;s fix is a repair kit for the wiring at the throttle, so check that harness before replacing the throttle. Engines: N62.</p></div></div>
+      <div class="code"><b>CD93</b><div><p>The data bus between the engine computer and the throttle actuators has failed.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S85.</p></div></div>
+      <div class="code"><b>CDBF</b><div><p>The engine computer gets no valid message from the throttle actuator on bank 1.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S85.</p></div></div>
+      <div class="code"><b>CDC0</b><div><p>The engine computer gets no valid message from the throttle actuator on bank 2.</p><p>Common cause on this engine: worn gears or electronics in a throttle actuator. Check the connectors and wiring first. Engines: S85.</p></div></div>
+    </section>
+    <section class="module" id="e60-afs">
+      <h2>Active front steering (AFS), E60 family</h2>
+      <p class="small">9 meanings.</p>
+      <div class="code"><b>612C</b><div><p>The active steering control module found a fault in its own electronics.</p><p>On an E60, check the passenger footwell for water before replacing the module.</p></div></div>
+      <div class="code"><b>6137</b><div><p>The position sensor of the active steering&#x27;s motor has a fault.</p></div></div>
+      <div class="code"><b>613A</b><div><p>The active steering&#x27;s supply voltage was too low.</p><p>Test the battery and charging system first. One source so far.</p></div></div>
+      <div class="code"><b>613C</b><div><p>The steering wheel angle, motor angle and road wheel angle don&#x27;t add up.</p><p>Often follows wheel alignment or battery work. A steering angle calibration can clear it. One source so far.</p></div></div>
+      <div class="code"><b>613F</b><div><p>The total steering angle at the wheels isn&#x27;t plausible.</p></div></div>
+      <div class="code"><b>6140</b><div><p>The two signals for the steering wheel angle don&#x27;t agree with each other.</p><p>Check the steering angle sensor in the steering column and its F-CAN wiring.</p></div></div>
+      <div class="code"><b>6142</b><div><p>The active steering sees a fault at the ECO valve of the power steering pump.</p><p>Check the valve&#x27;s plug and wiring at the pump.</p></div></div>
+      <div class="code"><b>6145</b><div><p>The active steering couldn&#x27;t monitor whether its steering angles add up.</p><p>This normally follows another steering angle fault. Fix that one first.</p></div></div>
+      <div class="code"><b>614A</b><div><p>The active steering&#x27;s motor doesn&#x27;t know its starting position.</p><p>If it returns after clearing, the motor&#x27;s position sensor is a common cause.</p></div></div>
+    </section>
+    <section class="module" id="e60-ehc">
+      <h2>Rear air suspension / self-levelling (EHC), E60 family</h2>
+      <p class="small">2 meanings.</p>
+      <div class="code"><b>5F92</b><div><p>The supply to the rear left ride-height sensor has a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>5F9A</b><div><p>The rear air suspension took too long to lift the car to its height.</p><p>Common causes: a leaking air spring, or a tired compressor or its relay. Listen for leaks first.</p></div></div>
+    </section>
+    <section class="module" id="e60-ekps">
+      <h2>Fuel pump control (EKPS), E60 family</h2>
+      <p class="small">3 meanings.</p>
+      <div class="code"><b>6292</b><div><p>The control voltage at the fuel pump module is too low.</p><p>Check the module&#x27;s supply, ground and connector for corrosion or heat damage.</p></div></div>
+      <div class="code"><b>6293</b><div><p>The control voltage at the fuel pump module is too high.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>6295</b><div><p>The fuel pump module sees no control current to the pump.</p><p>Check the pump&#x27;s plug and wiring, then the pump itself.</p></div></div>
+    </section>
+    <section class="module" id="e60-rdc">
+      <h2>Tyre pressure control (RDC), E60 family</h2>
+      <p class="small">8 meanings.</p>
+      <div class="code"><b>604E</b><div><p>The tyre pressure control reports a fault in its own system.</p></div></div>
+      <div class="code"><b>604F</b><div><p>The tyre pressure control can&#x27;t use its transmitter at the front left wheel.</p><p>This is the part in the wheel arch, not the sensor inside the tyre. Check its plug and wiring for corrosion. One source so far.</p></div></div>
+      <div class="code"><b>6050</b><div><p>The tyre pressure control can&#x27;t use its transmitter at the front right wheel.</p><p>This is the part in the wheel arch, not the sensor inside the tyre. Check its plug and wiring for corrosion.</p></div></div>
+      <div class="code"><b>6054</b><div><p>The tyre pressure sensor in the front left wheel isn&#x27;t sending usable data.</p><p>Common cause: the sensor&#x27;s battery is empty after 7 to 10 years. It can&#x27;t be recharged, so the sensor is replaced.</p></div></div>
+      <div class="code"><b>6055</b><div><p>The tyre pressure sensor in the front right wheel isn&#x27;t sending usable data.</p><p>Common cause: the sensor&#x27;s battery is empty after 7 to 10 years. It can&#x27;t be recharged, so the sensor is replaced.</p></div></div>
+      <div class="code"><b>6056</b><div><p>The tyre pressure sensor in the rear left wheel isn&#x27;t sending usable data.</p><p>Common cause: the sensor&#x27;s battery is empty after 7 to 10 years. It can&#x27;t be recharged, so the sensor is replaced.</p></div></div>
+      <div class="code"><b>6057</b><div><p>The tyre pressure sensor in the rear right wheel isn&#x27;t sending usable data.</p><p>Common cause: the sensor&#x27;s battery is empty after 7 to 10 years. It can&#x27;t be recharged, so the sensor is replaced.</p></div></div>
+      <div class="code"><b>6059</b><div><p>One tyre pressure sensor isn&#x27;t sending usable data, and the car can&#x27;t tell which wheel it&#x27;s on.</p><p>Common cause: an empty sensor battery, or winter wheels without matching sensors. One source so far.</p></div></div>
+    </section>
+    <section class="module" id="e60-sine">
+      <h2>Alarm siren with tilt sensor (SINE), E60 family</h2>
+      <p class="small">1 meanings.</p>
+      <div class="code"><b>9D12</b><div><p>The alarm siren&#x27;s own battery is worn out or has a fault.</p><p>The siren is normally replaced as a unit. The battery inside can also leak and drain the car.</p></div></div>
+    </section>
+    <section class="module" id="e60-szl">
+      <h2>Steering column switches (SZL), E60 family</h2>
+      <p class="small">1 meanings.</p>
+      <div class="code"><b>9501</b><div><p>The steering angle sensor hasn&#x27;t been calibrated.</p><p>Needed after replacing the steering column module or adjusting the tracking.</p></div></div>
+    </section>
+    <section class="module" id="e70-dme">
+      <h2>Engine (DME), E70 family</h2>
+      <p class="small">11 meanings.</p>
+      <div class="code"><b>2A8A</b><div><p>The learned end stop of the intake VANOS on bank 1 is outside its limits.</p><p>If it stays after the VANOS or timing has been repaired, the engine computer&#x27;s stored values have to be cleared with a BMW service function. Engines: N62, one source so far.</p></div></div>
+      <div class="code"><b>2A8B</b><div><p>The learned end stop of the intake VANOS on bank 2 is outside its limits.</p><p>If it stays after the VANOS or timing has been repaired, the engine computer&#x27;s stored values have to be cleared with a BMW service function. Engines: N62, one source so far.</p></div></div>
+      <div class="code"><b>2A8C</b><div><p>The learned end stop of the exhaust VANOS on bank 1 is outside its limits.</p><p>If it stays after the VANOS or timing has been repaired, the engine computer&#x27;s stored values have to be cleared with a BMW service function. Engines: N62, one source so far.</p></div></div>
+      <div class="code"><b>2A8D</b><div><p>The learned end stop of the exhaust VANOS on bank 2 is outside its limits.</p><p>If it stays after the VANOS or timing has been repaired, the engine computer&#x27;s stored values have to be cleared with a BMW service function. Engines: N62, one source so far.</p></div></div>
+      <div class="code"><b>2A8E</b><div><p>The intake camshaft on bank 1 looks out of step with the crankshaft.</p><p>Have the valve timing checked. If it stays after a repair, the engine computer&#x27;s stored values have to be cleared with a BMW service function. Engines: N62, one source so far.</p></div></div>
+      <div class="code"><b>2A8F</b><div><p>The intake camshaft on bank 2 looks out of step with the crankshaft.</p><p>Have the valve timing checked. If it stays after a repair, the engine computer&#x27;s stored values have to be cleared with a BMW service function. Engines: N62, one source so far.</p></div></div>
+      <div class="code"><b>2A90</b><div><p>The exhaust camshaft on bank 1 looks out of step with the crankshaft.</p><p>Have the valve timing checked. If it stays after a repair, the engine computer&#x27;s stored values have to be cleared with a BMW service function. Engines: N62, one source so far.</p></div></div>
+      <div class="code"><b>2A91</b><div><p>The exhaust camshaft on bank 2 looks out of step with the crankshaft.</p><p>Have the valve timing checked. If it stays after a repair, the engine computer&#x27;s stored values have to be cleared with a BMW service function. Engines: N62, one source so far.</p></div></div>
+      <div class="code"><b>2CF8</b><div><p>The throttle&#x27;s position sensor gives a wrong or missing signal, and power may be reduced.</p><p>BMW&#x27;s fix is a repair kit for the wiring at the throttle, so check that harness before replacing the throttle. Engines: N62, one source so far.</p></div></div>
+      <div class="code"><b>2CF9</b><div><p>The throttle&#x27;s position sensor gives a wrong or missing signal, and power may be reduced.</p><p>BMW&#x27;s fix is a repair kit for the wiring at the throttle, so check that harness before replacing the throttle. Engines: N62.</p></div></div>
+      <div class="code"><b>2CFA</b><div><p>The throttle&#x27;s position sensor gives a wrong or missing signal, and power may be reduced.</p><p>BMW&#x27;s fix is a repair kit for the wiring at the throttle, so check that harness before replacing the throttle. Engines: N62.</p></div></div>
+    </section>
+    <section class="module" id="e70-emf">
+      <h2>Electric parking brake (EMF), E70 family</h2>
+      <p class="small">3 meanings.</p>
+      <div class="code"><b>600E</b><div><p>The electric parking brake&#x27;s control unit has a fault in its internal power switching.</p><p>Never work on this brake with the car unsecured. Chock the wheels.</p></div></div>
+      <div class="code"><b>6011</b><div><p>The motor circuit of the electric parking brake has a fault.</p><p>The brake may not hold. Leave the car in P or in gear and chock the wheels.</p></div></div>
+      <div class="code"><b>6023</b><div><p>The electric parking brake&#x27;s supply voltage drops out.</p><p>BMW&#x27;s advice: with ten or more entries replace the actuator unit, with fewer check its wiring harness for damage first. One source so far.</p></div></div>
+    </section>
+    <section class="module" id="e70-rdc">
+      <h2>Tyre pressure control (RDC), E70 family</h2>
+      <p class="small">8 meanings.</p>
+      <div class="code"><b>604E</b><div><p>The tyre pressure control reports a fault in its own system.</p></div></div>
+      <div class="code"><b>604F</b><div><p>The tyre pressure control can&#x27;t use its transmitter at the front left wheel.</p><p>This is the part in the wheel arch, not the sensor inside the tyre. Check its plug and wiring for corrosion. One source so far.</p></div></div>
+      <div class="code"><b>6050</b><div><p>The tyre pressure control can&#x27;t use its transmitter at the front right wheel.</p><p>This is the part in the wheel arch, not the sensor inside the tyre. Check its plug and wiring for corrosion.</p></div></div>
+      <div class="code"><b>6054</b><div><p>The tyre pressure sensor in the front left wheel isn&#x27;t sending usable data.</p><p>Common cause: the sensor&#x27;s battery is empty after 7 to 10 years. It can&#x27;t be recharged, so the sensor is replaced.</p></div></div>
+      <div class="code"><b>6055</b><div><p>The tyre pressure sensor in the front right wheel isn&#x27;t sending usable data.</p><p>Common cause: the sensor&#x27;s battery is empty after 7 to 10 years. It can&#x27;t be recharged, so the sensor is replaced.</p></div></div>
+      <div class="code"><b>6056</b><div><p>The tyre pressure sensor in the rear left wheel isn&#x27;t sending usable data.</p><p>Common cause: the sensor&#x27;s battery is empty after 7 to 10 years. It can&#x27;t be recharged, so the sensor is replaced.</p></div></div>
+      <div class="code"><b>6057</b><div><p>The tyre pressure sensor in the rear right wheel isn&#x27;t sending usable data.</p><p>Common cause: the sensor&#x27;s battery is empty after 7 to 10 years. It can&#x27;t be recharged, so the sensor is replaced.</p></div></div>
+      <div class="code"><b>6059</b><div><p>One tyre pressure sensor isn&#x27;t sending usable data, and the car can&#x27;t tell which wheel it&#x27;s on.</p><p>Common cause: an empty sensor battery, or winter wheels without matching sensors. One source so far.</p></div></div>
+    </section>
+    <section class="module" id="e70-sine">
+      <h2>Alarm siren with tilt sensor (SINE), E70 family</h2>
+      <p class="small">1 meanings.</p>
+      <div class="code"><b>9D12</b><div><p>The alarm siren&#x27;s own battery is worn out or has a fault.</p><p>The siren is normally replaced as a unit. The battery inside can also leak and drain the car.</p></div></div>
+    </section>
+    <section class="module" id="e70-vgsg">
+      <h2>Transfer case control (VGSG), E70 family</h2>
+      <p class="small">10 meanings.</p>
+      <div class="code"><b>5208</b><div><p>The supply voltage to the xDrive transfer case motor is missing or too low.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>539E</b><div><p>The transfer case control reports a general fault in the transfer case.</p><p>Look for a more specific transfer case fault stored with it.</p></div></div>
+      <div class="code"><b>53FD</b><div><p>The transfer case control sees a problem with its switched battery supply (terminal 30g).</p><p>One source so far.</p></div></div>
+      <div class="code"><b>53FE</b><div><p>The transfer case control restarted unexpectedly.</p><p>Often a one-off after low battery voltage. One source so far.</p></div></div>
+      <div class="code"><b>5461</b><div><p>The control module can&#x27;t drive the transfer case motor correctly.</p><p>Common cause: the plastic gear inside the transfer case motor is worn. A repair gear is far cheaper than a transfer case.</p></div></div>
+      <div class="code"><b>5462</b><div><p>The transfer case motor has a fault, or it needs too much force to move the clutch.</p><p>Common cause: the plastic gear inside the transfer case motor is worn. A repair gear is far cheaper than a transfer case.</p></div></div>
+      <div class="code"><b>5463</b><div><p>The mechanism that works the transfer case clutch has a fault.</p><p>Common cause: the plastic gear inside the transfer case motor is worn. A repair gear is far cheaper than a transfer case.</p></div></div>
+      <div class="code"><b>54C4</b><div><p>The transfer case couldn&#x27;t calibrate its clutch.</p><p>Common cause: the plastic gear inside the transfer case motor is worn. A repair gear is far cheaper than a transfer case.</p></div></div>
+      <div class="code"><b>54C6</b><div><p>The control module calculates that the transfer case oil is worn out.</p><p>Change the transfer case oil and reset its wear counter. The value is calculated, not measured.</p></div></div>
+      <div class="code"><b>55C3</b><div><p>The all-wheel drive is in emergency mode because the transfer case gets no torque request from the stability control.</p><p>Read the stability control&#x27;s faults first.</p></div></div>
+    </section>
+    </div>
+    <div class="read"><div class="wrap">
+      <h2>Read the codes on your own car</h2>
+      <p>Klemme15 is a free, open-source app that reads every module's faults with a K+DCAN cable and shows these meanings next to them, with fix guides and tests. No account, no ads.</p>
+      <p><a class="button" href="../#download">Get Klemme15</a><a href="../#cars">Will it work on my car?</a></p>
+      <h2>Good to know</h2>
+      <p>These meanings are written in our own words from public sources, and most haven't been confirmed on a real car. A code says what a module noticed, not which part to buy, so test before you replace anything. <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/FAULT-DATA.md">Where the meanings come from</a>, and the <a href="https://github.com/Expos-AI/Klemme15/blob/main/src/Klemme15.Data/db/bmw-codes.json">data with the sources of every code</a>.</p>
+      <p>Is one wrong or missing? <a href="https://github.com/Expos-AI/Klemme15/issues/new/choose">Tell us</a>, with your car and engine.</p>
+    </div></div>
+  </main>
+  <footer><div class="wrap">
+    <p><a href="https://github.com/Expos-AI/Klemme15">Source code</a> &nbsp; <a href="../#support">Help keep it going</a></p>
+    <p>Copyright © 2026 Kindric Castro. GPL-3.0. Klemme15 is an independent open-source project, not affiliated with or endorsed by BMW AG. BMW is a trademark of BMW AG.</p>
+  </div></footer>
+  <script>
+    (function () {
+      var box = document.getElementById("q"), none = document.getElementById("none"), start = document.getElementById("start");
+      var modules = [].slice.call(document.querySelectorAll(".module")).map(function (m) {
+        return { el: m, codes: [].slice.call(m.querySelectorAll(".code")).map(function (c) {
+          return { el: c, code: c.firstElementChild.textContent.toLowerCase(), text: (m.querySelector("h2").textContent + " " + c.textContent).toLowerCase() };
+        }) };
+      });
+      var filter = function () {
+        var q = box.value.trim().toLowerCase().replace(/^0x/, ""), any = false;
+        var exact = modules.some(function (m) { return m.codes.some(function (c) { return c.code === q; }); });
+        modules.forEach(function (m) {
+          var shown = false;
+          m.codes.forEach(function (c) {
+            var hit = !q || (exact ? c.code === q : c.text.indexOf(q) >= 0);
+            c.el.hidden = !hit; shown = shown || hit;
+          });
+          m.el.hidden = !shown; any = any || shown;
+        });
+        none.hidden = any; start.hidden = !!q;
+      };
+      var fromAddress = function () {
+        var h = "";
+        try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+        if (!h || document.getElementById(h)) return;
+        box.value = h; filter(); window.scrollTo(0, document.querySelector(".find").offsetTop);
+      };
+      box.addEventListener("input", filter);
+      window.addEventListener("hashchange", fromAddress);
+      fromAddress();
+    })();
+  </script>
+</body>
+</html>

@@ -49,7 +49,7 @@ For EDIABAS mode on Windows, run `scripts\get-ediabaslib.ps1` once (it downloads
 | `src/` | The app, the command-line tool, protocols, data and the phone dashboard server ([architecture](docs/ARCHITECTURE.md)) |
 | `src/Klemme15.App/Strings/` | The app's texts, one folder per language ([translating](docs/TRANSLATING.md)) |
 | `tests/` | Unit and simulator tests |
-| `docs/` | Guides, and the website (`index.html`, served by GitHub Pages) |
+| `docs/` | Guides, and the website (`index.html`, served by GitHub Pages). `scripts/build-code-pages.py` writes its fault code pages from the data |
 | `data/baselines/` | Healthy-engine logs shared by owners |
 | `web/dashboard/` | Phone dashboard source; its build is committed to `src/Klemme15.Dashboard/wwwroot/` |
 | `tools/` | Developer tools: screenshots, logo, the N52 baseline model, research data |

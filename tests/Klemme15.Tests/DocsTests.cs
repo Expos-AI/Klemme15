@@ -90,6 +90,35 @@ public class DocsTests
     }
 
     [Fact]
+    public void The_websites_fault_code_pages_say_what_the_app_says()
+    {
+        var german = Json(Path.Combine("de", "bmw-codes.json"));
+        foreach (var (folder, inGerman) in new[] { (Path.Combine("docs", "fault-codes"), false), (Path.Combine("docs", "de", "fault-codes"), true) })
+            foreach (var (file, older) in new[] { ("index.html", false), ("e46.html", true) })
+            {
+                var expected = new List<string>();
+                foreach (var module in Json("bmw-codes.json").GetProperty("modules").EnumerateObject())
+                {
+                    if ((module.Name.StartsWith("E46.", StringComparison.Ordinal) || module.Name.StartsWith("E39.", StringComparison.Ordinal)) != older) continue;
+                    foreach (var code in module.Value.EnumerateObject())
+                        foreach (var entry in code.Value.ValueKind == JsonValueKind.Array ? code.Value.EnumerateArray().ToArray() : [code.Value])
+                        {
+                            string Say(string english) => inGerman ? german.GetProperty(english).GetString()! : english;
+                            var line = code.Name + " " + Say(entry.GetProperty("text").GetString()!) + " " + (entry.TryGetProperty("hint", out var hint) ? Say(hint.GetString()!) : "");
+                            var versions = entry.TryGetProperty("variants", out var v) ? v.GetArrayLength() : 1;
+                            expected.AddRange(Enumerable.Repeat(line.Trim(), versions));
+                        }
+                }
+                // What follows the hint in the same paragraph (engines, "one source so far") isn't part of the comparison.
+                var rows = Regex.Matches(Read(Path.Combine(folder, file)), @"<div class=""code""><b>([^<]+)</b><div><p>(.*?)</p>(?:<p>(.*?)</p>)?</div></div>")
+                    .Select(m => System.Net.WebUtility.HtmlDecode($"{m.Groups[1].Value} {m.Groups[2].Value} {m.Groups[3].Value}")).ToList();
+                Assert.Equal(expected.Count, rows.Count);
+                var missing = expected.GroupBy(e => e).Where(g => rows.Count(r => r.StartsWith(g.Key, StringComparison.Ordinal)) < g.Count()).Select(g => g.Key).ToList();
+                Assert.True(missing.Count == 0, $"{folder}/{file} is out of date, run python3 scripts/build-code-pages.py: {string.Join(" | ", missing.Take(3))}");
+            }
+    }
+
+    [Fact]
     public void ReadmeNumbersMatchTheData()
     {
         var readme = Read("README.md");

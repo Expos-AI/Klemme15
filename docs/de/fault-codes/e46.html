@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <!-- Written by scripts/build-code-pages.py from the app's own data. Change the data, not this file. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BMW-Fehlercodes für E46 und E39 in klaren Worten | Klemme15</title>
+  <meta name="description" content="641 BMW-Fehlercodes für E46, E39 und E53 in klaren Worten erklärt: Motorsteuergeräte MS42, MS43 und MSS54, Airbag, Grundmodul, Wegfahrsperre und Getriebe.">
+  <link rel="canonical" href="https://expos-ai.github.io/Klemme15/de/fault-codes/e46.html">
+  <link rel="alternate" hreflang="en" href="https://expos-ai.github.io/Klemme15/fault-codes/e46.html">
+  <link rel="alternate" hreflang="de" href="https://expos-ai.github.io/Klemme15/de/fault-codes/e46.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://expos-ai.github.io/Klemme15/de/fault-codes/e46.html">
+  <meta property="og:title" content="BMW-Fehlercodes für E46 und E39 in klaren Worten">
+  <meta property="og:description" content="641 BMW-Fehlercodes für E46, E39 und E53 in klaren Worten erklärt: Motorsteuergeräte MS42, MS43 und MSS54, Airbag, Grundmodul, Wegfahrsperre und Getriebe.">
+  <meta property="og:image" content="https://expos-ai.github.io/Klemme15/brand/klemme15-social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#EDEFEA">
+  <link rel="icon" href="../../brand/klemme15-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper: #EDEFEA; --paper-deep: #E1E5DD; --ink: #14233A; --ink-soft: #4B576A; --rule: #B9C0BC; --wire15: #1D7546;
+      --wide: "Archivo", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace; }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 150px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--wide); font-size: 18px; line-height: 1.55; }
+    a { color: var(--wire15); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--wire15); outline-offset: 3px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    h1, h2 { font-stretch: 125%; font-weight: 800; letter-spacing: -0.01em; line-height: 1.08; margin: 0; }
+    h1 { font-size: clamp(34px, 5vw, 60px); max-width: 18ch; }
+    h2 { font-size: clamp(23px, 2.6vw, 30px); }
+    p { margin: 0 0 1em; max-width: 70ch; }
+    .lede { font-size: 20px; color: var(--ink-soft); margin-top: 18px; }
+    .small { font-size: 15px; color: var(--ink-soft); }
+    header { border-bottom: 2px solid var(--ink); }
+    header .wrap { display: flex; align-items: center; gap: 10px 24px; min-height: 58px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-stretch: 125%; font-weight: 800; font-size: 20px; }
+    header nav { margin-left: auto; display: flex; gap: 20px; font-size: 16px; }
+    header nav a { color: var(--ink); text-decoration: none; padding: 6px 0; }
+    header nav a.get { color: var(--wire15); font-weight: 700; }
+    .top { padding-top: 48px; padding-bottom: 26px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 8px; }
+    .tabs [aria-current] { font-weight: 700; color: var(--ink); }
+    .find { position: sticky; top: 0; z-index: 5; background: var(--paper); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 14px 0; }
+    .find .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+    .find label { font-weight: 700; }
+    .find input { font: inherit; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 3px; padding: 9px 12px; width: 300px; max-width: 100%; }
+    .jump { columns: 3 260px; column-gap: 36px; list-style: none; margin: 14px 0 0; padding: 0; font-size: 16px; }
+    .jump li { margin-bottom: 5px; break-inside: avoid; }
+    .module { padding: 40px 0 0; }
+    .module > p { margin: 6px 0 12px; }
+    .code { display: grid; grid-template-columns: 92px minmax(0, 1fr); border-top: 1px solid var(--rule); padding: 11px 0; }
+    .code > b { font-family: var(--mono); font-weight: 500; font-size: 18px; }
+    .code p { margin: 0; }
+    .code p + p { font-size: 16px; color: var(--ink-soft); margin-top: 3px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 560px) { .code { grid-template-columns: 66px minmax(0, 1fr); } .find input { width: 100%; } }
+    .read { margin-top: 56px; padding: 44px 0 34px; background: var(--paper-deep); border-top: 2px solid var(--ink); }
+    .read h2 { margin-bottom: 12px; }
+    .button { display: inline-block; padding: 12px 20px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 700; border-radius: 3px; margin-right: 18px; }
+    .button:hover { background: var(--wire15); }
+    .read h2 ~ h2 { margin-top: 40px; }
+    footer { border-top: 2px solid var(--ink); padding: 28px 0 44px; font-size: 15px; color: var(--ink-soft); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../../brand/klemme15-icon.svg" alt="" width="30" height="30">Klemme15</a>
+      <nav aria-label="Hauptmenü"><a href="../../fault-codes/e46.html" lang="en" hreflang="en">English</a><a class="get" href="../#download">Download</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="wrap top">
+      <h1>BMW-Fehlercodes für E46 und E39 in klaren Worten</h1>
+      <p class="lede">Die zweistelligen Codes aus den Steuergeräten von E46, E39 und E53. Dieselbe Nummer bedeutet in jedem Steuergerät etwas anderes, sogar in jeder Version davon. Suchen Sie deshalb zuerst Ihr Steuergerät.</p>
+      <div class="tabs"><a href="./">E90, E60 und E70 (vierstellig)</a><a href="e46.html" aria-current="page">E46 und E39 (zweistellig)</a></div>
+    </div>
+    <div class="find"><div class="wrap"><label for="q">Code oder Wort</label><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="3D oder Fenster"></div></div>
+    <div class="wrap">
+    <div id="start" class="module">
+      <h2>Steuergeräte</h2>
+      <ul class="jump"><li><a href="#e46-dme-ms42">Motor (DME), MS42 (M52TU)</a></li><li><a href="#e46-dme-ms43">Motor (DME), MS43 (M54)</a></li><li><a href="#e46-dme-mss54">Motor (DME), MSS54 (S54)</a></li><li><a href="#e46-ews-ews">Wegfahrsperre (EWS), EWS 3.3</a></li><li><a href="#e46-gm5">Grundmodul (GM5 / ZKE), E46</a></li><li><a href="#e46-mrs-mrs3">Airbag (MRS), MRS3</a></li><li><a href="#e39-egs-gs">Automatikgetriebe (EGS), GS 8.60.2 (ZF 5HP24)</a></li></ul>
+    </div>
+    <p id="none" class="module" aria-live="polite" hidden>Dazu steht hier nichts. Die App kennt auch die 2.066 genormten OBD-II-Codes (die mit P, B, C oder U beginnen) und gibt jedem anderen BMW-Code eine Bedeutung aus seinem Nummernbereich.</p>
+    <section class="module" id="e46-dme-ms42">
+      <h2>Motor (DME), MS42 (M52TU)</h2>
+      <p class="small">Autos: E46, E39, E36. 128 Bedeutungen.</p>
+      <div class="code"><b>01</b><div><p>Der Zündspulenkreis von Zylinder 2 hat einen Fehler.</p><p>Tauschen Sie die Spule mit der daneben und löschen Sie die Fehler. Wandert der Fehler zum anderen Zylinder mit, ist die Spule defekt. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>02</b><div><p>Der Zündspulenkreis von Zylinder 4 hat einen Fehler.</p><p>Tauschen Sie die Spule mit der daneben und löschen Sie die Fehler. Wandert der Fehler zum anderen Zylinder mit, ist die Spule defekt. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>03</b><div><p>Der Zündspulenkreis von Zylinder 6 hat einen Fehler.</p><p>Tauschen Sie die Spule mit der daneben und löschen Sie die Fehler. Wandert der Fehler zum anderen Zylinder mit, ist die Spule defekt. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>05</b><div><p>Der Einspritzventilkreis von Zylinder 2 hat einen Fehler.</p><p>Prüfen Sie zuerst Stecker und Leitung des Einspritzventils. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>06</b><div><p>Der Einspritzventilkreis von Zylinder 1 hat einen Fehler.</p><p>Prüfen Sie zuerst Stecker und Leitung des Einspritzventils. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>08</b><div><p>Luftmassenmesser: kein brauchbares Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0A</b><div><p>Kühlmitteltemperatursensor am Motor: kein brauchbares Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0B</b><div><p>Kühlmitteltemperatursensor am Kühleraustritt: kein brauchbares Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0C</b><div><p>Der Messwert der Kühlmitteltemperatur ist höher, als plausibel ist.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0E</b><div><p>Ansauglufttemperatursensor: kein brauchbares Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>12</b><div><p>Nockenwellensensor Auslass: kein brauchbares Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>13</b><div><p>VANOS-Magnetventil Auslass: elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>15</b><div><p>VANOS-Magnetventil Einlass: elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>16</b><div><p>Der Einspritzventilkreis von Zylinder 3 hat einen Fehler.</p><p>Prüfen Sie zuerst Stecker und Leitung des Einspritzventils. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>17</b><div><p>Der Einspritzventilkreis von Zylinder 6 hat einen Fehler.</p><p>Prüfen Sie zuerst Stecker und Leitung des Einspritzventils. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>18</b><div><p>Der Einspritzventilkreis von Zylinder 4 hat einen Fehler.</p><p>Prüfen Sie zuerst Stecker und Leitung des Einspritzventils. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>19</b><div><p>Heizung der Lambdasonde vor dem Kat, Bank 1: elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>1B</b><div><p>Leerlaufregelventil: elektrischer Fehler an der schließenden Spule.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>1D</b><div><p>Der Zündspulenkreis von Zylinder 1 hat einen Fehler.</p><p>Tauschen Sie die Spule mit der daneben und löschen Sie die Fehler. Wandert der Fehler zum anderen Zylinder mit, ist die Spule defekt. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>1E</b><div><p>Der Zündspulenkreis von Zylinder 3 hat einen Fehler.</p><p>Tauschen Sie die Spule mit der daneben und löschen Sie die Fehler. Wandert der Fehler zum anderen Zylinder mit, ist die Spule defekt. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>1F</b><div><p>Der Zündspulenkreis von Zylinder 5 hat einen Fehler.</p><p>Tauschen Sie die Spule mit der daneben und löschen Sie die Fehler. Wandert der Fehler zum anderen Zylinder mit, ist die Spule defekt. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>21</b><div><p>Der Einspritzventilkreis von Zylinder 5 hat einen Fehler.</p><p>Prüfen Sie zuerst Stecker und Leitung des Einspritzventils. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>23</b><div><p>Relais der Sekundärluftpumpe: elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>26</b><div><p>Kupplungsschalter: Signalfehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>27</b><div><p>Die beiden Signale des Bremslichtschalters passen nicht zusammen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>28</b><div><p>Bremslichtschalter und Gaspedalstellung passen nicht zusammen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>32</b><div><p>Umschaltventil im Kraftstoffkreislauf (3/2-Wege-Ventil): elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>35</b><div><p>Leerlaufregelventil: elektrischer Fehler an der öffnenden Spule.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>37</b><div><p>Heizung der Lambdasonde vor dem Kat, Bank 2: elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>38</b><div><p>Der Widerstand, über den das Motorsteuergerät die Zündung überwacht, hat einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>39</b><div><p>Klopfsensor 1: kein brauchbares Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>3B</b><div><p>Klopfsensor 2: kein brauchbares Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>3D</b><div><p>Heizung der Lambdasonde nach dem Kat, Bank 2: elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>3E</b><div><p>Sekundärluftventil: elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>41</b><div><p>Nockenwellensensor Einlass: kein brauchbares Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>44</b><div><p>Tankentlüftungsventil: elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>45</b><div><p>Relais der Kraftstoffpumpe: elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>4A</b><div><p>Klimakompressor: elektrischer Fehler in der Ansteuerung.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>4F</b><div><p>Heizung der Lambdasonde nach dem Kat, Bank 1: elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>53</b><div><p>Kurbelwellensensor: kein brauchbares Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>64</b><div><p>Das Motorsteuergerät hat seinen Selbsttest nicht bestanden.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>67</b><div><p>Die Einlass-VANOS erreicht ihre Endlage nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>68</b><div><p>Die Auslass-VANOS erreicht ihre Endlage nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>69</b><div><p>Die Einlass-VANOS erreicht die Stellung nicht, die das Motorsteuergerät anfordert.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>6A</b><div><p>Die Auslass-VANOS erreicht die Stellung nicht, die das Motorsteuergerät anfordert.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>6D</b><div><p>Elektrische Drosselklappe: Das Ansteuersignal ist nicht plausibel.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>6E</b><div><p>Gaspedalstellung: Der Geber 1 hat einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>6F</b><div><p>Gaspedalstellung: Der Geber 2 hat einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>70</b><div><p>Elektrische Drosselklappe: Der Stellungsgeber 1 hat einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>71</b><div><p>Elektrische Drosselklappe: Der Stellungsgeber 2 hat einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>72</b><div><p>Elektrische Drosselklappe: Elektrischer Fehler am Stellmotor.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>73</b><div><p>Versorgungsspannung 1 für die Geber von Gaspedal und Drosselklappe stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>74</b><div><p>Versorgungsspannung 2 für die Geber von Gaspedal und Drosselklappe stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>75</b><div><p>Gaspedalstellung: Die beiden Geber widersprechen sich.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>76</b><div><p>Elektrische Drosselklappe: Die beiden Stellungsgeber widersprechen sich.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>77</b><div><p>Elektrische Drosselklappe: Sie ist schwergängig oder klemmt.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>78</b><div><p>Gaspedalstellung und Drosselklappenstellung passen nicht zusammen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>7A</b><div><p>Öltemperatursensor: Signalfehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>7B</b><div><p>Kennfeldthermostat: elektrischer Fehler im Heizkreis.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>7C</b><div><p>Ventil der Saugrohrklappe (DISA): elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>7D</b><div><p>Elektrolüfter am Kühler: elektrischer Fehler in der Ansteuerung.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>7E</b><div><p>Pumpe der Tankleckdiagnose: elektrischer Fehler am Ventil.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>82</b><div><p>Botschaft 1 der Fahrdynamikregelung ist auf dem CAN-Bus nicht angekommen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>83</b><div><p>Botschaft 2 des Kombiinstruments ist auf dem CAN-Bus nicht angekommen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>84</b><div><p>Botschaft 3 des Kombiinstruments ist auf dem CAN-Bus nicht angekommen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>85</b><div><p>Botschaft 3 der Fahrdynamikregelung ist auf dem CAN-Bus nicht angekommen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>8C</b><div><p>Pumpe der Tankleckdiagnose: Ihr Kontakt schließt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>8D</b><div><p>Pumpe der Tankleckdiagnose: Ihr Kontakt öffnet nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>8E</b><div><p>Pumpe der Tankleckdiagnose: Ihr Kontakt schließt nicht mehr.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>8F</b><div><p>Die Leitung zwischen Tank und Aktivkohlefilter ist verstopft.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>90</b><div><p>Großes Leck im Kraftstoffdampfsystem gefunden.</p><p>Prüfen Sie zuerst den Tankdeckel und seine Dichtung. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>91</b><div><p>Kleines Leck im Kraftstoffdampfsystem gefunden.</p><p>Prüfen Sie zuerst den Tankdeckel und seine Dichtung. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>92</b><div><p>Sehr kleines Leck (0,5 mm) im Kraftstoffdampfsystem gefunden.</p><p>Prüfen Sie zuerst den Tankdeckel und seine Dichtung. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>95</b><div><p>Die gemessene Luftmasse passt nicht zur Gaspedalstellung.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>96</b><div><p>Lambdasonde vor dem Kat, Bank 1: Signal zu hoch.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>97</b><div><p>Lambdasonde vor dem Kat, Bank 1: Signal zu niedrig.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>98</b><div><p>Lambdasonde vor dem Kat, Bank 1: kein Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>99</b><div><p>Lambdasonde vor dem Kat, Bank 2: Signal zu hoch.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>9A</b><div><p>Lambdasonde vor dem Kat, Bank 2: Signal zu niedrig.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>9B</b><div><p>Lambdasonde vor dem Kat, Bank 2: kein Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>9C</b><div><p>Lambdasonde nach dem Kat, Bank 1: Signal zu hoch.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>9D</b><div><p>Lambdasonde nach dem Kat, Bank 1: Signal zu niedrig.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>9F</b><div><p>Lambdasonde nach dem Kat, Bank 2: Signal zu hoch.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>A0</b><div><p>Lambdasonde nach dem Kat, Bank 2: Signal zu niedrig.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>A8</b><div><p>Thermostat klemmt offen: Der Motor wird nicht richtig warm.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>A9</b><div><p>Elektrische Drosselklappe: Vom Motorsteuergerät nach einem Fehler abgeschaltet.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>AA</b><div><p>Das Motorsteuergerät meldet einen internen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>AB</b><div><p>Elektrische Drosselklappe: Die Selbstprüfung des Systems hat etwas Unplausibles gefunden.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>AC</b><div><p>Gaspedalstellung: Die Geber 1 und 2 sind miteinander kurzgeschlossen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>AD</b><div><p>Elektrische Drosselklappe: Die Stellungsgeber 1 und 2 sind miteinander kurzgeschlossen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>AE</b><div><p>Elektrische Drosselklappe: Einer der Stellungsgeber hat einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>AF</b><div><p>Gaspedalstellung: Die gelernte Ruhestellung von Geber 1 stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>B0</b><div><p>Gaspedalstellung: Die gelernte Ruhestellung von Geber 2 stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>BA</b><div><p>Lambdasonde vor dem Kat, Bank 1: Ihr Signal schwingt zu wenig.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>BB</b><div><p>Lambdasonde vor dem Kat, Bank 2: Ihr Signal schwingt zu wenig.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>BC</b><div><p>Heizung der Lambdasonde vor dem Kat, Bank 1: zu geringe Heizleistung.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>BD</b><div><p>Heizung der Lambdasonde vor dem Kat, Bank 2: zu geringe Heizleistung.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>BE</b><div><p>Heizung der Lambdasonde nach dem Kat, Bank 1: zu geringe Heizleistung.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>BF</b><div><p>Heizung der Lambdasonde nach dem Kat, Bank 2: zu geringe Heizleistung.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>CA</b><div><p>Gemisch, Bank 1: Die Korrektur ist am Anschlag.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>CB</b><div><p>Gemisch, Bank 2: Die Korrektur ist am Anschlag.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>CC</b><div><p>Die Leerlaufdrehzahl passt nicht zur gemessenen Luft: vermutlich Falschluft.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>D3</b><div><p>Leerlaufregelventil: mechanischer Fehler, es klemmt oder ist verstopft.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>D6</b><div><p>Kein Geschwindigkeitssignal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>D7</b><div><p>Lambdasonde nach dem Kat, Bank 1: kein Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>D8</b><div><p>Lambdasonde nach dem Kat, Bank 2: kein Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>D9</b><div><p>Keine Botschaften vom Automatikgetriebe auf dem CAN-Bus.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>DB</b><div><p>Das Motorsteuergerät hat einen Fehler auf dem CAN-Bus erkannt.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>DE</b><div><p>Der Messwert der Kühlmitteltemperatur passt nicht zum Betrieb des Motors.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>E3</b><div><p>Gemisch, Bank 1: Das Motorsteuergerät muss zu stark korrigieren.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>E4</b><div><p>Gemisch, Bank 2: Das Motorsteuergerät muss zu stark korrigieren.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>E5</b><div><p>Lambdasonde vor dem Kat, Bank 1: Ihr Signal wechselt im falschen Takt.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>E6</b><div><p>Lambdasonde vor dem Kat, Bank 2: Ihr Signal wechselt im falschen Takt.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>E7</b><div><p>Lambdasonde vor dem Kat, Bank 1: Sie reagiert zu langsam.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>E8</b><div><p>Lambdasonde vor dem Kat, Bank 2: Sie reagiert zu langsam.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>E9</b><div><p>Katalysator, Bank 1: Er reinigt das Abgas schlechter, als er sollte.</p><p>Beheben Sie zuerst Fehler bei Zündaussetzern, Gemisch und Lambdasonden: Sie können diesen Fehler auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>EA</b><div><p>Katalysator, Bank 2: Er reinigt das Abgas schlechter, als er sollte.</p><p>Beheben Sie zuerst Fehler bei Zündaussetzern, Gemisch und Lambdasonden: Sie können diesen Fehler auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>EE</b><div><p>Zündaussetzer auf Zylinder 1.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>EF</b><div><p>Zündaussetzer auf Zylinder 2.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>F0</b><div><p>Zündaussetzer auf Zylinder 3.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>F1</b><div><p>Zündaussetzer auf Zylinder 4.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>F2</b><div><p>Zündaussetzer auf Zylinder 5.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>F3</b><div><p>Zündaussetzer auf Zylinder 6.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>F4</b><div><p>Der Motor läuft unrund: Die Zündaussetzer lassen sich keinem einzelnen Zylinder zuordnen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>F5</b><div><p>Sekundärluftsystem, Bank 1: zu wenig Luft.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>F6</b><div><p>Sekundärluftsystem, Bank 2: zu wenig Luft.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>F7</b><div><p>Sekundärluftventil: klemmt offen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>FA</b><div><p>Das Tankentlüftungssystem hat seinen Selbsttest nicht bestanden.</p><p>Bisher eine Quelle.</p></div></div>
+    </section>
+    <section class="module" id="e46-dme-ms43">
+      <h2>Motor (DME), MS43 (M54)</h2>
+      <p class="small">Autos: E46, E39, E53, E85. 142 Bedeutungen.</p>
+      <div class="code"><b>01</b><div><p>Der Zündspulenkreis von Zylinder 2 hat einen Fehler.</p><p>Tauschen Sie die Spule mit der daneben und löschen Sie die Fehler. Wandert der Fehler zum anderen Zylinder mit, ist die Spule defekt.</p></div></div>
+      <div class="code"><b>02</b><div><p>Der Zündspulenkreis von Zylinder 4 hat einen Fehler.</p><p>Tauschen Sie die Spule mit der daneben und löschen Sie die Fehler. Wandert der Fehler zum anderen Zylinder mit, ist die Spule defekt.</p></div></div>
+      <div class="code"><b>03</b><div><p>Der Zündspulenkreis von Zylinder 6 hat einen Fehler.</p><p>Tauschen Sie die Spule mit der daneben und löschen Sie die Fehler. Wandert der Fehler zum anderen Zylinder mit, ist die Spule defekt.</p></div></div>
+      <div class="code"><b>05</b><div><p>Der Einspritzventilkreis von Zylinder 2 hat einen Fehler.</p><p>Prüfen Sie zuerst Stecker und Leitung des Einspritzventils. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>06</b><div><p>Der Einspritzventilkreis von Zylinder 1 hat einen Fehler.</p><p>Prüfen Sie zuerst Stecker und Leitung des Einspritzventils. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>08</b><div><p>Luftmassenmesser: kein brauchbares Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0A</b><div><p>Kühlmitteltemperatursensor am Motor: kein brauchbares Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0B</b><div><p>Kühlmitteltemperatursensor am Kühleraustritt: kein brauchbares Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0C</b><div><p>Der Messwert der Kühlmitteltemperatur ist höher, als plausibel ist.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0D</b><div><p>Der Messwert der Kühlmitteltemperatur am Kühleraustritt ist nicht plausibel.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0E</b><div><p>Ansauglufttemperatursensor: kein brauchbares Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>10</b><div><p>Der Messwert der Ansauglufttemperatur ist nicht plausibel.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>11</b><div><p>Der Messwert der Kühlmitteltemperatur am Motor ist nicht plausibel.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>12</b><div><p>Nockenwellensensor Auslass: kein brauchbares Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>13</b><div><p>VANOS-Magnetventil Auslass: elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>15</b><div><p>VANOS-Magnetventil Einlass: elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>16</b><div><p>Der Einspritzventilkreis von Zylinder 3 hat einen Fehler.</p><p>Prüfen Sie zuerst Stecker und Leitung des Einspritzventils. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>17</b><div><p>Der Einspritzventilkreis von Zylinder 6 hat einen Fehler.</p><p>Prüfen Sie zuerst Stecker und Leitung des Einspritzventils. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>18</b><div><p>Der Einspritzventilkreis von Zylinder 4 hat einen Fehler.</p><p>Prüfen Sie zuerst Stecker und Leitung des Einspritzventils. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>19</b><div><p>Heizung der Lambdasonde vor dem Kat, Bank 1: elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>1B</b><div><p>Leerlaufregelventil: elektrischer Fehler an der schließenden Spule.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>1D</b><div><p>Der Zündspulenkreis von Zylinder 1 hat einen Fehler.</p><p>Tauschen Sie die Spule mit der daneben und löschen Sie die Fehler. Wandert der Fehler zum anderen Zylinder mit, ist die Spule defekt.</p></div></div>
+      <div class="code"><b>1E</b><div><p>Der Zündspulenkreis von Zylinder 3 hat einen Fehler.</p><p>Tauschen Sie die Spule mit der daneben und löschen Sie die Fehler. Wandert der Fehler zum anderen Zylinder mit, ist die Spule defekt.</p></div></div>
+      <div class="code"><b>1F</b><div><p>Der Zündspulenkreis von Zylinder 5 hat einen Fehler.</p><p>Tauschen Sie die Spule mit der daneben und löschen Sie die Fehler. Wandert der Fehler zum anderen Zylinder mit, ist die Spule defekt.</p></div></div>
+      <div class="code"><b>21</b><div><p>Der Einspritzventilkreis von Zylinder 5 hat einen Fehler.</p><p>Prüfen Sie zuerst Stecker und Leitung des Einspritzventils. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>23</b><div><p>Relais der Sekundärluftpumpe: elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>24</b><div><p>Hauptrelais des Motorsteuergeräts: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>25</b><div><p>Hauptrelais des Motorsteuergeräts: Es schaltet zu spät.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>26</b><div><p>Kupplungsschalter: Signalfehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>27</b><div><p>Die beiden Signale des Bremslichtschalters passen nicht zusammen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>2A</b><div><p>Tasten am Lenkrad: Ihr Signal ist nicht plausibel.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>2B</b><div><p>Tasten am Lenkrad: Eine Taste hat einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>2D</b><div><p>Tasten am Lenkrad: Fehler in der Verbindung zum Motorsteuergerät.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>2F</b><div><p>Das Motorsteuergerät hat das Drehmoment begrenzt (Überwachungsebene 1).</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>30</b><div><p>Das Motorsteuergerät hat seinen Selbsttest nicht bestanden.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>31</b><div><p>Die Drehmomentüberwachung des Motorsteuergeräts hat einen Fehler erkannt (Ebene 2).</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>32</b><div><p>Die Reaktionsüberwachung des Motorsteuergeräts hat einen Fehler erkannt (Ebene 2).</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>33</b><div><p>Das Motorsteuergerät hat einen eigenen Neustart angefordert.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>34</b><div><p>Ventil der Abgasklappe: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>35</b><div><p>Leerlaufregelventil: elektrischer Fehler an der öffnenden Spule.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>37</b><div><p>Heizung der Lambdasonde vor dem Kat, Bank 2: elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>38</b><div><p>Der Widerstand, über den das Motorsteuergerät die Zündung überwacht, hat einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>39</b><div><p>Klopfsensor 1: kein brauchbares Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>3A</b><div><p>Das Motorsteuergerät hat seinen Selbsttest nicht bestanden.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>3B</b><div><p>Klopfsensor 2: kein brauchbares Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>3D</b><div><p>Heizung der Lambdasonde nach dem Kat, Bank 2: elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>3E</b><div><p>Sekundärluftventil: elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>3F</b><div><p>Außentemperatursignal über den CAN-Bus: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>40</b><div><p>Die Außentemperatur ist nicht plausibel.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>41</b><div><p>Nockenwellensensor Einlass: kein brauchbares Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>42</b><div><p>Das Motorsteuergerät meldet einen internen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>43</b><div><p>Das Motorsteuergerät meldet einen internen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>44</b><div><p>Tankentlüftungsventil: elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>45</b><div><p>Relais der Kraftstoffpumpe: elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>46</b><div><p>Das Motorsteuergerät meldet einen internen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>47</b><div><p>Das Motorsteuergerät meldet einen internen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>4A</b><div><p>Klimakompressor: elektrischer Fehler in der Ansteuerung.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>4F</b><div><p>Heizung der Lambdasonde nach dem Kat, Bank 1: elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>53</b><div><p>Kurbelwellensensor: kein brauchbares Signal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>5A</b><div><p>Abgastemperatur vor dem Kat, Bank 1: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>5B</b><div><p>Abgastemperatur vor dem Kat, Bank 2: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>5C</b><div><p>Abgastemperatur nach dem Kat, Bank 1: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>5D</b><div><p>Abgastemperatur nach dem Kat, Bank 2: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>5E</b><div><p>Sekundärluftsystem: Fehler am Luftmassensensor des Systems.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>5F</b><div><p>Sekundärluftsystem: Das Ventil oder sein Schlauch ist verstopft.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>60</b><div><p>Sekundärluftpumpe: Sie arbeitet nicht richtig.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>61</b><div><p>Sekundärluftsystem: Es strömt zu wenig Luft.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>62</b><div><p>Sekundärluftsystem: Es strömt zu viel Luft.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>63</b><div><p>Sekundärluftventil: klemmt offen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>64</b><div><p>Das Motorsteuergerät hat seinen Selbsttest nicht bestanden.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>67</b><div><p>Die Einlass-VANOS hat einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>68</b><div><p>Die Auslass-VANOS hat einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>69</b><div><p>Die Einlass-VANOS erreicht die richtige Stellung nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>6A</b><div><p>Die Auslass-VANOS erreicht die richtige Stellung nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>6D</b><div><p>Elektrische Drosselklappe: Ihre Signale sind nicht plausibel.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>6E</b><div><p>Gaspedalstellung: Der Geber 1 hat einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>6F</b><div><p>Gaspedalstellung: Der Geber 2 hat einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>70</b><div><p>Elektrische Drosselklappe: Der Stellungsgeber 1 hat einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>71</b><div><p>Elektrische Drosselklappe: Der Stellungsgeber 2 hat einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>72</b><div><p>Elektrische Drosselklappe: Fehler im Stromkreis, der den Stellmotor ansteuert.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>75</b><div><p>Gaspedalstellung: Die beiden Geber widersprechen sich.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>76</b><div><p>Elektrische Drosselklappe: Der Stellungsgeber 1 und die gemessene Luftmasse passen nicht zusammen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>77</b><div><p>Elektrische Drosselklappe: Der Stellungsgeber 2 und die gemessene Luftmasse passen nicht zusammen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>7A</b><div><p>Öltemperatursensor: Signalfehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>7B</b><div><p>Kennfeldthermostat: elektrischer Fehler im Heizkreis.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>7C</b><div><p>Ventil der Saugrohrklappe (DISA): elektrischer Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>7D</b><div><p>Elektrolüfter am Kühler: elektrischer Fehler in der Ansteuerung.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>7E</b><div><p>Pumpe der Tankleckdiagnose: elektrischer Fehler am Ventil.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>80</b><div><p>Zwischen Motorsteuergerät und Wegfahrsperre (EWS) gibt es einen Kommunikationsfehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>81</b><div><p>SMG-Getriebe: Seine Botschaft an das Motorsteuergerät hat auf dem CAN-Bus einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>82</b><div><p>Eine Botschaft der Fahrdynamikregelung ist auf dem CAN-Bus nicht angekommen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>83</b><div><p>Eine Botschaft des Kombiinstruments ist auf dem CAN-Bus nicht angekommen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>84</b><div><p>Eine Botschaft des Kombiinstruments ist auf dem CAN-Bus nicht angekommen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>85</b><div><p>Eine Botschaft der Fahrdynamikregelung ist auf dem CAN-Bus nicht angekommen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>86</b><div><p>SMG-Getriebe: Sein Eingriff in das Motorsteuergerät ist nicht plausibel.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>87</b><div><p>Elektrische Drosselklappe: Das Motorsteuergerät muss die Ruhestellung neu lernen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>88</b><div><p>Elektrische Drosselklappe: Sie hat die Prüfung von Feder und Notlaufstellung nicht bestanden.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>89</b><div><p>Lenkwinkelsignal über den CAN-Bus: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>8B</b><div><p>Tankfüllstandssignal über den CAN-Bus: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>8C</b><div><p>Pumpe der Tankleckdiagnose: Fehler im Stromkreis, der sie ansteuert.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>8D</b><div><p>Tankfüllstandssensor: Fehler, den das Motorsteuergerät erkannt hat.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>8E</b><div><p>Modul der Tankleckdiagnose (DMTL): Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>8F</b><div><p>Leck im Kraftstoffdampfsystem gefunden.</p><p>Prüfen Sie zuerst den Tankdeckel und seine Dichtung. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>92</b><div><p>Gaspedalstellung: Die Versorgungsspannung von Geber 1 stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>93</b><div><p>Gaspedalstellung: Die Versorgungsspannung von Geber 2 stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>95</b><div><p>Die gemessene Luftmasse passt nicht zur Gaspedalstellung.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>A0</b><div><p>Elektrische Drosselklappe: Sie klemmt.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>A1</b><div><p>Elektrische Drosselklappe: Sie klemmt.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>A2</b><div><p>Elektrische Drosselklappe: Sie folgt der Stellung nicht, die das Motorsteuergerät anfordert.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>C4</b><div><p>Sensor für den Umgebungsluftdruck: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>C6</b><div><p>Katalysator, Bank 1: Er reinigt nach dem Start zu wenig.</p><p>Beheben Sie zuerst Fehler bei Zündaussetzern, Gemisch und Lambdasonden: Sie können diesen Fehler auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>C7</b><div><p>Katalysator, Bank 2: Er reinigt nach dem Start zu wenig.</p><p>Beheben Sie zuerst Fehler bei Zündaussetzern, Gemisch und Lambdasonden: Sie können diesen Fehler auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>CC</b><div><p>Die Leerlaufdrehzahl ist nicht plausibel.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>D1</b><div><p>Das Motorsteuergerät hat eine fehlerhafte Botschaft von der Wegfahrsperre (EWS) bekommen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>D2</b><div><p>Zündüberwachung: Der Widerstand, über den das Motorsteuergerät die Zündung misst, meldet einen Fehler.</p><p>Sind auch Fehler an Zündspulen gespeichert, gehen Sie zuerst diesen nach.</p></div></div>
+      <div class="code"><b>D3</b><div><p>Leerlaufregelventil: mechanischer Fehler, es klemmt oder ist verstopft.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>D6</b><div><p>Kein Geschwindigkeitssignal.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>D9</b><div><p>Keine Botschaften vom Automatikgetriebe auf dem CAN-Bus.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>DB</b><div><p>Das Motorsteuergerät hat einen Fehler auf dem CAN-Bus erkannt.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>DC</b><div><p>Lambdasonde vor dem Kat, Bank 1: Ihre Spannung liegt außerhalb des normalen Bereichs.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>DD</b><div><p>Lambdasonde vor dem Kat, Bank 2: Ihre Spannung liegt außerhalb des normalen Bereichs.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>DF</b><div><p>Lambdasonde nach dem Kat, Bank 1: Ihr Signal wechselt nicht, wie es sollte.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>E0</b><div><p>Lambdasonde nach dem Kat, Bank 2: Ihr Signal wechselt nicht, wie es sollte.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>E1</b><div><p>Katalysator, Bank 1: Er reinigt das Abgas schlechter, als er sollte.</p><p>Beheben Sie zuerst Fehler bei Zündaussetzern, Gemisch und Lambdasonden: Sie können diesen Fehler auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>E2</b><div><p>Katalysator, Bank 2: Er reinigt das Abgas schlechter, als er sollte.</p><p>Beheben Sie zuerst Fehler bei Zündaussetzern, Gemisch und Lambdasonden: Sie können diesen Fehler auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>E3</b><div><p>Gemisch, Bank 1: Das Motorsteuergerät muss zu stark korrigieren.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>E4</b><div><p>Gemisch, Bank 2: Das Motorsteuergerät muss zu stark korrigieren.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>E5</b><div><p>Lambdasonde vor dem Kat, Bank 1: Ihr Signal wechselt im falschen Takt.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>E6</b><div><p>Lambdasonde vor dem Kat, Bank 2: Ihr Signal wechselt im falschen Takt.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>E9</b><div><p>Katalysator, Bank 1: Er reinigt das Abgas schlechter, als er sollte.</p><p>Beheben Sie zuerst Fehler bei Zündaussetzern, Gemisch und Lambdasonden: Sie können diesen Fehler auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>EA</b><div><p>Katalysator, Bank 2: Er reinigt das Abgas schlechter, als er sollte.</p><p>Beheben Sie zuerst Fehler bei Zündaussetzern, Gemisch und Lambdasonden: Sie können diesen Fehler auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>EE</b><div><p>Zündaussetzer auf Zylinder 1.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>EF</b><div><p>Zündaussetzer auf Zylinder 2.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>F0</b><div><p>Zündaussetzer auf Zylinder 3.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>F1</b><div><p>Zündaussetzer auf Zylinder 4.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>F2</b><div><p>Zündaussetzer auf Zylinder 5.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>F3</b><div><p>Zündaussetzer auf Zylinder 6.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>F5</b><div><p>Sekundärluftsystem, Bank 1: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>F6</b><div><p>Sekundärluftsystem, Bank 2: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>F8</b><div><p>Vorkatalysator, Bank 1: Er reinigt das Abgas schlechter, als er sollte.</p><p>Beheben Sie zuerst Fehler bei Zündaussetzern, Gemisch und Lambdasonden: Sie können diesen Fehler auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>F9</b><div><p>Vorkatalysator, Bank 2: Er reinigt das Abgas schlechter, als er sollte.</p><p>Beheben Sie zuerst Fehler bei Zündaussetzern, Gemisch und Lambdasonden: Sie können diesen Fehler auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>FA</b><div><p>Das Tankentlüftungssystem hat seinen Selbsttest nicht bestanden.</p><p>Bisher eine Quelle.</p></div></div>
+    </section>
+    <section class="module" id="e46-dme-mss54">
+      <h2>Motor (DME), MSS54 (S54)</h2>
+      <p class="small">Autos: E46 M3. 153 Bedeutungen.</p>
+      <div class="code"><b>01</b><div><p>Relais der Kraftstoffpumpe: elektrischer Fehler.</p></div></div>
+      <div class="code"><b>02</b><div><p>Leerlaufregelventil: elektrischer Fehler an der schließenden Spule.</p></div></div>
+      <div class="code"><b>03</b><div><p>Der Einspritzventilkreis von Zylinder 1 hat einen Fehler.</p><p>Prüfen Sie zuerst Stecker und Leitung des Einspritzventils.</p></div></div>
+      <div class="code"><b>04</b><div><p>Der Einspritzventilkreis von Zylinder 3 hat einen Fehler.</p><p>Prüfen Sie zuerst Stecker und Leitung des Einspritzventils.</p></div></div>
+      <div class="code"><b>05</b><div><p>Der Einspritzventilkreis von Zylinder 2 hat einen Fehler.</p><p>Prüfen Sie zuerst Stecker und Leitung des Einspritzventils.</p></div></div>
+      <div class="code"><b>07</b><div><p>Nockenwellensensor Einlass: Signalfehler.</p></div></div>
+      <div class="code"><b>09</b><div><p>Klopfsensor für Zylinder 1 und 2: Signalfehler.</p></div></div>
+      <div class="code"><b>0A</b><div><p>Nockenwellensensor Auslass: Signalfehler.</p></div></div>
+      <div class="code"><b>0C</b><div><p>Lambdasonde vor dem Kat, Zylinder 4 bis 6: Signalfehler.</p></div></div>
+      <div class="code"><b>0D</b><div><p>Lambdasonde vor dem Kat, Zylinder 1 bis 3: Signalfehler.</p></div></div>
+      <div class="code"><b>0E</b><div><p>Modul der Tankleckdiagnose (DMTL): Fehler an der Heizung.</p></div></div>
+      <div class="code"><b>0F</b><div><p>Nockenwellensensor und Kurbelwellensensor passen zeitlich nicht zusammen.</p></div></div>
+      <div class="code"><b>10</b><div><p>Kurbelwellensensor: Signalfehler.</p></div></div>
+      <div class="code"><b>11</b><div><p>SMG-Getriebe: Fehler im Schaltablauf.</p></div></div>
+      <div class="code"><b>13</b><div><p>Relais der Sekundärluftpumpe: elektrischer Fehler.</p></div></div>
+      <div class="code"><b>14</b><div><p>Anlasserrelais: Fehler.</p></div></div>
+      <div class="code"><b>15</b><div><p>Auslass-VANOS: Fehler am Ventil, das die Nockenwelle Richtung „spät“ verstellt.</p></div></div>
+      <div class="code"><b>16</b><div><p>Auslass-VANOS: Fehler am Ventil, das die Nockenwelle Richtung „früh“ verstellt.</p></div></div>
+      <div class="code"><b>17</b><div><p>Der Zündspulenkreis von Zylinder 2 hat einen Fehler.</p><p>Tauschen Sie die Spule mit der daneben und löschen Sie die Fehler. Wandert der Fehler zum anderen Zylinder mit, ist die Spule defekt.</p></div></div>
+      <div class="code"><b>18</b><div><p>Der Zündspulenkreis von Zylinder 3 hat einen Fehler.</p><p>Tauschen Sie die Spule mit der daneben und löschen Sie die Fehler. Wandert der Fehler zum anderen Zylinder mit, ist die Spule defekt.</p></div></div>
+      <div class="code"><b>19</b><div><p>Der Zündspulenkreis von Zylinder 1 hat einen Fehler.</p><p>Tauschen Sie die Spule mit der daneben und löschen Sie die Fehler. Wandert der Fehler zum anderen Zylinder mit, ist die Spule defekt.</p></div></div>
+      <div class="code"><b>1B</b><div><p>Modul der Tankleckdiagnose (DMTL): Fehler am Ventil.</p></div></div>
+      <div class="code"><b>1D</b><div><p>Leerlaufregelventil: elektrischer Fehler an der öffnenden Spule.</p></div></div>
+      <div class="code"><b>1F</b><div><p>Der Einspritzventilkreis von Zylinder 5 hat einen Fehler.</p><p>Prüfen Sie zuerst Stecker und Leitung des Einspritzventils.</p></div></div>
+      <div class="code"><b>20</b><div><p>Der Einspritzventilkreis von Zylinder 6 hat einen Fehler.</p><p>Prüfen Sie zuerst Stecker und Leitung des Einspritzventils.</p></div></div>
+      <div class="code"><b>21</b><div><p>Der Einspritzventilkreis von Zylinder 4 hat einen Fehler.</p><p>Prüfen Sie zuerst Stecker und Leitung des Einspritzventils.</p></div></div>
+      <div class="code"><b>24</b><div><p>Tankentlüftungsventil: elektrischer Fehler.</p></div></div>
+      <div class="code"><b>25</b><div><p>Heizung der Lambdasonde vor dem Kat, Zylinder 1 bis 3: elektrischer Fehler.</p></div></div>
+      <div class="code"><b>26</b><div><p>Heizung der Lambdasonde vor dem Kat, Zylinder 4 bis 6: elektrischer Fehler.</p></div></div>
+      <div class="code"><b>27</b><div><p>Heizung der Lambdasonde nach dem Kat, Zylinder 1 bis 3: elektrischer Fehler.</p></div></div>
+      <div class="code"><b>28</b><div><p>Heizung der Lambdasonde nach dem Kat, Zylinder 4 bis 6: elektrischer Fehler.</p></div></div>
+      <div class="code"><b>29</b><div><p>Luftmassenmesser: Signalfehler.</p></div></div>
+      <div class="code"><b>2A</b><div><p>Geschwindigkeitssignal: Fehler.</p></div></div>
+      <div class="code"><b>2B</b><div><p>Kühlmitteltemperatursensor am Kühleraustritt: Signalfehler.</p></div></div>
+      <div class="code"><b>2C</b><div><p>Ölstandssensor: Signalfehler.</p></div></div>
+      <div class="code"><b>2D</b><div><p>Elektrische Drosselklappe: Fehler am Stellmotor.</p></div></div>
+      <div class="code"><b>32</b><div><p>Der Zündspulenkreis von Zylinder 4 hat einen Fehler.</p><p>Tauschen Sie die Spule mit der daneben und löschen Sie die Fehler. Wandert der Fehler zum anderen Zylinder mit, ist die Spule defekt.</p></div></div>
+      <div class="code"><b>33</b><div><p>Der Zündspulenkreis von Zylinder 6 hat einen Fehler.</p><p>Tauschen Sie die Spule mit der daneben und löschen Sie die Fehler. Wandert der Fehler zum anderen Zylinder mit, ist die Spule defekt.</p></div></div>
+      <div class="code"><b>34</b><div><p>Der Zündspulenkreis von Zylinder 5 hat einen Fehler.</p><p>Tauschen Sie die Spule mit der daneben und löschen Sie die Fehler. Wandert der Fehler zum anderen Zylinder mit, ist die Spule defekt.</p></div></div>
+      <div class="code"><b>35</b><div><p>Elektrolüfter am Kühler: Fehler in der Ansteuerung.</p></div></div>
+      <div class="code"><b>36</b><div><p>Versorgungsspannung vom Hauptrelais: Fehler.</p></div></div>
+      <div class="code"><b>3A</b><div><p>Versorgungsspannung der Sensoren: Fehler (Kreis 1).</p></div></div>
+      <div class="code"><b>3B</b><div><p>Versorgungsspannung der Sensoren: Fehler (Kreis 2).</p></div></div>
+      <div class="code"><b>3C</b><div><p>Gaspedalstellung: Der Geber 1 hat einen Fehler.</p></div></div>
+      <div class="code"><b>3D</b><div><p>Gaspedalstellung: Der Geber 2 hat einen Fehler.</p></div></div>
+      <div class="code"><b>3F</b><div><p>Sekundärluftventil: Fehler.</p></div></div>
+      <div class="code"><b>41</b><div><p>Elektrische Drosselklappe: Fehler an den Stellungssignalen von Klappe und Stellmotor.</p></div></div>
+      <div class="code"><b>42</b><div><p>Motorsteuergerät und Wegfahrsperre (EWS) kommunizieren nicht miteinander.</p></div></div>
+      <div class="code"><b>43</b><div><p>Einlass-VANOS: Fehler am Ventil, das die Nockenwelle Richtung „früh“ verstellt.</p></div></div>
+      <div class="code"><b>44</b><div><p>SMG-Getriebe: Seine Sicherheitsfunktion hat eingegriffen.</p></div></div>
+      <div class="code"><b>45</b><div><p>Klopfsensor für Zylinder 3 und 4: Signalfehler.</p></div></div>
+      <div class="code"><b>48</b><div><p>Einlass-VANOS: Fehler am Ventil, das die Nockenwelle Richtung „spät“ verstellt.</p></div></div>
+      <div class="code"><b>49</b><div><p>Luftmassenmesser: Sein Signal ist nicht plausibel.</p></div></div>
+      <div class="code"><b>4C</b><div><p>Luftdrucksensor im Motorsteuergerät: Fehler.</p></div></div>
+      <div class="code"><b>4D</b><div><p>Ansauglufttemperatursensor: Signalfehler.</p></div></div>
+      <div class="code"><b>4E</b><div><p>Kühlmitteltemperatursensor am Motor: Signalfehler.</p></div></div>
+      <div class="code"><b>4F</b><div><p>Abgastemperatursensor: Signalfehler.</p></div></div>
+      <div class="code"><b>50</b><div><p>Schalter der Gangerkennung: Fehler.</p></div></div>
+      <div class="code"><b>51</b><div><p>Tasten am Lenkrad: Fehler in der Verbindung zum Motorsteuergerät.</p></div></div>
+      <div class="code"><b>52</b><div><p>Abgasklappe: Fehler in der Ansteuerung.</p></div></div>
+      <div class="code"><b>55</b><div><p>Elektrische Drosselklappe: Fehler am Stellungssignal der Klappe.</p></div></div>
+      <div class="code"><b>56</b><div><p>CAN-Bus: Beim Motorsteuergerät kommt kein Signal an.</p></div></div>
+      <div class="code"><b>57</b><div><p>Lambdasonde nach dem Kat, Zylinder 1 bis 3: Signalfehler.</p></div></div>
+      <div class="code"><b>58</b><div><p>Lambdasonde nach dem Kat, Zylinder 4 bis 6: Signalfehler.</p></div></div>
+      <div class="code"><b>59</b><div><p>Das Motorsteuergerät meldet einen internen Fehler.</p></div></div>
+      <div class="code"><b>5C</b><div><p>Lambdasonde nach dem Kat, Zylinder 1 bis 3: Ihre Spannung liegt außerhalb des normalen Bereichs.</p></div></div>
+      <div class="code"><b>5D</b><div><p>Lambdasonde nach dem Kat, Zylinder 4 bis 6: Ihre Spannung liegt außerhalb des normalen Bereichs.</p></div></div>
+      <div class="code"><b>60</b><div><p>Der Messwert der Kühlmitteltemperatur am Kühleraustritt ist nicht plausibel.</p></div></div>
+      <div class="code"><b>63</b><div><p>Das Motorsteuergerät meldet einen internen Fehler.</p></div></div>
+      <div class="code"><b>69</b><div><p>Der Messwert der Kühlmitteltemperatur am Motor ist nicht plausibel.</p></div></div>
+      <div class="code"><b>6A</b><div><p>Bremslichtschalter: Signalfehler.</p></div></div>
+      <div class="code"><b>6B</b><div><p>Elektrische Drosselklappe: Sie hat ihren Selbsttest nicht bestanden.</p></div></div>
+      <div class="code"><b>6F</b><div><p>Gaspedalstellung: Die beiden Geber widersprechen sich.</p></div></div>
+      <div class="code"><b>70</b><div><p>Gaspedalstellung: Die beiden Geber widersprechen sich.</p></div></div>
+      <div class="code"><b>74</b><div><p>Geschwindigkeitsabhängige Servolenkung (Servotronic): Fehler am Ventil.</p></div></div>
+      <div class="code"><b>78</b><div><p>Elektrische Drosselklappe: Die beiden Stellungsgeber widersprechen sich.</p></div></div>
+      <div class="code"><b>79</b><div><p>Elektrische Drosselklappe: Beide Stellungsgeber haben einen Fehler.</p></div></div>
+      <div class="code"><b>7A</b><div><p>Das Motorsteuergerät hat seinen Selbsttest nicht bestanden.</p></div></div>
+      <div class="code"><b>7B</b><div><p>SMG-Getriebe: kein Signal auf dem CAN-Bus.</p></div></div>
+      <div class="code"><b>7D</b><div><p>Ölstandsleuchte: Fehler im Stromkreis.</p></div></div>
+      <div class="code"><b>7E</b><div><p>Die Kraftstoffpumpe wurde nach einem Crashsignal abgeschaltet.</p></div></div>
+      <div class="code"><b>7F</b><div><p>Modul der Tankleckdiagnose (DMTL): Fehler.</p></div></div>
+      <div class="code"><b>80</b><div><p>Die Leerlaufdrehzahl weicht vom Sollwert ab.</p></div></div>
+      <div class="code"><b>82</b><div><p>Der Manipulationsschutz der Wegfahrsperre hat angesprochen.</p></div></div>
+      <div class="code"><b>83</b><div><p>Der Eingriff der Fahrdynamikregelung in das Motorsteuergerät ist nicht plausibel.</p></div></div>
+      <div class="code"><b>84</b><div><p>Keine Botschaften von der Fahrdynamikregelung auf dem CAN-Bus.</p></div></div>
+      <div class="code"><b>85</b><div><p>Keine Botschaften vom Lenkwinkelsensor auf dem CAN-Bus.</p></div></div>
+      <div class="code"><b>86</b><div><p>Keine Botschaften vom Kombiinstrument auf dem CAN-Bus.</p></div></div>
+      <div class="code"><b>87</b><div><p>Geschwindigkeitssignal: Fehler.</p></div></div>
+      <div class="code"><b>88</b><div><p>Die Leerlaufregelung arbeitet nicht richtig.</p></div></div>
+      <div class="code"><b>89</b><div><p>Saugstrahlpumpe: Fehler.</p></div></div>
+      <div class="code"><b>8B</b><div><p>Der Tempomat wurde unterbrochen.</p></div></div>
+      <div class="code"><b>8C</b><div><p>Die Klopfregelung ist abgeschaltet oder im Schutzbetrieb.</p></div></div>
+      <div class="code"><b>8D</b><div><p>Der Tankfüllstand ist nicht plausibel.</p></div></div>
+      <div class="code"><b>8E</b><div><p>Saugstrahlpumpe: Sie arbeitet nicht richtig.</p></div></div>
+      <div class="code"><b>8F</b><div><p>Lüfter in der Elektronikbox: Fehler in der Ansteuerung.</p></div></div>
+      <div class="code"><b>90</b><div><p>Gemischregelung, Zylinder 1 bis 3: Fehler.</p></div></div>
+      <div class="code"><b>91</b><div><p>Gemischregelung, Zylinder 4 bis 6: Fehler.</p></div></div>
+      <div class="code"><b>96</b><div><p>Das Motorsteuergerät meldet einen internen Fehler.</p></div></div>
+      <div class="code"><b>97</b><div><p>Das Motorsteuergerät meldet einen internen Fehler.</p></div></div>
+      <div class="code"><b>98</b><div><p>Das Motorsteuergerät meldet einen internen Fehler.</p></div></div>
+      <div class="code"><b>9A</b><div><p>Kurbelgehäuseentlüftung: Fehler.</p></div></div>
+      <div class="code"><b>9B</b><div><p>Das Motorsteuergerät kann seine Lernwerte nicht speichern.</p></div></div>
+      <div class="code"><b>9C</b><div><p>Das Motorsteuergerät kann seine Lernwerte nicht speichern.</p></div></div>
+      <div class="code"><b>9D</b><div><p>Das Motorsteuergerät meldet einen internen Fehler.</p></div></div>
+      <div class="code"><b>9F</b><div><p>Das Motorsteuergerät meldet einen internen Fehler.</p></div></div>
+      <div class="code"><b>A0</b><div><p>Das Motorsteuergerät meldet einen internen Fehler.</p></div></div>
+      <div class="code"><b>A1</b><div><p>Das Motorsteuergerät meldet einen internen Fehler.</p></div></div>
+      <div class="code"><b>A3</b><div><p>Das Motorsteuergerät hat neu gestartet, möglicherweise weil der Motor überdreht wurde.</p></div></div>
+      <div class="code"><b>AA</b><div><p>Sekundärluftsystem: Es strömt zu wenig Luft.</p></div></div>
+      <div class="code"><b>AB</b><div><p>Sekundärluftventil: Es arbeitet nicht richtig.</p></div></div>
+      <div class="code"><b>AC</b><div><p>VANOS-Hochdruckpumpe: Fehler.</p></div></div>
+      <div class="code"><b>AD</b><div><p>Das Startsignal vom Zündschloss liegt dauernd an.</p></div></div>
+      <div class="code"><b>AE</b><div><p>Gemisch, Zylinder 1 bis 3: Die Korrektur ist am Anschlag.</p></div></div>
+      <div class="code"><b>AF</b><div><p>Gemisch, Zylinder 4 bis 6: Die Korrektur ist am Anschlag.</p></div></div>
+      <div class="code"><b>B0</b><div><p>Die Tankleckdiagnose wurde wegen Feuchtigkeit abgebrochen.</p></div></div>
+      <div class="code"><b>B2</b><div><p>Katalysator, Zylinder 1 bis 3: Er reinigt das Abgas schlechter, als er sollte.</p><p>Beheben Sie zuerst Fehler bei Zündaussetzern, Gemisch und Lambdasonden: Sie können diesen Fehler auslösen.</p></div></div>
+      <div class="code"><b>B3</b><div><p>Katalysator, Zylinder 4 bis 6: Er reinigt das Abgas schlechter, als er sollte.</p><p>Beheben Sie zuerst Fehler bei Zündaussetzern, Gemisch und Lambdasonden: Sie können diesen Fehler auslösen.</p></div></div>
+      <div class="code"><b>B4</b><div><p>Leck im Kraftstoffdampfsystem gefunden.</p><p>Prüfen Sie zuerst den Tankdeckel und seine Dichtung.</p></div></div>
+      <div class="code"><b>B5</b><div><p>Der Tankdeckel ist offen oder fehlt.</p></div></div>
+      <div class="code"><b>B8</b><div><p>Die Einlass-VANOS arbeitet nicht richtig.</p></div></div>
+      <div class="code"><b>B9</b><div><p>Die Auslass-VANOS arbeitet nicht richtig.</p></div></div>
+      <div class="code"><b>C2</b><div><p>Elektrische Drosselklappe: Notlauf, ausgelöst bei aktivem Tempomat.</p></div></div>
+      <div class="code"><b>C3</b><div><p>Das Drehmoment des Motors passt nicht zu dem, was das Motorsteuergerät angefordert hat.</p></div></div>
+      <div class="code"><b>C4</b><div><p>Zündaussetzer auf Zylinder 1; die Einspritzung wurde dort abgeschaltet.</p></div></div>
+      <div class="code"><b>C5</b><div><p>Zündaussetzer auf Zylinder 2; die Einspritzung wurde dort abgeschaltet.</p></div></div>
+      <div class="code"><b>C6</b><div><p>Zündaussetzer auf Zylinder 3; die Einspritzung wurde dort abgeschaltet.</p></div></div>
+      <div class="code"><b>C7</b><div><p>Zündaussetzer auf Zylinder 4; die Einspritzung wurde dort abgeschaltet.</p></div></div>
+      <div class="code"><b>C8</b><div><p>Zündaussetzer auf Zylinder 5; die Einspritzung wurde dort abgeschaltet.</p></div></div>
+      <div class="code"><b>C9</b><div><p>Zündaussetzer auf Zylinder 6; die Einspritzung wurde dort abgeschaltet.</p></div></div>
+      <div class="code"><b>CC</b><div><p>Zündaussetzer auf mehreren Zylindern; die Einspritzung wurde abgeschaltet.</p></div></div>
+      <div class="code"><b>CD</b><div><p>Zündaussetzer auf Zylinder 1.</p></div></div>
+      <div class="code"><b>CE</b><div><p>Zündaussetzer auf Zylinder 2.</p></div></div>
+      <div class="code"><b>CF</b><div><p>Zündaussetzer auf Zylinder 3.</p></div></div>
+      <div class="code"><b>D0</b><div><p>Zündaussetzer auf Zylinder 4.</p></div></div>
+      <div class="code"><b>D1</b><div><p>Zündaussetzer auf Zylinder 5.</p></div></div>
+      <div class="code"><b>D2</b><div><p>Zündaussetzer auf Zylinder 6.</p></div></div>
+      <div class="code"><b>D5</b><div><p>Zündaussetzer auf mehreren Zylindern.</p></div></div>
+      <div class="code"><b>D6</b><div><p>Lambdasonde vor dem Kat, Zylinder 1 bis 3: Ihr Signal wechselt im falschen Takt.</p></div></div>
+      <div class="code"><b>D7</b><div><p>Lambdasonde vor dem Kat, Zylinder 4 bis 6: Ihr Signal wechselt im falschen Takt.</p></div></div>
+      <div class="code"><b>D8</b><div><p>Lambdasonde vor dem Kat, Zylinder 1 bis 3: Sie reagiert zu langsam.</p></div></div>
+      <div class="code"><b>D9</b><div><p>Lambdasonde vor dem Kat, Zylinder 4 bis 6: Sie reagiert zu langsam.</p></div></div>
+      <div class="code"><b>DA</b><div><p>Lambdasonde vor dem Kat, Zylinder 1 bis 3: Der Ausschlag ihres Signals stimmt nicht.</p></div></div>
+      <div class="code"><b>DB</b><div><p>Lambdasonde vor dem Kat, Zylinder 4 bis 6: Der Ausschlag ihres Signals stimmt nicht.</p></div></div>
+      <div class="code"><b>DC</b><div><p>Das Motorsteuergerät hat seinen Selbsttest nicht bestanden.</p></div></div>
+      <div class="code"><b>DD</b><div><p>Kurbelgehäuseentlüftung: Sie hat ihre Prüfung nicht bestanden.</p></div></div>
+      <div class="code"><b>E0</b><div><p>Das Lastsignal des Motors ist nicht plausibel.</p></div></div>
+      <div class="code"><b>E1</b><div><p>Die Außentemperatur ist nicht plausibel.</p></div></div>
+      <div class="code"><b>E2</b><div><p>Der Zeitwert vom Kombiinstrument ist nicht plausibel.</p></div></div>
+      <div class="code"><b>E5</b><div><p>Elektrische Drosselklappe: Sie folgt der Stellung nicht, die das Motorsteuergerät anfordert.</p></div></div>
+      <div class="code"><b>E6</b><div><p>Elektrische Drosselklappe: Die tatsächliche Stellung passt nicht zur angeforderten.</p></div></div>
+      <div class="code"><b>E7</b><div><p>Das Motorsteuergerät hat seinen Selbsttest nicht bestanden.</p></div></div>
+      <div class="code"><b>E8</b><div><p>Das Tankentlüftungssystem arbeitet nicht richtig.</p></div></div>
+    </section>
+    <section class="module" id="e46-ews-ews">
+      <h2>Wegfahrsperre (EWS), EWS 3.3</h2>
+      <p class="small">Autos: E46, E83, E85. 48 Bedeutungen.</p>
+      <div class="code"><b>00</b><div><p>Die Wegfahrsperre hat Schlüssel 0 nicht erkannt: Seine Kennung stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>01</b><div><p>Die Wegfahrsperre hat Schlüssel 0 nicht akzeptiert: Sein Passwort stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>02</b><div><p>Die Wegfahrsperre hat Schlüssel 0 nicht akzeptiert: Sein Wechselcode stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>03</b><div><p>Die Wegfahrsperre hat beim Wechselcode von Schlüssel 0 einen größeren Sprung zugelassen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0E</b><div><p>Der Wechselcode zwischen Wegfahrsperre und Motorsteuergerät hat die Prüfung nicht bestanden.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0F</b><div><p>Die Wegfahrsperre hat neu gestartet, nachdem ihre Versorgung wieder da war.</p><p>Normal, nachdem die Batterie abgeklemmt oder sehr schwach war. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>10</b><div><p>Die Wegfahrsperre hat Schlüssel 1 nicht erkannt: Seine Kennung stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>11</b><div><p>Die Wegfahrsperre hat Schlüssel 1 nicht akzeptiert: Sein Passwort stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>12</b><div><p>Die Wegfahrsperre hat Schlüssel 1 nicht akzeptiert: Sein Wechselcode stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>13</b><div><p>Die Wegfahrsperre hat beim Wechselcode von Schlüssel 1 einen größeren Sprung zugelassen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>1E</b><div><p>Wegfahrsperre und Motorsteuergerät hatten einen Kommunikationsfehler und haben ihren Wechselcode verloren.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>1F</b><div><p>Die Wegfahrsperre hat wegen eines internen Fehlers neu gestartet.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>20</b><div><p>Die Wegfahrsperre hat Schlüssel 2 nicht erkannt: Seine Kennung stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>21</b><div><p>Die Wegfahrsperre hat Schlüssel 2 nicht akzeptiert: Sein Passwort stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>22</b><div><p>Die Wegfahrsperre hat Schlüssel 2 nicht akzeptiert: Sein Wechselcode stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>23</b><div><p>Die Wegfahrsperre hat beim Wechselcode von Schlüssel 2 einen größeren Sprung zugelassen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>2F</b><div><p>Die Wegfahrsperre hat wegen eines internen Fehlers neu gestartet.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>30</b><div><p>Die Wegfahrsperre hat Schlüssel 3 nicht erkannt: Seine Kennung stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>31</b><div><p>Die Wegfahrsperre hat Schlüssel 3 nicht akzeptiert: Sein Passwort stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>32</b><div><p>Die Wegfahrsperre hat Schlüssel 3 nicht akzeptiert: Sein Wechselcode stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>33</b><div><p>Die Wegfahrsperre hat beim Wechselcode von Schlüssel 3 einen größeren Sprung zugelassen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>3F</b><div><p>Die Wegfahrsperre hat wegen eines internen Fehlers neu gestartet.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>40</b><div><p>Die Wegfahrsperre hat Schlüssel 4 nicht erkannt: Seine Kennung stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>41</b><div><p>Die Wegfahrsperre hat Schlüssel 4 nicht akzeptiert: Sein Passwort stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>42</b><div><p>Die Wegfahrsperre hat Schlüssel 4 nicht akzeptiert: Sein Wechselcode stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>43</b><div><p>Die Wegfahrsperre hat beim Wechselcode von Schlüssel 4 einen größeren Sprung zugelassen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>50</b><div><p>Die Wegfahrsperre hat Schlüssel 5 nicht erkannt: Seine Kennung stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>51</b><div><p>Die Wegfahrsperre hat Schlüssel 5 nicht akzeptiert: Sein Passwort stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>52</b><div><p>Die Wegfahrsperre hat Schlüssel 5 nicht akzeptiert: Sein Wechselcode stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>53</b><div><p>Die Wegfahrsperre hat beim Wechselcode von Schlüssel 5 einen größeren Sprung zugelassen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>60</b><div><p>Die Wegfahrsperre hat Schlüssel 6 nicht erkannt: Seine Kennung stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>61</b><div><p>Die Wegfahrsperre hat Schlüssel 6 nicht akzeptiert: Sein Passwort stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>62</b><div><p>Die Wegfahrsperre hat Schlüssel 6 nicht akzeptiert: Sein Wechselcode stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>63</b><div><p>Die Wegfahrsperre hat beim Wechselcode von Schlüssel 6 einen größeren Sprung zugelassen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>70</b><div><p>Die Wegfahrsperre hat Schlüssel 7 nicht erkannt: Seine Kennung stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>71</b><div><p>Die Wegfahrsperre hat Schlüssel 7 nicht akzeptiert: Sein Passwort stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>72</b><div><p>Die Wegfahrsperre hat Schlüssel 7 nicht akzeptiert: Sein Wechselcode stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>73</b><div><p>Die Wegfahrsperre hat beim Wechselcode von Schlüssel 7 einen größeren Sprung zugelassen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>7F</b><div><p>Die Wegfahrsperre hat wegen eines internen Fehlers neu gestartet.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>80</b><div><p>Die Wegfahrsperre hat Schlüssel 8 nicht erkannt: Seine Kennung stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>81</b><div><p>Die Wegfahrsperre hat Schlüssel 8 nicht akzeptiert: Sein Passwort stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>82</b><div><p>Die Wegfahrsperre hat Schlüssel 8 nicht akzeptiert: Sein Wechselcode stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>83</b><div><p>Die Wegfahrsperre hat beim Wechselcode von Schlüssel 8 einen größeren Sprung zugelassen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>90</b><div><p>Die Wegfahrsperre hat Schlüssel 9 nicht erkannt: Seine Kennung stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>91</b><div><p>Die Wegfahrsperre hat Schlüssel 9 nicht akzeptiert: Sein Passwort stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>92</b><div><p>Die Wegfahrsperre hat Schlüssel 9 nicht akzeptiert: Sein Wechselcode stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>93</b><div><p>Die Wegfahrsperre hat beim Wechselcode von Schlüssel 9 einen größeren Sprung zugelassen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>FF</b><div><p>Die Wegfahrsperre hat neu gestartet.</p><p>Bisher eine Quelle.</p></div></div>
+    </section>
+    <section class="module" id="e46-gm5">
+      <h2>Grundmodul (GM5 / ZKE), E46</h2>
+      <p class="small">84 Bedeutungen.</p>
+      <div class="code"><b>00</b><div><p>Das Grundmodul meldet einen internen Fehler (interne Spannung).</p><p>Prüfen Sie zuerst seine Versorgung: Eine schwache Batterie oder eine schlechte Masse kann diesen Fehler setzen. Kommt er bei guter Versorgung wieder, lassen Sie das Modul prüfen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>01</b><div><p>Die abgesicherte Versorgung für Waschpumpe, Innenlicht und automatische Verbraucherabschaltung fehlt.</p><p>Beim E46 versorgt Sicherung 52 (30 A) die Heckklappenentriegelung sowie Innen- und Kofferraumlicht. Richten Sie sich nach der Sicherungskarte in Ihrem Auto, denn die Belegung hat sich über die Jahre geändert. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>02</b><div><p>Die abgesicherte Versorgung der Zentralverriegelung fehlt.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>03</b><div><p>Das Crash-Signal vom Airbag-Steuergerät liegt dauernd an.</p><p>Lesen Sie als Nächstes die Fehler des Airbag-Steuergeräts, und überlassen Sie Arbeiten an seiner Verkabelung einer Fachwerkstatt. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>04</b><div><p>Der Energiesparmodus ist gesetzt, einige Komfortfunktionen sind deshalb abgeschaltet.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>06</b><div><p>Sirene, Innenraumschutz oder Neigungsgeber der Alarmanlage oder ihre Leitung hat Kurzschluss nach Plus.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>07</b><div><p>Sirene, Innenraumschutz oder Neigungsgeber der Alarmanlage oder ihre Leitung ist unterbrochen oder hat Kurzschluss nach Masse.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>08</b><div><p>Die abgesicherte Versorgung der Fensterheber fehlt.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>09</b><div><p>Fensterheber, Fahrertür: Der Stromkreis zum Motor ist unterbrochen (Motor, Leitung oder das Relais im Grundmodul).</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0A</b><div><p>Fensterheber, Beifahrertür: Der Stromkreis zum Motor ist unterbrochen (Motor, Leitung oder das Relais im Grundmodul).</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0B</b><div><p>Fensterheber, hintere Tür auf der Fahrerseite: Der Stromkreis zum Motor ist unterbrochen (Motor, Leitung oder das Relais im Grundmodul).</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0C</b><div><p>Fensterheber, hintere Tür auf der Beifahrerseite: Der Stromkreis zum Motor ist unterbrochen (Motor, Leitung oder das Relais im Grundmodul).</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0D</b><div><p>Fensterheber, Fahrertür: Die Einklemmschutzleiste im Fensterrahmen ist unterbrochen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0E</b><div><p>Fensterheber, Beifahrertür: Die Einklemmschutzleiste im Fensterrahmen ist unterbrochen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0F</b><div><p>Fensterheber, hintere Tür auf der Fahrerseite: Die Einklemmschutzleiste im Fensterrahmen ist unterbrochen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>10</b><div><p>Fensterheber, hintere Tür auf der Beifahrerseite: Die Einklemmschutzleiste im Fensterrahmen ist unterbrochen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>20</b><div><p>Das Grundmodul meldet einen internen Fehler (Prozessorüberwachung).</p><p>Prüfen Sie zuerst seine Versorgung: Eine schwache Batterie oder eine schlechte Masse kann diesen Fehler setzen. Kommt er bei guter Versorgung wieder, lassen Sie das Modul prüfen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>21</b><div><p>Das Grundmodul meldet einen internen Fehler (Programmspeicher).</p><p>Prüfen Sie zuerst seine Versorgung: Eine schwache Batterie oder eine schlechte Masse kann diesen Fehler setzen. Kommt er bei guter Versorgung wieder, lassen Sie das Modul prüfen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>22</b><div><p>Das Grundmodul meldet einen internen Fehler (Taktgeber).</p><p>Prüfen Sie zuerst seine Versorgung: Eine schwache Batterie oder eine schlechte Masse kann diesen Fehler setzen. Kommt er bei guter Versorgung wieder, lassen Sie das Modul prüfen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>23</b><div><p>Das Grundmodul meldet einen internen Fehler (Datenspeicher).</p><p>Prüfen Sie zuerst seine Versorgung: Eine schwache Batterie oder eine schlechte Masse kann diesen Fehler setzen. Kommt er bei guter Versorgung wieder, lassen Sie das Modul prüfen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>24</b><div><p>Zentralverriegelung: Am Relais für Verriegeln im Grundmodul klebt ein Kontakt oder schließt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>25</b><div><p>Zentralverriegelung: Am Relais für Entriegeln im Grundmodul klebt ein Kontakt oder schließt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>26</b><div><p>Zentralverriegelung: Am Relais für Sichern im Grundmodul klebt ein Kontakt oder schließt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>27</b><div><p>Zentralverriegelung: Am Relais für Verriegeln der Fahrertür im Grundmodul klebt ein Kontakt oder schließt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>28</b><div><p>Zentralverriegelung: Das Relais für Verriegeln im Grundmodul zieht nicht an.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>29</b><div><p>Zentralverriegelung: Das Relais für Entriegeln im Grundmodul zieht nicht an.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>2A</b><div><p>Zentralverriegelung: Das Relais für Sichern im Grundmodul zieht nicht an.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>2B</b><div><p>Zentralverriegelung: Das Relais für Verriegeln der Fahrertür im Grundmodul zieht nicht an.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>2C</b><div><p>Fensterheber, Fahrertür: Ein Relais im Grundmodul klebt.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>2D</b><div><p>Fensterheber, Beifahrertür: Ein Relais im Grundmodul klebt.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>2E</b><div><p>Fensterheber, hintere Tür auf der Fahrerseite: Ein Relais im Grundmodul klebt.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>2F</b><div><p>Fensterheber, hintere Tür auf der Beifahrerseite: Ein Relais im Grundmodul klebt.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>30</b><div><p>Das Grundmodul hatte ein Problem mit dem K-Bus oder mit dem Kombiinstrument, das Daten zwischen den Netzen des Autos weitergibt.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>31</b><div><p>Wischerschalter: Das Signal des Intervall-Rändelrads ist unterbrochen oder hat Kurzschluss nach Plus.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>32</b><div><p>Wischerschalter: Das Signal des Intervall-Rändelrads hat Kurzschluss nach Masse.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>33</b><div><p>Die Wischer sind blockiert, oder ihr Rückstellkontakt meldet sich nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>36</b><div><p>Wischer: Das Relais zum Einschalten oder seine Leitung hat einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>37</b><div><p>Wischer: Das Relais für die schnelle Stufe fehlt, oder es oder seine Leitung hat einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>38</b><div><p>Der Stromkreis der Scheibenwaschpumpe hat einen Fehler, oder der Waschbehälter ist leer.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>3A</b><div><p>Scheinwerferreinigung: Das Relais der Pumpe oder seine Leitung hat einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>3B</b><div><p>Der Stromkreis des Innenlichts hat einen Kurzschluss.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>3C</b><div><p>Verbraucherabschaltung, Kreis 2: Kurzschluss nach Masse.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>3D</b><div><p>Der Stromkreis des Motors für die Heckklappenentriegelung ist unterbrochen oder kurzgeschlossen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>3F</b><div><p>Der Stromkreis des Motors für die Heckscheibenentriegelung (Touring) ist unterbrochen oder hat Kurzschluss nach Masse.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>41</b><div><p>Der Neigungsgeber der Alarmanlage meldet einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>42</b><div><p>Der Innenraumschutz der Alarmanlage meldet einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>43</b><div><p>Der hintere Innenraumschutz (oder der im Handschuhfach) der Alarmanlage meldet einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>44</b><div><p>Das Grundmodul ist nicht codiert oder hat seine Codierung verloren.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>45</b><div><p>Der Schlosskontakt in der Fahrertür meldet einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>46</b><div><p>Der Schlosskontakt in der Beifahrertür meldet einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>47</b><div><p>Das Grundmodul meldet einen internen Fehler (Prozessor-Interrupt).</p><p>Prüfen Sie zuerst seine Versorgung: Eine schwache Batterie oder eine schlechte Masse kann diesen Fehler setzen. Kommt er bei guter Versorgung wieder, lassen Sie das Modul prüfen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>48</b><div><p>Der Stromkreis des Innenlichts ist unterbrochen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>49</b><div><p>Verbraucherabschaltung, Kreis 2: Kurzschluss nach Plus.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>4A</b><div><p>Verbraucherabschaltung, Kreis 1: Kurzschluss nach Masse.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>4B</b><div><p>Das Grundmodul meldet einen internen Fehler (Prüfsumme des Programmspeichers).</p><p>Prüfen Sie zuerst seine Versorgung: Eine schwache Batterie oder eine schlechte Masse kann diesen Fehler setzen. Kommt er bei guter Versorgung wieder, lassen Sie das Modul prüfen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>4C</b><div><p>Beifahrerspiegel: Interner Fehler in seiner Elektronik.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>4D</b><div><p>Beifahrerspiegel: Der Stromkreis der Heizung ist unterbrochen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>4E</b><div><p>Beifahrerspiegel: Die Heizung hat einen Kurzschluss.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>4F</b><div><p>Beifahrerspiegel: Der Positionsgeber der ersten Achse meldet einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>50</b><div><p>Beifahrerspiegel: Der Positionsgeber der zweiten Achse meldet einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>51</b><div><p>Beifahrerspiegel: Der Stromkreis des ersten Verstellmotors ist unterbrochen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>52</b><div><p>Beifahrerspiegel: Der erste Verstellmotor hat einen Kurzschluss.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>53</b><div><p>Beifahrerspiegel: Der Stromkreis des zweiten Verstellmotors ist unterbrochen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>54</b><div><p>Beifahrerspiegel: Der zweite Verstellmotor hat einen Kurzschluss.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>55</b><div><p>Beifahrerspiegel: Der Stromkreis des Anklappmotors ist unterbrochen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>56</b><div><p>Beifahrerspiegel: Der Anklappmotor hat einen Kurzschluss.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>5B</b><div><p>Fahrerspiegel: Interner Fehler in seiner Elektronik.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>5C</b><div><p>Fahrerspiegel: Der Stromkreis der Heizung ist unterbrochen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>5D</b><div><p>Fahrerspiegel: Die Heizung hat einen Kurzschluss.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>5E</b><div><p>Fahrerspiegel: Der Positionsgeber der ersten Achse meldet einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>5F</b><div><p>Fahrerspiegel: Der Positionsgeber der zweiten Achse meldet einen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>60</b><div><p>Fahrerspiegel: Der Stromkreis des ersten Verstellmotors ist unterbrochen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>61</b><div><p>Fahrerspiegel: Der erste Verstellmotor hat einen Kurzschluss.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>62</b><div><p>Fahrerspiegel: Der Stromkreis des zweiten Verstellmotors ist unterbrochen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>63</b><div><p>Fahrerspiegel: Der zweite Verstellmotor hat einen Kurzschluss.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>64</b><div><p>Fahrerspiegel: Der Stromkreis des Anklappmotors ist unterbrochen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>65</b><div><p>Fahrerspiegel: Der Anklappmotor hat einen Kurzschluss.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>6A</b><div><p>Der Schalterblock für Fenster und Spiegel hat dem Grundmodul nicht geantwortet.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>6B</b><div><p>Der Beifahrerspiegel hat dem Grundmodul nicht geantwortet.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>6C</b><div><p>Der Fahrerspiegel hat dem Grundmodul nicht geantwortet.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>6D</b><div><p>Fensterheberschalter vorne links: Das Signal ist ungültig.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>6E</b><div><p>Fensterheberschalter vorne rechts: Das Signal ist ungültig.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>6F</b><div><p>Fensterheberschalter hinten links: Das Signal ist ungültig.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>70</b><div><p>Fensterheberschalter hinten rechts: Das Signal ist ungültig.</p><p>Bisher eine Quelle.</p></div></div>
+    </section>
+    <section class="module" id="e46-mrs-mrs3">
+      <h2>Airbag (MRS), MRS3</h2>
+      <p class="small">Autos: E46, E39, E53. 46 Bedeutungen.</p>
+      <div class="code"><b>01</b><div><p>Das Airbag-Steuergerät meldet einen Fehler im Stromkreis des Fahrerairbags.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>02</b><div><p>Das Airbag-Steuergerät meldet einen Fehler im Stromkreis des Gurtstraffers auf der Fahrerseite.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>03</b><div><p>Das Airbag-Steuergerät meldet einen Fehler im Stromkreis des Gurtstraffers auf der Beifahrerseite.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>04</b><div><p>Das Airbag-Steuergerät meldet einen Fehler im Stromkreis des Beifahrerairbags.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>05</b><div><p>Das Airbag-Steuergerät meldet einen Fehler im Stromkreis des Seitenairbags vorne links (in der vorderen linken Tür).</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>06</b><div><p>Das Airbag-Steuergerät meldet einen Fehler im Stromkreis des Seitenairbags vorne rechts (in der vorderen rechten Tür).</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>07</b><div><p>Das Airbag-Steuergerät meldet einen Fehler im Stromkreis des Seitenairbags hinten links.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>08</b><div><p>Das Airbag-Steuergerät meldet einen Fehler im Stromkreis des Seitenairbags hinten rechts.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>09</b><div><p>Das Airbag-Steuergerät meldet einen Fehler im Stromkreis des Kopfairbags vorne links.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0A</b><div><p>Das Airbag-Steuergerät meldet einen Fehler im Stromkreis des Kopfairbags vorne rechts.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0B</b><div><p>Das Airbag-Steuergerät meldet einen Fehler im Stromkreis der Sicherheitsbatterieklemme (Kreis 1).</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0C</b><div><p>Das Airbag-Steuergerät meldet einen Fehler im Stromkreis des Beifahrerairbags, zweite Stufe.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0D</b><div><p>Das Airbag-Steuergerät meldet einen Fehler im Stromkreis des Fahrerairbags, zweite Stufe.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0E</b><div><p>Das Airbag-Steuergerät meldet einen Fehler im Stromkreis des Kopfairbags hinten links.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0F</b><div><p>Das Airbag-Steuergerät meldet einen Fehler im Stromkreis des Kopfairbags hinten rechts.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>10</b><div><p>Das Airbag-Steuergerät meldet einen Fehler im Stromkreis der Sicherheitsbatterieklemme (Kreis 2).</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>11</b><div><p>Das Airbag-Steuergerät meldet ein Problem mit seiner eigenen Versorgungsspannung. Prüfen Sie zuerst Batterie und Ladung, dann Versorgung und Masse des Steuergeräts.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>12</b><div><p>Das Airbag-Steuergerät meldet einen Fehler im Stromkreis der Airbagleuchte im Kombiinstrument.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>13</b><div><p>Das Airbag-Steuergerät meldet einen Fehler im Stromkreis der Airbag-Hinweisleuchte.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>14</b><div><p>Das Airbag-Steuergerät meldet einen Fehler am Gurtschlossschalter auf der Fahrerseite.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>15</b><div><p>Das Airbag-Steuergerät meldet einen Fehler am Gurtschlossschalter auf der Beifahrerseite.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>18</b><div><p>Das Airbag-Steuergerät meldet einen Fehler am Überrollsensor.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>19</b><div><p>Das Airbag-Steuergerät meldet einen Fehler der Sitzbelegungserkennung, Sensor 2 (SBE 2).</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>1A</b><div><p>Das Airbag-Steuergerät meldet einen Fehler der Sitzbelegungserkennung, Sensor 1 (SBE 1, die Sitzbelegungsmatte).</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>1B</b><div><p>Das Airbag-Steuergerät meldet einen Eintrag in seinem Crashspeicher.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>1C</b><div><p>Das Airbag-Steuergerät meldet, dass der Stromkreis des Fahrerairbags mit einem anderen Zündkreis verbunden ist.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>1D</b><div><p>Das Airbag-Steuergerät meldet, dass der Stromkreis des Gurtstraffers auf der Fahrerseite mit einem anderen Zündkreis verbunden ist.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>1E</b><div><p>Das Airbag-Steuergerät meldet, dass der Stromkreis des Gurtstraffers auf der Beifahrerseite mit einem anderen Zündkreis verbunden ist.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>1F</b><div><p>Das Airbag-Steuergerät meldet, dass der Stromkreis des Beifahrerairbags mit einem anderen Zündkreis verbunden ist.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>20</b><div><p>Das Airbag-Steuergerät meldet, dass der Stromkreis des Seitenairbags vorne links mit einem anderen Zündkreis verbunden ist.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>21</b><div><p>Das Airbag-Steuergerät meldet, dass der Stromkreis des Seitenairbags vorne rechts mit einem anderen Zündkreis verbunden ist.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>22</b><div><p>Das Airbag-Steuergerät meldet, dass der Stromkreis des Seitenairbags hinten links mit einem anderen Zündkreis verbunden ist.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>23</b><div><p>Das Airbag-Steuergerät meldet, dass der Stromkreis des Seitenairbags hinten rechts mit einem anderen Zündkreis verbunden ist.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>24</b><div><p>Das Airbag-Steuergerät meldet, dass der Stromkreis des Kopfairbags vorne links mit einem anderen Zündkreis verbunden ist.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>25</b><div><p>Das Airbag-Steuergerät meldet, dass der Stromkreis des Kopfairbags vorne rechts mit einem anderen Zündkreis verbunden ist.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>26</b><div><p>Das Airbag-Steuergerät meldet, dass der Stromkreis der Sicherheitsbatterieklemme (Kreis 1) mit einem anderen Zündkreis verbunden ist.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>27</b><div><p>Das Airbag-Steuergerät meldet, dass der Stromkreis des Beifahrerairbags, zweite Stufe mit einem anderen Zündkreis verbunden ist.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>28</b><div><p>Das Airbag-Steuergerät meldet, dass der Stromkreis des Fahrerairbags, zweite Stufe mit einem anderen Zündkreis verbunden ist.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>29</b><div><p>Das Airbag-Steuergerät meldet, dass der Stromkreis des Kopfairbags hinten links mit einem anderen Zündkreis verbunden ist.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>2A</b><div><p>Das Airbag-Steuergerät meldet, dass der Stromkreis des Kopfairbags hinten rechts mit einem anderen Zündkreis verbunden ist.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>2B</b><div><p>Das Airbag-Steuergerät meldet, dass der Stromkreis der Sicherheitsbatterieklemme (Kreis 2) mit einem anderen Zündkreis verbunden ist.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>2C</b><div><p>Das Airbag-Steuergerät meldet, dass seine Codierdaten nicht stimmen.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>2E</b><div><p>Das Airbag-Steuergerät meldet einen Fehler an der Lehnenverriegelung des Fahrersitzes.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>2F</b><div><p>Das Airbag-Steuergerät meldet einen Fehler an der Lehnenverriegelung des Beifahrersitzes.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>30</b><div><p>Das Airbag-Steuergerät meldet einen Fehler bei der Botschaft der Lehnenverriegelung auf dem K-Bus.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>F0</b><div><p>Das Airbag-Steuergerät meldet einen internen Fehler.</p><p>Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen. Bisher eine Quelle.</p></div></div>
+    </section>
+    <section class="module" id="e39-egs-gs">
+      <h2>Automatikgetriebe (EGS), GS 8.60.2 (ZF 5HP24)</h2>
+      <p class="small">Autos: E39, E38, E53. 40 Bedeutungen.</p>
+      <div class="code"><b>01</b><div><p>Druckregler 1 im Getriebe: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>02</b><div><p>Druckregler 2 im Getriebe: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>03</b><div><p>Druckregler 3 im Getriebe: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>04</b><div><p>Druckregler 4 im Getriebe: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>05</b><div><p>Druckregler 5 im Getriebe: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>0F</b><div><p>Druckregler im Getriebe: Ihr Gesamtstrom stimmt nicht.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>10</b><div><p>Magnetventil 1 im Getriebe: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>11</b><div><p>Magnetventil 2 im Getriebe: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>12</b><div><p>Magnetventil 3 im Getriebe: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>13</b><div><p>Wählhebelsperre (Shiftlock): Fehler am Magneten.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>20</b><div><p>Drehzahlsensor am Getriebeausgang: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>21</b><div><p>Drehzahlsensor am Getriebeeingang (Turbine): Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>22</b><div><p>Getriebeöltemperatursensor: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>30</b><div><p>Wandlerüberbrückungskupplung: Sie rutscht zu stark.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>31</b><div><p>Das Getriebesteuergerät hat bemerkt, dass ein Gang nicht richtig hält.</p><p>Prüfen Sie zuerst Stand und Zustand des Getriebeöls. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>32</b><div><p>Gang 1 hat die Prüfung nicht bestanden: Die Drehzahlen vor und nach dem Getriebe passen nicht zu diesem Gang.</p><p>Prüfen Sie zuerst Stand und Zustand des Getriebeöls. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>34</b><div><p>Gang 2 hat die Prüfung nicht bestanden: Die Drehzahlen vor und nach dem Getriebe passen nicht zu diesem Gang.</p><p>Prüfen Sie zuerst Stand und Zustand des Getriebeöls. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>35</b><div><p>Gang 3 hat die Prüfung nicht bestanden: Die Drehzahlen vor und nach dem Getriebe passen nicht zu diesem Gang.</p><p>Prüfen Sie zuerst Stand und Zustand des Getriebeöls. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>36</b><div><p>Gang 4 hat die Prüfung nicht bestanden: Die Drehzahlen vor und nach dem Getriebe passen nicht zu diesem Gang.</p><p>Prüfen Sie zuerst Stand und Zustand des Getriebeöls. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>37</b><div><p>Gang 5 hat die Prüfung nicht bestanden: Die Drehzahlen vor und nach dem Getriebe passen nicht zu diesem Gang.</p><p>Prüfen Sie zuerst Stand und Zustand des Getriebeöls. Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>3B</b><div><p>Die Prüfung der Festbremsdrehzahl hat einen Fehler gefunden.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>3C</b><div><p>Getriebeschalter (Wählhebelstellung): Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>3D</b><div><p>Die Prüfung der Getriebetemperatur hat einen Fehler gefunden.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>50</b><div><p>Das Getriebesteuergerät meldet einen internen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>51</b><div><p>Das Getriebesteuergerät meldet einen internen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>52</b><div><p>Das Getriebesteuergerät meldet einen internen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>53</b><div><p>Das Getriebesteuergerät meldet einen internen Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>60</b><div><p>Getriebesteuergerät: Fehler an der geschalteten Versorgung (Klemme 87).</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>61</b><div><p>Getriebesteuergerät: Fehler an der Dauerversorgung (Klemme 30).</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>70</b><div><p>Programmschalter des Getriebes: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>71</b><div><p>Kickdown-Schalter: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>72</b><div><p>Steptronic-Schalter: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>80</b><div><p>Das Getriebesteuergerät hat einen Fehler auf dem CAN-Bus erkannt.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>81</b><div><p>Keine Botschaften vom Motorsteuergerät auf dem CAN-Bus.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>82</b><div><p>Keine Botschaften von der Traktionskontrolle auf dem CAN-Bus.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>90</b><div><p>Die CAN-Versionen von Getriebesteuergerät und anderen Steuergeräten passen nicht zusammen.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>93</b><div><p>Drosselklappenstellung für das Getriebesteuergerät über den CAN-Bus: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>94</b><div><p>Motortemperatur für das Getriebesteuergerät über den CAN-Bus: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>95</b><div><p>Raddrehzahlen für das Getriebesteuergerät über den CAN-Bus: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+      <div class="code"><b>97</b><div><p>Bremssignal für das Getriebesteuergerät über den CAN-Bus: Fehler.</p><p>Bisher eine Quelle.</p></div></div>
+    </section>
+    </div>
+    <div class="read"><div class="wrap">
+      <h2>Die Codes am eigenen Auto auslesen</h2>
+      <p>Klemme15 ist eine kostenlose Open-Source-App. Sie liest mit einem K+DCAN-Kabel die Fehler aller Steuergeräte und zeigt diese Bedeutungen gleich dazu, mit Anleitungen und Tests. Kein Konto, keine Werbung.</p>
+      <p><a class="button" href="../#download">Klemme15 holen</a><a href="../#cars">Passt es zu meinem Auto?</a></p>
+      <h2>Gut zu wissen</h2>
+      <p>Diese Bedeutungen sind in eigenen Worten nach öffentlichen Quellen geschrieben, und die meisten sind noch nicht an einem echten Auto bestätigt. Ein Code sagt, was ein Steuergerät bemerkt hat, nicht, welches Teil Sie kaufen müssen. Testen Sie also, bevor Sie etwas tauschen. <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/FAULT-DATA.md">Woher die Bedeutungen kommen</a> und die <a href="https://github.com/Expos-AI/Klemme15/blob/main/src/Klemme15.Data/db/bmw-codes.json">Daten mit den Quellen zu jedem Code</a> (beides auf Englisch).</p>
+      <p>Etwas ist falsch oder fehlt? <a href="https://github.com/Expos-AI/Klemme15/issues/new/choose">Sagen Sie es uns</a>, mit Auto und Motor.</p>
+    </div></div>
+  </main>
+  <footer><div class="wrap">
+    <p><a href="https://github.com/Expos-AI/Klemme15">Quellcode</a> &nbsp; <a href="../#support">Unterstützen</a></p>
+    <p>Copyright © 2026 Kindric Castro. GPL-3.0. Klemme15 ist ein unabhängiges Open-Source-Projekt, nicht mit der BMW AG verbunden oder von ihr unterstützt. BMW ist eine Marke der BMW AG.</p>
+  </div></footer>
+  <script>
+    (function () {
+      var box = document.getElementById("q"), none = document.getElementById("none"), start = document.getElementById("start");
+      var modules = [].slice.call(document.querySelectorAll(".module")).map(function (m) {
+        return { el: m, codes: [].slice.call(m.querySelectorAll(".code")).map(function (c) {
+          return { el: c, code: c.firstElementChild.textContent.toLowerCase(), text: (m.querySelector("h2").textContent + " " + c.textContent).toLowerCase() };
+        }) };
+      });
+      var filter = function () {
+        var q = box.value.trim().toLowerCase().replace(/^0x/, ""), any = false;
+        var exact = modules.some(function (m) { return m.codes.some(function (c) { return c.code === q; }); });
+        modules.forEach(function (m) {
+          var shown = false;
+          m.codes.forEach(function (c) {
+            var hit = !q || (exact ? c.code === q : c.text.indexOf(q) >= 0);
+            c.el.hidden = !hit; shown = shown || hit;
+          });
+          m.el.hidden = !shown; any = any || shown;
+        });
+        none.hidden = any; start.hidden = !!q;
+      };
+      var fromAddress = function () {
+        var h = "";
+        try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+        if (!h || document.getElementById(h)) return;
+        box.value = h; filter(); window.scrollTo(0, document.querySelector(".find").offsetTop);
+      };
+      box.addEventListener("input", filter);
+      window.addEventListener("hashchange", fromAddress);
+      fromAddress();
+    })();
+  </script>
+</body>
+</html>

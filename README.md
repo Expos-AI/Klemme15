@@ -15,7 +15,7 @@
 </p>
 
 <p align="center"><a href="https://expos-ai.github.io/Klemme15/#download"><b>Download for Windows, macOS or Linux</b></a><br>
-<a href="https://expos-ai.github.io/Klemme15/">Website</a> &nbsp; <a href="https://expos-ai.github.io/Klemme15/de/">Auf Deutsch</a> &nbsp; <a href="#will-it-work-on-my-car">Supported cars</a> &nbsp; <a href="#quick-start">Quick start</a> &nbsp; <a href="docs/BETA.md">Tester guide</a></p>
+<a href="https://expos-ai.github.io/Klemme15/">Website</a> &nbsp; <a href="https://expos-ai.github.io/Klemme15/de/">Auf Deutsch</a> &nbsp; <a href="#will-it-work-on-my-car">Supported cars</a> &nbsp; <a href="https://expos-ai.github.io/Klemme15/fault-codes/">Fault code lookup</a> &nbsp; <a href="#quick-start">Quick start</a> &nbsp; <a href="docs/BETA.md">Tester guide</a></p>
 
 <p align="center"><sub>No ads, kept going by owners and shops like <a href="#supporters">RPM Motorsport</a>. <a href="#support-klemme15">Help keep it going</a>.</sub></p>
 
@@ -24,6 +24,25 @@
 Klemme15 is free, open-source diagnostics for older BMWs. You plug a K+DCAN cable into the car, run it on your own Windows, Mac or Linux laptop, and it reads the faults and dash warnings from every module and tells you what they mean. It also runs graphed tests, does service jobs like battery registration, and backs up and codes comfort modules. There's no account and no subscription, and nothing you read from the car leaves your computer.
 
 The name comes from terminal 15 (Klemme 15 in BMW's wiring diagrams), the wire that goes live when you turn the key. That's when the car can be asked what's wrong.
+
+## What it looks like
+
+<table>
+  <tr>
+    <td width="50%"><img src="https://github.com/Expos-AI/Klemme15/raw/screenshots/17-faults-guide.png" alt="A fault explained in plain words, with troubleshooting steps"><br>Each fault in plain words, with what to check, in order.</td>
+    <td width="50%"><img src="https://github.com/Expos-AI/Klemme15/raw/screenshots/19-tests.png" alt="The fuel trim test with its graph and verdict"><br>Guided tests that graph the engine and end with a verdict.</td>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/Expos-AI/Klemme15/raw/screenshots/26-chain-verdict.png" alt="The vacuum leak hunter's verdict"><br>Step-by-step checks that reason like a mechanic.</td>
+    <td><img src="https://github.com/Expos-AI/Klemme15/raw/screenshots/29-ghost-hunter.png" alt="The Ghost Hunter watching for a fault while driving"><br>The Ghost Hunter catches faults that only happen sometimes.</td>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/Expos-AI/Klemme15/raw/screenshots/08-live.png" alt="Live data with a search box to add any value"><br>Live data, with any value the engine computer reports.</td>
+    <td><img src="https://github.com/Expos-AI/Klemme15/raw/screenshots/39-mileage-check.png" alt="The pre-purchase check comparing the mileage each module remembers"><br>A pre-purchase check that compares every module's mileage.</td>
+  </tr>
+</table>
+
+Every screenshot is from the demo cars, rendered on each change. More are on the [screenshots branch](https://github.com/Expos-AI/Klemme15/tree/screenshots).
 
 ## At a glance
 
@@ -48,7 +67,9 @@ The name comes from terminal 15 (Klemme 15 in BMW's wiring diagrams), the wire t
 
 ## Status
 
-It's a beta. It has been tested on a 2006 E90 325i over D-CAN: the quick test, reading and clearing faults (Shadow and Info memory included), the dash message history, live data, the fuel trim test and battery registration. In EDIABAS mode (with your own BMW files) the quick test with BMW's fault texts and the brake fluid, spark plug and vehicle check resets have been tested too. The rest is built from published research on each module and checked against simulated cars until someone tries it on a real one. Anything that drives a part or writes to a module, battery registration included, stays behind the experimental switch until it's been confirmed on a car. If you'd like to help with that, the [tester guide](docs/BETA.md) says what to try.
+It's a beta. It has been tested on a 2006 E90 325i over D-CAN: the quick test, reading and clearing faults (Shadow and Info memory included), the dash message history, live data, the fuel trim test and battery registration. In EDIABAS mode (with your own BMW files) the quick test with BMW's fault texts and the brake fluid, spark plug and vehicle check resets have been tested too. The rest is built from published research on each module and checked against simulated cars until someone tries it on a real one. Anything that drives a part or writes to a module, battery registration included, stays behind the experimental switch until it's been confirmed on a car.
+
+Nobody has reported on an E39, E53, E85, E83, E38 or E36 yet. If you own one and a K+DCAN cable, one quick test and its log tell more than weeks of research, and the [tester guide](docs/BETA.md) says what to try.
 
 ## Will it work on my car?
 
@@ -114,28 +135,11 @@ No car nearby? Pick any model and press Open demo car.
 
 ## What it does
 
-<table>
-  <tr>
-    <td width="50%"><img src="https://github.com/Expos-AI/Klemme15/raw/screenshots/17-faults-guide.png" alt="A fault explained in plain words, with troubleshooting steps"><br>Each fault in plain words, with what to check, in order.</td>
-    <td width="50%"><img src="https://github.com/Expos-AI/Klemme15/raw/screenshots/19-tests.png" alt="The fuel trim test with its graph and verdict"><br>Guided tests that graph the engine and end with a verdict.</td>
-  </tr>
-  <tr>
-    <td><img src="https://github.com/Expos-AI/Klemme15/raw/screenshots/26-chain-verdict.png" alt="The vacuum leak hunter's verdict"><br>Step-by-step checks that reason like a mechanic.</td>
-    <td><img src="https://github.com/Expos-AI/Klemme15/raw/screenshots/29-ghost-hunter.png" alt="The Ghost Hunter watching for a fault while driving"><br>The Ghost Hunter catches faults that only happen sometimes.</td>
-  </tr>
-  <tr>
-    <td><img src="https://github.com/Expos-AI/Klemme15/raw/screenshots/08-live.png" alt="Live data with a search box to add any value"><br>Live data, with any value the engine computer reports.</td>
-    <td><img src="https://github.com/Expos-AI/Klemme15/raw/screenshots/39-mileage-check.png" alt="The pre-purchase check comparing the mileage each module remembers"><br>A pre-purchase check that compares every module's mileage.</td>
-  </tr>
-</table>
-
-Every screenshot is from the demo cars, rendered on each change. More are on the [screenshots branch](https://github.com/Expos-AI/Klemme15/tree/screenshots).
-
 ### Finding out what's wrong
 
 The quick test finds every fitted module with one broadcast and reads its part number and fault memory. Klemme15 knows 45 E90-family modules and 23 E46 modules. Faults are sorted into fix now, worth checking and background, so ten codes don't turn into ten parts, and faults that share one cause (a low-voltage event, several modules that lost contact with the same one, faults stored at the same mileage) are grouped together.
 
-Each fault gets a meaning in plain words. Clear the faults and Klemme15 reads them again straight away: any fault that comes right back is marked active now, so you know which ones still have a cause, on every module, old ones included. 1,010 BMW codes are researched with sources: 484 for the E90 family (and shown on other families wherever the module version is the same), 403 for the E46 and the rest for the E60, E70 and E39, all 2,066 standard OBD-II codes are included, and any other code gets a meaning from its number range. BMW's own text for your exact module comes from the free [bmw-unified-db](https://github.com/gediz/bmw-unified-db) download or your own files ([how](docs/FAULT-DATA.md)).
+Each fault gets a meaning in plain words. You can [look up a BMW code on the website](https://expos-ai.github.io/Klemme15/fault-codes/) without installing anything. Clear the faults and Klemme15 reads them again straight away: any fault that comes right back is marked active now, so you know which ones still have a cause, on every module, old ones included. 1,010 BMW codes are researched with sources: 484 for the E90 family (and shown on other families wherever the module version is the same), 403 for the E46 and the rest for the E60, E70 and E39, all 2,066 standard OBD-II codes are included, and any other code gets a meaning from its number range. BMW's own text for your exact module comes from the free [bmw-unified-db](https://github.com/gediz/bmw-unified-db) download or your own files ([how](docs/FAULT-DATA.md)).
 
 The dash messages explain why the warning triangle is lit when no module has a code: 396 messages are covered, with how serious each one is and what to do ([details](docs/CHECK-CONTROL.md)). The cluster also remembers its last few dozen warnings with the mileage, and Klemme15 tells them as a timeline. Five systems complaining at the same moment is usually one voltage dip, not five faults.
 
@@ -206,9 +210,9 @@ GPL-3.0-or-later; see [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT). Contributio
 Klemme15 is free and will stay free, with nothing locked, no ads and no account. I build it in my own time because I think every owner should be able to find out what's wrong with their own car. Every report, star and kind word since the first release has kept it going, so thank you. If you'd like to help, here's what makes the biggest difference:
 
 - Tell me how it went on your car. A [test drive report](https://github.com/Expos-AI/Klemme15/issues/new?template=beta-report.yml) with your model, cable and what worked moves features from experimental to confirmed for every owner with the same car. Good news is just as useful as bad.
-- Report what's wrong. A [bug report](https://github.com/Expos-AI/Klemme15/issues/new/choose) with a snapshot of your car is usually enough to fix it. One E46 owner's logs and his shop's report are how Klemme15 learned to read every module on his car and name his airbag faults correctly ([#40](https://github.com/Expos-AI/Klemme15/issues/40)).
+- Report what's wrong. A [bug report](https://github.com/Expos-AI/Klemme15/issues/new/choose) with a snapshot of your car is usually enough to fix it. One E46 owner's logs and shop report are how Klemme15 learned to read every module on that car and name its airbag faults correctly ([#40](https://github.com/Expos-AI/Klemme15/issues/40)).
 - Tell another owner about it, in a forum, a group or the comments, or star the repository so others can find it.
-- If it saved you a trip to the shop and you'd like to say thanks, you can leave a tip with [PayPal](https://paypal.me/KindricC) or through [GitHub Sponsors](https://github.com/sponsors/Expos-AI). It's never expected, and it means a lot when it happens. A tip doesn't buy support or features, Klemme15 isn't a charity so it isn't tax-deductible, and it doesn't change that Klemme15 comes with no warranty ([license](LICENSE)).
+- If it saved you a trip to the shop and you'd like to say thanks, you can leave a tip with [PayPal](https://paypal.me/KindricC) or through [GitHub Sponsors](https://github.com/sponsors/Expos-AI). Tips go toward test cables and hardware, and toward signing the app so Windows and macOS stop warning about the download (Apple's membership alone is 99 US dollars a year). It's never expected, and it means a lot when it happens. A tip doesn't buy support or features, Klemme15 isn't a charity so it isn't tax-deductible, and it doesn't change that Klemme15 comes with no warranty ([license](LICENSE)).
 
 Thank you to everyone who has tested it on their car, sent a report, shared it with a friend or left a tip. You're the reason it keeps getting better.
 

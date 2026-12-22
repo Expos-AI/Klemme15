@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Written by scripts/build-code-pages.py from the app's own data. Change the data, not this file. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BMW E46 and E39 fault codes in plain words | Klemme15</title>
+  <meta name="description" content="641 BMW fault codes for the E46, E39 and E53 explained in plain words: MS42, MS43 and MSS54 engine computers, airbag, body module, immobiliser and gearbox.">
+  <link rel="canonical" href="https://expos-ai.github.io/Klemme15/fault-codes/e46.html">
+  <link rel="alternate" hreflang="en" href="https://expos-ai.github.io/Klemme15/fault-codes/e46.html">
+  <link rel="alternate" hreflang="de" href="https://expos-ai.github.io/Klemme15/de/fault-codes/e46.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://expos-ai.github.io/Klemme15/fault-codes/e46.html">
+  <meta property="og:title" content="BMW E46 and E39 fault codes in plain words">
+  <meta property="og:description" content="641 BMW fault codes for the E46, E39 and E53 explained in plain words: MS42, MS43 and MSS54 engine computers, airbag, body module, immobiliser and gearbox.">
+  <meta property="og:image" content="https://expos-ai.github.io/Klemme15/brand/klemme15-social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#EDEFEA">
+  <link rel="icon" href="../brand/klemme15-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper: #EDEFEA; --paper-deep: #E1E5DD; --ink: #14233A; --ink-soft: #4B576A; --rule: #B9C0BC; --wire15: #1D7546;
+      --wide: "Archivo", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace; }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 150px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--wide); font-size: 18px; line-height: 1.55; }
+    a { color: var(--wire15); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--wire15); outline-offset: 3px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    h1, h2 { font-stretch: 125%; font-weight: 800; letter-spacing: -0.01em; line-height: 1.08; margin: 0; }
+    h1 { font-size: clamp(34px, 5vw, 60px); max-width: 18ch; }
+    h2 { font-size: clamp(23px, 2.6vw, 30px); }
+    p { margin: 0 0 1em; max-width: 70ch; }
+    .lede { font-size: 20px; color: var(--ink-soft); margin-top: 18px; }
+    .small { font-size: 15px; color: var(--ink-soft); }
+    header { border-bottom: 2px solid var(--ink); }
+    header .wrap { display: flex; align-items: center; gap: 10px 24px; min-height: 58px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-stretch: 125%; font-weight: 800; font-size: 20px; }
+    header nav { margin-left: auto; display: flex; gap: 20px; font-size: 16px; }
+    header nav a { color: var(--ink); text-decoration: none; padding: 6px 0; }
+    header nav a.get { color: var(--wire15); font-weight: 700; }
+    .top { padding-top: 48px; padding-bottom: 26px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 8px; }
+    .tabs [aria-current] { font-weight: 700; color: var(--ink); }
+    .find { position: sticky; top: 0; z-index: 5; background: var(--paper); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 14px 0; }
+    .find .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+    .find label { font-weight: 700; }
+    .find input { font: inherit; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 3px; padding: 9px 12px; width: 300px; max-width: 100%; }
+    .jump { columns: 3 260px; column-gap: 36px; list-style: none; margin: 14px 0 0; padding: 0; font-size: 16px; }
+    .jump li { margin-bottom: 5px; break-inside: avoid; }
+    .module { padding: 40px 0 0; }
+    .module > p { margin: 6px 0 12px; }
+    .code { display: grid; grid-template-columns: 92px minmax(0, 1fr); border-top: 1px solid var(--rule); padding: 11px 0; }
+    .code > b { font-family: var(--mono); font-weight: 500; font-size: 18px; }
+    .code p { margin: 0; }
+    .code p + p { font-size: 16px; color: var(--ink-soft); margin-top: 3px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 560px) { .code { grid-template-columns: 66px minmax(0, 1fr); } .find input { width: 100%; } }
+    .read { margin-top: 56px; padding: 44px 0 34px; background: var(--paper-deep); border-top: 2px solid var(--ink); }
+    .read h2 { margin-bottom: 12px; }
+    .button { display: inline-block; padding: 12px 20px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 700; border-radius: 3px; margin-right: 18px; }
+    .button:hover { background: var(--wire15); }
+    .read h2 ~ h2 { margin-top: 40px; }
+    footer { border-top: 2px solid var(--ink); padding: 28px 0 44px; font-size: 15px; color: var(--ink-soft); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../brand/klemme15-icon.svg" alt="" width="30" height="30">Klemme15</a>
+      <nav aria-label="Main"><a href="../de/fault-codes/e46.html" lang="de" hreflang="de">Deutsch</a><a class="get" href="../#download">Download</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="wrap top">
+      <h1>BMW E46 and E39 fault codes in plain words</h1>
+      <p class="lede">The two-digit codes in the modules of an E46, E39 or E53. The same number means something different in each module, and even in each version of a module, so find your module first.</p>
+      <div class="tabs"><a href="./">E90, E60 and E70 (four digits)</a><a href="e46.html" aria-current="page">E46 and E39 (two digits)</a></div>
+    </div>
+    <div class="find"><div class="wrap"><label for="q">Code or word</label><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="3D, or window"></div></div>
+    <div class="wrap">
+    <div id="start" class="module">
+      <h2>Modules</h2>
+      <ul class="jump"><li><a href="#e46-dme-ms42">Engine (DME), MS42 (M52TU)</a></li><li><a href="#e46-dme-ms43">Engine (DME), MS43 (M54)</a></li><li><a href="#e46-dme-mss54">Engine (DME), MSS54 (S54)</a></li><li><a href="#e46-ews-ews">Immobilizer (EWS), EWS 3.3</a></li><li><a href="#e46-gm5">General module (GM5 / ZKE), E46</a></li><li><a href="#e46-mrs-mrs3">Airbag (MRS), MRS3</a></li><li><a href="#e39-egs-gs">Automatic transmission (EGS), GS 8.60.2 (ZF 5HP24)</a></li></ul>
+    </div>
+    <p id="none" class="module" aria-live="polite" hidden>Nothing here matches that. The app also knows the 2,066 standard OBD-II codes (the ones that start with P, B, C or U) and gives any other BMW code a meaning from its number range.</p>
+    <section class="module" id="e46-dme-ms42">
+      <h2>Engine (DME), MS42 (M52TU)</h2>
+      <p class="small">Cars: E46, E39, E36. 128 meanings.</p>
+      <div class="code"><b>01</b><div><p>Ignition coil circuit of cylinder 2 has a fault.</p><p>Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad. One source so far.</p></div></div>
+      <div class="code"><b>02</b><div><p>Ignition coil circuit of cylinder 4 has a fault.</p><p>Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad. One source so far.</p></div></div>
+      <div class="code"><b>03</b><div><p>Ignition coil circuit of cylinder 6 has a fault.</p><p>Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad. One source so far.</p></div></div>
+      <div class="code"><b>05</b><div><p>Fuel injector circuit of cylinder 2 has a fault.</p><p>Check the injector&#x27;s plug and wiring first. One source so far.</p></div></div>
+      <div class="code"><b>06</b><div><p>Fuel injector circuit of cylinder 1 has a fault.</p><p>Check the injector&#x27;s plug and wiring first. One source so far.</p></div></div>
+      <div class="code"><b>08</b><div><p>Air mass meter: no usable signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>0A</b><div><p>Engine coolant temperature sensor: no usable signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>0B</b><div><p>Coolant temperature sensor at the radiator outlet: no usable signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>0C</b><div><p>The coolant temperature reading is higher than is plausible.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>0E</b><div><p>Intake air temperature sensor: no usable signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>12</b><div><p>Exhaust camshaft position sensor: no usable signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>13</b><div><p>Exhaust VANOS solenoid valve: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>15</b><div><p>Intake VANOS solenoid valve: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>16</b><div><p>Fuel injector circuit of cylinder 3 has a fault.</p><p>Check the injector&#x27;s plug and wiring first. One source so far.</p></div></div>
+      <div class="code"><b>17</b><div><p>Fuel injector circuit of cylinder 6 has a fault.</p><p>Check the injector&#x27;s plug and wiring first. One source so far.</p></div></div>
+      <div class="code"><b>18</b><div><p>Fuel injector circuit of cylinder 4 has a fault.</p><p>Check the injector&#x27;s plug and wiring first. One source so far.</p></div></div>
+      <div class="code"><b>19</b><div><p>Oxygen sensor heater before the catalytic converter, bank 1: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>1B</b><div><p>Idle control valve: electrical fault in its closing coil.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>1D</b><div><p>Ignition coil circuit of cylinder 1 has a fault.</p><p>Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad. One source so far.</p></div></div>
+      <div class="code"><b>1E</b><div><p>Ignition coil circuit of cylinder 3 has a fault.</p><p>Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad. One source so far.</p></div></div>
+      <div class="code"><b>1F</b><div><p>Ignition coil circuit of cylinder 5 has a fault.</p><p>Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad. One source so far.</p></div></div>
+      <div class="code"><b>21</b><div><p>Fuel injector circuit of cylinder 5 has a fault.</p><p>Check the injector&#x27;s plug and wiring first. One source so far.</p></div></div>
+      <div class="code"><b>23</b><div><p>Secondary air pump relay: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>26</b><div><p>Clutch switch: signal fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>27</b><div><p>The brake light switch&#x27;s two signals don&#x27;t fit together.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>28</b><div><p>The brake light switch and the accelerator position don&#x27;t fit together.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>32</b><div><p>Fuel circuit changeover valve (3/2-way valve): electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>35</b><div><p>Idle control valve: electrical fault in its opening coil.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>37</b><div><p>Oxygen sensor heater before the catalytic converter, bank 2: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>38</b><div><p>The resistor the engine computer uses to watch the ignition has a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>39</b><div><p>Knock sensor 1: no usable signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>3B</b><div><p>Knock sensor 2: no usable signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>3D</b><div><p>Oxygen sensor heater after the catalytic converter, bank 2: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>3E</b><div><p>Secondary air valve: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>41</b><div><p>Intake camshaft position sensor: no usable signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>44</b><div><p>Tank vent valve: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>45</b><div><p>Fuel pump relay: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>4A</b><div><p>Air conditioning compressor: electrical fault in its control.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>4F</b><div><p>Oxygen sensor heater after the catalytic converter, bank 1: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>53</b><div><p>Crankshaft sensor: no usable signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>64</b><div><p>The engine computer failed its self-test.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>67</b><div><p>The intake VANOS doesn&#x27;t reach its end position.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>68</b><div><p>The exhaust VANOS doesn&#x27;t reach its end position.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>69</b><div><p>The intake VANOS doesn&#x27;t reach the position the engine computer asks for.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>6A</b><div><p>The exhaust VANOS doesn&#x27;t reach the position the engine computer asks for.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>6D</b><div><p>Electric throttle: its control signal isn&#x27;t plausible.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>6E</b><div><p>Accelerator position: sensor 1 has a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>6F</b><div><p>Accelerator position: sensor 2 has a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>70</b><div><p>Electric throttle: position sensor 1 has a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>71</b><div><p>Electric throttle: position sensor 2 has a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>72</b><div><p>Electric throttle: electrical fault at its motor.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>73</b><div><p>Supply voltage 1 for the accelerator and throttle position sensors is off.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>74</b><div><p>Supply voltage 2 for the accelerator and throttle position sensors is off.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>75</b><div><p>Accelerator position: its two sensors disagree.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>76</b><div><p>Electric throttle: its two position sensors disagree.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>77</b><div><p>Electric throttle: it moves stiffly or jams.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>78</b><div><p>The accelerator position and the throttle position don&#x27;t fit together.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>7A</b><div><p>Engine oil temperature sensor: signal fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>7B</b><div><p>Heated thermostat: electrical fault in its heater circuit.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>7C</b><div><p>Intake resonance flap (DISA) valve: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>7D</b><div><p>Electric radiator fan: electrical fault in its control.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>7E</b><div><p>Tank leak test pump: electrical fault at its valve.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>82</b><div><p>Message 1 from the stability control didn&#x27;t arrive on the CAN bus.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>83</b><div><p>Message 2 from the instrument cluster didn&#x27;t arrive on the CAN bus.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>84</b><div><p>Message 3 from the instrument cluster didn&#x27;t arrive on the CAN bus.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>85</b><div><p>Message 3 from the stability control didn&#x27;t arrive on the CAN bus.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>8C</b><div><p>Tank leak test pump: its contact doesn&#x27;t close.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>8D</b><div><p>Tank leak test pump: its contact doesn&#x27;t open.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>8E</b><div><p>Tank leak test pump: its contact no longer closes.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>8F</b><div><p>The line between the fuel tank and the charcoal canister is blocked.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>90</b><div><p>Large leak found in the fuel vapour system.</p><p>Check the filler cap and its seal first. One source so far.</p></div></div>
+      <div class="code"><b>91</b><div><p>Small leak found in the fuel vapour system.</p><p>Check the filler cap and its seal first. One source so far.</p></div></div>
+      <div class="code"><b>92</b><div><p>Very small leak (0.5 mm) found in the fuel vapour system.</p><p>Check the filler cap and its seal first. One source so far.</p></div></div>
+      <div class="code"><b>95</b><div><p>The measured air mass doesn&#x27;t fit the accelerator position.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>96</b><div><p>Oxygen sensor before the catalytic converter, bank 1: signal too high.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>97</b><div><p>Oxygen sensor before the catalytic converter, bank 1: signal too low.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>98</b><div><p>Oxygen sensor before the catalytic converter, bank 1: no signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>99</b><div><p>Oxygen sensor before the catalytic converter, bank 2: signal too high.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>9A</b><div><p>Oxygen sensor before the catalytic converter, bank 2: signal too low.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>9B</b><div><p>Oxygen sensor before the catalytic converter, bank 2: no signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>9C</b><div><p>Oxygen sensor after the catalytic converter, bank 1: signal too high.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>9D</b><div><p>Oxygen sensor after the catalytic converter, bank 1: signal too low.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>9F</b><div><p>Oxygen sensor after the catalytic converter, bank 2: signal too high.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A0</b><div><p>Oxygen sensor after the catalytic converter, bank 2: signal too low.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A8</b><div><p>Thermostat stuck open: the engine doesn&#x27;t get properly warm.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A9</b><div><p>Electric throttle: switched off by the engine computer after a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>AA</b><div><p>The engine computer reports a fault inside itself.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>AB</b><div><p>Electric throttle: the system&#x27;s self-check found something implausible.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>AC</b><div><p>Accelerator position: sensors 1 and 2 are shorted together.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>AD</b><div><p>Electric throttle: position sensors 1 and 2 are shorted together.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>AE</b><div><p>Electric throttle: one of its position sensors has a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>AF</b><div><p>Accelerator position: the learned rest position of sensor 1 is off.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>B0</b><div><p>Accelerator position: the learned rest position of sensor 2 is off.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>BA</b><div><p>Oxygen sensor before the catalytic converter, bank 1: its signal swings too little.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>BB</b><div><p>Oxygen sensor before the catalytic converter, bank 2: its signal swings too little.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>BC</b><div><p>Oxygen sensor heater before the catalytic converter, bank 1: too little heat.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>BD</b><div><p>Oxygen sensor heater before the catalytic converter, bank 2: too little heat.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>BE</b><div><p>Oxygen sensor heater after the catalytic converter, bank 1: too little heat.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>BF</b><div><p>Oxygen sensor heater after the catalytic converter, bank 2: too little heat.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>CA</b><div><p>Fuel mixture, bank 1: the correction has reached its limit.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>CB</b><div><p>Fuel mixture, bank 2: the correction has reached its limit.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>CC</b><div><p>The idle speed doesn&#x27;t fit the measured air: probably a vacuum leak.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>D3</b><div><p>Idle control valve: mechanical fault, it&#x27;s sticking or blocked.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>D6</b><div><p>No vehicle speed signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>D7</b><div><p>Oxygen sensor after the catalytic converter, bank 1: no signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>D8</b><div><p>Oxygen sensor after the catalytic converter, bank 2: no signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>D9</b><div><p>No messages from the automatic gearbox on the CAN bus.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>DB</b><div><p>The engine computer found a fault on the CAN bus.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>DE</b><div><p>The coolant temperature reading doesn&#x27;t fit how the engine is running.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E3</b><div><p>Fuel mixture, bank 1: the engine computer has to correct too much.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E4</b><div><p>Fuel mixture, bank 2: the engine computer has to correct too much.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E5</b><div><p>Oxygen sensor before the catalytic converter, bank 1: its signal switches at the wrong rate.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E6</b><div><p>Oxygen sensor before the catalytic converter, bank 2: its signal switches at the wrong rate.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E7</b><div><p>Oxygen sensor before the catalytic converter, bank 1: it reacts too slowly.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E8</b><div><p>Oxygen sensor before the catalytic converter, bank 2: it reacts too slowly.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E9</b><div><p>Catalytic converter, bank 1: it cleans the exhaust less well than it should.</p><p>Fix misfire, mixture and oxygen sensor faults first: they can set this one. One source so far.</p></div></div>
+      <div class="code"><b>EA</b><div><p>Catalytic converter, bank 2: it cleans the exhaust less well than it should.</p><p>Fix misfire, mixture and oxygen sensor faults first: they can set this one. One source so far.</p></div></div>
+      <div class="code"><b>EE</b><div><p>Misfires on cylinder 1.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>EF</b><div><p>Misfires on cylinder 2.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>F0</b><div><p>Misfires on cylinder 3.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>F1</b><div><p>Misfires on cylinder 4.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>F2</b><div><p>Misfires on cylinder 5.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>F3</b><div><p>Misfires on cylinder 6.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>F4</b><div><p>The engine isn&#x27;t running evenly: misfires can&#x27;t be pinned to one cylinder.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>F5</b><div><p>Secondary air system, bank 1: too little air.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>F6</b><div><p>Secondary air system, bank 2: too little air.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>F7</b><div><p>Secondary air valve: stuck open.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>FA</b><div><p>The tank vent system failed its self-test.</p><p>One source so far.</p></div></div>
+    </section>
+    <section class="module" id="e46-dme-ms43">
+      <h2>Engine (DME), MS43 (M54)</h2>
+      <p class="small">Cars: E46, E39, E53, E85. 142 meanings.</p>
+      <div class="code"><b>01</b><div><p>Ignition coil circuit of cylinder 2 has a fault.</p><p>Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad.</p></div></div>
+      <div class="code"><b>02</b><div><p>Ignition coil circuit of cylinder 4 has a fault.</p><p>Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad.</p></div></div>
+      <div class="code"><b>03</b><div><p>Ignition coil circuit of cylinder 6 has a fault.</p><p>Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad.</p></div></div>
+      <div class="code"><b>05</b><div><p>Fuel injector circuit of cylinder 2 has a fault.</p><p>Check the injector&#x27;s plug and wiring first. One source so far.</p></div></div>
+      <div class="code"><b>06</b><div><p>Fuel injector circuit of cylinder 1 has a fault.</p><p>Check the injector&#x27;s plug and wiring first. One source so far.</p></div></div>
+      <div class="code"><b>08</b><div><p>Air mass meter: no usable signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>0A</b><div><p>Engine coolant temperature sensor: no usable signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>0B</b><div><p>Coolant temperature sensor at the radiator outlet: no usable signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>0C</b><div><p>The coolant temperature reading is higher than is plausible.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>0D</b><div><p>The coolant temperature reading at the radiator outlet isn&#x27;t plausible.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>0E</b><div><p>Intake air temperature sensor: no usable signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>10</b><div><p>The intake air temperature reading isn&#x27;t plausible.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>11</b><div><p>The engine coolant temperature reading isn&#x27;t plausible.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>12</b><div><p>Exhaust camshaft position sensor: no usable signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>13</b><div><p>Exhaust VANOS solenoid valve: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>15</b><div><p>Intake VANOS solenoid valve: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>16</b><div><p>Fuel injector circuit of cylinder 3 has a fault.</p><p>Check the injector&#x27;s plug and wiring first. One source so far.</p></div></div>
+      <div class="code"><b>17</b><div><p>Fuel injector circuit of cylinder 6 has a fault.</p><p>Check the injector&#x27;s plug and wiring first. One source so far.</p></div></div>
+      <div class="code"><b>18</b><div><p>Fuel injector circuit of cylinder 4 has a fault.</p><p>Check the injector&#x27;s plug and wiring first. One source so far.</p></div></div>
+      <div class="code"><b>19</b><div><p>Oxygen sensor heater before the catalytic converter, bank 1: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>1B</b><div><p>Idle control valve: electrical fault in its closing coil.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>1D</b><div><p>Ignition coil circuit of cylinder 1 has a fault.</p><p>Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad.</p></div></div>
+      <div class="code"><b>1E</b><div><p>Ignition coil circuit of cylinder 3 has a fault.</p><p>Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad.</p></div></div>
+      <div class="code"><b>1F</b><div><p>Ignition coil circuit of cylinder 5 has a fault.</p><p>Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad.</p></div></div>
+      <div class="code"><b>21</b><div><p>Fuel injector circuit of cylinder 5 has a fault.</p><p>Check the injector&#x27;s plug and wiring first. One source so far.</p></div></div>
+      <div class="code"><b>23</b><div><p>Secondary air pump relay: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>24</b><div><p>Main relay of the engine computer: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>25</b><div><p>Main relay of the engine computer: it switches too late.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>26</b><div><p>Clutch switch: signal fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>27</b><div><p>The brake light switch&#x27;s two signals don&#x27;t fit together.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>2A</b><div><p>Steering wheel buttons: their signal isn&#x27;t plausible.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>2B</b><div><p>Steering wheel buttons: a button has a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>2D</b><div><p>Steering wheel buttons: fault in their connection to the engine computer.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>2F</b><div><p>The engine computer limited the torque (monitoring level 1).</p><p>One source so far.</p></div></div>
+      <div class="code"><b>30</b><div><p>The engine computer failed its self-test.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>31</b><div><p>The engine computer&#x27;s torque monitoring found a fault (level 2).</p><p>One source so far.</p></div></div>
+      <div class="code"><b>32</b><div><p>The engine computer&#x27;s check of its own reactions found a fault (level 2).</p><p>One source so far.</p></div></div>
+      <div class="code"><b>33</b><div><p>The engine computer asked for a restart of itself.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>34</b><div><p>Exhaust flap valve: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>35</b><div><p>Idle control valve: electrical fault in its opening coil.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>37</b><div><p>Oxygen sensor heater before the catalytic converter, bank 2: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>38</b><div><p>The resistor the engine computer uses to watch the ignition has a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>39</b><div><p>Knock sensor 1: no usable signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>3A</b><div><p>The engine computer failed its self-test.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>3B</b><div><p>Knock sensor 2: no usable signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>3D</b><div><p>Oxygen sensor heater after the catalytic converter, bank 2: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>3E</b><div><p>Secondary air valve: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>3F</b><div><p>Outside temperature signal over the CAN bus: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>40</b><div><p>The outside temperature isn&#x27;t plausible.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>41</b><div><p>Intake camshaft position sensor: no usable signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>42</b><div><p>The engine computer reports a fault inside itself.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>43</b><div><p>The engine computer reports a fault inside itself.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>44</b><div><p>Tank vent valve: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>45</b><div><p>Fuel pump relay: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>46</b><div><p>The engine computer reports a fault inside itself.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>47</b><div><p>The engine computer reports a fault inside itself.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>4A</b><div><p>Air conditioning compressor: electrical fault in its control.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>4F</b><div><p>Oxygen sensor heater after the catalytic converter, bank 1: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>53</b><div><p>Crankshaft sensor: no usable signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>5A</b><div><p>Exhaust gas temperature before the catalytic converter, bank 1: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>5B</b><div><p>Exhaust gas temperature before the catalytic converter, bank 2: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>5C</b><div><p>Exhaust gas temperature after the catalytic converter, bank 1: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>5D</b><div><p>Exhaust gas temperature after the catalytic converter, bank 2: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>5E</b><div><p>Secondary air system: fault with its air mass sensor.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>5F</b><div><p>Secondary air system: the valve or its hose is blocked.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>60</b><div><p>Secondary air pump: it doesn&#x27;t work as it should.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>61</b><div><p>Secondary air system: too little air flows.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>62</b><div><p>Secondary air system: too much air flows.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>63</b><div><p>Secondary air valve: stuck open.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>64</b><div><p>The engine computer failed its self-test.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>67</b><div><p>The intake VANOS has a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>68</b><div><p>The exhaust VANOS has a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>69</b><div><p>The intake VANOS doesn&#x27;t reach the right position.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>6A</b><div><p>The exhaust VANOS doesn&#x27;t reach the right position.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>6D</b><div><p>Electric throttle: its signals aren&#x27;t plausible.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>6E</b><div><p>Accelerator position: sensor 1 has a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>6F</b><div><p>Accelerator position: sensor 2 has a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>70</b><div><p>Electric throttle: position sensor 1 has a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>71</b><div><p>Electric throttle: position sensor 2 has a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>72</b><div><p>Electric throttle: fault in the circuit that drives its motor.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>75</b><div><p>Accelerator position: its two sensors disagree.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>76</b><div><p>Electric throttle: position sensor 1 and the measured air mass don&#x27;t fit together.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>77</b><div><p>Electric throttle: position sensor 2 and the measured air mass don&#x27;t fit together.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>7A</b><div><p>Engine oil temperature sensor: signal fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>7B</b><div><p>Heated thermostat: electrical fault in its heater circuit.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>7C</b><div><p>Intake resonance flap (DISA) valve: electrical fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>7D</b><div><p>Electric radiator fan: electrical fault in its control.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>7E</b><div><p>Tank leak test pump: electrical fault at its valve.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>80</b><div><p>The engine computer and the immobiliser (EWS) have a communication fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>81</b><div><p>SMG gearbox: its message to the engine computer has a fault on the CAN bus.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>82</b><div><p>A message from the stability control didn&#x27;t arrive on the CAN bus.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>83</b><div><p>A message from the instrument cluster didn&#x27;t arrive on the CAN bus.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>84</b><div><p>A message from the instrument cluster didn&#x27;t arrive on the CAN bus.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>85</b><div><p>A message from the stability control didn&#x27;t arrive on the CAN bus.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>86</b><div><p>SMG gearbox: its request to the engine computer isn&#x27;t plausible.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>87</b><div><p>Electric throttle: the engine computer has to learn its rest position again.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>88</b><div><p>Electric throttle: it failed the test of its spring and its emergency position.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>89</b><div><p>Steering angle signal over the CAN bus: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>8B</b><div><p>Fuel level signal over the CAN bus: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>8C</b><div><p>Tank leak test pump: fault in the circuit that drives it.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>8D</b><div><p>Fuel level sensor: fault noticed by the engine computer.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>8E</b><div><p>Tank leak test module (DMTL): fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>8F</b><div><p>Leak found in the fuel vapour system.</p><p>Check the filler cap and its seal first. One source so far.</p></div></div>
+      <div class="code"><b>92</b><div><p>Accelerator position: the supply voltage of sensor 1 is off.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>93</b><div><p>Accelerator position: the supply voltage of sensor 2 is off.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>95</b><div><p>The measured air mass doesn&#x27;t fit the accelerator position.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A0</b><div><p>Electric throttle: it sticks.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A1</b><div><p>Electric throttle: it sticks.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>A2</b><div><p>Electric throttle: it doesn&#x27;t follow the position the engine computer asks for.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>C4</b><div><p>Air pressure sensor for the outside air: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>C6</b><div><p>Catalytic converter, bank 1: it cleans too little after a start.</p><p>Fix misfire, mixture and oxygen sensor faults first: they can set this one. One source so far.</p></div></div>
+      <div class="code"><b>C7</b><div><p>Catalytic converter, bank 2: it cleans too little after a start.</p><p>Fix misfire, mixture and oxygen sensor faults first: they can set this one. One source so far.</p></div></div>
+      <div class="code"><b>CC</b><div><p>The idle speed isn&#x27;t plausible.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>D1</b><div><p>The engine computer got a faulty message from the immobiliser (EWS).</p><p>One source so far.</p></div></div>
+      <div class="code"><b>D2</b><div><p>Ignition monitoring: the resistor the engine computer measures the ignition with reports a fault.</p><p>If ignition coil faults are stored too, work on those first.</p></div></div>
+      <div class="code"><b>D3</b><div><p>Idle control valve: mechanical fault, it&#x27;s sticking or blocked.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>D6</b><div><p>No vehicle speed signal.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>D9</b><div><p>No messages from the automatic gearbox on the CAN bus.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>DB</b><div><p>The engine computer found a fault on the CAN bus.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>DC</b><div><p>Oxygen sensor before the catalytic converter, bank 1: its voltage is outside the normal range.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>DD</b><div><p>Oxygen sensor before the catalytic converter, bank 2: its voltage is outside the normal range.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>DF</b><div><p>Oxygen sensor after the catalytic converter, bank 1: its signal doesn&#x27;t switch as it should.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E0</b><div><p>Oxygen sensor after the catalytic converter, bank 2: its signal doesn&#x27;t switch as it should.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E1</b><div><p>Catalytic converter, bank 1: it cleans the exhaust less well than it should.</p><p>Fix misfire, mixture and oxygen sensor faults first: they can set this one. One source so far.</p></div></div>
+      <div class="code"><b>E2</b><div><p>Catalytic converter, bank 2: it cleans the exhaust less well than it should.</p><p>Fix misfire, mixture and oxygen sensor faults first: they can set this one. One source so far.</p></div></div>
+      <div class="code"><b>E3</b><div><p>Fuel mixture, bank 1: the engine computer has to correct too much.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E4</b><div><p>Fuel mixture, bank 2: the engine computer has to correct too much.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E5</b><div><p>Oxygen sensor before the catalytic converter, bank 1: its signal switches at the wrong rate.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E6</b><div><p>Oxygen sensor before the catalytic converter, bank 2: its signal switches at the wrong rate.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>E9</b><div><p>Catalytic converter, bank 1: it cleans the exhaust less well than it should.</p><p>Fix misfire, mixture and oxygen sensor faults first: they can set this one. One source so far.</p></div></div>
+      <div class="code"><b>EA</b><div><p>Catalytic converter, bank 2: it cleans the exhaust less well than it should.</p><p>Fix misfire, mixture and oxygen sensor faults first: they can set this one. One source so far.</p></div></div>
+      <div class="code"><b>EE</b><div><p>Misfires on cylinder 1.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>EF</b><div><p>Misfires on cylinder 2.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>F0</b><div><p>Misfires on cylinder 3.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>F1</b><div><p>Misfires on cylinder 4.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>F2</b><div><p>Misfires on cylinder 5.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>F3</b><div><p>Misfires on cylinder 6.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>F5</b><div><p>Secondary air system, bank 1: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>F6</b><div><p>Secondary air system, bank 2: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>F8</b><div><p>First catalytic converter, bank 1: it cleans the exhaust less well than it should.</p><p>Fix misfire, mixture and oxygen sensor faults first: they can set this one. One source so far.</p></div></div>
+      <div class="code"><b>F9</b><div><p>First catalytic converter, bank 2: it cleans the exhaust less well than it should.</p><p>Fix misfire, mixture and oxygen sensor faults first: they can set this one. One source so far.</p></div></div>
+      <div class="code"><b>FA</b><div><p>The tank vent system failed its self-test.</p><p>One source so far.</p></div></div>
+    </section>
+    <section class="module" id="e46-dme-mss54">
+      <h2>Engine (DME), MSS54 (S54)</h2>
+      <p class="small">Cars: E46 M3. 153 meanings.</p>
+      <div class="code"><b>01</b><div><p>Fuel pump relay: electrical fault.</p></div></div>
+      <div class="code"><b>02</b><div><p>Idle control valve: electrical fault in its closing coil.</p></div></div>
+      <div class="code"><b>03</b><div><p>Fuel injector circuit of cylinder 1 has a fault.</p><p>Check the injector&#x27;s plug and wiring first.</p></div></div>
+      <div class="code"><b>04</b><div><p>Fuel injector circuit of cylinder 3 has a fault.</p><p>Check the injector&#x27;s plug and wiring first.</p></div></div>
+      <div class="code"><b>05</b><div><p>Fuel injector circuit of cylinder 2 has a fault.</p><p>Check the injector&#x27;s plug and wiring first.</p></div></div>
+      <div class="code"><b>07</b><div><p>Intake camshaft position sensor: signal fault.</p></div></div>
+      <div class="code"><b>09</b><div><p>Knock sensor for cylinders 1 and 2: signal fault.</p></div></div>
+      <div class="code"><b>0A</b><div><p>Exhaust camshaft position sensor: signal fault.</p></div></div>
+      <div class="code"><b>0C</b><div><p>Oxygen sensor before the catalytic converter, cylinders 4 to 6: signal fault.</p></div></div>
+      <div class="code"><b>0D</b><div><p>Oxygen sensor before the catalytic converter, cylinders 1 to 3: signal fault.</p></div></div>
+      <div class="code"><b>0E</b><div><p>Tank leak test module (DMTL): fault with its heater.</p></div></div>
+      <div class="code"><b>0F</b><div><p>The camshaft sensor and the crankshaft sensor don&#x27;t fit together in time.</p></div></div>
+      <div class="code"><b>10</b><div><p>Crankshaft sensor: signal fault.</p></div></div>
+      <div class="code"><b>11</b><div><p>SMG gearbox: fault in the shift sequence.</p></div></div>
+      <div class="code"><b>13</b><div><p>Secondary air pump relay: electrical fault.</p></div></div>
+      <div class="code"><b>14</b><div><p>Starter relay: fault.</p></div></div>
+      <div class="code"><b>15</b><div><p>Exhaust VANOS: fault with the valve that moves the camshaft towards retard.</p></div></div>
+      <div class="code"><b>16</b><div><p>Exhaust VANOS: fault with the valve that moves the camshaft towards advance.</p></div></div>
+      <div class="code"><b>17</b><div><p>Ignition coil circuit of cylinder 2 has a fault.</p><p>Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad.</p></div></div>
+      <div class="code"><b>18</b><div><p>Ignition coil circuit of cylinder 3 has a fault.</p><p>Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad.</p></div></div>
+      <div class="code"><b>19</b><div><p>Ignition coil circuit of cylinder 1 has a fault.</p><p>Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad.</p></div></div>
+      <div class="code"><b>1B</b><div><p>Tank leak test module (DMTL): fault with its valve.</p></div></div>
+      <div class="code"><b>1D</b><div><p>Idle control valve: electrical fault in its opening coil.</p></div></div>
+      <div class="code"><b>1F</b><div><p>Fuel injector circuit of cylinder 5 has a fault.</p><p>Check the injector&#x27;s plug and wiring first.</p></div></div>
+      <div class="code"><b>20</b><div><p>Fuel injector circuit of cylinder 6 has a fault.</p><p>Check the injector&#x27;s plug and wiring first.</p></div></div>
+      <div class="code"><b>21</b><div><p>Fuel injector circuit of cylinder 4 has a fault.</p><p>Check the injector&#x27;s plug and wiring first.</p></div></div>
+      <div class="code"><b>24</b><div><p>Tank vent valve: electrical fault.</p></div></div>
+      <div class="code"><b>25</b><div><p>Oxygen sensor heater before the catalytic converter, cylinders 1 to 3: electrical fault.</p></div></div>
+      <div class="code"><b>26</b><div><p>Oxygen sensor heater before the catalytic converter, cylinders 4 to 6: electrical fault.</p></div></div>
+      <div class="code"><b>27</b><div><p>Oxygen sensor heater after the catalytic converter, cylinders 1 to 3: electrical fault.</p></div></div>
+      <div class="code"><b>28</b><div><p>Oxygen sensor heater after the catalytic converter, cylinders 4 to 6: electrical fault.</p></div></div>
+      <div class="code"><b>29</b><div><p>Air mass meter: signal fault.</p></div></div>
+      <div class="code"><b>2A</b><div><p>Vehicle speed signal: fault.</p></div></div>
+      <div class="code"><b>2B</b><div><p>Coolant temperature sensor at the radiator outlet: signal fault.</p></div></div>
+      <div class="code"><b>2C</b><div><p>Oil level sensor: signal fault.</p></div></div>
+      <div class="code"><b>2D</b><div><p>Electric throttle: fault with its motor.</p></div></div>
+      <div class="code"><b>32</b><div><p>Ignition coil circuit of cylinder 4 has a fault.</p><p>Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad.</p></div></div>
+      <div class="code"><b>33</b><div><p>Ignition coil circuit of cylinder 6 has a fault.</p><p>Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad.</p></div></div>
+      <div class="code"><b>34</b><div><p>Ignition coil circuit of cylinder 5 has a fault.</p><p>Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad.</p></div></div>
+      <div class="code"><b>35</b><div><p>Electric radiator fan: fault in its control.</p></div></div>
+      <div class="code"><b>36</b><div><p>Supply voltage from the main relay: fault.</p></div></div>
+      <div class="code"><b>3A</b><div><p>Supply voltage for the sensors: fault (circuit 1).</p></div></div>
+      <div class="code"><b>3B</b><div><p>Supply voltage for the sensors: fault (circuit 2).</p></div></div>
+      <div class="code"><b>3C</b><div><p>Accelerator position: sensor 1 has a fault.</p></div></div>
+      <div class="code"><b>3D</b><div><p>Accelerator position: sensor 2 has a fault.</p></div></div>
+      <div class="code"><b>3F</b><div><p>Secondary air valve: fault.</p></div></div>
+      <div class="code"><b>41</b><div><p>Electric throttle: fault with the position signals of the throttle and its motor.</p></div></div>
+      <div class="code"><b>42</b><div><p>The engine computer and the immobiliser (EWS) don&#x27;t communicate.</p></div></div>
+      <div class="code"><b>43</b><div><p>Intake VANOS: fault with the valve that moves the camshaft towards advance.</p></div></div>
+      <div class="code"><b>44</b><div><p>SMG gearbox: its safety function has stepped in.</p></div></div>
+      <div class="code"><b>45</b><div><p>Knock sensor for cylinders 3 and 4: signal fault.</p></div></div>
+      <div class="code"><b>48</b><div><p>Intake VANOS: fault with the valve that moves the camshaft towards retard.</p></div></div>
+      <div class="code"><b>49</b><div><p>Air mass meter: its signal isn&#x27;t plausible.</p></div></div>
+      <div class="code"><b>4C</b><div><p>Air pressure sensor inside the engine computer: fault.</p></div></div>
+      <div class="code"><b>4D</b><div><p>Intake air temperature sensor: signal fault.</p></div></div>
+      <div class="code"><b>4E</b><div><p>Engine coolant temperature sensor: signal fault.</p></div></div>
+      <div class="code"><b>4F</b><div><p>Exhaust gas temperature sensor: signal fault.</p></div></div>
+      <div class="code"><b>50</b><div><p>Gear detection switch: fault.</p></div></div>
+      <div class="code"><b>51</b><div><p>Steering wheel buttons: fault in their connection to the engine computer.</p></div></div>
+      <div class="code"><b>52</b><div><p>Exhaust flap: fault in its control.</p></div></div>
+      <div class="code"><b>55</b><div><p>Electric throttle: fault with the position signal of the throttle.</p></div></div>
+      <div class="code"><b>56</b><div><p>CAN bus: no signal reaches the engine computer.</p></div></div>
+      <div class="code"><b>57</b><div><p>Oxygen sensor after the catalytic converter, cylinders 1 to 3: signal fault.</p></div></div>
+      <div class="code"><b>58</b><div><p>Oxygen sensor after the catalytic converter, cylinders 4 to 6: signal fault.</p></div></div>
+      <div class="code"><b>59</b><div><p>The engine computer reports a fault inside itself.</p></div></div>
+      <div class="code"><b>5C</b><div><p>Oxygen sensor after the catalytic converter, cylinders 1 to 3: its voltage is outside the normal range.</p></div></div>
+      <div class="code"><b>5D</b><div><p>Oxygen sensor after the catalytic converter, cylinders 4 to 6: its voltage is outside the normal range.</p></div></div>
+      <div class="code"><b>60</b><div><p>The coolant temperature reading at the radiator outlet isn&#x27;t plausible.</p></div></div>
+      <div class="code"><b>63</b><div><p>The engine computer reports a fault inside itself.</p></div></div>
+      <div class="code"><b>69</b><div><p>The engine coolant temperature reading isn&#x27;t plausible.</p></div></div>
+      <div class="code"><b>6A</b><div><p>Brake light switch: signal fault.</p></div></div>
+      <div class="code"><b>6B</b><div><p>Electric throttle: it failed its self-test.</p></div></div>
+      <div class="code"><b>6F</b><div><p>Accelerator position: its two sensors disagree.</p></div></div>
+      <div class="code"><b>70</b><div><p>Accelerator position: its two sensors disagree.</p></div></div>
+      <div class="code"><b>74</b><div><p>Speed-dependent power steering (Servotronic): fault with its valve.</p></div></div>
+      <div class="code"><b>78</b><div><p>Electric throttle: its two position sensors disagree.</p></div></div>
+      <div class="code"><b>79</b><div><p>Electric throttle: both position sensors have a fault.</p></div></div>
+      <div class="code"><b>7A</b><div><p>The engine computer failed its self-test.</p></div></div>
+      <div class="code"><b>7B</b><div><p>SMG gearbox: no signal on the CAN bus.</p></div></div>
+      <div class="code"><b>7D</b><div><p>Oil level warning light: fault in its circuit.</p></div></div>
+      <div class="code"><b>7E</b><div><p>The fuel pump was switched off after a crash signal.</p></div></div>
+      <div class="code"><b>7F</b><div><p>Tank leak test module (DMTL): fault.</p></div></div>
+      <div class="code"><b>80</b><div><p>The idle speed is off target.</p></div></div>
+      <div class="code"><b>82</b><div><p>The immobiliser&#x27;s protection against tampering has reacted.</p></div></div>
+      <div class="code"><b>83</b><div><p>The stability control&#x27;s request to the engine computer isn&#x27;t plausible.</p></div></div>
+      <div class="code"><b>84</b><div><p>No messages from the stability control on the CAN bus.</p></div></div>
+      <div class="code"><b>85</b><div><p>No messages from the steering angle sensor on the CAN bus.</p></div></div>
+      <div class="code"><b>86</b><div><p>No messages from the instrument cluster on the CAN bus.</p></div></div>
+      <div class="code"><b>87</b><div><p>Vehicle speed signal: fault.</p></div></div>
+      <div class="code"><b>88</b><div><p>The idle speed control doesn&#x27;t work as it should.</p></div></div>
+      <div class="code"><b>89</b><div><p>Suction jet pump: fault.</p></div></div>
+      <div class="code"><b>8B</b><div><p>The cruise control was interrupted.</p></div></div>
+      <div class="code"><b>8C</b><div><p>The knock control is switched off or in protection mode.</p></div></div>
+      <div class="code"><b>8D</b><div><p>The fuel level isn&#x27;t plausible.</p></div></div>
+      <div class="code"><b>8E</b><div><p>Suction jet pump: it doesn&#x27;t work as it should.</p></div></div>
+      <div class="code"><b>8F</b><div><p>Fan in the electronics box: fault in its control.</p></div></div>
+      <div class="code"><b>90</b><div><p>Fuel mixture control, cylinders 1 to 3: fault.</p></div></div>
+      <div class="code"><b>91</b><div><p>Fuel mixture control, cylinders 4 to 6: fault.</p></div></div>
+      <div class="code"><b>96</b><div><p>The engine computer reports a fault inside itself.</p></div></div>
+      <div class="code"><b>97</b><div><p>The engine computer reports a fault inside itself.</p></div></div>
+      <div class="code"><b>98</b><div><p>The engine computer reports a fault inside itself.</p></div></div>
+      <div class="code"><b>9A</b><div><p>Crankcase breather: fault.</p></div></div>
+      <div class="code"><b>9B</b><div><p>The engine computer can&#x27;t save its learned values.</p></div></div>
+      <div class="code"><b>9C</b><div><p>The engine computer can&#x27;t save its learned values.</p></div></div>
+      <div class="code"><b>9D</b><div><p>The engine computer reports a fault inside itself.</p></div></div>
+      <div class="code"><b>9F</b><div><p>The engine computer reports a fault inside itself.</p></div></div>
+      <div class="code"><b>A0</b><div><p>The engine computer reports a fault inside itself.</p></div></div>
+      <div class="code"><b>A1</b><div><p>The engine computer reports a fault inside itself.</p></div></div>
+      <div class="code"><b>A3</b><div><p>The engine computer restarted, possibly because the engine was over-revved.</p></div></div>
+      <div class="code"><b>AA</b><div><p>Secondary air system: too little air flows.</p></div></div>
+      <div class="code"><b>AB</b><div><p>Secondary air valve: it doesn&#x27;t work as it should.</p></div></div>
+      <div class="code"><b>AC</b><div><p>VANOS high-pressure pump: fault.</p></div></div>
+      <div class="code"><b>AD</b><div><p>The start signal from the ignition switch is on all the time.</p></div></div>
+      <div class="code"><b>AE</b><div><p>Fuel mixture, cylinders 1 to 3: the correction has reached its limit.</p></div></div>
+      <div class="code"><b>AF</b><div><p>Fuel mixture, cylinders 4 to 6: the correction has reached its limit.</p></div></div>
+      <div class="code"><b>B0</b><div><p>The tank leak test was stopped because of moisture.</p></div></div>
+      <div class="code"><b>B2</b><div><p>Catalytic converter, cylinders 1 to 3: it cleans the exhaust less well than it should.</p><p>Fix misfire, mixture and oxygen sensor faults first: they can set this one.</p></div></div>
+      <div class="code"><b>B3</b><div><p>Catalytic converter, cylinders 4 to 6: it cleans the exhaust less well than it should.</p><p>Fix misfire, mixture and oxygen sensor faults first: they can set this one.</p></div></div>
+      <div class="code"><b>B4</b><div><p>Leak found in the fuel vapour system.</p><p>Check the filler cap and its seal first.</p></div></div>
+      <div class="code"><b>B5</b><div><p>The fuel filler cap is open or missing.</p></div></div>
+      <div class="code"><b>B8</b><div><p>The intake VANOS doesn&#x27;t work as it should.</p></div></div>
+      <div class="code"><b>B9</b><div><p>The exhaust VANOS doesn&#x27;t work as it should.</p></div></div>
+      <div class="code"><b>C2</b><div><p>Electric throttle: limp mode, set while the cruise control was on.</p></div></div>
+      <div class="code"><b>C3</b><div><p>The engine&#x27;s torque doesn&#x27;t match what the engine computer asked for.</p></div></div>
+      <div class="code"><b>C4</b><div><p>Misfires on cylinder 1; its injector was switched off.</p></div></div>
+      <div class="code"><b>C5</b><div><p>Misfires on cylinder 2; its injector was switched off.</p></div></div>
+      <div class="code"><b>C6</b><div><p>Misfires on cylinder 3; its injector was switched off.</p></div></div>
+      <div class="code"><b>C7</b><div><p>Misfires on cylinder 4; its injector was switched off.</p></div></div>
+      <div class="code"><b>C8</b><div><p>Misfires on cylinder 5; its injector was switched off.</p></div></div>
+      <div class="code"><b>C9</b><div><p>Misfires on cylinder 6; its injector was switched off.</p></div></div>
+      <div class="code"><b>CC</b><div><p>Misfires on several cylinders; injection was switched off.</p></div></div>
+      <div class="code"><b>CD</b><div><p>Misfires on cylinder 1.</p></div></div>
+      <div class="code"><b>CE</b><div><p>Misfires on cylinder 2.</p></div></div>
+      <div class="code"><b>CF</b><div><p>Misfires on cylinder 3.</p></div></div>
+      <div class="code"><b>D0</b><div><p>Misfires on cylinder 4.</p></div></div>
+      <div class="code"><b>D1</b><div><p>Misfires on cylinder 5.</p></div></div>
+      <div class="code"><b>D2</b><div><p>Misfires on cylinder 6.</p></div></div>
+      <div class="code"><b>D5</b><div><p>Misfires on several cylinders.</p></div></div>
+      <div class="code"><b>D6</b><div><p>Oxygen sensor before the catalytic converter, cylinders 1 to 3: its signal switches at the wrong rate.</p></div></div>
+      <div class="code"><b>D7</b><div><p>Oxygen sensor before the catalytic converter, cylinders 4 to 6: its signal switches at the wrong rate.</p></div></div>
+      <div class="code"><b>D8</b><div><p>Oxygen sensor before the catalytic converter, cylinders 1 to 3: it reacts too slowly.</p></div></div>
+      <div class="code"><b>D9</b><div><p>Oxygen sensor before the catalytic converter, cylinders 4 to 6: it reacts too slowly.</p></div></div>
+      <div class="code"><b>DA</b><div><p>Oxygen sensor before the catalytic converter, cylinders 1 to 3: the swing of its signal is wrong.</p></div></div>
+      <div class="code"><b>DB</b><div><p>Oxygen sensor before the catalytic converter, cylinders 4 to 6: the swing of its signal is wrong.</p></div></div>
+      <div class="code"><b>DC</b><div><p>The engine computer failed its self-test.</p></div></div>
+      <div class="code"><b>DD</b><div><p>Crankcase breather: it failed its test.</p></div></div>
+      <div class="code"><b>E0</b><div><p>The engine load signal isn&#x27;t plausible.</p></div></div>
+      <div class="code"><b>E1</b><div><p>The outside temperature isn&#x27;t plausible.</p></div></div>
+      <div class="code"><b>E2</b><div><p>The time value from the instrument cluster isn&#x27;t plausible.</p></div></div>
+      <div class="code"><b>E5</b><div><p>Electric throttle: it doesn&#x27;t follow the position the engine computer asks for.</p></div></div>
+      <div class="code"><b>E6</b><div><p>Electric throttle: its actual position doesn&#x27;t match the requested one.</p></div></div>
+      <div class="code"><b>E7</b><div><p>The engine computer failed its self-test.</p></div></div>
+      <div class="code"><b>E8</b><div><p>The tank vent system doesn&#x27;t work as it should.</p></div></div>
+    </section>
+    <section class="module" id="e46-ews-ews">
+      <h2>Immobilizer (EWS), EWS 3.3</h2>
+      <p class="small">Cars: E46, E83, E85. 48 meanings.</p>
+      <div class="code"><b>00</b><div><p>The immobiliser didn&#x27;t recognise key 0: its identification is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>01</b><div><p>The immobiliser didn&#x27;t accept key 0: its password is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>02</b><div><p>The immobiliser didn&#x27;t accept key 0: its changing code is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>03</b><div><p>The immobiliser accepted a larger step in the changing code of key 0.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>0E</b><div><p>The changing code between immobiliser and engine computer failed its check.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>0F</b><div><p>The immobiliser restarted after its supply came back.</p><p>Normal after the battery was disconnected or very low. One source so far.</p></div></div>
+      <div class="code"><b>10</b><div><p>The immobiliser didn&#x27;t recognise key 1: its identification is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>11</b><div><p>The immobiliser didn&#x27;t accept key 1: its password is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>12</b><div><p>The immobiliser didn&#x27;t accept key 1: its changing code is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>13</b><div><p>The immobiliser accepted a larger step in the changing code of key 1.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>1E</b><div><p>The immobiliser and the engine computer had a communication fault and lost their changing code.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>1F</b><div><p>The immobiliser restarted because of a fault inside itself.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>20</b><div><p>The immobiliser didn&#x27;t recognise key 2: its identification is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>21</b><div><p>The immobiliser didn&#x27;t accept key 2: its password is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>22</b><div><p>The immobiliser didn&#x27;t accept key 2: its changing code is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>23</b><div><p>The immobiliser accepted a larger step in the changing code of key 2.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>2F</b><div><p>The immobiliser restarted because of a fault inside itself.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>30</b><div><p>The immobiliser didn&#x27;t recognise key 3: its identification is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>31</b><div><p>The immobiliser didn&#x27;t accept key 3: its password is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>32</b><div><p>The immobiliser didn&#x27;t accept key 3: its changing code is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>33</b><div><p>The immobiliser accepted a larger step in the changing code of key 3.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>3F</b><div><p>The immobiliser restarted because of a fault inside itself.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>40</b><div><p>The immobiliser didn&#x27;t recognise key 4: its identification is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>41</b><div><p>The immobiliser didn&#x27;t accept key 4: its password is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>42</b><div><p>The immobiliser didn&#x27;t accept key 4: its changing code is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>43</b><div><p>The immobiliser accepted a larger step in the changing code of key 4.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>50</b><div><p>The immobiliser didn&#x27;t recognise key 5: its identification is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>51</b><div><p>The immobiliser didn&#x27;t accept key 5: its password is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>52</b><div><p>The immobiliser didn&#x27;t accept key 5: its changing code is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>53</b><div><p>The immobiliser accepted a larger step in the changing code of key 5.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>60</b><div><p>The immobiliser didn&#x27;t recognise key 6: its identification is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>61</b><div><p>The immobiliser didn&#x27;t accept key 6: its password is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>62</b><div><p>The immobiliser didn&#x27;t accept key 6: its changing code is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>63</b><div><p>The immobiliser accepted a larger step in the changing code of key 6.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>70</b><div><p>The immobiliser didn&#x27;t recognise key 7: its identification is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>71</b><div><p>The immobiliser didn&#x27;t accept key 7: its password is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>72</b><div><p>The immobiliser didn&#x27;t accept key 7: its changing code is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>73</b><div><p>The immobiliser accepted a larger step in the changing code of key 7.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>7F</b><div><p>The immobiliser restarted because of a fault inside itself.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>80</b><div><p>The immobiliser didn&#x27;t recognise key 8: its identification is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>81</b><div><p>The immobiliser didn&#x27;t accept key 8: its password is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>82</b><div><p>The immobiliser didn&#x27;t accept key 8: its changing code is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>83</b><div><p>The immobiliser accepted a larger step in the changing code of key 8.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>90</b><div><p>The immobiliser didn&#x27;t recognise key 9: its identification is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>91</b><div><p>The immobiliser didn&#x27;t accept key 9: its password is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>92</b><div><p>The immobiliser didn&#x27;t accept key 9: its changing code is wrong.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>93</b><div><p>The immobiliser accepted a larger step in the changing code of key 9.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>FF</b><div><p>The immobiliser restarted.</p><p>One source so far.</p></div></div>
+    </section>
+    <section class="module" id="e46-gm5">
+      <h2>General module (GM5 / ZKE), E46</h2>
+      <p class="small">84 meanings.</p>
+      <div class="code"><b>00</b><div><p>Body module reports a fault inside itself (internal voltage).</p><p>Check its supply first: a weak battery or a poor ground can set this. If it returns with a good supply, have the module tested. One source so far.</p></div></div>
+      <div class="code"><b>01</b><div><p>The fused supply for the washer pump, interior lights and automatic light cut-off is missing.</p><p>On the E46, fuse 52 (30 A) feeds the trunk release and the interior and trunk lights. Check your car&#x27;s own fuse card, because the layout changed over the years. One source so far.</p></div></div>
+      <div class="code"><b>02</b><div><p>The fused supply for the central locking is missing.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>03</b><div><p>The crash signal from the airbag module is active all the time.</p><p>Read the airbag module&#x27;s faults next, and leave work on its wiring to a specialist. One source so far.</p></div></div>
+      <div class="code"><b>04</b><div><p>Energy-saving mode is set, so some comfort functions are switched off.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>06</b><div><p>The alarm&#x27;s siren, interior sensor or tilt sensor, or their wiring, is shorted to plus.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>07</b><div><p>The alarm&#x27;s siren, interior sensor or tilt sensor, or their wiring, is open or shorted to ground.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>08</b><div><p>The fused supply for the power windows is missing.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>09</b><div><p>Power window, driver&#x27;s door: the circuit to the motor is open (motor, wiring or the relay in the body module).</p><p>One source so far.</p></div></div>
+      <div class="code"><b>0A</b><div><p>Power window, front passenger&#x27;s door: the circuit to the motor is open (motor, wiring or the relay in the body module).</p><p>One source so far.</p></div></div>
+      <div class="code"><b>0B</b><div><p>Power window, rear door on the driver&#x27;s side: the circuit to the motor is open (motor, wiring or the relay in the body module).</p><p>One source so far.</p></div></div>
+      <div class="code"><b>0C</b><div><p>Power window, rear door on the passenger&#x27;s side: the circuit to the motor is open (motor, wiring or the relay in the body module).</p><p>One source so far.</p></div></div>
+      <div class="code"><b>0D</b><div><p>Power window, driver&#x27;s door: the anti-trap strip in the window frame is open circuit.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>0E</b><div><p>Power window, front passenger&#x27;s door: the anti-trap strip in the window frame is open circuit.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>0F</b><div><p>Power window, rear door on the driver&#x27;s side: the anti-trap strip in the window frame is open circuit.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>10</b><div><p>Power window, rear door on the passenger&#x27;s side: the anti-trap strip in the window frame is open circuit.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>20</b><div><p>Body module reports a fault inside itself (processor watchdog).</p><p>Check its supply first: a weak battery or a poor ground can set this. If it returns with a good supply, have the module tested. One source so far.</p></div></div>
+      <div class="code"><b>21</b><div><p>Body module reports a fault inside itself (program memory).</p><p>Check its supply first: a weak battery or a poor ground can set this. If it returns with a good supply, have the module tested. One source so far.</p></div></div>
+      <div class="code"><b>22</b><div><p>Body module reports a fault inside itself (clock).</p><p>Check its supply first: a weak battery or a poor ground can set this. If it returns with a good supply, have the module tested. One source so far.</p></div></div>
+      <div class="code"><b>23</b><div><p>Body module reports a fault inside itself (data memory).</p><p>Check its supply first: a weak battery or a poor ground can set this. If it returns with a good supply, have the module tested. One source so far.</p></div></div>
+      <div class="code"><b>24</b><div><p>Central locking: the lock relay in the body module has a contact that sticks or doesn&#x27;t close.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>25</b><div><p>Central locking: the unlock relay in the body module has a contact that sticks or doesn&#x27;t close.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>26</b><div><p>Central locking: the double lock relay in the body module has a contact that sticks or doesn&#x27;t close.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>27</b><div><p>Central locking: the driver&#x27;s door lock relay in the body module has a contact that sticks or doesn&#x27;t close.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>28</b><div><p>Central locking: the lock relay in the body module doesn&#x27;t pull in.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>29</b><div><p>Central locking: the unlock relay in the body module doesn&#x27;t pull in.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>2A</b><div><p>Central locking: the double lock relay in the body module doesn&#x27;t pull in.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>2B</b><div><p>Central locking: the driver&#x27;s door lock relay in the body module doesn&#x27;t pull in.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>2C</b><div><p>Power window, driver&#x27;s door: a relay in the body module is stuck.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>2D</b><div><p>Power window, front passenger&#x27;s door: a relay in the body module is stuck.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>2E</b><div><p>Power window, rear door on the driver&#x27;s side: a relay in the body module is stuck.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>2F</b><div><p>Power window, rear door on the passenger&#x27;s side: a relay in the body module is stuck.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>30</b><div><p>The body module had a problem with the K-bus or with the instrument cluster, which passes data between the car&#x27;s networks.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>31</b><div><p>Wiper switch: the signal from its interval wheel is open or shorted to plus.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>32</b><div><p>Wiper switch: the signal from its interval wheel is shorted to ground.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>33</b><div><p>The wipers are blocked, or their park contact doesn&#x27;t report back.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>36</b><div><p>Wipers: the relay that switches them on, or its wiring, has a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>37</b><div><p>Wipers: the relay for the fast speed is missing, or it or its wiring has a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>38</b><div><p>The windshield washer pump&#x27;s circuit has a fault, or the washer bottle is empty.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>3A</b><div><p>Headlight washer: the pump&#x27;s relay or its wiring has a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>3B</b><div><p>The interior light circuit has a short.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>3C</b><div><p>Automatic light cut-off, circuit 2: short to ground.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>3D</b><div><p>The trunk lid release motor&#x27;s circuit is open or shorted.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>3F</b><div><p>The rear window release motor&#x27;s circuit (Touring) is open or shorted to ground.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>41</b><div><p>The alarm&#x27;s tilt sensor reports a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>42</b><div><p>The alarm&#x27;s interior sensor reports a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>43</b><div><p>The alarm&#x27;s rear or glovebox interior sensor reports a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>44</b><div><p>The body module isn&#x27;t coded, or has lost its coding.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>45</b><div><p>The door lock contact in the driver&#x27;s door reports a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>46</b><div><p>The door lock contact in the front passenger&#x27;s door reports a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>47</b><div><p>Body module reports a fault inside itself (processor interrupt).</p><p>Check its supply first: a weak battery or a poor ground can set this. If it returns with a good supply, have the module tested. One source so far.</p></div></div>
+      <div class="code"><b>48</b><div><p>The interior light circuit is open.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>49</b><div><p>Automatic light cut-off, circuit 2: short to plus.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>4A</b><div><p>Automatic light cut-off, circuit 1: short to ground.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>4B</b><div><p>Body module reports a fault inside itself (program memory checksum).</p><p>Check its supply first: a weak battery or a poor ground can set this. If it returns with a good supply, have the module tested. One source so far.</p></div></div>
+      <div class="code"><b>4C</b><div><p>Passenger&#x27;s mirror: a fault inside its control unit.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>4D</b><div><p>Passenger&#x27;s mirror: the heater&#x27;s circuit is open.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>4E</b><div><p>Passenger&#x27;s mirror: the heater has a short.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>4F</b><div><p>Passenger&#x27;s mirror: the position sensor for the first axis reports a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>50</b><div><p>Passenger&#x27;s mirror: the position sensor for the second axis reports a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>51</b><div><p>Passenger&#x27;s mirror: the first adjustment motor&#x27;s circuit is open.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>52</b><div><p>Passenger&#x27;s mirror: the first adjustment motor has a short.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>53</b><div><p>Passenger&#x27;s mirror: the second adjustment motor&#x27;s circuit is open.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>54</b><div><p>Passenger&#x27;s mirror: the second adjustment motor has a short.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>55</b><div><p>Passenger&#x27;s mirror: the folding motor&#x27;s circuit is open.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>56</b><div><p>Passenger&#x27;s mirror: the folding motor has a short.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>5B</b><div><p>Driver&#x27;s mirror: a fault inside its control unit.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>5C</b><div><p>Driver&#x27;s mirror: the heater&#x27;s circuit is open.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>5D</b><div><p>Driver&#x27;s mirror: the heater has a short.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>5E</b><div><p>Driver&#x27;s mirror: the position sensor for the first axis reports a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>5F</b><div><p>Driver&#x27;s mirror: the position sensor for the second axis reports a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>60</b><div><p>Driver&#x27;s mirror: the first adjustment motor&#x27;s circuit is open.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>61</b><div><p>Driver&#x27;s mirror: the first adjustment motor has a short.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>62</b><div><p>Driver&#x27;s mirror: the second adjustment motor&#x27;s circuit is open.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>63</b><div><p>Driver&#x27;s mirror: the second adjustment motor has a short.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>64</b><div><p>Driver&#x27;s mirror: the folding motor&#x27;s circuit is open.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>65</b><div><p>Driver&#x27;s mirror: the folding motor has a short.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>6A</b><div><p>The switch block for the windows and mirrors didn&#x27;t answer the body module.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>6B</b><div><p>The passenger&#x27;s mirror didn&#x27;t answer the body module.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>6C</b><div><p>The driver&#x27;s mirror didn&#x27;t answer the body module.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>6D</b><div><p>Power window switch, front left: the signal isn&#x27;t valid.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>6E</b><div><p>Power window switch, front right: the signal isn&#x27;t valid.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>6F</b><div><p>Power window switch, rear left: the signal isn&#x27;t valid.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>70</b><div><p>Power window switch, rear right: the signal isn&#x27;t valid.</p><p>One source so far.</p></div></div>
+    </section>
+    <section class="module" id="e46-mrs-mrs3">
+      <h2>Airbag (MRS), MRS3</h2>
+      <p class="small">Cars: E46, E39, E53. 46 meanings.</p>
+      <div class="code"><b>01</b><div><p>Airbag module reports a fault in the circuit of the driver airbag.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>02</b><div><p>Airbag module reports a fault in the circuit of the driver&#x27;s seat belt tensioner.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>03</b><div><p>Airbag module reports a fault in the circuit of the front passenger&#x27;s seat belt tensioner.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>04</b><div><p>Airbag module reports a fault in the circuit of the front passenger airbag.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>05</b><div><p>Airbag module reports a fault in the circuit of the front left side airbag (in the front left door).</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>06</b><div><p>Airbag module reports a fault in the circuit of the front right side airbag (in the front right door).</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>07</b><div><p>Airbag module reports a fault in the circuit of the rear left side airbag.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>08</b><div><p>Airbag module reports a fault in the circuit of the rear right side airbag.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>09</b><div><p>Airbag module reports a fault in the circuit of the front left head airbag.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>0A</b><div><p>Airbag module reports a fault in the circuit of the front right head airbag.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>0B</b><div><p>Airbag module reports a fault in the circuit of the battery safety terminal (circuit 1).</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>0C</b><div><p>Airbag module reports a fault in the circuit of the front passenger airbag&#x27;s second stage.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>0D</b><div><p>Airbag module reports a fault in the circuit of the driver airbag&#x27;s second stage.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>0E</b><div><p>Airbag module reports a fault in the circuit of the rear left head airbag.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>0F</b><div><p>Airbag module reports a fault in the circuit of the rear right head airbag.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>10</b><div><p>Airbag module reports a fault in the circuit of the battery safety terminal (circuit 2).</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>11</b><div><p>Airbag module reports a problem with its own supply voltage. Check the battery and charging first, then the module&#x27;s power and ground.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>12</b><div><p>Airbag module reports a fault in the circuit of the airbag warning light in the instrument cluster.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>13</b><div><p>Airbag module reports a fault in the circuit of the airbag information light.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>14</b><div><p>Airbag module reports a fault with the driver&#x27;s seat belt buckle switch.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>15</b><div><p>Airbag module reports a fault with the front passenger&#x27;s seat belt buckle switch.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>18</b><div><p>Airbag module reports a fault with the rollover sensor.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>19</b><div><p>Airbag module reports a fault with seat occupancy detection, sensor 2 (SBE 2).</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>1A</b><div><p>Airbag module reports a fault with seat occupancy detection, sensor 1 (SBE 1, the seat&#x27;s occupancy mat).</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>1B</b><div><p>Airbag module reports an entry in its crash memory.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>1C</b><div><p>Airbag module reports that the circuit of the driver airbag is linked with another igniter circuit.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>1D</b><div><p>Airbag module reports that the circuit of the driver&#x27;s seat belt tensioner is linked with another igniter circuit.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>1E</b><div><p>Airbag module reports that the circuit of the front passenger&#x27;s seat belt tensioner is linked with another igniter circuit.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>1F</b><div><p>Airbag module reports that the circuit of the front passenger airbag is linked with another igniter circuit.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>20</b><div><p>Airbag module reports that the circuit of the front left side airbag is linked with another igniter circuit.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>21</b><div><p>Airbag module reports that the circuit of the front right side airbag is linked with another igniter circuit.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>22</b><div><p>Airbag module reports that the circuit of the rear left side airbag is linked with another igniter circuit.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>23</b><div><p>Airbag module reports that the circuit of the rear right side airbag is linked with another igniter circuit.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>24</b><div><p>Airbag module reports that the circuit of the front left head airbag is linked with another igniter circuit.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>25</b><div><p>Airbag module reports that the circuit of the front right head airbag is linked with another igniter circuit.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>26</b><div><p>Airbag module reports that the circuit of the battery safety terminal (circuit 1) is linked with another igniter circuit.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>27</b><div><p>Airbag module reports that the circuit of the front passenger airbag&#x27;s second stage is linked with another igniter circuit.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>28</b><div><p>Airbag module reports that the circuit of the driver airbag&#x27;s second stage is linked with another igniter circuit.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>29</b><div><p>Airbag module reports that the circuit of the rear left head airbag is linked with another igniter circuit.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>2A</b><div><p>Airbag module reports that the circuit of the rear right head airbag is linked with another igniter circuit.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>2B</b><div><p>Airbag module reports that the circuit of the battery safety terminal (circuit 2) is linked with another igniter circuit.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>2C</b><div><p>Airbag module reports that its coding data doesn&#x27;t add up.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>2E</b><div><p>Airbag module reports a fault with the backrest lock of the driver&#x27;s seat.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>2F</b><div><p>Airbag module reports a fault with the backrest lock of the front passenger&#x27;s seat.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>30</b><div><p>Airbag module reports a fault with the backrest lock message on the K-bus.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+      <div class="code"><b>F0</b><div><p>Airbag module reports a fault inside itself.</p><p>Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring. One source so far.</p></div></div>
+    </section>
+    <section class="module" id="e39-egs-gs">
+      <h2>Automatic transmission (EGS), GS 8.60.2 (ZF 5HP24)</h2>
+      <p class="small">Cars: E39, E38, E53. 40 meanings.</p>
+      <div class="code"><b>01</b><div><p>Gearbox pressure regulator 1: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>02</b><div><p>Gearbox pressure regulator 2: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>03</b><div><p>Gearbox pressure regulator 3: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>04</b><div><p>Gearbox pressure regulator 4: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>05</b><div><p>Gearbox pressure regulator 5: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>0F</b><div><p>Gearbox pressure regulators: their total current is off.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>10</b><div><p>Gearbox solenoid valve 1: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>11</b><div><p>Gearbox solenoid valve 2: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>12</b><div><p>Gearbox solenoid valve 3: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>13</b><div><p>Selector lever lock (shift lock): fault with its solenoid.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>20</b><div><p>Speed sensor at the gearbox output: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>21</b><div><p>Speed sensor at the gearbox input (turbine): fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>22</b><div><p>Gearbox oil temperature sensor: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>30</b><div><p>Torque converter lock-up clutch: it slips too much.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>31</b><div><p>The gearbox computer noticed that a gear doesn&#x27;t hold as it should.</p><p>Check the gearbox oil level and condition first. One source so far.</p></div></div>
+      <div class="code"><b>32</b><div><p>Gear 1 failed its check: the speeds before and after the gearbox don&#x27;t fit that gear.</p><p>Check the gearbox oil level and condition first. One source so far.</p></div></div>
+      <div class="code"><b>34</b><div><p>Gear 2 failed its check: the speeds before and after the gearbox don&#x27;t fit that gear.</p><p>Check the gearbox oil level and condition first. One source so far.</p></div></div>
+      <div class="code"><b>35</b><div><p>Gear 3 failed its check: the speeds before and after the gearbox don&#x27;t fit that gear.</p><p>Check the gearbox oil level and condition first. One source so far.</p></div></div>
+      <div class="code"><b>36</b><div><p>Gear 4 failed its check: the speeds before and after the gearbox don&#x27;t fit that gear.</p><p>Check the gearbox oil level and condition first. One source so far.</p></div></div>
+      <div class="code"><b>37</b><div><p>Gear 5 failed its check: the speeds before and after the gearbox don&#x27;t fit that gear.</p><p>Check the gearbox oil level and condition first. One source so far.</p></div></div>
+      <div class="code"><b>3B</b><div><p>The stall speed check found a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>3C</b><div><p>Gearbox position switch: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>3D</b><div><p>The gearbox temperature check found a fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>50</b><div><p>The gearbox computer reports a fault inside itself.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>51</b><div><p>The gearbox computer reports a fault inside itself.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>52</b><div><p>The gearbox computer reports a fault inside itself.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>53</b><div><p>The gearbox computer reports a fault inside itself.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>60</b><div><p>Gearbox computer: fault with its switched supply (terminal 87).</p><p>One source so far.</p></div></div>
+      <div class="code"><b>61</b><div><p>Gearbox computer: fault with its permanent supply (terminal 30).</p><p>One source so far.</p></div></div>
+      <div class="code"><b>70</b><div><p>Gearbox program switch: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>71</b><div><p>Kick-down switch: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>72</b><div><p>Steptronic switch: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>80</b><div><p>The gearbox computer found a fault on the CAN bus.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>81</b><div><p>No messages from the engine computer on the CAN bus.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>82</b><div><p>No messages from the traction control on the CAN bus.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>90</b><div><p>The CAN versions of the gearbox computer and the other modules don&#x27;t match.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>93</b><div><p>Throttle position sent to the gearbox computer over the CAN bus: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>94</b><div><p>Engine temperature sent to the gearbox computer over the CAN bus: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>95</b><div><p>Wheel speeds sent to the gearbox computer over the CAN bus: fault.</p><p>One source so far.</p></div></div>
+      <div class="code"><b>97</b><div><p>Brake signal sent to the gearbox computer over the CAN bus: fault.</p><p>One source so far.</p></div></div>
+    </section>
+    </div>
+    <div class="read"><div class="wrap">
+      <h2>Read the codes on your own car</h2>
+      <p>Klemme15 is a free, open-source app that reads every module's faults with a K+DCAN cable and shows these meanings next to them, with fix guides and tests. No account, no ads.</p>
+      <p><a class="button" href="../#download">Get Klemme15</a><a href="../#cars">Will it work on my car?</a></p>
+      <h2>Good to know</h2>
+      <p>These meanings are written in our own words from public sources, and most haven't been confirmed on a real car. A code says what a module noticed, not which part to buy, so test before you replace anything. <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/FAULT-DATA.md">Where the meanings come from</a>, and the <a href="https://github.com/Expos-AI/Klemme15/blob/main/src/Klemme15.Data/db/bmw-codes.json">data with the sources of every code</a>.</p>
+      <p>Is one wrong or missing? <a href="https://github.com/Expos-AI/Klemme15/issues/new/choose">Tell us</a>, with your car and engine.</p>
+    </div></div>
+  </main>
+  <footer><div class="wrap">
+    <p><a href="https://github.com/Expos-AI/Klemme15">Source code</a> &nbsp; <a href="../#support">Help keep it going</a></p>
+    <p>Copyright © 2026 Kindric Castro. GPL-3.0. Klemme15 is an independent open-source project, not affiliated with or endorsed by BMW AG. BMW is a trademark of BMW AG.</p>
+  </div></footer>
+  <script>
+    (function () {
+      var box = document.getElementById("q"), none = document.getElementById("none"), start = document.getElementById("start");
+      var modules = [].slice.call(document.querySelectorAll(".module")).map(function (m) {
+        return { el: m, codes: [].slice.call(m.querySelectorAll(".code")).map(function (c) {
+          return { el: c, code: c.firstElementChild.textContent.toLowerCase(), text: (m.querySelector("h2").textContent + " " + c.textContent).toLowerCase() };
+        }) };
+      });
+      var filter = function () {
+        var q = box.value.trim().toLowerCase().replace(/^0x/, ""), any = false;
+        var exact = modules.some(function (m) { return m.codes.some(function (c) { return c.code === q; }); });
+        modules.forEach(function (m) {
+          var shown = false;
+          m.codes.forEach(function (c) {
+            var hit = !q || (exact ? c.code === q : c.text.indexOf(q) >= 0);
+            c.el.hidden = !hit; shown = shown || hit;
+          });
+          m.el.hidden = !shown; any = any || shown;
+        });
+        none.hidden = any; start.hidden = !!q;
+      };
+      var fromAddress = function () {
+        var h = "";
+        try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+        if (!h || document.getElementById(h)) return;
+        box.value = h; filter(); window.scrollTo(0, document.querySelector(".find").offsetTop);
+      };
+      box.addEventListener("input", filter);
+      window.addEventListener("hashchange", fromAddress);
+      fromAddress();
+    })();
+  </script>
+</body>
+</html>

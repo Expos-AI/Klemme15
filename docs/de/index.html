@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Klemme15: kostenlose Diagnose für ältere BMW</title>
   <meta name="description" content="Kostenlose, quelloffene Offline-Diagnose für ältere BMW (E46, E90-Familie und mehr) mit einem K+DCAN-Kabel. Fehler und Check-Control-Meldungen aller Steuergeräte in klaren Worten auf Deutsch oder Englisch, grafische Tests, Servicefunktionen und Codierungs-Backups.">
+  <link rel="canonical" href="https://expos-ai.github.io/Klemme15/de/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://expos-ai.github.io/Klemme15/de/">
   <meta property="og:title" content="Klemme15: kostenlose Diagnose für ältere BMW">
   <meta property="og:description" content="Kostenlos und Open Source. Ihren BMW der E-Reihe auslesen, verstehen und testen, mit einem K+DCAN-Kabel und Ihrem eigenen Laptop.">
   <meta property="og:image" content="https://raw.githubusercontent.com/Expos-AI/Klemme15/main/docs/brand/klemme15-social.png">
@@ -52,7 +55,7 @@
 
     /* Headings: the wide cut of the same family, set tight. Body stays at normal width. */
     h1, h2, h3 { font-stretch: 125%; font-weight: 800; letter-spacing: -0.01em; margin: 0; line-height: 1.04; }
-    h1 { font-size: clamp(40px, 6.4vw, 84px); }
+    h1 { font-size: clamp(38px, 5.4vw, 66px); }
     h2 { font-size: clamp(30px, 4vw, 50px); margin-bottom: 18px; }
     h3 { font-size: 21px; line-height: 1.2; margin-bottom: 6px; }
     p { margin: 0 0 1em; max-width: var(--text); }
@@ -72,9 +75,9 @@
     @media (max-width: 760px) { .bar nav .wide-only { display: none; } .bar .wrap { gap: 12px; } }
 
     /* Hero: what the name means, as the diagram it comes from */
-    .hero { padding: 64px 0 40px; }
-    .hero h1 { max-width: 15ch; }
-    .hero .lede { margin-top: 22px; }
+    .hero { padding: 48px 0 56px; }
+    .hero h1 { max-width: 19ch; }
+    .hero .lede { margin-top: 18px; max-width: 74ch; }
     .hero .diagram { margin-top: 56px; }
     .diagram { margin: 44px 0 8px; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 34px 0 18px; }
     .diagram .wide { max-width: 1100px; margin: 0 auto; }
@@ -109,21 +112,27 @@
     .diagram.on .waiting { opacity: 0; transition-delay: .6s; }
 
     /* Download */
-    .get-it { display: grid; gap: 14px; margin-top: 34px; }
+    .get-it { display: grid; gap: 12px; margin-top: 26px; }
     .get-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; }
     .button {
       display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; min-height: 54px;
       background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 700; font-size: 18px;
-      border: 2px solid var(--ink); border-radius: 4px;
+      border: 2px solid var(--ink); border-radius: 3px;
     }
     .button:hover { background: var(--wire15); border-color: var(--wire15); text-decoration: none; }
-    .scoop { display: flex; align-items: center; gap: 10px; border: 2px solid var(--ink); border-radius: 4px; padding: 6px 6px 6px 14px; min-width: 0; max-width: 100%; flex: 0 1 auto; background: var(--paper); }
+    .scoop { display: flex; align-items: center; gap: 10px; border: 2px solid var(--ink); border-radius: 3px; padding: 6px 6px 6px 14px; min-width: 0; max-width: 100%; flex: 0 1 auto; background: var(--paper); }
     .scoop code { font-size: 14px; overflow-x: auto; white-space: nowrap; color: var(--ink); min-width: 0; flex: 1 1 auto; }
     .get-it { min-width: 0; grid-template-columns: minmax(0, 1fr); }
     .get-row > * { min-width: 0; }
     .scoop button { font: inherit; font-size: 14px; font-weight: 700; border: 0; background: var(--ink); color: var(--paper); padding: 8px 12px; border-radius: 2px; cursor: pointer; flex: none; }
     .scoop button:hover { background: var(--wire15); }
-    .get-it .small { margin: 0; }
+    .get-it .small { margin: 0; max-width: 92ch; }
+
+    /* Fault code lookup */
+    .lookup { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin: 26px 0 18px; }
+    .lookup label { font-weight: 700; }
+    .lookup input { font: inherit; font-size: 20px; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 3px; padding: 10px 14px; min-height: 54px; width: 280px; max-width: 100%; }
+    .lookup .button { cursor: pointer; font-family: inherit; }
 
     /* Sections */
     section { padding: 80px 0; border-top: 2px solid var(--ink); }
@@ -152,11 +161,11 @@
     .clip { margin: 0; }
     .split > .clip { position: sticky; top: 84px; }
     @media (max-width: 900px) { .split > .clip { position: static; max-width: 430px; } }
-    .clip .screen { background: var(--screen); border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
+    .clip .screen { background: var(--screen); border: 2px solid var(--ink); border-radius: 3px; overflow: hidden; }
     .clip video, .clip img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
     .clip figcaption { font-size: 14px; color: var(--ink-soft); margin-top: 8px; }
     .shot { margin: 40px 0 0; }
-    .shot .screen { background: var(--screen); border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
+    .shot .screen { background: var(--screen); border: 2px solid var(--ink); border-radius: 3px; overflow: hidden; }
     .shot img { width: 100%; height: auto; }
     .shot figcaption { font-size: 14px; color: var(--ink-soft); margin-top: 8px; }
     .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 360px)); gap: 32px; margin-top: 48px; }
@@ -234,6 +243,34 @@
   </style>
   <link rel="alternate" hreflang="en" href="https://expos-ai.github.io/Klemme15/">
   <link rel="alternate" hreflang="de" href="https://expos-ai.github.io/Klemme15/de/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Klemme15",
+  "url": "https://expos-ai.github.io/Klemme15/de/",
+  "description": "Kostenlose Open-Source-Diagnose für BMW der E-Reihe. Liest und erklärt mit einem K+DCAN-Kabel die Fehler aller Steuergeräte, unter Windows, macOS und Linux.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
+  "inLanguage": [
+    "en",
+    "de"
+  ],
+  "isAccessibleForFree": true,
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "screenshot": "https://raw.githubusercontent.com/Expos-AI/Klemme15/screenshots/11-e90-325i-vehicle.png",
+  "author": {
+    "@type": "Person",
+    "name": "Kindric Castro"
+  },
+  "sameAs": "https://github.com/Expos-AI/Klemme15"
+}
+  </script>
 </head>
 <body>
   <header class="bar">
@@ -242,8 +279,8 @@
       <nav aria-label="Hauptmenü">
         <a href="#cars">Autos</a>
         <a href="#find" class="wide-only">Was es kann</a>
-        <a href="#e46" class="wide-only">E46</a>
-        <a href="#start">Loslegen</a>
+        <a href="fault-codes/">Fehlercodes</a>
+        <a href="#start" class="wide-only">Loslegen</a>
         <a href="../" class="lang" lang="en" hreflang="en">English</a>
         <a href="#download" class="get">Download</a>
       </nav>
@@ -273,15 +310,10 @@
           <p class="small" data-on-phone hidden>Klemme15 läuft auf einem Laptop (Windows, Mac oder Linux), nicht auf dem Handy. Öffnen Sie diese Seite zum Herunterladen am Computer.</p>
         </div>
 
-        <div class="news" data-news="0.99.76">
-          <p class="small">Neu in letzter Zeit:</p>
-          <ul class="small">
-            <li>1.010 BMW-Fehlercodes ohne Download erklärt, vier neue geführte Prüfungen, strengere Sicherheitsprüfungen vor dem Codieren und eine Korrektur für Motordaten von Autos der E46-Zeit auf Mac und Linux (0.99.76).</li>
-            <li>Autos mit D-CAN, bei denen Antworten verloren gingen, bekommen jetzt eine kurze Pause zwischen den Anfragen, und das Befehlszeilenwerkzeug hält nicht mehr jeden E9x für einen 325i (0.99.75).</li>
-            <li>Häufige E46-Fehler haben jetzt ohne Download eine Bedeutung und eine Anleitung: Fenster, Schlösser, Wischer sowie Drosselklappe, Leerlauf, Sensoren und Thermostat am Motorsteuergerät MS42 (0.99.74).</li>
-          </ul>
-          <p class="small"><a href="https://github.com/Expos-AI/Klemme15/blob/main/CHANGELOG.md">Alle Änderungen</a> (auf Englisch)</p>
-        </div>
+        <figure class="shot">
+          <div class="screen"><img src="https://raw.githubusercontent.com/Expos-AI/Klemme15/screenshots/11-e90-325i-vehicle.png" alt="Klemme15 nach einem Kurztest an einem E90 325i: jedes Steuergerät auf einer Draufsicht des Autos, mit seinen Fehlern und Check-Control-Meldungen" width="1440" height="900" fetchpriority="high"></div>
+          <figcaption>Nach einem Kurztest an einem E90 325i: jedes Steuergerät auf einer Draufsicht des Autos, mit seinen Fehlern und Check-Control-Meldungen. Die App ist hier auf Englisch.</figcaption>
+        </figure>
 
         <figure class="diagram off" id="diagram">
           <svg class="wide" viewBox="0 0 1100 190" role="img" aria-labelledby="diagram-title">
@@ -348,15 +380,30 @@
           <figcaption><b>Warum der Name.</b> Klemme 15 ist bei BMW die Leitung, die Strom bekommt, wenn Sie den Schlüssel drehen. Dann wachen die Steuergeräte auf und lassen sich fragen, was los ist, und dann arbeitet Klemme15.</figcaption>
         </figure>
 
-        <figure class="shot">
-          <div class="screen"><img src="https://raw.githubusercontent.com/Expos-AI/Klemme15/screenshots/11-e90-325i-vehicle.png" alt="Klemme15 nach einem Kurztest an einem E90 325i: jedes Steuergerät auf einer Draufsicht des Autos, mit seinen Fehlern und Check-Control-Meldungen" width="1440" height="900" fetchpriority="high"></div>
-          <figcaption>Nach einem Kurztest an einem E90 325i: jedes Steuergerät auf einer Draufsicht des Autos, mit seinen Fehlern und Check-Control-Meldungen. Die App ist hier auf Englisch.</figcaption>
-        </figure>
+        <div class="news" data-news="0.99.76">
+          <p class="small">Neu in letzter Zeit:</p>
+          <ul class="small">
+            <li>1.010 BMW-Fehlercodes ohne Download erklärt, vier neue geführte Prüfungen, strengere Sicherheitsprüfungen vor dem Codieren und eine Korrektur für Motordaten von Autos der E46-Zeit auf Mac und Linux (0.99.76).</li>
+            <li>Autos mit D-CAN, bei denen Antworten verloren gingen, bekommen jetzt eine kurze Pause zwischen den Anfragen, und das Befehlszeilenwerkzeug hält nicht mehr jeden E9x für einen 325i (0.99.75).</li>
+            <li>Häufige E46-Fehler haben jetzt ohne Download eine Bedeutung und eine Anleitung: Fenster, Schlösser, Wischer sowie Drosselklappe, Leerlauf, Sensoren und Thermostat am Motorsteuergerät MS42 (0.99.74).</li>
+          </ul>
+          <p class="small"><a href="https://github.com/Expos-AI/Klemme15/blob/main/CHANGELOG.md">Alle Änderungen</a> (auf Englisch)</p>
+        </div>
       </div>
     </div>
 
+    <section id="codes" class="tint">
+      <div class="wrap">
+        <h2>BMW-Fehlercode nachschlagen</h2>
+        <p class="lede">Sie haben einen Code aus der Werkstatt oder aus einem anderen Programm? Geben Sie ihn ein und sehen Sie, was er bedeutet und was Sie zuerst prüfen. Das geht direkt hier im Browser.</p>
+        <form class="lookup" data-lookup action="fault-codes/">
+          <label for="code">Fehlercode</label>
+          <input id="code" type="search" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="2A82, 5E1A oder 3D">
+          <button class="button" type="submit">Nachschlagen</button>
+        </form>
+        <p class="small">Oder sehen Sie alle Codes für <a href="fault-codes/">E90, E60 und E70</a> oder für <a href="fault-codes/e46.html">E46 und E39</a> durch. Codes, die mit P, B, C oder U beginnen, sind genormte OBD-II-Codes. Auch die erklärt die App.</p>
       </div>
-    </div>
+    </section>
 
     <section id="cars">
       <div class="wrap">
@@ -539,7 +586,6 @@
           </table>
         </div>
       </div>
-      </div>
     </section>
 
     <section id="start">
@@ -566,6 +612,20 @@
           <div><b>Keine BMW-Dateien dabei</b><span>Ihre eigenen Dateien bleiben Ihre, auf Ihrem Computer.</span></div>
         </div>
         <p class="small" style="margin-top: 22px">Mehr unter <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/de/LEGAL.md">Sicherheit und Recht</a>.</p>
+      </div>
+    </section>
+
+    <section id="questions">
+      <div class="wrap">
+        <h2>Häufige Fragen</h2>
+        <div class="points">
+          <div><h3>Brauche ich INPA, ISTA oder EDIABAS?</h3><p>Nein. Klemme15 spricht selbst mit dem Auto. Wenn Sie BMWs Dateien schon haben, kann es sie für die Messwerte aller Steuergeräte, weitere Servicefunktionen und BMWs eigene Fehlertexte nutzen.</p></div>
+          <div><h3>Läuft es auf einem Mac?</h3><p>Ja, auf Macs mit Apple-Chip oder Intel-Prozessor, und auch unter Linux. Sie brauchen weder Windows noch eine virtuelle Maschine.</p></div>
+          <div><h3>Geht mein Bluetooth-OBD-Adapter?</h3><p>Ein ELM327-Adapter funktioniert grundsätzlich mit D-CAN-Autos (E90-Familie und neuer). Das ist neu, und noch niemand hat von einem echten Auto berichtet. Mit einem E46 oder älter kann er nicht sprechen, dafür brauchen Sie ein K+DCAN-Kabel. <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/CABLE.md#elm327-adapters">So richten Sie ihn ein</a> (auf Englisch).</p></div>
+          <div><h3>Gibt es eine Handy-App?</h3><p>Nein, Klemme15 läuft auf einem Laptop. Ein Modus ohne Fenster kann Live-Werte auf Ihrem Handy zeigen, während der Laptop oder ein kleiner Computer angeschlossen bleibt.</p></div>
+          <div><h3>Kann es meinem Auto schaden?</h3><p>Ein Kurztest stellt nur Fragen. Vor dem Löschen von Fehlern werden Sie gefragt, und alles, was in ein Steuergerät schreibt oder ein Bauteil bewegt, ist als experimentell markiert und prüft vorher das Auto. Es gibt keine Garantie, lesen Sie deshalb <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/de/LEGAL.md">die Sicherheitshinweise</a>.</p></div>
+          <div><h3>Wo ist der Haken?</h3><p>Es gibt keinen: kein Konto, keine Werbung, keine Bezahlversion, und der Quellcode ist öffentlich. Klemme15 entsteht in der Freizeit, und manche Fahrer und Werkstätten geben ein Trinkgeld.</p></div>
+        </div>
       </div>
     </section>
 
@@ -601,7 +661,7 @@
           <div><h3>Erzählen Sie, wie es lief</h3><p>Ein <a href="https://github.com/Expos-AI/Klemme15/issues/new?template=beta-report.yml">Testbericht</a> mit Modell und Kabel macht aus einer experimentellen Funktion eine bestätigte, für alle mit dem gleichen Auto.</p></div>
           <div><h3>Melden Sie, was nicht stimmt</h3><p>Ein <a href="https://github.com/Expos-AI/Klemme15/issues/new/choose">Fehlerbericht</a> mit einer Momentaufnahme reicht meistens. Durch die Logs eines E46-Fahrers liest Klemme15 heute jedes Steuergerät in seinem Auto (<a href="https://github.com/Expos-AI/Klemme15/issues/40">#40</a>).</p></div>
           <div><h3>Erzählen Sie es weiter</h3><p>Die meisten finden Klemme15, weil jemand es in einem Forum, einer Gruppe oder in Kommentaren erwähnt hat. Ein Stern auf <a href="https://github.com/Expos-AI/Klemme15">GitHub</a> hilft auch.</p></div>
-          <div><h3>Ein Trinkgeld</h3><p>Wenn es Ihnen einen Werkstattbesuch erspart hat, können Sie sich mit <a href="https://paypal.me/KindricC">PayPal</a> oder über <a href="https://github.com/sponsors/Expos-AI">GitHub Sponsors</a> bedanken. Nie erwartet. Ein Trinkgeld kauft keinen Support und keine Garantie, und Klemme15 ist keine gemeinnützige Organisation.</p></div>
+          <div><h3>Ein Trinkgeld</h3><p>Wenn es Ihnen einen Werkstattbesuch erspart hat, können Sie sich mit <a href="https://paypal.me/KindricC">PayPal</a> oder über <a href="https://github.com/sponsors/Expos-AI">GitHub Sponsors</a> bedanken. Trinkgelder fließen in Testkabel und Hardware und in das Signieren der App, damit Computer beim Download nicht mehr warnen (allein Apples Mitgliedschaft kostet 99 US-Dollar im Jahr). Nie erwartet. Ein Trinkgeld kauft keinen Support und keine Garantie, und Klemme15 ist keine gemeinnützige Organisation.</p></div>
         </div>
         <h3 id="supporters">Unterstützer</h3>
         <p>Diese Menschen und Betriebe haben mit einem Trinkgeld geholfen, Klemme15 am Laufen zu halten. Danke.</p>
@@ -622,7 +682,7 @@
         <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/de/LEGAL.md">Sicherheit und Recht</a>
         <a href="https://github.com/Expos-AI/Klemme15/blob/main/SECURITY.md">Sicherheit</a>
         <a href="https://github.com/Expos-AI/Klemme15/blob/main/LICENSE">Lizenz</a>
-        <a href="https://paypal.me/KindricC">Projekt unterstützen</a>
+        <a href="#support">Projekt unterstützen</a>
         <a href="../" lang="en" hreflang="en">English</a>
       </nav>
       <p>Copyright © 2026 Kindric Castro. GPL-3.0. Klemme15 ist ein unabhängiges Open-Source-Projekt, nicht mit der BMW AG verbunden oder von ihr unterstützt. BMW ist eine Marke der BMW AG.</p>
@@ -709,6 +769,14 @@
       }, { threshold: 0.35 });
       clips.forEach(function (v) { watch.observe(v); });
     })();
+
+    // The lookup goes to the page with that kind of code: two digits on the older cars, four on the newer ones. The
+    // code travels after the # in the address, which browsers don't send to the server.
+    document.querySelector("[data-lookup]").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var code = document.getElementById("code").value.trim().replace(/^0x/i, "");
+      location.href = "fault-codes/" + (/^[0-9a-f]{2}$/i.test(code) ? "e46.html" : "") + (code ? "#" + encodeURIComponent(code) : "");
+    });
 
     // Copy the install command.
     document.querySelectorAll("[data-copy]").forEach(function (button) {
