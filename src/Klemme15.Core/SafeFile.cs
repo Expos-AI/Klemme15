@@ -15,7 +15,7 @@ using System.Text;
 
 namespace Klemme15.Core;
 
-/// <summary>Writes files that must survive the computer stopping a moment later: coding backups and the operation journal.</summary>
+/// <summary>Writes files that must survive the computer stopping a moment later: coding backups, the operation journal and settings.</summary>
 public static class SafeFile
 {
     /// <summary>
@@ -39,5 +39,16 @@ public static class SafeFile
             try { File.Delete(temp); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
         }
+    }
+
+    /// <summary>Where <see cref="WriteKeepingPrevious"/> leaves the version before.</summary>
+    public static string Backup(string path) => path + ".bak";
+
+    /// <summary>The same, creating the folder when needed and keeping the version before as a .bak.</summary>
+    public static void WriteKeepingPrevious(string path, string text)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        if (File.Exists(path)) File.Copy(path, Backup(path), overwrite: true);
+        Write(path, text, overwrite: true);
     }
 }

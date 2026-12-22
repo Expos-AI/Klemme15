@@ -35,27 +35,6 @@ public sealed record OpenedText(string Name, string Text)
     }
 }
 
-/// <summary>Writes a file so that a crash or a flat battery halfway never leaves a broken one.</summary>
-public static class SafeFile
-{
-    public static string Backup(string path) => path + ".bak";
-
-    /// <summary>Writes beside the file first, then swaps it in; the version before stays as the .bak.</summary>
-    public static void Write(string path, string text)
-    {
-        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        var next = path + ".new";
-        using (var stream = new FileStream(next, FileMode.Create, FileAccess.Write))
-        {
-            stream.Write(System.Text.Encoding.UTF8.GetBytes(text));
-            stream.Flush(flushToDisk: true);
-        }
-        if (!File.Exists(path)) { File.Move(next, path); return; }
-        try { File.Replace(next, path, Backup(path)); }
-        catch (Exception e) when (e is IOException or PlatformNotSupportedException) { File.Move(next, path, overwrite: true); }
-    }
-}
-
 public interface IDialogService
 {
     /// <summary>Ask where to save and write the text. Returns false if the user cancelled.</summary>
@@ -333,7 +312,7 @@ public sealed class AppSettings
     {
         try
         {
-            SafeFile.Write(FilePath, JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true }));
+            SafeFile.WriteKeepingPrevious(FilePath, JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true }));
         }
         catch (Exception) { /* settings are a convenience */ }
     }

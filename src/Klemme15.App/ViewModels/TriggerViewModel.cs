@@ -444,7 +444,7 @@ public sealed class TriggerViewModel : PageViewModel
     {
         try
         {
-            SafeFile.Write(RulesFile, JsonSerializer.Serialize(Rules.Where(r => !r.IsPreset).Select(r => r.Rule).ToList(), Json));
+            SafeFile.WriteKeepingPrevious(RulesFile, JsonSerializer.Serialize(Rules.Where(r => !r.IsPreset).Select(r => r.Rule).ToList(), Json));
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { BuilderError = Tr.F("trigger.cantSaveRules", e.Message); }
     }
