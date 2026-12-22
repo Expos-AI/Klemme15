@@ -20,7 +20,7 @@ namespace Klemme15.Dashboard;
 
 public sealed record DashboardOptions(int HttpPort = 8080, string? MqttHost = null, int MqttPort = 1883,
     string MqttTopic = "klemme15", string? MqttUser = null, string? MqttPass = null, double IntervalSeconds = 1, string? CarName = null,
-    bool AllowCrossOrigin = false);
+    bool AllowCrossOrigin = false, IReadOnlyList<string>? HostNames = null);
 
 /// <summary>
 /// Headless mode: polls the car's live values on a timer and serves them as JSON over HTTP (for Grafana, a web
@@ -34,29 +34,24 @@ public sealed class DashboardServer(IDiagnosticBackend backend, EcuDefinition en
     private IReadOnlyList<LiveValue> _latest = [];
     private DateTimeOffset _at;
     private long _reads, _errors;
-    private string? _lastError;
+    private string? _lastError, _mqttError;
+
+    /// <summary>Where the server tells the person who started it what's going on: its address, a broker that can't be reached.</summary>
+    public Action<string>? Status { get; init; }
+
+    private void Tell(string text) { log?.Note("Dashboard: " + text); Status?.Invoke(text); }
 
     public async Task RunAsync(CancellationToken ct)
     {
-        await using var mqtt = options.MqttHost is { } host && host.Length > 0 ? new MqttPublisher(host!, options.MqttPort, "klemme15", options.MqttUser, options.MqttPass) : null;
-        if (mqtt is not null)
-        {
-            await mqtt.ConnectAsync(ct);
-            log?.Note($"Dashboard: connected to MQTT broker {options.MqttHost}:{options.MqttPort}");
-        }
-        using var http = new HttpListener();
-        http.Prefixes.Add($"http://+:{options.HttpPort}/");
-        try { http.Start(); }
-        catch (HttpListenerException) when (OperatingSystem.IsWindows())
-        {
-            http.Prefixes.Clear();
-            http.Prefixes.Add($"http://localhost:{options.HttpPort}/");
-            http.Start();
-        }
-        log?.Note($"Dashboard: serving http://localhost:{options.HttpPort}/ (dashboard; endpoints: /live.json /faults /health /info /classic)");
+        using var http = Listen(out var thisComputerOnly);
+        Tell($"serving http://localhost:{options.HttpPort}/ (dashboard; endpoints: /live.json /faults /health /info /classic)");
+        Tell(thisComputerOnly
+            ? $"only this computer can open it. For your phone, start Klemme15 once as administrator, or allow it for good with: netsh http add urlacl url=http://+:{options.HttpPort}/ user=%USERNAME%"
+            : $"on your phone (same Wi-Fi), open http://<this computer's address>:{options.HttpPort}/");
 
-        var serving = ServeHttpAsync(http, ct);
-        var pinging = PingAsync(mqtt, ct);
+        using var stop = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        var serving = ServeHttpAsync(http, stop.Token);
+        var publishing = PublishAsync(stop.Token);
         try
         {
             var interval = TimeSpan.FromSeconds(Math.Max(0.2, options.IntervalSeconds));
@@ -67,12 +62,11 @@ public sealed class DashboardServer(IDiagnosticBackend backend, EcuDefinition en
                 {
                     var values = await backend.ReadLiveAsync(engine, parameters, ct);
                     lock (_gate) { _latest = values; _at = DateTimeOffset.UtcNow; _reads++; _lastError = null; }
-                    if (mqtt is not null)
-                        foreach (var v in values.Where(v => v.Value is not null))
-                            await mqtt.PublishAsync($"{options.MqttTopic}/{v.Parameter.Id}", v.Value!.Value.ToString(CultureInfo.InvariantCulture), ct: ct);
+                    _fresh.Release();
                 }
-                catch (OperationCanceledException) { break; }
-                catch (Exception e) when (e is DiagnosticException or TimeoutException or IOException)
+                catch (OperationCanceledException) when (ct.IsCancellationRequested) { break; }
+                // Whatever goes wrong with one reading (a pulled cable gives several kinds of error), the next one is tried.
+                catch (Exception e)
                 {
                     lock (_gate) { _errors++; _lastError = e.Message; }
                 }
@@ -81,16 +75,92 @@ public sealed class DashboardServer(IDiagnosticBackend backend, EcuDefinition en
             }
         }
         catch (OperationCanceledException) { }
+        stop.Cancel();
         http.Close();
-        await Task.WhenAll(serving, pinging);
+        await Task.WhenAll(serving, publishing);
     }
 
-    private async Task PingAsync(MqttPublisher? mqtt, CancellationToken ct)
+    private HttpListener Listen(out bool thisComputerOnly)
     {
-        if (mqtt is null) return;
-        try { while (!ct.IsCancellationRequested) { await Task.Delay(TimeSpan.FromSeconds(30), ct); await mqtt.PingAsync(ct); } }
-        catch (OperationCanceledException) { }
-        catch (IOException) { }
+        thisComputerOnly = false;
+        var http = new HttpListener();
+        http.Prefixes.Add($"http://+:{options.HttpPort}/");
+        try { http.Start(); return http; }
+        catch (HttpListenerException e) when (OperatingSystem.IsWindows() && e.ErrorCode == 5) { }   // Windows lets only an administrator serve other devices
+        catch (Exception e) when (e is HttpListenerException or System.Net.Sockets.SocketException) { throw CantListen(e); }
+        ((IDisposable)http).Dispose();
+        thisComputerOnly = true;
+        http = new HttpListener();
+        http.Prefixes.Add($"http://localhost:{options.HttpPort}/");
+        try { http.Start(); return http; }
+        catch (Exception e) when (e is HttpListenerException or System.Net.Sockets.SocketException) { throw CantListen(e); }
+    }
+
+    private DiagnosticException CantListen(Exception e) =>
+        new($"The dashboard can't use port {options.HttpPort} ({e.Message.TrimEnd('.')}). Another program may be using it: choose another one with --http.", e);
+
+    private readonly SemaphoreSlim _fresh = new(0);
+
+    /// <summary>How long to wait before trying a broker that couldn't be reached again.</summary>
+    public TimeSpan BrokerRetry { get; init; } = TimeSpan.FromSeconds(10);
+
+    /// <summary>
+    /// Publishes each reading to the broker, and connects again whenever that fails (the broker restarted, the network was
+    /// away). It never holds up the readings or the web page.
+    /// </summary>
+    private async Task PublishAsync(CancellationToken ct)
+    {
+        if (options.MqttHost is not { Length: > 0 } host) return;
+        while (!ct.IsCancellationRequested)
+        {
+            try
+            {
+                await using var mqtt = new MqttPublisher(host, options.MqttPort, "klemme15", options.MqttUser, options.MqttPass);
+                await mqtt.ConnectAsync(ct);
+                lock (_gate) _mqttError = null;
+                Tell($"connected to MQTT broker {host}:{options.MqttPort}");
+                while (true)
+                {
+                    // Nothing new for 30 seconds (the car is asleep): a ping keeps the connection open.
+                    if (!await _fresh.WaitAsync(TimeSpan.FromSeconds(30), ct)) { await mqtt.PingAsync(ct); continue; }
+                    while (_fresh.Wait(0)) { }   // only the newest reading is worth sending
+                    IReadOnlyList<LiveValue> values;
+                    lock (_gate) values = _latest;
+                    foreach (var v in values)
+                        if (v.Value is { } value && double.IsFinite(value))
+                            await mqtt.PublishAsync($"{options.MqttTopic}/{v.Parameter.Id}", value.ToString(CultureInfo.InvariantCulture), ct: ct);
+                }
+            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested) { return; }
+            catch (Exception e)
+            {
+                bool news;
+                lock (_gate) { news = _mqttError != e.Message; _mqttError = e.Message; }
+                if (news) Tell($"MQTT broker {host}:{options.MqttPort}: {e.Message.TrimEnd('.')}. Trying again every {BrokerRetry.TotalSeconds:0} seconds.");
+            }
+            try { await Task.Delay(BrokerRetry, ct); } catch (OperationCanceledException) { return; }
+        }
+    }
+
+    // Endings home routers and mDNS use, which nobody can register on the internet.
+    private static readonly string[] HomeEndings = [".local", ".localhost", ".lan", ".home", ".internal", ".intranet", ".localdomain", ".home.arpa", ".fritz.box"];
+
+    /// <summary>
+    /// Whether the name a browser opened the page by belongs to the home network. A web page elsewhere can point its own
+    /// domain name at this computer's address (DNS rebinding) and then read everything here as if it were the same site;
+    /// the name it asked for gives it away. Addresses, names without a dot, home network names and <c>--host</c> names pass.
+    /// </summary>
+    public static bool IsHomeName(string? hostHeader, IReadOnlyList<string>? alsoAllowed = null)
+    {
+        if (string.IsNullOrWhiteSpace(hostHeader)) return false;
+        var host = hostHeader.Trim();
+        if (host.StartsWith('[')) return host.IndexOf(']') is > 0 and var end && IPAddress.TryParse(host[1..end], out _);
+        if (host.LastIndexOf(':') is >= 0 and var colon) host = host[..colon];
+        host = host.TrimEnd('.');
+        if (host.Length == 0) return false;
+        return IPAddress.TryParse(host, out _) || !host.Contains('.')
+            || HomeEndings.Any(e => host.EndsWith(e, StringComparison.OrdinalIgnoreCase))
+            || alsoAllowed?.Any(n => n.Equals(host, StringComparison.OrdinalIgnoreCase)) == true;
     }
 
     private async Task ServeHttpAsync(HttpListener http, CancellationToken ct)
@@ -108,6 +178,13 @@ public sealed class DashboardServer(IDiagnosticBackend backend, EcuDefinition en
     {
         try
         {
+            context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+            if (!options.AllowCrossOrigin && !IsHomeName(context.Request.UserHostName, options.HostNames))
+            {
+                Send(context, 403, "text/plain; charset=utf-8", "Klemme15 doesn't know this name for the computer it runs on. Open it by its address, or start it with --host and this name.");
+                return;
+            }
+            if (context.Request.HttpMethod is not ("GET" or "HEAD")) { Send(context, 405, "text/plain; charset=utf-8", "This server only reads."); return; }
             var (body, type) = context.Request.Url?.AbsolutePath switch
             {
                 "/" or "/index.html" => (Asset("index.html") ?? ClassicHtml(), "text/html; charset=utf-8"),
@@ -118,20 +195,26 @@ public sealed class DashboardServer(IDiagnosticBackend backend, EcuDefinition en
                 "/info" => (InfoJson(), "application/json"),
                 _ => (LiveJson(), "application/json"),
             };
-            var bytes = Encoding.UTF8.GetBytes(body);
-            context.Response.ContentType = type;
             // No cross-origin access: otherwise any web page open on a phone or laptop on the same network could read
             // the car's values and faults from this server. The dashboard page itself is served from here, so it
             // doesn't need it; Grafana and Home Assistant fetch from their own server, where it doesn't apply.
             if (options.AllowCrossOrigin) context.Response.Headers["Access-Control-Allow-Origin"] = "*";   // only when asked: serve --cors
             context.Response.Headers["Cache-Control"] = "no-store";
-            context.Response.Headers["X-Content-Type-Options"] = "nosniff";
-            context.Response.Headers["Content-Security-Policy"] = "frame-ancestors 'none'";
-            context.Response.ContentLength64 = bytes.Length;
-            context.Response.OutputStream.Write(bytes);
+            // The pages load only what this server sends and can't pass anything on to another one.
+            context.Response.Headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+            Send(context, 200, type, body);
         }
         catch (Exception) { /* client went away */ }
         finally { try { context.Response.Close(); } catch { /* ignore */ } }
+    }
+
+    private static void Send(HttpListenerContext context, int status, string type, string body)
+    {
+        var bytes = Encoding.UTF8.GetBytes(body);
+        context.Response.StatusCode = status;
+        context.Response.ContentType = type;
+        context.Response.ContentLength64 = bytes.Length;
+        if (context.Request.HttpMethod != "HEAD") context.Response.OutputStream.Write(bytes);
     }
 
     private string LiveJson()
@@ -143,7 +226,7 @@ public sealed class DashboardServer(IDiagnosticBackend backend, EcuDefinition en
         {
             var v = values[i];
             sb.Append(i > 0 ? "," : "").Append(JsonSerializer.Serialize(v.Parameter.Id)).Append(":{\"value\":")
-              .Append(v.Value?.ToString(CultureInfo.InvariantCulture) ?? "null")
+              .Append(v.Value is { } number && double.IsFinite(number) ? number.ToString(CultureInfo.InvariantCulture) : "null")
               .Append(",\"unit\":").Append(JsonSerializer.Serialize(v.Parameter.Unit))
               .Append(",\"name\":").Append(JsonSerializer.Serialize(v.Parameter.Name)).Append('}');
         }
@@ -153,20 +236,24 @@ public sealed class DashboardServer(IDiagnosticBackend backend, EcuDefinition en
     private string Health()
     {
         lock (_gate)
-            return JsonSerializer.Serialize(new { ok = _lastError is null, reads = _reads, errors = _errors, lastError = _lastError, lastUpdate = _at.ToString("o") });
+            return JsonSerializer.Serialize(new { ok = _lastError is null, reads = _reads, errors = _errors, lastError = _lastError, mqttError = _mqttError, lastUpdate = _at.ToString("o") });
     }
 
+    private readonly object _faultsGate = new();
     private string? _faultsJson;
     private DateTimeOffset _faultsAt;
 
     /// <summary>The engine's faults, read at most every 10 seconds however often the page asks, so requests can't flood the bus.</summary>
     private string FaultsJson()
     {
-        lock (_gate)
+        // One at a time: several pages asking at once wait for the same reading instead of each starting their own.
+        lock (_faultsGate)
+        {
             if (_faultsJson is { } cached && DateTimeOffset.UtcNow - _faultsAt < TimeSpan.FromSeconds(10)) return cached;
-        var json = ReadFaultsJson();
-        lock (_gate) { _faultsJson = json; _faultsAt = DateTimeOffset.UtcNow; }
-        return json;
+            _faultsJson = ReadFaultsJson();
+            _faultsAt = DateTimeOffset.UtcNow;
+            return _faultsJson;
+        }
     }
 
     private string ReadFaultsJson()

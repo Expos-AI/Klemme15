@@ -36,6 +36,25 @@ public sealed class MqttPublisher : IAsyncDisposable
 
     public async Task ConnectAsync(CancellationToken ct = default)
     {
+        // A broker that never answers must not leave this waiting for ever.
+        using var limit = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        limit.CancelAfter(TimeSpan.FromSeconds(15));
+        try { await ConnectWithinAsync(limit.Token); }
+        catch (OperationCanceledException) when (!ct.IsCancellationRequested) { throw new IOException("The MQTT broker didn't answer."); }
+        catch (EndOfStreamException) { throw new IOException("The MQTT broker closed the connection."); }
+        _ = DrainAsync(_stream!);
+    }
+
+    /// <summary>Reads and drops what the broker sends (answers to pings), so they don't pile up over weeks in the car.</summary>
+    private static async Task DrainAsync(NetworkStream stream)
+    {
+        var buffer = new byte[256];
+        try { while (await stream.ReadAsync(buffer) > 0) { } }
+        catch (Exception e) when (e is IOException or ObjectDisposedException or SocketException) { }
+    }
+
+    private async Task ConnectWithinAsync(CancellationToken ct)
+    {
         _tcp = new TcpClient { NoDelay = true };
         await _tcp.ConnectAsync(_host, _port, ct);
         _stream = _tcp.GetStream();
@@ -45,12 +64,12 @@ public sealed class MqttPublisher : IAsyncDisposable
         payload.Add(0x04);                              // protocol level 4 (3.1.1)
         byte flags = 0x02;                              // clean session
         if (_user is not null) flags |= 0x80;
-        if (_pass is not null) flags |= 0x40;
+        if (_user is not null && _pass is not null) flags |= 0x40;   // MQTT allows a password only with a user name
         payload.Add(flags);
         payload.Add(0x00); payload.Add(0x3C);           // keep-alive 60 s
         AddString(payload, _clientId);
         if (_user is not null) AddString(payload, _user);
-        if (_pass is not null) AddString(payload, _pass);
+        if (_user is not null && _pass is not null) AddString(payload, _pass);
 
         var packet = new List<byte> { 0x10 };           // CONNECT
         AddLength(packet, payload.Count);
@@ -58,9 +77,9 @@ public sealed class MqttPublisher : IAsyncDisposable
         await _stream.WriteAsync(packet.ToArray(), ct);
 
         var ack = new byte[4];
-        var n = await _stream.ReadAsync(ack, ct);
-        if (n < 4 || ack[0] != 0x20 || ack[3] != 0x00)
-            throw new IOException($"MQTT broker refused the connection (code {(n >= 4 ? ack[3] : -1)}).");
+        await _stream.ReadExactlyAsync(ack, ct);
+        if (ack[0] != 0x20 || ack[3] != 0x00)
+            throw new IOException(ack[0] != 0x20 ? "What answered isn't an MQTT broker." : ack[3] is 4 or 5 ? "The MQTT broker refused the user name or password." : $"The MQTT broker refused the connection (code {ack[3]}).");
     }
 
     public async Task PublishAsync(string topic, string value, bool retain = false, CancellationToken ct = default)
