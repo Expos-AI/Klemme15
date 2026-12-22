@@ -119,7 +119,11 @@ public sealed class SerialPortTransport(string portName) : ITransport
         _macCustomSpeed = true;
     }
 
-    public void SetBreak(bool on) => _port.BreakState = on;
+    public void SetBreak(bool on)
+    {
+        if (OperatingSystem.IsWindows() || !UnixBreak.TrySet(_port, on)) _port.BreakState = on;
+    }
+
     public void SetDtr(bool on) => _port.DtrEnable = on;
     public void SetRts(bool on) => _port.RtsEnable = on;
     public void DiscardInput() => _port.DiscardInBuffer();
@@ -143,6 +147,8 @@ public sealed class SerialPortTransport(string portName) : ITransport
         while (true)
         {
             var available = _port.BytesToRead;
+            // On macOS and Linux .NET gives -1, not an exception, once the cable has been unplugged.
+            if (available < 0) throw new IOException($"{portName} is gone");
             if (available > 0)
             {
                 var n = _port.Read(_rx, 0, Math.Min(Math.Min(available, buffer.Length), _rx.Length));

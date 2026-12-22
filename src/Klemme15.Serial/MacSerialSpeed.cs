@@ -43,7 +43,7 @@ public static class MacSerialSpeed
     }
 
     // .NET keeps the descriptor in SerialStream's private _handle; fall back to its first SafeHandle field.
-    private static int FileDescriptor(SerialPort port)
+    internal static int FileDescriptor(SerialPort port)
     {
         var stream = port.BaseStream;
         var fields = stream.GetType().GetFields(BindingFlags.Instance | BindingFlags.NonPublic);
