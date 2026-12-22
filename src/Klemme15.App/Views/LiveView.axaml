@@ -64,6 +64,10 @@
           <TextBlock Classes="small" Text="{Binding RecoveredText}" TextWrapping="Wrap" VerticalAlignment="Center" />
         </DockPanel>
       </Border>
+    </StackPanel>
+    <!-- One scroller for all the rest: with the tools open, a small window has no room for a fixed part. -->
+    <ScrollViewer Classes="page">
+     <StackPanel Spacing="14">
       <ItemsControl ItemsSource="{Binding Parameters}">
         <ItemsControl.ItemsPanel>
           <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
@@ -147,9 +151,6 @@
           </StackPanel>
         </StackPanel>
       </Expander>
-    </StackPanel>
-
-    <ScrollViewer Classes="page">
       <ItemsControl ItemsSource="{Binding Selected}" Margin="0,0,0,32">
         <ItemsControl.ItemsPanel>
           <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
@@ -175,6 +176,7 @@
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>
+     </StackPanel>
     </ScrollViewer>
   </DockPanel>
 </UserControl>

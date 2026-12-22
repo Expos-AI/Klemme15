@@ -113,7 +113,7 @@
   <Application.DataTemplates>
     <!-- One marker on the car drawing. The 16x16 first cell is centred on the marker's point. -->
     <DataTemplate DataType="vm:MarkerViewModel">
-      <Button Classes="marker" Command="{Binding SelectCommand}" ToolTip.Tip="{Binding Detail}">
+      <Button Classes="marker" Command="{Binding SelectCommand}" ToolTip.Tip="{Binding Detail}" AutomationProperties.Name="{Binding Detail}">
         <Grid ColumnDefinitions="16,Auto">
           <Canvas Width="16" Height="16">
             <!-- fault source: halo + dot -->

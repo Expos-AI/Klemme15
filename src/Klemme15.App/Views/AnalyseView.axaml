@@ -41,7 +41,7 @@
               <Button Content="{Binding PlayLabel}" Command="{Binding PlayCommand}" Width="86" />
               <Button Content="{Binding SpeedLabel}" Command="{Binding CycleSpeedCommand}" Width="60" />
               <TextBlock Classes="mono" Text="{Binding PositionTime}" VerticalAlignment="Center" Width="70" />
-              <Slider Minimum="0" Maximum="{Binding MaxPosition}" Value="{Binding Position}" Width="560" VerticalAlignment="Center" />
+              <Slider Minimum="0" Maximum="{Binding MaxPosition}" Value="{Binding Position}" Width="560" VerticalAlignment="Center" AutomationProperties.Name="{l:T analyse.overTime}" />
             </StackPanel>
             <ItemsControl ItemsSource="{Binding Readouts}">
               <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>

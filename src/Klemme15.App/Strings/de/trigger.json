@@ -15,6 +15,7 @@
   "trigger.nameWatermark": "Name, z. B. Ruckeln bei warmem Motor",
   "trigger.allAtOnce": "Alle Bedingungen gleichzeitig:",
   "trigger.valuePlaceholder": "Wert",
+  "trigger.comparison": "Vergleich",
   "trigger.thresholdWatermark": "Wert",
   "trigger.for": "für",
   "trigger.remove": "Entfernen",
