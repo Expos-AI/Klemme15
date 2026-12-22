@@ -26,7 +26,7 @@ public sealed record StoryEvent(
     int Times,
     CcSeverity Severity)
 {
-    public string When => FromKm is not { } a ? "Earlier" : ToKm is { } b && b - a >= 16 ? $"{DisplayUnits.Distance(a).Replace(" km", "").Replace(" mi", "")} – {DisplayUnits.Distance(b)}" : $"~{DisplayUnits.Distance(a)}";
+    public string When => FromKm is not { } a ? CoreText.T("Earlier") : ToKm is { } b && b - a >= 16 ? $"{DisplayUnits.Distance(a).Replace(" km", "").Replace(" mi", "")} – {DisplayUnits.Distance(b)}" : $"~{DisplayUnits.Distance(a)}";
 }
 
 /// <summary>The car's warning history, told as a story.</summary>
@@ -91,8 +91,8 @@ public static class CarStory
         return new(events, ordered.LastOrDefault(h => h.MileageKm is not null)?.MileageKm, history.Count);
     }
 
-    /// <summary>"Key battery low" → "key battery low", but "DSC failed" stays "DSC failed".</summary>
-    private static string Lower(string t) => t.Length > 1 && char.IsUpper(t[0]) && !t[1..].Any(char.IsUpper) ? char.ToLowerInvariant(t[0]) + t[1..] : t;
+    /// <summary>"Key battery low" → "key battery low", but "DSC failed" stays "DSC failed". English only: German nouns keep their capital.</summary>
+    private static string Lower(string t) => !CoreText.Translated && t.Length > 1 && char.IsUpper(t[0]) && !t[1..].Any(char.IsUpper) ? char.ToLowerInvariant(t[0]) + t[1..] : t;
 
     private static bool Close(long? a, long? b) => a is { } x && b is { } y && Math.Abs(y - x) <= SameMoment;
 
@@ -107,7 +107,7 @@ public static class CarStory
         var main = kind == StoryKind.BatteryWork ? messages : messages.Where(m => !Clock.Contains(m.Id)).ToList();
         var explanation = Explain(kind, main, moment.Count(m => !Clock.Contains(m.Id) || kind == StoryKind.BatteryWork));
         if (kind != StoryKind.BatteryWork && messages.Any(m => Clock.Contains(m.Id)))
-            explanation += " The clock also needed setting, so the car's battery had been disconnected or gone completely flat.";
+            explanation += CoreText.T(" The clock also needed setting, so the car's battery had been disconnected or gone completely flat.");
         return new(from, to, kind, TitleOf(kind, main), explanation, messages, moment.Count, worst);
     }
 
@@ -132,16 +132,16 @@ public static class CarStory
 
     private static string TitleOf(StoryKind kind, IReadOnlyList<CheckControlMessage> messages) => kind switch
     {
-        StoryKind.LowVoltage => "Battery ran low",
-        StoryKind.Puncture => "Flat tyre",
-        StoryKind.TyrePressure => "Tyre pressure warning",
-        StoryKind.KeyBattery => "Key battery low",
-        StoryKind.BatteryWork => "Battery disconnected",
+        StoryKind.LowVoltage => CoreText.T("Battery ran low"),
+        StoryKind.Puncture => CoreText.T("Flat tyre"),
+        StoryKind.TyrePressure => CoreText.T("Tyre pressure warning"),
+        StoryKind.KeyBattery => CoreText.T("Key battery low"),
+        StoryKind.BatteryWork => CoreText.T("Battery disconnected"),
         StoryKind.Engine => messages.First(m => Engine.Contains(m.Id)).Title,
         StoryKind.Brakes => messages.First(m => Brakes.Contains(m.Id)).Title,
-        StoryKind.Service => "Service was due",
-        StoryKind.Lights => messages.Count == 1 ? messages[0].Title : "Lights out",
-        _ => messages.Count == 1 ? messages[0].Title : $"{messages[0].Title} and {messages.Count - 1} more",
+        StoryKind.Service => CoreText.T("Service was due"),
+        StoryKind.Lights => messages.Count == 1 ? messages[0].Title : CoreText.T("Lights out"),
+        _ => messages.Count == 1 ? messages[0].Title : CoreText.F($"{messages[0].Title} and {messages.Count - 1} more"),
     };
 
     private static string Explain(StoryKind kind, IReadOnlyList<CheckControlMessage> messages, int times)
@@ -150,18 +150,17 @@ public static class CarStory
         return kind switch
         {
             StoryKind.LowVoltage when messages.Count == 1 =>
-                $"The car warned that the battery was low ({names}).",
+                CoreText.F($"The car warned that the battery was low ({names})."),
             StoryKind.LowVoltage =>
-                $"{messages.Count} systems complained at the same moment ({names}). That's the signature of a voltage dip " +
-                "(a weak or flat battery, a long crank, or a jump-start), not of separate faults.",
+                CoreText.F($"{messages.Count} systems complained at the same moment ({names}). That's the signature of a voltage dip (a weak or flat battery, a long crank, or a jump-start), not of separate faults."),
             StoryKind.Puncture => times > 1
-                ? $"The cluster warned {times} times as the tyre lost pressure: most likely a puncture or a slow leak."
-                : "A tyre lost pressure: most likely a puncture or a slow leak.",
-            StoryKind.TyrePressure => "The tyre monitor saw a pressure difference. Often cold weather, or a tyre that needed air.",
-            StoryKind.KeyBattery => times > 1 ? $"The key reported a weak battery {times} times." : "The key reported a weak battery.",
-            StoryKind.BatteryWork => "The clock needed setting, which happens after the battery has been disconnected or ran completely flat.",
-            StoryKind.Service => "A scheduled service came due.",
-            StoryKind.Lights => $"A bulb or light circuit failed: {names}.",
+                ? CoreText.F($"The cluster warned {times} times as the tyre lost pressure: most likely a puncture or a slow leak.")
+                : CoreText.T("A tyre lost pressure: most likely a puncture or a slow leak."),
+            StoryKind.TyrePressure => CoreText.T("The tyre monitor saw a pressure difference. Often cold weather, or a tyre that needed air."),
+            StoryKind.KeyBattery => times > 1 ? CoreText.F($"The key reported a weak battery {times} times.") : CoreText.T("The key reported a weak battery."),
+            StoryKind.BatteryWork => CoreText.T("The clock needed setting, which happens after the battery has been disconnected or ran completely flat."),
+            StoryKind.Service => CoreText.T("A scheduled service came due."),
+            StoryKind.Lights => CoreText.F($"A bulb or light circuit failed: {names}."),
             _ when messages.Count == 1 && messages[0].Description is { Length: > 0 } d && !messages[0].Unknown => d,
             _ => names.Length > 0 ? char.ToUpperInvariant(names[0]) + names[1..] + "." : "",
         };

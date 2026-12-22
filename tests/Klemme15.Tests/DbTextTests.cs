@@ -66,7 +66,7 @@ public partial class DbTextTests
         var stale = new List<string>();
         foreach (var (file, texts) in Files(language))
         {
-            if (file == DbText.CodeFile) continue;
+            if (file is DbText.CodeFile or DbText.CoreFile) continue;   // CoreTextTests checks core.json
             Assert.True(DbText.Fields.ContainsKey(file), $"{language}/{file} translates a file that isn't in db/translatable.json");
             var current = DbText.TextsIn(file, Source(file)).ToHashSet(StringComparer.Ordinal);
             stale.AddRange(texts.Keys.Where(k => !current.Contains(k)).Select(k => $"{file}: {k}"));

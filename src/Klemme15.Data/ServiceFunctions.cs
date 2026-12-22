@@ -453,7 +453,7 @@ public static class ServiceRunner
         {
             log?.Note($"  -> failed: {e.Message}");
             var kind = e is RefusedException refused ? refused.Kind : ModuleRefusals.Classify(e.Message);
-            var message = ModuleRefusals.Explain(kind, ecu.Name) is { } plain ? $"{plain} (The module's answer: {e.Message})" : e.Message;
+            var message = ModuleRefusals.Explain(kind, ecu.Name) is { } plain ? DbText.F("{0} (The module's answer: {1})", plain, e.Message) : e.Message;
             // When the car's state is the likely reason, show what the module has stored: it is often the answer.
             if (ModuleRefusals.StateRelated(kind) && !ct.IsCancellationRequested)
                 details.AddRange(await StoredFaultsAsync(backend, ecu, log));

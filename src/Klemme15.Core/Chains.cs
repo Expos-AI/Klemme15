@@ -175,22 +175,22 @@ public static class ChainRunner
             {
                 case "require":
                 {
-                    progress?.Report(new("Checking the car...", "", start, graph.Snapshot()));
+                    progress?.Report(new(CoreText.T("Checking the car..."), "", start, graph.Snapshot()));
                     var read = await signals.ReadAsync([step.Signal!], ct);
                     if (!read.TryGetValue(step.Signal!, out var v))
                     {
                         if (step.IfAvailable) break;
-                        return Stopped($"{step.Signal} can't be read", "This chain needs that value from the engine computer. Download the engine readings in the Garage, or connect with your BMW files, and run it again.");
+                        return Stopped(CoreText.F($"{step.Signal} can't be read"), CoreText.T("This chain needs that value from the engine computer. Download the engine readings in the Garage, or connect with your BMW files, and run it again."));
                     }
                     vars[DiagnosticChain.Name(step.Signal!)] = v;
                     if (step.Min is { } min && v < min || step.Max is { } max && v > max)
-                        return Stopped(step.Stop ?? $"{step.Signal} is out of range", $"{Label(step.Signal!)} is {v:0.#}. {step.Stop}");
+                        return Stopped(step.Stop ?? CoreText.F($"{step.Signal} is out of range"), CoreText.F($"{Label(step.Signal!)} is {v:0.#}. {step.Stop}"));
                     break;
                 }
                 case "ask":
                 {
-                    if (prompt is null) return Stopped("This chain asks questions", "Run it on the Tests page, where it can ask you.");
-                    progress?.Report(new("Answer the question below.", "Waiting for your answer...", start, graph.Snapshot()));
+                    if (prompt is null) return Stopped(CoreText.T("This chain asks questions"), CoreText.T("Run it on the Tests page, where it can ask you."));
+                    progress?.Report(new(CoreText.T("Answer the question below."), CoreText.T("Waiting for your answer..."), start, graph.Snapshot()));
                     var answer = await prompt.AskAsync(step.Say ?? "", step.Choices, ct);
                     var index = step.Choices.ToList().FindIndex(c => c.Value == answer);
                     vars[step.Id!] = index;
@@ -224,13 +224,13 @@ public static class ChainRunner
                             count++;
                         }
                         var gateText = hasGate ? $"{Label(gate)} {g:0.#}" : "";
-                        progress?.Report(new(step.Say ?? "Measuring...", inBand ? $"{gateText}, measuring ({count}/{step.Samples})".TrimStart(' ', ',') : $"{gateText}, waiting for {step.Min:0.#}-{step.Max:0.#}".TrimStart(' ', ','),
+                        progress?.Report(new(step.Say ?? CoreText.T("Measuring..."), inBand ? CoreText.F($"{gateText}, measuring ({count}/{step.Samples})").TrimStart(' ', ',') : CoreText.F($"{gateText}, waiting for {step.Min:0.#}-{step.Max:0.#}").TrimStart(' ', ','),
                             start + (1.0 / total) * count / step.Samples, graph.Snapshot()));
                         await Task.Delay(TimeSpan.FromMilliseconds(Tick.TotalMilliseconds / speed), ct);
                     }
                     vars[$"{step.Id}.count"] = count;
                     if (count < Math.Max(1, step.Samples / 2))
-                        return Stopped("Not enough steady readings", $"{step.Say} The values needed couldn't be read steadily enough. Try again, holding it steady until the test says it's done.");
+                        return Stopped(CoreText.T("Not enough steady readings"), CoreText.F($"{step.Say} The values needed couldn't be read steadily enough. Try again, holding it steady until the test says it's done."));
                     for (var k = 0; k < all.Count; k++)
                     {
                         if (counts[k] == 0) continue;   // an optional value the engine computer didn't report
@@ -238,7 +238,7 @@ public static class ChainRunner
                         vars[$"{step.Id}.{name}"] = sums[k] / counts[k];
                         vars[$"{step.Id}.{name}.min"] = mins[k];
                         vars[$"{step.Id}.{name}.max"] = maxs[k];
-                        values.Add(new($"{Title(step.Id!)}: {Label(all[k])}", Math.Round(sums[k] / counts[k], 2)));
+                        values.Add(new($"{CoreText.T(Title(step.Id!))}: {Label(all[k])}", Math.Round(sums[k] / counts[k], 2)));
                     }
                     break;
                 }
@@ -246,12 +246,12 @@ public static class ChainRunner
                     vars[step.Id!] = ChainExpression.Parse(step.Expr!).Evaluate(vars);
                     break;
                 case "suggest":
-                    findings.Add(new(TestSeverity.Unknown, Fill(step.Say ?? "Next step", vars), Fill(step.Test ?? "", vars)));
+                    findings.Add(new(TestSeverity.Unknown, Fill(step.Say ?? CoreText.T("Next step"), vars), Fill(step.Test ?? "", vars)));
                     break;
             }
         }
 
-        progress?.Report(new("Done.", "", 1, graph.Snapshot()));
+        progress?.Report(new(CoreText.T("Done."), "", 1, graph.Snapshot()));
         var verdicts = chain.Verdicts.Where(v => ChainExpression.Parse(v.When).IsTrue(vars)).Take(chain.MaxVerdicts).ToList();
         if (verdicts.Count == 0 && chain.Otherwise is { } other) verdicts.Add(other);
         findings.InsertRange(0, verdicts.Select(v => new TestFinding(v.Severity, Fill(v.Title, vars), Fill(v.Text, vars))));
@@ -260,7 +260,8 @@ public static class ChainRunner
         TestReport Stopped(string title, string why) => TestReport.Stop(title, why) with { Traces = graph.Snapshot() };
     }
 
-    private static string Title(string id) => id.Length == 0 ? id : char.ToUpperInvariant(id[0]) + id[1..].Replace('_', ' ');
+    /// <summary>The heading a measurement's values get: "high_rpm" is shown as "High rpm".</summary>
+    public static string Title(string id) => id.Length == 0 ? id : char.ToUpperInvariant(id[0]) + id[1..].Replace('_', ' ');
 
     /// <summary>A signal, or a sum like "stft1+ltft1" (null if any part is missing).</summary>
     private static double? Value(IReadOnlyDictionary<string, double> read, string signal)
@@ -273,10 +274,10 @@ public static class ChainRunner
 
     private static string Label(string signal) => signal switch
     {
-        "rpm" => "Engine speed", "coolant" => "Coolant", "voltage" => "Battery voltage", "maf" => "Air mass", "load" => "Engine load",
-        "iat" => "Intake air", "throttle" => "Throttle", "map" => "Manifold pressure",
-        "stft1+ltft1" => "Bank 1 total trim", "stft2+ltft2" => "Bank 2 total trim",
-        "o2b1s1" => "Oxygen sensor B1S1", "o2b1s2" => "Oxygen sensor B1S2",
+        "rpm" => CoreText.T("Engine speed"), "coolant" => CoreText.T("Coolant"), "voltage" => CoreText.T("Battery voltage"), "maf" => CoreText.T("Air mass"), "load" => CoreText.T("Engine load"),
+        "iat" => CoreText.T("Intake air"), "throttle" => CoreText.T("Throttle"), "map" => CoreText.T("Manifold pressure"),
+        "stft1+ltft1" => CoreText.T("Bank 1 total trim"), "stft2+ltft2" => CoreText.T("Bank 2 total trim"),
+        "o2b1s1" => CoreText.T("Oxygen sensor B1S1"), "o2b1s2" => CoreText.T("Oxygen sensor B1S2"),
         _ => signal,
     };
 

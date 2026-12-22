@@ -107,27 +107,27 @@ public sealed class VehicleScanner(IDiagnosticBackend backend, IFaultCodeDatabas
     {
         var cluster = results.FirstOrDefault(r => CheckControlDescriber.IsCluster(r.Ecu) && r.Status is EcuScanStatus.Ok or EcuScanStatus.Faults);
         if (cluster is null) return ([], null, null);
-        if (backend is not ICheckControlReader reader) return ([], "This connection can't read dash messages (Check Control).", null);
+        if (backend is not ICheckControlReader reader) return ([], CoreText.T("This connection can't read dash messages (Check Control)."), null);
         progress?.Report(new ScanProgress(results.Count, total, null, "Reading dash messages (Check Control)", cluster.Ecu));
         try
         {
             var reading = await reader.ReadCheckControlAsync(cluster.Ecu, ct);
-            if (reading is null) return ([], "The instrument cluster didn't report its dash messages (Check Control).", null);
+            if (reading is null) return ([], CoreText.T("The instrument cluster didn't report its dash messages (Check Control)."), null);
             var catalog = codes as ICheckControlCatalog;
             var story = reading.History.Count > 0 ? CarStory.Build(reading.History, catalog) : null;
             return (CheckControlDescriber.Describe(reading, catalog), null, story);
         }
         catch (OperationCanceledException) { throw; }
-        catch (Exception e) { return ([], $"Couldn't read the dash messages (Check Control): {e.Message}", null); }
+        catch (Exception e) { return ([], CoreText.F($"Couldn't read the dash messages (Check Control): {e.Message}"), null); }
     }
 
     /// <summary>Reads only the Check Control messages (for a refresh without a full scan).</summary>
     public async Task<(IReadOnlyList<CheckControlMessage> Messages, string? Note)> ReadCheckControlAsync(EcuDefinition cluster, CancellationToken ct = default)
     {
-        if (backend is not ICheckControlReader reader) return ([], "This connection can't read dash messages (Check Control).");
+        if (backend is not ICheckControlReader reader) return ([], CoreText.T("This connection can't read dash messages (Check Control)."));
         var reading = await reader.ReadCheckControlAsync(cluster, ct);
         return reading is null
-            ? ([], "The instrument cluster didn't report its dash messages (Check Control).")
+            ? ([], CoreText.T("The instrument cluster didn't report its dash messages (Check Control)."))
             : (CheckControlDescriber.Describe(reading, codes as ICheckControlCatalog), null);
     }
 
@@ -177,7 +177,7 @@ public sealed class VehicleScanner(IDiagnosticBackend backend, IFaultCodeDatabas
             return new EcuScanResult
             {
                 Ecu = ecu, Status = EcuScanStatus.Ok, Identity = answered, FaultsUnread = true, Elapsed = sw.Elapsed,
-                Note = $"It answered, but its faults couldn't be read: {last?.Message}",
+                Note = CoreText.F($"It answered, but its faults couldn't be read: {last?.Message}"),
             };
         return new EcuScanResult { Ecu = ecu, Status = EcuScanStatus.Error, Error = last?.Message, Elapsed = sw.Elapsed };
     }

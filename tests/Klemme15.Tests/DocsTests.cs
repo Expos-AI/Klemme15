@@ -45,6 +45,21 @@ public class DocsTests
     }
 
     [Fact]
+    public void The_German_notice_says_everything_the_English_one_does()
+    {
+        string[] Lines(params string[] path) => Read(Path.Combine(path)).Replace("\r\n", "\n").Split('\n', StringSplitOptions.RemoveEmptyEntries);
+        var english = Lines("docs", "LEGAL.md");
+        // The German has one line more: that it's a translation and the English version is the one that counts.
+        var german = Lines("docs", "de", "LEGAL.md").Where(l => !l.Contains("(../LEGAL.md)", StringComparison.Ordinal)).ToArray();
+        Assert.Equal(Lines("docs", "de", "LEGAL.md").Length - 1, german.Length);
+        Assert.Contains("## Kurz gesagt", german);   // the app builds the German "Before you start" screen from it
+        static string Kind(string line) => line.StartsWith("## ", StringComparison.Ordinal) ? "heading" : line.StartsWith("- ", StringComparison.Ordinal) ? "bullet" : "text";
+        Assert.Equal(english.Select(Kind), german.Select(Kind));
+        static IEnumerable<string> Links(IEnumerable<string> lines) => lines.SelectMany(l => Regex.Matches(l, @"\]\((https?://[^)]+)\)").Select(m => m.Groups[1].Value));
+        Assert.Equal(Links(english), Links(german));
+    }
+
+    [Fact]
     public void ReleaseNotesStartWithThisVersion()
     {
         var notes = Read(Path.Combine(".github", "release-notes.md"));
@@ -67,7 +82,8 @@ public class DocsTests
             var html = Read(page);
             Assert.Equal(Version, Regex.Match(html, @"data-news=""([0-9.]+)""").Groups[1].Value);
             Assert.Contains($"({Version})", html);
-            Assert.Contains("docs/LEGAL.md", html);
+            // Each page links the notice in its own language (the German one links the English original, which counts).
+            Assert.Contains(page.EndsWith(Path.Combine("de", "index.html"), StringComparison.Ordinal) ? "docs/de/LEGAL.md" : "docs/LEGAL.md", html);
         }
         Assert.Contains("href=\"de/\"", Read(Path.Combine("docs", "index.html")));
         Assert.Contains("href=\"../\"", Read(Path.Combine("docs", "de", "index.html")));

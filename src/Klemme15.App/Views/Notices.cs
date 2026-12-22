@@ -20,7 +20,7 @@ using Avalonia.Media;
 namespace Klemme15.App.Views;
 
 /// <summary>
-/// "Safety, legal and transparency": docs/LEGAL.md, built into the app so the app and the website say the same thing.
+/// "Safety, legal and transparency": docs/LEGAL.md (docs/de/LEGAL.md in German), built into the app so the app and the website say the same thing.
 /// The "In short" section is what people acknowledge once before they start.
 /// </summary>
 public static partial class NoticeText
@@ -30,17 +30,20 @@ public static partial class NoticeText
     /// </summary>
     public const int Version = 1;
 
-    public const string SummaryHeading = "In short";
+    /// <summary>The notice in German (docs/de/LEGAL.md) when the app is; it says itself that the English is what counts.</summary>
+    private static bool German => Tr.Language == "de";
 
-    private static readonly Lazy<string> Text = new(() =>
+    public static string SummaryHeading => German ? "Kurz gesagt" : "In short";
+
+    private static string Load(string resource)
     {
-        using var stream = typeof(NoticeText).Assembly.GetManifestResourceStream("Klemme15.LEGAL.md");
+        using var stream = typeof(NoticeText).Assembly.GetManifestResourceStream(resource);
         if (stream is null) return "# Safety, legal and transparency\n\nSee https://github.com/Expos-AI/Klemme15/blob/main/docs/LEGAL.md";
         using var reader = new StreamReader(stream);
         return reader.ReadToEnd();
-    });
+    }
 
-    public static string Markdown => Text.Value;
+    public static string Markdown => Load(German ? "Klemme15.LEGAL.de.md" : "Klemme15.LEGAL.md");
 
     /// <summary>One line of the notice: a heading, a paragraph or a bullet, with Markdown's markers and links removed.</summary>
     public sealed record Block(char Kind, string Text);
@@ -104,13 +107,13 @@ public sealed class NoticesWindow : Window
 {
     public NoticesWindow()
     {
-        Title = "Safety, legal and transparency - Klemme15";
+        Title = Tr.Get("main.notice.fullTitle");
         Width = 760;
         Height = 760;
         MinWidth = 420;
         MinHeight = 360;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        var close = new Button { Content = "Close", HorizontalAlignment = HorizontalAlignment.Right, Padding = new Thickness(16, 6) };
+        var close = new Button { Content = Tr.Get("main.close"), HorizontalAlignment = HorizontalAlignment.Right, Padding = new Thickness(16, 6) };
         close.Click += (_, _) => Close();
         var dock = new DockPanel { Margin = new Thickness(28, 22, 28, 20) };
         DockPanel.SetDock(close, Dock.Bottom);
@@ -187,7 +190,7 @@ public sealed class ConfirmWindow : Window
         var body = new SelectableTextBlock { Text = message, TextWrapping = TextWrapping.Wrap };
         var yes = new Button { Content = confirm, Padding = new Thickness(16, 7) };
         yes.Classes.Add("primary");
-        var no = new Button { Content = "Cancel", Padding = new Thickness(14, 7) };
+        var no = new Button { Content = Tr.Get("main.cancel"), Padding = new Thickness(14, 7) };
         yes.Click += (_, _) => Close(true);
         no.Click += (_, _) => Close(false);
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right };

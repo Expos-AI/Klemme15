@@ -54,19 +54,19 @@ public static class NoStartTriage
 
         // 1. Power first: a weak battery causes most no-starts and fakes faults everywhere else.
         if (minVoltage is null)
-            findings.Add(new(TestSeverity.Unknown, "Battery voltage couldn't be read",
-                "Measure the battery with a meter: below about 12.2 V at rest, or dropping under 9-10 V while cranking, is the first thing to fix. Everything below is less reliable until the battery is known good."));
+            findings.Add(new(TestSeverity.Unknown, CoreText.T("Battery voltage couldn't be read"),
+                CoreText.T("Measure the battery with a meter: below about 12.2 V at rest, or dropping under 9-10 V while cranking, is the first thing to fix. Everything below is less reliable until the battery is known good.")));
         else if (minVoltage < 11.5)
-            findings.Add(new(TestSeverity.Problem, $"Battery voltage is low ({minVoltage:0.0} V)",
-                "This alone can stop a car cranking or firing, and it throws confusing faults in other modules. Charge or replace the battery and clear the faults before chasing anything else."));
+            findings.Add(new(TestSeverity.Problem, CoreText.F($"Battery voltage is low ({minVoltage:0.0} V)"),
+                CoreText.T("This alone can stop a car cranking or firing, and it throws confusing faults in other modules. Charge or replace the battery and clear the faults before chasing anything else.")));
         else
-            findings.Add(new(TestSeverity.Ok, $"Battery voltage looks healthy ({minVoltage:0.0} V)",
-                "If it didn't sag while cranking, the battery and its main connections are probably fine."));
+            findings.Add(new(TestSeverity.Ok, CoreText.F($"Battery voltage looks healthy ({minVoltage:0.0} V)"),
+                CoreText.T("If it didn't sag while cranking, the battery and its main connections are probably fine.")));
 
         var active = faults.Where(f => f.Fault.State == FaultState.Present || !f.Fault.IsInfo).ToList();
         var byCause = active.GroupBy(f => Classify(f.Fault)).ToDictionary(g => g.Key, g => g.ToList());
         TestFinding? For(NoStartCause c) => byCause.TryGetValue(c, out var fs)
-            ? new(Severity(c), Headline(c, fs.Count), $"{Detail(c)} Codes: {string.Join(", ", fs.Select(f => $"{f.Module} {f.Fault.Code}").Distinct().Take(6))}.")
+            ? new(Severity(c), Headline(c, fs.Count), CoreText.F($"{Detail(c)} Codes: {string.Join(", ", fs.Select(f => $"{f.Module} {f.Fault.Code}").Distinct().Take(6))}."))
             : null;
 
         // 2. Did it crank? Distinguishes "no crank" causes from "cranks but won't fire" causes.
@@ -74,13 +74,13 @@ public static class NoStartTriage
         if (cranked == false)
         {
             if (crankBlock is not null) findings.Add(crankBlock);
-            else findings.Add(new(TestSeverity.Watch, "No cranking was seen, and no module blamed it",
-                "Either you didn't crank during the test, or the engine isn't turning and no module logged why. Check the battery (above), the starter and its wiring, and on automatics that it's in P or N. If it cranks elsewhere, run this again while cranking."));
+            else findings.Add(new(TestSeverity.Watch, CoreText.T("No cranking was seen, and no module blamed it"),
+                CoreText.T("Either you didn't crank during the test, or the engine isn't turning and no module logged why. Check the battery (above), the starter and its wiring, and on automatics that it's in P or N. If it cranks elsewhere, run this again while cranking.")));
         }
         else if (cranked == true)
         {
-            findings.Add(new(TestSeverity.Ok, "The engine is turning over",
-                "The starter and its circuit work, so this is a spark/fuel/air problem, not a starter or steering-lock one."));
+            findings.Add(new(TestSeverity.Ok, CoreText.T("The engine is turning over"),
+                CoreText.T("The starter and its circuit work, so this is a spark/fuel/air problem, not a starter or steering-lock one.")));
             foreach (var c in new[] { NoStartCause.Sensor, NoStartCause.Fuel, NoStartCause.Ignition })
                 if (For(c) is { } f) findings.Add(f);
             // An immobiliser fault with the engine cranking still matters (it cuts fuel/spark), so surface it.
@@ -97,8 +97,8 @@ public static class NoStartTriage
             findings.Add(other);
 
         if (active.Count == 0)
-            findings.Add(new(TestSeverity.Unknown, "No start-chain faults were stored",
-                "None of the engine, key or steering-lock modules logged a fault for the failed start. If it cranks but won't fire with a good battery, check fuel pressure and spark. If nothing happens at all, suspect the battery, starter or a main fuse."));
+            findings.Add(new(TestSeverity.Unknown, CoreText.T("No start-chain faults were stored"),
+                CoreText.T("None of the engine, key or steering-lock modules logged a fault for the failed start. If it cranks but won't fire with a good battery, check fuel pressure and spark. If nothing happens at all, suspect the battery, starter or a main fuse.")));
 
         return findings;
     }
@@ -112,29 +112,29 @@ public static class NoStartTriage
 
     private static string Headline(NoStartCause c, int n) => c switch
     {
-        NoStartCause.ElectricSteeringLock => "The electric steering lock reported a fault",
-        NoStartCause.Immobiliser => "An immobiliser / start-enable fault is stored",
-        NoStartCause.Starter => "A starter-circuit fault is stored",
-        NoStartCause.Sensor => "A crank/cam sensor fault is stored",
-        NoStartCause.Fuel => "A fuel-supply fault is stored",
-        NoStartCause.Ignition => "An ignition fault is stored",
-        _ => $"{n} other start-related fault(s) are stored",
+        NoStartCause.ElectricSteeringLock => CoreText.T("The electric steering lock reported a fault"),
+        NoStartCause.Immobiliser => CoreText.T("An immobiliser / start-enable fault is stored"),
+        NoStartCause.Starter => CoreText.T("A starter-circuit fault is stored"),
+        NoStartCause.Sensor => CoreText.T("A crank/cam sensor fault is stored"),
+        NoStartCause.Fuel => CoreText.T("A fuel-supply fault is stored"),
+        NoStartCause.Ignition => CoreText.T("An ignition fault is stored"),
+        _ => CoreText.F($"{n} other start-related fault(s) are stored"),
     };
 
     private static string Detail(NoStartCause c) => c switch
     {
         NoStartCause.ElectricSteeringLock =>
-            "On early cars with a key slot the steering lock can fail to release and block starting. Charge the battery first: a weak battery is the usual trigger. Then use Service > Steering lock: clear the fault counters. If it keeps coming back, the lock itself is wearing out and needs replacing by a workshop.",
+            CoreText.T("On early cars with a key slot the steering lock can fail to release and block starting. Charge the battery first: a weak battery is the usual trigger. Then use Service > Steering lock: clear the fault counters. If it keeps coming back, the lock itself is wearing out and needs replacing by a workshop."),
         NoStartCause.Immobiliser =>
-            "The key module isn't releasing the engine to start. Klemme15 does not touch keys or the immobiliser. Rule out the simple causes first (a flat or failing battery, and whether the key is detected at all), then take it to a dealer or an auto locksmith: key and immobiliser work is outside this tool on purpose.",
+            CoreText.T("The key module isn't releasing the engine to start. Klemme15 does not touch keys or the immobiliser. Rule out the simple causes first (a flat or failing battery, and whether the key is detected at all), then take it to a dealer or an auto locksmith: key and immobiliser work is outside this tool on purpose."),
         NoStartCause.Starter =>
-            "The starter circuit is implicated. Check the battery and its grounds, the starter and its wiring, and the start relay. On automatics, confirm it's in P or N and the selector is seen.",
+            CoreText.T("The starter circuit is implicated. Check the battery and its grounds, the starter and its wiring, and the start relay. On automatics, confirm it's in P or N and the selector is seen."),
         NoStartCause.Sensor =>
-            "The engine computer can't see the engine turning properly, so it won't fire. The crankshaft (and sometimes camshaft) position sensor or its wiring is the usual cause.",
+            CoreText.T("The engine computer can't see the engine turning properly, so it won't fire. The crankshaft (and sometimes camshaft) position sensor or its wiring is the usual cause."),
         NoStartCause.Fuel =>
-            "The engine is short of fuel. Check the fuel pump and its fuse/relay, then fuel pressure. Service > Test the fuel pump runs the pump so you can hear it.",
+            CoreText.T("The engine is short of fuel. Check the fuel pump and its fuse/relay, then fuel pressure. Service > Test the fuel pump runs the pump so you can hear it."),
         NoStartCause.Ignition =>
-            "Spark is implicated. Check the coils and their wiring; a single coil rarely stops a start, so look for a common feed or a crank-signal problem too.",
-        _ => "These were logged around the failed start and may be related.",
+            CoreText.T("Spark is implicated. Check the coils and their wiring; a single coil rarely stops a start, so look for a common feed or a crank-signal problem too."),
+        _ => CoreText.T("These were logged around the failed start and may be related."),
     };
 }

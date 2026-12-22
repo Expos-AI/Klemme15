@@ -82,14 +82,15 @@ public static class BatteryDrain
                 $"The instrument cluster showed it {(group.Count() > 1 ? $"{group.Count()} times, " : "")}{when}."));
         }
 
+        // The titles too, for trends in snapshots saved before AboutBattery existed.
         foreach (var t in scan.Health?.Trends ?? [])
-            if ((t.Title.Contains("battery", StringComparison.OrdinalIgnoreCase) || t.Title.Contains("charging", StringComparison.OrdinalIgnoreCase))
+            if ((t.AboutBattery || t.Title.Contains("battery", StringComparison.OrdinalIgnoreCase) || t.Title.Contains("charging", StringComparison.OrdinalIgnoreCase))
                 && !t.Title.Contains("key", StringComparison.OrdinalIgnoreCase))   // the key's battery isn't the car's
                 clues.Add(new(t.Level == TrendLevel.Act ? CheckLevel.Warn : t.Level == TrendLevel.Watch ? CheckLevel.Ask : CheckLevel.Info, t.Title, t.Detail));
 
         // Measured with the ignition on, so modules are drawing current and a healthy battery reads a little low:
         // only flag clearly low readings.
-        if (scan.BatteryVoltage is { } v && v < 12.2 && !clues.Any(c => c.Title.Contains("resting", StringComparison.OrdinalIgnoreCase)))
+        if (scan.BatteryVoltage is { } v && v < 12.2 && !clues.Any(c => c.Title.Contains("resting", StringComparison.OrdinalIgnoreCase) || c.Title == CoreText.T("Battery resting voltage is falling")))
             clues.Add(new(v < 11.9 ? CheckLevel.Warn : CheckLevel.Ask, $"Battery at {v.ToString("0.0#", CultureInfo.InvariantCulture)} V with the ignition on",
                 "With the ignition on a charged battery still reads about 12.3 V or more. Lower than that, after the engine had been off for a while, means the battery is low: charge it and test it."));
         return clues.OrderByDescending(c => c.Level).ToList();

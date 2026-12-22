@@ -146,7 +146,11 @@ public sealed record HealthSummary(int Scans, DateTimeOffset Since, IReadOnlyLis
 }
 
 /// <summary>Something Klemme15 noticed by comparing scans over time.</summary>
-public sealed record HealthTrend(TrendLevel Level, string Title, string Detail);
+public sealed record HealthTrend(TrendLevel Level, string Title, string Detail)
+{
+    /// <summary>About the car's battery or its charging, for the battery drain finder (whatever language the title is in).</summary>
+    public bool AboutBattery { get; init; }
+}
 
 /// <summary>
 /// Reads a car's snapshots (oldest first) and points out what's changing before it becomes a fault: a battery that
@@ -166,16 +170,16 @@ public static class HealthTrends
         if (resting.Count > 0 && resting[^1].Voltage is { } rest && resting[^1] == latest)
         {
             if (rest < 12.2)
-                list.Add(new(TrendLevel.Act, "Battery low at rest",
-                    $"{rest:0.0} V with the engine off at the last quick test. A charged battery rests around 12.6 V. Charge it and have it tested if it stays low."));
+                list.Add(new(TrendLevel.Act, CoreText.T("Battery low at rest"),
+                    CoreText.F($"{rest:0.0} V with the engine off at the last quick test. A charged battery rests around 12.6 V. Charge it and have it tested if it stays low.")) { AboutBattery = true });
         }
         if (resting.Count >= 3)
         {
             var first = resting.Take(2).Average(s => s.Voltage!.Value);
             var last = resting.TakeLast(2).Average(s => s.Voltage!.Value);
             if (first - last >= 0.2)
-                list.Add(new(TrendLevel.Watch, "Battery resting voltage is falling",
-                    $"From about {first:0.00} V to {last:0.00} V over {resting.Count} engine-off quick tests. A battery that rests lower each time is ageing or being drained while parked."));
+                list.Add(new(TrendLevel.Watch, CoreText.T("Battery resting voltage is falling"),
+                    CoreText.F($"From about {first:0.00} V to {last:0.00} V over {resting.Count} engine-off quick tests. A battery that rests lower each time is ageing or being drained while parked.")) { AboutBattery = true });
         }
 
         // Charging (engine running).
@@ -183,9 +187,9 @@ public static class HealthTrends
         if (running.Count > 0 && running[^1] == latest && latest.Voltage is { } charge)
         {
             if (charge < 13.4)
-                list.Add(new(TrendLevel.Act, "Charging voltage low", $"{charge:0.0} V with the engine running. Normal is about 13.8–14.8 V: check the alternator and battery cables."));
+                list.Add(new(TrendLevel.Act, CoreText.T("Charging voltage low"), CoreText.F($"{charge:0.0} V with the engine running. Normal is about 13.8–14.8 V: check the alternator and battery cables.")) { AboutBattery = true });
             else if (charge > 15.0)
-                list.Add(new(TrendLevel.Act, "Charging voltage high", $"{charge:0.0} V with the engine running, above the normal 13.8–14.8 V. Have the alternator's regulator checked."));
+                list.Add(new(TrendLevel.Act, CoreText.T("Charging voltage high"), CoreText.F($"{charge:0.0} V with the engine running, above the normal 13.8–14.8 V. Have the alternator's regulator checked.")) { AboutBattery = true });
         }
 
         // Long-term fuel trims (engine running, warm).
@@ -194,8 +198,8 @@ public static class HealthTrends
         {
             var worst = new[] { latest.Ltft1, latest.Ltft2 }.OfType<double>().MaxBy(Math.Abs);
             if (Math.Abs(worst) >= 10)
-                list.Add(new(TrendLevel.Act, worst > 0 ? "Engine running lean" : "Engine running rich",
-                    $"Long-term fuel trim at {worst:+0.0;-0.0} %. Beyond ±10 % the engine computer is correcting a lot: {(worst > 0 ? "look for a vacuum leak (crankcase vent valve, intake boot, oil filler cap), a dirty air-mass meter or weak fuel delivery" : "look for a leaking injector, high fuel pressure or a faulty oxygen sensor")}. The fuel trim test on the Tests page narrows it down."));
+                list.Add(new(TrendLevel.Act, worst > 0 ? CoreText.T("Engine running lean") : CoreText.T("Engine running rich"),
+                    CoreText.F($"Long-term fuel trim at {worst:+0.0;-0.0} %. Beyond ±10 % the engine computer is correcting a lot: {(worst > 0 ? CoreText.T("look for a vacuum leak (crankcase vent valve, intake boot, oil filler cap), a dirty air-mass meter or weak fuel delivery") : CoreText.T("look for a leaking injector, high fuel pressure or a faulty oxygen sensor"))}. The fuel trim test on the Tests page narrows it down.")));
         }
         if (trims.Count >= 3)
         {
@@ -204,8 +208,8 @@ public static class HealthTrends
             var last = trims.TakeLast(2).Average(Avg);
             var days = (trims[^1].Time - trims[0].Time).TotalDays;
             if (Math.Abs(last - first) >= 4 && days >= 7)
-                list.Add(new(TrendLevel.Watch, last > first ? "Fuel trims creeping leaner" : "Fuel trims creeping richer",
-                    $"Long-term trims moved from {first:+0.0;-0.0} % to {last:+0.0;-0.0} % over {days:0} days. {(last > first ? "A slowly growing vacuum leak is the usual cause, well before a lean fault code appears." : "Worth checking injectors and the oxygen sensors before a fault code appears.")}"));
+                list.Add(new(TrendLevel.Watch, last > first ? CoreText.T("Fuel trims creeping leaner") : CoreText.T("Fuel trims creeping richer"),
+                    CoreText.F($"Long-term trims moved from {first:+0.0;-0.0} % to {last:+0.0;-0.0} % over {days:0} days. {(last > first ? CoreText.T("A slowly growing vacuum leak is the usual cause, well before a lean fault code appears.") : CoreText.T("Worth checking injectors and the oxygen sensors before a fault code appears."))}")));
         }
 
         // Faults that keep coming back: in the latest scan and in scans on two or more earlier days.
@@ -213,7 +217,7 @@ public static class HealthTrends
         {
             var days = snapshots.Take(snapshots.Count - 1).Where(s => s.Faults.Contains(f)).Select(s => s.Time.Date).Distinct().Count();
             if (days >= 2)
-                list.Add(new(TrendLevel.Watch, $"{Short(f)} keeps coming back", $"Present in this quick test and on {days} earlier days. A fault that returns after clearing is real: fix the cause rather than clearing it again."));
+                list.Add(new(TrendLevel.Watch, CoreText.F($"{Short(f)} keeps coming back"), CoreText.F($"Present in this quick test and on {days} earlier days. A fault that returns after clearing is real: fix the cause rather than clearing it again.")));
         }
 
         // Dash messages that won't go away: like faults, on two or more earlier days. Several quick tests in one
@@ -222,7 +226,7 @@ public static class HealthTrends
         {
             var days = snapshots.Take(snapshots.Count - 1).Where(s => s.DashMessages.Contains(id)).Select(s => s.Time.Date).Distinct().Count();
             if (days >= 2)
-                list.Add(new(TrendLevel.Info, $"{ccName?.Invoke(id) ?? $"CC {id}"} keeps showing", $"On the dash in this quick test and on {days} earlier days."));
+                list.Add(new(TrendLevel.Info, CoreText.F($"{ccName?.Invoke(id) ?? $"CC {id}"} keeps showing"), CoreText.F($"On the dash in this quick test and on {days} earlier days.")));
         }
 
         // New since the previous scan.
@@ -230,12 +234,12 @@ public static class HealthTrends
         {
             var fresh = latest.Faults.Except(snapshots[^2].Faults).ToList();
             if (fresh.Count > 0)
-                list.Add(new(TrendLevel.Info, fresh.Count == 1 ? "New since the last quick test" : $"{fresh.Count} new since the last quick test", string.Join(", ", fresh.Select(Short))));
+                list.Add(new(TrendLevel.Info, fresh.Count == 1 ? CoreText.T("New since the last quick test") : CoreText.F($"{fresh.Count} new since the last quick test"), string.Join(", ", fresh.Select(Short))));
             // Gone since the previous scan: the proof a repair (or a clear) held.
             var gone = snapshots[^2].Faults.Except(latest.Faults).ToList();
             if (gone.Count > 0)
-                list.Add(new(TrendLevel.Info, gone.Count == 1 ? "Gone since the last quick test" : $"{gone.Count} gone since the last quick test",
-                    $"{string.Join(", ", gone.Select(Short))}. Stored on {snapshots[^2].Time.LocalDateTime:d MMM yyyy}, not there now. If you cleared {(gone.Count == 1 ? "it" : "them")}, drive a few days and test again to be sure."));
+                list.Add(new(TrendLevel.Info, gone.Count == 1 ? CoreText.T("Gone since the last quick test") : CoreText.F($"{gone.Count} gone since the last quick test"),
+                    CoreText.F($"{string.Join(", ", gone.Select(Short))}. Stored on {snapshots[^2].Time.LocalDateTime:d MMM yyyy}, not there now. {(gone.Count == 1 ? CoreText.T("If you cleared it, drive a few days and test again to be sure.") : CoreText.T("If you cleared them, drive a few days and test again to be sure."))}")));
         }
 
         return list.OrderByDescending(t => t.Level).ToList();
@@ -252,13 +256,15 @@ public static class HealthTrends
             var last = runs[^1];
             var best = runs.Take(runs.Count - 1).Select(r => Rank(r.Verdict)).DefaultIfEmpty(-1).Min();
             var when = $"{last.Time.LocalDateTime:d MMM yyyy}";
+            // The test's name today, so a run saved in another language still reads right.
+            var title = GuidedTests.All.FirstOrDefault(t => t.Id == last.TestId)?.Title ?? last.Title;
             if (best >= 0 && Rank(last.Verdict) > best)
-                list.Add(new(last.Verdict == TestSeverity.Problem ? TrendLevel.Act : TrendLevel.Watch, $"{last.Title}: getting worse",
-                    $"Better in an earlier run; on {when}: {last.Summary}. A part that tests worse each time is wearing out."));
+                list.Add(new(last.Verdict == TestSeverity.Problem ? TrendLevel.Act : TrendLevel.Watch, CoreText.F($"{title}: getting worse"),
+                    CoreText.F($"Better in an earlier run; on {when}: {last.Summary}. A part that tests worse each time is wearing out.")));
             else if (last.Verdict == TestSeverity.Problem)
-                list.Add(new(TrendLevel.Act, $"{last.Title}: problem", $"Last run on {when}: {last.Summary}."));
+                list.Add(new(TrendLevel.Act, CoreText.F($"{title}: problem"), CoreText.F($"Last run on {when}: {last.Summary}.")));
             else if (last.Verdict == TestSeverity.Watch)
-                list.Add(new(TrendLevel.Watch, $"{last.Title}: worth watching", $"Last run on {when}: {last.Summary}."));
+                list.Add(new(TrendLevel.Watch, CoreText.F($"{title}: worth watching"), CoreText.F($"Last run on {when}: {last.Summary}.")));
         }
         return list;
     }

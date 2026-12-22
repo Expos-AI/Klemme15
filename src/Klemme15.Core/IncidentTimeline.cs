@@ -23,11 +23,11 @@ public sealed record IncidentFault(string Module, string Code, string Text, bool
 public sealed record Incident(long? FromKm, long? ToKm, StoryEvent? Event, IReadOnlyList<IncidentFault> Faults)
 {
     public string When => Event is { } e && Faults.Count == 0 ? e.When
-        : FromKm is not { } a ? "Earlier"
+        : FromKm is not { } a ? CoreText.T("Earlier")
         : ToKm is { } b && b - a >= IncidentTimeline.SameMomentKm ? $"{DisplayUnits.Distance(a).Replace(" km", "").Replace(" mi", "")} – {DisplayUnits.Distance(b)}"
         : $"~{DisplayUnits.Distance(a)}";
 
-    public string Title => Event?.Title ?? (Modules.Count == 1 ? $"{Modules[0]} stored {Count(Faults.Count)}" : $"{Modules.Count} modules stored faults at the same time");
+    public string Title => Event?.Title ?? (Modules.Count == 1 ? CoreText.F($"{Modules[0]} stored {Count(Faults.Count)}") : CoreText.F($"{Modules.Count} modules stored faults at the same time"));
 
     public string Explanation
     {
@@ -35,12 +35,12 @@ public sealed record Incident(long? FromKm, long? ToKm, StoryEvent? Event, IRead
         {
             if (Event is { } e)
                 return Faults.Count == 0 ? e.Explanation
-                    : $"{e.Explanation} At the same mileage {(Modules.Count == 1 ? Modules[0] : $"{Modules.Count} modules")} stored {Count(Faults.Count)}, so the warning and {(Faults.Count == 1 ? "that fault" : "those faults")} most likely belong to one event.";
+                    : CoreText.F($"{e.Explanation} At the same mileage {(Modules.Count == 1 ? Modules[0] : CoreText.F($"{Modules.Count} modules"))} stored {Count(Faults.Count)}, so the warning and {(Faults.Count == 1 ? CoreText.T("that fault") : CoreText.T("those faults"))} most likely belong to one event.");
             if (Faults.All(f => f.Supply))
-                return "Every fault here is about low or interrupted supply voltage: most likely one flat battery, jump start or battery change, not separate defects.";
+                return CoreText.T("Every fault here is about low or interrupted supply voltage: most likely one flat battery, jump start or battery change, not separate defects.");
             return Modules.Count >= 3
-                ? "Several modules storing faults at the same mileage usually share one cause. Look for what they have in common (the voltage supply, or one module the others mention) before replacing parts."
-                : Modules.Count == 2 ? "Two modules stored faults at the same mileage, so they may share a cause." : "Stored at this mileage.";
+                ? CoreText.T("Several modules storing faults at the same mileage usually share one cause. Look for what they have in common (the voltage supply, or one module the others mention) before replacing parts.")
+                : Modules.Count == 2 ? CoreText.T("Two modules stored faults at the same mileage, so they may share a cause.") : CoreText.T("Stored at this mileage.");
         }
     }
 
@@ -49,7 +49,7 @@ public sealed record Incident(long? FromKm, long? ToKm, StoryEvent? Event, IRead
     /// <summary>"Stability control (DSC) 5DC0, Instrument cluster (KOMBI) A3B9", or empty.</summary>
     public string FaultLine => string.Join(", ", Faults.Select(f => $"{f.Module} {f.Code}"));
 
-    private static string Count(int n) => n == 1 ? "1 fault" : $"{n} faults";
+    private static string Count(int n) => n == 1 ? CoreText.T("1 fault") : CoreText.F($"{n} faults");
 }
 
 /// <param name="FaultsWithoutMileage">Faults that carry no mileage, so they can't be placed (most faults read without BMW files).</param>

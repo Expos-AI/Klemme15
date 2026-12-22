@@ -43,6 +43,8 @@
   "main.error.fileUnreadable": "That file isn't one Klemme15 can read: it's damaged or from another program.",
   "main.error.timeout": "The car didn't answer in time. Check the cable is plugged in and the ignition is on, then try again.",
   "main.notice.windowTitle": "Before you start - Klemme15",
+  "main.notice.fullTitle": "Safety, legal and transparency - Klemme15",
+  "main.cancel": "Cancel",
   "main.notice.heading": "Before you start",
   "main.notice.intro": "Klemme15 talks to the computers in your car. Most of it only reads, but some functions switch parts on or write to a module. Please read this once.",
   "main.notice.readAll": "Read everything (safety, copyright, privacy, how it's made)",

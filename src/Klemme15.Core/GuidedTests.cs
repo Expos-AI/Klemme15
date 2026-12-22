@@ -30,25 +30,25 @@ public static class GuidedAnalysis
 
     public static IReadOnlyList<TestFinding> FuelTrims(TrimSample idle, TrimSample load)
     {
-        static string F(double v) => $"{(v >= 0 ? "+" : "")}{v:0.0} %";
+        static string Pct(double v) => $"{(v >= 0 ? "+" : "")}{v:0.0} %";
         var one = Diagnose(idle.Bank1, load.Bank1);
         if (idle.Bank2 is not { } i2 || load.Bank2 is not { } l2)
-            return [new(one.Severity, $"The engine: {one.Diagnosis}", $"Idle {F(idle.Bank1)}, 2,500 rpm {F(load.Bank1)}. {one.Advice}")];
+            return [new(one.Severity, CoreText.F($"The engine: {one.Diagnosis}"), CoreText.F($"Idle {Pct(idle.Bank1)}, 2,500 rpm {Pct(load.Bank1)}. {one.Advice}"))];
 
         var two = Diagnose(i2, l2);
-        var numbers = $"Bank 1 (cylinders 1-3): idle {F(idle.Bank1)}, 2,500 rpm {F(load.Bank1)}. Bank 2 (cylinders 4-6): idle {F(i2)}, 2,500 rpm {F(l2)}.";
+        var numbers = CoreText.F($"Bank 1 (cylinders 1-3): idle {Pct(idle.Bank1)}, 2,500 rpm {Pct(load.Bank1)}. Bank 2 (cylinders 4-6): idle {Pct(i2)}, 2,500 rpm {Pct(l2)}.");
         var findings = new List<TestFinding>();
         if (one.Diagnosis == two.Diagnosis)
-            findings.Add(new(one.Severity, $"Both banks: {one.Diagnosis}", $"{numbers} {one.Advice}"));
+            findings.Add(new(one.Severity, CoreText.F($"Both banks: {one.Diagnosis}"), $"{numbers} {one.Advice}"));
         else
         {
-            findings.Add(new(one.Severity, $"Bank 1 (cylinders 1-3): {one.Diagnosis}", $"Idle {F(idle.Bank1)}, 2,500 rpm {F(load.Bank1)}. {one.Advice}"));
-            findings.Add(new(two.Severity, $"Bank 2 (cylinders 4-6): {two.Diagnosis}", $"Idle {F(i2)}, 2,500 rpm {F(l2)}. {two.Advice}"));
+            findings.Add(new(one.Severity, CoreText.F($"Bank 1 (cylinders 1-3): {one.Diagnosis}"), CoreText.F($"Idle {Pct(idle.Bank1)}, 2,500 rpm {Pct(load.Bank1)}. {one.Advice}")));
+            findings.Add(new(two.Severity, CoreText.F($"Bank 2 (cylinders 4-6): {two.Diagnosis}"), CoreText.F($"Idle {Pct(i2)}, 2,500 rpm {Pct(l2)}. {two.Advice}")));
         }
         var d = Math.Abs(idle.Bank1 - i2);
         if (d > TrimOk && Math.Sign(idle.Bank1) != Math.Sign(i2) || d > TrimBad)
-            findings.Add(new(TestSeverity.Watch, "The two banks disagree",
-                "Only one side is off. Look at parts that serve one bank only: its injectors, its intake runners and gaskets, its oxygen sensor, and exhaust leaks before that bank's sensor (a leak there makes the sensor read lean)."));
+            findings.Add(new(TestSeverity.Watch, CoreText.T("The two banks disagree"),
+                CoreText.T("Only one side is off. Look at parts that serve one bank only: its injectors, its intake runners and gaskets, its oxygen sensor, and exhaust leaks before that bank's sensor (a leak there makes the sensor read lean).")));
         return findings;
     }
 
@@ -59,44 +59,44 @@ public static class GuidedAnalysis
         static bool ok(double v) => Math.Abs(v) <= TrimOk;
 
         if (ok(idle) && ok(load))
-            return (TestSeverity.Ok, "mixture is healthy", "The engine computer barely has to correct the mixture.");
+            return (TestSeverity.Ok, CoreText.T("mixture is healthy"), CoreText.T("The engine computer barely has to correct the mixture."));
         // Lean at idle and clearly better under load is a leak, even when a big leak still leaves the load a little
         // lean (+20 % at idle, +11 % at 2,500 rpm). Only lean at both counts as fuel delivery.
         if (lean(idle) && load < idle - 6 && !lean(load))
-            return (TestSeverity.Problem, "lean at idle, fine under load: unmetered air (vacuum leak)",
-                "Extra air that bypasses the air mass meter matters most at idle and gets diluted at higher rpm. Check, in this order: crankcase vent valve (oil filler cap sucks hard or whistles), intake boot between air mass meter and throttle, oil filler cap seal, DISA valve and intake manifold gaskets, brake booster hose, injector seals. A smoke test finds it fastest.");
+            return (TestSeverity.Problem, CoreText.T("lean at idle, fine under load: unmetered air (vacuum leak)"),
+                CoreText.T("Extra air that bypasses the air mass meter matters most at idle and gets diluted at higher rpm. Check, in this order: crankcase vent valve (oil filler cap sucks hard or whistles), intake boot between air mass meter and throttle, oil filler cap seal, DISA valve and intake manifold gaskets, brake booster hose, injector seals. A smoke test finds it fastest."));
         if (lean(idle) && lean(load))
-            return (TestSeverity.Problem, "lean everywhere: not enough fuel or under-measured air",
-                "Check fuel pressure first (weak pump, clogged filter, failing pressure regulator; on direct injection also the high-pressure pump), then a dirty or failing air mass meter, then exhaust leaks before the oxygen sensors.");
+            return (TestSeverity.Problem, CoreText.T("lean everywhere: not enough fuel or under-measured air"),
+                CoreText.T("Check fuel pressure first (weak pump, clogged filter, failing pressure regulator; on direct injection also the high-pressure pump), then a dirty or failing air mass meter, then exhaust leaks before the oxygen sensors."));
         if (lean(load) && !lean(idle))
-            return (TestSeverity.Problem, "lean under load: fuel delivery or air mass meter",
-                "The engine runs short of fuel when it needs more. Usual causes: weak fuel pump or clogged fuel filter, low fuel pressure, or an air mass meter reading too low at higher flow.");
+            return (TestSeverity.Problem, CoreText.T("lean under load: fuel delivery or air mass meter"),
+                CoreText.T("The engine runs short of fuel when it needs more. Usual causes: weak fuel pump or clogged fuel filter, low fuel pressure, or an air mass meter reading too low at higher flow."));
         if (rich(idle) && rich(load))
-            return (TestSeverity.Problem, "rich everywhere: too much fuel",
-                "Look for a leaking injector, fuel pressure too high, a purge valve stuck open (worse right after refuelling), or an air mass meter reading too high. Oil diluted with fuel also makes it run rich.");
+            return (TestSeverity.Problem, CoreText.T("rich everywhere: too much fuel"),
+                CoreText.T("Look for a leaking injector, fuel pressure too high, a purge valve stuck open (worse right after refuelling), or an air mass meter reading too high. Oil diluted with fuel also makes it run rich."));
         if (rich(idle) && !rich(load))
-            return (TestSeverity.Problem, "rich at idle: purge valve or a dripping injector",
-                "Fuel vapour or a dripping injector matters most at idle. Test the purge valve (Service > Test the purge valve) and check the injectors.");
-        return (TestSeverity.Watch, "slightly off",
-            "Not bad enough to point at one cause. Run the test again after a drive; if it keeps getting worse, look at the most common causes for lean (vacuum leaks) or rich (purge valve, injectors).");
+            return (TestSeverity.Problem, CoreText.T("rich at idle: purge valve or a dripping injector"),
+                CoreText.T("Fuel vapour or a dripping injector matters most at idle. Test the purge valve (Service > Test the purge valve) and check the injectors."));
+        return (TestSeverity.Watch, CoreText.T("slightly off"),
+            CoreText.T("Not bad enough to point at one cause. Run the test again after a drive; if it keeps getting worse, look at the most common causes for lean (vacuum leaks) or rich (purge valve, injectors)."));
     }
 
     /// <param name="samples">Pairs of (target, actual) camshaft angles.</param>
     public static TestFinding Vanos(string cam, IReadOnlyList<(double Target, double Actual)> samples)
     {
-        if (samples.Count < 3) return new(TestSeverity.Unknown, $"{cam} VANOS: not enough readings", "The engine computer didn't report target and actual positions often enough.");
+        if (samples.Count < 3) return new(TestSeverity.Unknown, CoreText.F($"{cam} VANOS: not enough readings"), CoreText.T("The engine computer didn't report target and actual positions often enough."));
         var errors = samples.Select(s => Math.Abs(s.Target - s.Actual)).ToList();
         var mean = errors.Average();
         var worst = errors.Max();
         var range = samples.Max(s => s.Target) - samples.Min(s => s.Target);
-        var nums = $"Average deviation {mean:0.0}°, worst {worst:0.0}°, target moved {range:0.0}° during the test.";
+        var nums = CoreText.F($"Average deviation {mean:0.0}°, worst {worst:0.0}°, target moved {range:0.0}° during the test.");
         if (mean <= 3 && worst <= 8)
-            return new(TestSeverity.Ok, $"{cam} VANOS follows its target", nums);
+            return new(TestSeverity.Ok, CoreText.F($"{cam} VANOS follows its target"), nums);
         if (mean <= 6)
-            return new(TestSeverity.Watch, $"{cam} VANOS lags a little",
-                $"{nums} Often dirty oil or a sticky solenoid. Change the oil, clean or swap the VANOS solenoids (intake and exhaust are identical on most engines, so swapping them shows whether the fault moves).");
-        return new(TestSeverity.Problem, $"{cam} VANOS doesn't reach its target",
-            $"{nums} Check the solenoid and its connector, the oil level and the solenoid's filter screen. If the solenoids are fine, the VANOS unit or low oil pressure at the cylinder head (worn seals, timing chain stretch) is likely.");
+            return new(TestSeverity.Watch, CoreText.F($"{cam} VANOS lags a little"),
+                CoreText.F($"{nums} Often dirty oil or a sticky solenoid. Change the oil, clean or swap the VANOS solenoids (intake and exhaust are identical on most engines, so swapping them shows whether the fault moves)."));
+        return new(TestSeverity.Problem, CoreText.F($"{cam} VANOS doesn't reach its target"),
+            CoreText.F($"{nums} Check the solenoid and its connector, the oil level and the solenoid's filter screen. If the solenoids are fine, the VANOS unit or low oil pressure at the cylinder head (worn seals, timing chain stretch) is likely."));
     }
 
     /// <summary>
@@ -105,21 +105,21 @@ public static class GuidedAnalysis
     /// </summary>
     public static IReadOnlyList<TestFinding> Roughness(IReadOnlyList<double> perCylinder)
     {
-        if (perCylinder.Count < 3) return [new(TestSeverity.Unknown, "Not enough cylinders reported", "The engine computer didn't report the per-cylinder values.")];
+        if (perCylinder.Count < 3) return [new(TestSeverity.Unknown, CoreText.T("Not enough cylinders reported"), CoreText.T("The engine computer didn't report the per-cylinder values."))];
         var abs = perCylinder.Select(Math.Abs).ToList();
         var findings = new List<TestFinding>();
         for (var i = 0; i < abs.Count; i++)
         {
             var ratio = RoughnessRatio.Of(abs[i], abs);
             if (ratio >= 3 && abs[i] > 0)
-                findings.Add(new(TestSeverity.Problem, $"Cylinder {i + 1} runs much rougher than the others",
-                    $"About {ratio:0}× the typical value. Swap its ignition coil with a neighbouring cylinder and test again: if the problem moves, it's the coil; if not, check the spark plug, then the injector and compression."));
+                findings.Add(new(TestSeverity.Problem, CoreText.F($"Cylinder {i + 1} runs much rougher than the others"),
+                    CoreText.F($"About {ratio:0}× the typical value. Swap its ignition coil with a neighbouring cylinder and test again: if the problem moves, it's the coil; if not, check the spark plug, then the injector and compression.")));
             else if (ratio >= 2)
-                findings.Add(new(TestSeverity.Watch, $"Cylinder {i + 1} is rougher than the others",
-                    $"About {ratio:0.0}× the typical value. Worth watching: check its spark plug and coil at the next service, or run the cylinder cut-out test."));
+                findings.Add(new(TestSeverity.Watch, CoreText.F($"Cylinder {i + 1} is rougher than the others"),
+                    CoreText.F($"About {ratio:0.0}× the typical value. Worth watching: check its spark plug and coil at the next service, or run the cylinder cut-out test.")));
         }
         if (findings.Count == 0)
-            findings.Add(new(TestSeverity.Ok, "All cylinders run evenly", "No cylinder stands out from the others."));
+            findings.Add(new(TestSeverity.Ok, CoreText.T("All cylinders run evenly"), CoreText.T("No cylinder stands out from the others.")));
         return findings;
     }
 }
@@ -204,9 +204,9 @@ public sealed record GuidedTestInfo(string Id, string Title, string Summary, str
     {
         if (model?.EngineCode is not { } engine) return null;
         if (model.IsDiesel && Id is "fuel-trims" or "vanos" or "idle-ac")
-            return "Not for diesels: they don't correct the mixture or time the camshafts the way this test measures.";
+            return CoreText.T("Not for diesels: they don't correct the mixture or time the camshafts the way this test measures.");
         if (Id is "water-pump" or "water-pump-sweep" or "cooling-bleed" && !ElectricWaterPumpEngines.Any(e => engine.StartsWith(e, StringComparison.OrdinalIgnoreCase)))
-            return $"Not for the {engine}: this test is for engines with an electric water pump ({string.Join(", ", ElectricWaterPumpEngines)}).";
+            return CoreText.F($"Not for the {engine}: this test is for engines with an electric water pump ({string.Join(", ", ElectricWaterPumpEngines)}).");
         return null;
     }
 }
@@ -228,40 +228,41 @@ public interface IActuator
 /// </summary>
 public static partial class GuidedTests
 {
-    public static readonly IReadOnlyList<GuidedTestInfo> All =
+    /// <summary>The built-in tests, in the current language.</summary>
+    public static IReadOnlyList<GuidedTestInfo> All =>
     [
-        new("fuel-trims", "Fuel trim test (lean / rich diagnosis)",
-            "Measures how much the engine computer corrects the mixture at idle and at 2,500 rpm, and tells you what the pattern points to: vacuum leak, fuel delivery, air mass meter, leaking injector or purge valve.",
-            "Warm engine (coolant above 70 °C / 160 °F), idling, in P or neutral, handbrake on. You'll be asked to hold 2,500 rpm for about 15 seconds.",
-            "About 1 minute"),
-        new("vanos", "VANOS test (target vs actual)",
-            "Compares where the engine computer wants each camshaft with where it actually is, while you blip the throttle. A VANOS that lags or never reaches its target shows up here before it sets a fault.",
-            "Warm engine, idling, in P or neutral, handbrake on. You'll be asked to blip the throttle a few times.",
-            "30 seconds"),
-        new("roughness", "Cylinder roughness comparison",
-            "Reads how smoothly each cylinder fires at idle and shows them side by side, so a weak cylinder stands out before it sets a misfire fault.",
-            "Warm engine, idling, in P or neutral, all consumers (air conditioning, lights) off.",
-            "20 seconds"),
-        new("idle-ac", "Rough idle and air conditioning check",
-            "For an idle that's rough, hunts or chugs when the air conditioning kicks in. Watches the idle with the air conditioning off, then on: how steady engine speed is against the speed the engine computer aims for, the dip when the compressor engages, each cylinder, and the mixture. Tells you whether it's the engine, and where to look.",
-            "Warm engine (coolant above 70 °C / 160 °F), idling, car stopped, in P or neutral, handbrake on, air conditioning off to start. You'll be asked to switch the air conditioning on (coldest, fan on).",
-            "About 1 minute"),
-        new("no-start", "Why won't it start? (read-only check)",
-            "For a car that cranks but won't fire, or won't crank. Klemme15 checks what it can see over the cable (battery voltage, whether the engine is actually turning, and the faults the modules logged during the failed start) and tells you what to check next. It never touches the immobiliser or keys.",
-            "Ignition on. To check cranking too, turn the key to start (or press start with the brake) while this runs.",
-            "20 seconds"),
-        new("cooling-bleed", "Cooling system bleed assistant (electric water pump)",
-            "Walks you through BMW's own bleed routine on engines with an electric water pump (N51, N52, N53, N54, N55): with the engine off you hold the accelerator to the floor, and the engine computer runs the pump through its 12-minute bleed cycle by itself. Klemme15 watches the pump speed, coolant temperature and battery voltage and tells you whether the cycle ran. It only reads values.",
-            "Engine OFF, ignition ON, battery charger connected, expansion tank filled to MAX, heater set to maximum temperature with the blower on its lowest setting. Never open the cap on a hot engine.",
-            "About 13 minutes"),
-        new("water-pump", "Water pump health (requested vs actual speed)",
-            "Graphs the speed the engine computer asks of the electric water pump against the speed the pump reports, at idle and at 3,000 rpm. A pump that can't keep up (worn bearing, failing electronics) shows up here before it overheats the engine. Read-only.",
-            "Warm engine (coolant above 70 °C / 160 °F), idling, in P or neutral, handbrake on. You'll be asked to hold 3,000 rpm for about 15 seconds.",
-            "40 seconds"),
-        new("water-pump-sweep", "Water pump sweep (drives the pump)",
-            "Klemme15 asks the engine computer to run the electric water pump at 30, 60 and 90 % and graphs what the pump actually does at each step. A healthy pump speeds up step by step. Experimental: drives the pump through BMW's own test job and needs your BMW files.",
-            "Engine off, ignition on, cooling system full (never run the pump dry), battery charger connected if you can.",
-            "30 seconds", DrivesParts: true),
+        new("fuel-trims", CoreText.T("Fuel trim test (lean / rich diagnosis)"),
+            CoreText.T("Measures how much the engine computer corrects the mixture at idle and at 2,500 rpm, and tells you what the pattern points to: vacuum leak, fuel delivery, air mass meter, leaking injector or purge valve."),
+            CoreText.T("Warm engine (coolant above 70 °C / 160 °F), idling, in P or neutral, handbrake on. You'll be asked to hold 2,500 rpm for about 15 seconds."),
+            CoreText.T("About 1 minute")),
+        new("vanos", CoreText.T("VANOS test (target vs actual)"),
+            CoreText.T("Compares where the engine computer wants each camshaft with where it actually is, while you blip the throttle. A VANOS that lags or never reaches its target shows up here before it sets a fault."),
+            CoreText.T("Warm engine, idling, in P or neutral, handbrake on. You'll be asked to blip the throttle a few times."),
+            CoreText.T("30 seconds")),
+        new("roughness", CoreText.T("Cylinder roughness comparison"),
+            CoreText.T("Reads how smoothly each cylinder fires at idle and shows them side by side, so a weak cylinder stands out before it sets a misfire fault."),
+            CoreText.T("Warm engine, idling, in P or neutral, all consumers (air conditioning, lights) off."),
+            CoreText.T("20 seconds")),
+        new("idle-ac", CoreText.T("Rough idle and air conditioning check"),
+            CoreText.T("For an idle that's rough, hunts or chugs when the air conditioning kicks in. Watches the idle with the air conditioning off, then on: how steady engine speed is against the speed the engine computer aims for, the dip when the compressor engages, each cylinder, and the mixture. Tells you whether it's the engine, and where to look."),
+            CoreText.T("Warm engine (coolant above 70 °C / 160 °F), idling, car stopped, in P or neutral, handbrake on, air conditioning off to start. You'll be asked to switch the air conditioning on (coldest, fan on)."),
+            CoreText.T("About 1 minute")),
+        new("no-start", CoreText.T("Why won't it start? (read-only check)"),
+            CoreText.T("For a car that cranks but won't fire, or won't crank. Klemme15 checks what it can see over the cable (battery voltage, whether the engine is actually turning, and the faults the modules logged during the failed start) and tells you what to check next. It never touches the immobiliser or keys."),
+            CoreText.T("Ignition on. To check cranking too, turn the key to start (or press start with the brake) while this runs."),
+            CoreText.T("20 seconds")),
+        new("cooling-bleed", CoreText.T("Cooling system bleed assistant (electric water pump)"),
+            CoreText.T("Walks you through BMW's own bleed routine on engines with an electric water pump (N51, N52, N53, N54, N55): with the engine off you hold the accelerator to the floor, and the engine computer runs the pump through its 12-minute bleed cycle by itself. Klemme15 watches the pump speed, coolant temperature and battery voltage and tells you whether the cycle ran. It only reads values."),
+            CoreText.T("Engine OFF, ignition ON, battery charger connected, expansion tank filled to MAX, heater set to maximum temperature with the blower on its lowest setting. Never open the cap on a hot engine."),
+            CoreText.T("About 13 minutes")),
+        new("water-pump", CoreText.T("Water pump health (requested vs actual speed)"),
+            CoreText.T("Graphs the speed the engine computer asks of the electric water pump against the speed the pump reports, at idle and at 3,000 rpm. A pump that can't keep up (worn bearing, failing electronics) shows up here before it overheats the engine. Read-only."),
+            CoreText.T("Warm engine (coolant above 70 °C / 160 °F), idling, in P or neutral, handbrake on. You'll be asked to hold 3,000 rpm for about 15 seconds."),
+            CoreText.T("40 seconds")),
+        new("water-pump-sweep", CoreText.T("Water pump sweep (drives the pump)"),
+            CoreText.T("Klemme15 asks the engine computer to run the electric water pump at 30, 60 and 90 % and graphs what the pump actually does at each step. A healthy pump speeds up step by step. Experimental: drives the pump through BMW's own test job and needs your BMW files."),
+            CoreText.T("Engine off, ignition on, cooling system full (never run the pump dry), battery charger connected if you can."),
+            CoreText.T("30 seconds"), DrivesParts: true),
     ];
 
     private static readonly TimeSpan Tick = TimeSpan.FromMilliseconds(500);
@@ -285,12 +286,12 @@ public static partial class GuidedTests
 
     private static async Task<TestReport?> Ready(ISignalSource signals, IProgress<TestProgress>? progress, CancellationToken ct)
     {
-        progress?.Report(new("Checking the engine...", "", 0));
+        progress?.Report(new(CoreText.T("Checking the engine..."), "", 0));
         var now = await signals.ReadAsync(["rpm", "coolant"], ct);
-        if (!now.TryGetValue("rpm", out var rpm)) return TestReport.Stop("Engine speed can't be read", "This test needs the engine computer's live values. Connect again, and run the quick test first.");
-        if (rpm < 400) return TestReport.Stop("Start the engine first", "The engine isn't running. Start it, let it warm up and run the test again.");
+        if (!now.TryGetValue("rpm", out var rpm)) return TestReport.Stop(CoreText.T("Engine speed can't be read"), CoreText.T("This test needs the engine computer's live values. Connect again, and run the quick test first."));
+        if (rpm < 400) return TestReport.Stop(CoreText.T("Start the engine first"), CoreText.T("The engine isn't running. Start it, let it warm up and run the test again."));
         if (now.TryGetValue("coolant", out var coolant) && coolant < 70)
-            return TestReport.Stop("Warm the engine up first", $"Coolant is {DisplayUnits.Temperature(coolant)}. Mixture and VANOS behave differently on a cold engine; drive 10 minutes and test again.");
+            return TestReport.Stop(CoreText.T("Warm the engine up first"), CoreText.F($"Coolant is {DisplayUnits.Temperature(coolant)}. Mixture and VANOS behave differently on a cold engine; drive 10 minutes and test again."));
         return null;
     }
 
@@ -310,15 +311,15 @@ public static partial class GuidedTests
                 var rpm = v.GetValueOrDefault("rpm");
                 var inBand = rpm >= minRpm && rpm <= maxRpm;
                 var sec = clock++ * Tick.TotalSeconds;
-                if (v.TryGetValue("stft1", out var gs1) && v.TryGetValue("ltft1", out var gl1)) graph.Add("Bank 1 total trim", "%", sec, gs1 + gl1);
-                if (v.TryGetValue("stft2", out var gs2) && v.TryGetValue("ltft2", out var gl2)) graph.Add("Bank 2 total trim", "%", sec, gs2 + gl2);
-                graph.Add("Engine speed", "rpm", sec, v, "rpm");
+                if (v.TryGetValue("stft1", out var gs1) && v.TryGetValue("ltft1", out var gl1)) graph.Add(CoreText.T("Bank 1 total trim"), "%", sec, gs1 + gl1);
+                if (v.TryGetValue("stft2", out var gs2) && v.TryGetValue("ltft2", out var gl2)) graph.Add(CoreText.T("Bank 2 total trim"), "%", sec, gs2 + gl2);
+                graph.Add(CoreText.T("Engine speed"), "rpm", sec, v, "rpm");
                 if (inBand && v.TryGetValue("stft1", out var s1) && v.TryGetValue("ltft1", out var l1))
                 {
                     b1.Add(s1 + l1);
                     if (v.TryGetValue("stft2", out var s2) && v.TryGetValue("ltft2", out var l2)) b2.Add(s2 + l2);
                 }
-                progress?.Report(new(instruction, inBand ? $"{rpm:0} rpm: measuring ({b1.Count}/{needed})" : $"{rpm:0} rpm: waiting for {minRpm:0}-{maxRpm:0} rpm",
+                progress?.Report(new(instruction, inBand ? CoreText.F($"{rpm:0} rpm: measuring ({b1.Count}/{needed})") : CoreText.F($"{rpm:0} rpm: waiting for {minRpm:0}-{maxRpm:0} rpm"),
                     start + share * b1.Count / needed, graph.Snapshot()));
                 await Wait(speed, ct);
             }
@@ -326,14 +327,14 @@ public static partial class GuidedTests
             return new TrimSample(b1.Average(), b2.Count >= b1.Count / 2 && b2.Count > 0 ? b2.Average() : null);
         }
 
-        var idle = await Phase("Let the engine idle. Don't touch the pedal.", 500, 1100, 30, 80, 0, 0.5);
-        if (idle is null) return TestReport.Stop("No steady idle reading", "The fuel trims or a steady idle couldn't be read. Make sure the engine idles normally and try again.");
-        var load = await Phase("Now hold the engine at 2,500 rpm with the pedal, steady.", 2200, 2900, 25, 240, 0.5, 0.5);
-        if (load is null) return TestReport.Stop("2,500 rpm wasn't held long enough", "Hold the engine steadily between 2,200 and 2,900 rpm until the test says it's done.");
-        progress?.Report(new("Done. Let the engine idle.", "", 1));
+        var idle = await Phase(CoreText.T("Let the engine idle. Don't touch the pedal."), 500, 1100, 30, 80, 0, 0.5);
+        if (idle is null) return TestReport.Stop(CoreText.T("No steady idle reading"), CoreText.T("The fuel trims or a steady idle couldn't be read. Make sure the engine idles normally and try again."));
+        var load = await Phase(CoreText.T("Now hold the engine at 2,500 rpm with the pedal, steady."), 2200, 2900, 25, 240, 0.5, 0.5);
+        if (load is null) return TestReport.Stop(CoreText.T("2,500 rpm wasn't held long enough"), CoreText.T("Hold the engine steadily between 2,200 and 2,900 rpm until the test says it's done."));
+        progress?.Report(new(CoreText.T("Done. Let the engine idle."), "", 1));
 
-        var values = new List<KeyValuePair<string, double>> { new("Bank 1 at idle", idle.Bank1), new("Bank 1 at 2,500 rpm", load.Bank1) };
-        if (idle.Bank2 is { } i2 && load.Bank2 is { } l2) { values.Add(new("Bank 2 at idle", i2)); values.Add(new("Bank 2 at 2,500 rpm", l2)); }
+        var values = new List<KeyValuePair<string, double>> { new(CoreText.T("Bank 1 at idle"), idle.Bank1), new(CoreText.T("Bank 1 at 2,500 rpm"), load.Bank1) };
+        if (idle.Bank2 is { } i2 && load.Bank2 is { } l2) { values.Add(new(CoreText.T("Bank 2 at idle"), i2)); values.Add(new(CoreText.T("Bank 2 at 2,500 rpm"), l2)); }
         return new TestReport(GuidedAnalysis.FuelTrims(idle, load), values, "%") { Traces = graph.Snapshot() };
     }
 
@@ -348,24 +349,24 @@ public static partial class GuidedTests
         {
             var v = await signals.ReadAsync(wanted, ct);
             var sec = tick * Tick.TotalSeconds;
-            graph.Add("Intake target", "°", sec, v, "vanos_in_target", target: true);
-            graph.Add("Intake actual", "°", sec, v, "vanos_in_actual");
-            graph.Add("Exhaust target", "°", sec, v, "vanos_ex_target", target: true);
-            graph.Add("Exhaust actual", "°", sec, v, "vanos_ex_actual");
+            graph.Add(CoreText.T("Intake target"), "°", sec, v, "vanos_in_target", target: true);
+            graph.Add(CoreText.T("Intake actual"), "°", sec, v, "vanos_in_actual");
+            graph.Add(CoreText.T("Exhaust target"), "°", sec, v, "vanos_ex_target", target: true);
+            graph.Add(CoreText.T("Exhaust actual"), "°", sec, v, "vanos_ex_actual");
             if (v.TryGetValue("vanos_in_target", out var it) && v.TryGetValue("vanos_in_actual", out var ia)) intake.Add((it, ia));
             if (v.TryGetValue("vanos_ex_target", out var et) && v.TryGetValue("vanos_ex_actual", out var ea)) exhaust.Add((et, ea));
-            var instruction = tick < 16 ? "Let the engine idle." : "Blip the throttle to about 3,000 rpm and let it drop, a few times.";
-            progress?.Report(new(instruction, $"{v.GetValueOrDefault("rpm"):0} rpm", (double)tick / ticks, graph.Snapshot()));
+            var instruction = tick < 16 ? CoreText.T("Let the engine idle.") : CoreText.T("Blip the throttle to about 3,000 rpm and let it drop, a few times.");
+            progress?.Report(new(instruction, CoreText.F($"{v.GetValueOrDefault("rpm"):0} rpm"), (double)tick / ticks, graph.Snapshot()));
             await Wait(speed, ct);
         }
         if (intake.Count == 0 && exhaust.Count == 0)
-            return TestReport.Stop("VANOS positions aren't available", "This engine computer didn't report camshaft target and actual positions with this connection. They need BMW's measurement values: download the engine readings in the Garage, or connect with your BMW files.");
+            return TestReport.Stop(CoreText.T("VANOS positions aren't available"), CoreText.T("This engine computer didn't report camshaft target and actual positions with this connection. They need BMW's measurement values: download the engine readings in the Garage, or connect with your BMW files."));
         var findings = new List<TestFinding>();
-        if (intake.Count > 0) findings.Add(GuidedAnalysis.Vanos("Intake", intake));
-        if (exhaust.Count > 0) findings.Add(GuidedAnalysis.Vanos("Exhaust", exhaust));
+        if (intake.Count > 0) findings.Add(GuidedAnalysis.Vanos(CoreText.T("Intake"), intake));
+        if (exhaust.Count > 0) findings.Add(GuidedAnalysis.Vanos(CoreText.T("Exhaust"), exhaust));
         var values = new List<KeyValuePair<string, double>>();
-        if (intake.Count > 0) values.Add(new("Intake average deviation", intake.Average(s => Math.Abs(s.Item1 - s.Item2))));
-        if (exhaust.Count > 0) values.Add(new("Exhaust average deviation", exhaust.Average(s => Math.Abs(s.Item1 - s.Item2))));
+        if (intake.Count > 0) values.Add(new(CoreText.T("Intake average deviation"), intake.Average(s => Math.Abs(s.Item1 - s.Item2))));
+        if (exhaust.Count > 0) values.Add(new(CoreText.T("Exhaust average deviation"), exhaust.Average(s => Math.Abs(s.Item1 - s.Item2))));
         return new TestReport(findings, values, "°") { Traces = graph.Snapshot() };
     }
 
@@ -378,22 +379,22 @@ public static partial class GuidedTests
         for (var tick = 0; tick < ticks; tick++)
         {
             var v = await signals.ReadAsync(["voltage", "rpm"], ct);
-            graph.Add("Battery voltage", "V", tick * Tick.TotalSeconds, v, "voltage");
-            graph.Add("Engine speed", "rpm", tick * Tick.TotalSeconds, v, "rpm");
+            graph.Add(CoreText.T("Battery voltage"), "V", tick * Tick.TotalSeconds, v, "voltage");
+            graph.Add(CoreText.T("Engine speed"), "rpm", tick * Tick.TotalSeconds, v, "rpm");
             if (v.TryGetValue("voltage", out var volt) && volt > 1) minV = Math.Min(minV, volt);
             if (v.TryGetValue("rpm", out var rpm)) maxRpm = Math.Max(maxRpm, rpm);
-            progress?.Report(new("Turn the key to start now (crank it) if you can, while this runs.", $"lowest voltage {(minV < 99 ? minV.ToString("0.0") : "?")} V, highest rpm {maxRpm:0}", (double)tick / ticks, graph.Snapshot()));
+            progress?.Report(new(CoreText.T("Turn the key to start now (crank it) if you can, while this runs."), CoreText.F($"lowest voltage {(minV < 99 ? minV.ToString("0.0") : "?")} V, highest rpm {maxRpm:0}"), (double)tick / ticks, graph.Snapshot()));
             await Wait(speed, ct);
         }
 
         var values = new List<KeyValuePair<string, double>>();
-        if (minV < 99) values.Add(new("Lowest voltage seen", minV));
-        values.Add(new("Highest engine speed seen", maxRpm));
+        if (minV < 99) values.Add(new(CoreText.T("Lowest voltage seen"), minV));
+        values.Add(new(CoreText.T("Highest engine speed seen"), maxRpm));
 
         IReadOnlyList<NoStartTriage.ModuleFault> faults = [];
         if (faultProvider is not null)
         {
-            progress?.Report(new("Reading the start-chain fault memories...", "", 1));
+            progress?.Report(new(CoreText.T("Reading the start-chain fault memories..."), "", 1));
             try { faults = await faultProvider(ct); }
             catch (Exception e) when (e is DiagnosticException or TimeoutException or NotSupportedException) { }
         }
@@ -412,12 +413,12 @@ public static partial class GuidedTests
     public static async Task<TestReport> CoolingBleedAsync(ISignalSource signals, IProgress<TestProgress>? progress, CancellationToken ct, double speed = 1)
     {
         string[] wanted = ["rpm", "pump_speed", "pump_target", "coolant", "voltage"];
-        progress?.Report(new("Checking the car...", "", 0));
+        progress?.Report(new(CoreText.T("Checking the car..."), "", 0));
         var first = await signals.ReadAsync(wanted, ct);
         if (first.TryGetValue("rpm", out var rpm0) && rpm0 > 300)
-            return TestReport.Stop("Switch the engine off first", "The bleed routine runs with the engine off and the ignition on. Switch the engine off, turn the ignition back on (without starting) and run this again.");
+            return TestReport.Stop(CoreText.T("Switch the engine off first"), CoreText.T("The bleed routine runs with the engine off and the ignition on. Switch the engine off, turn the ignition back on (without starting) and run this again."));
         if (first.TryGetValue("coolant", out var hot) && hot > 60)
-            return TestReport.Stop("Let the engine cool down first", $"Coolant is {DisplayUnits.Temperature(hot)}. Bleed a cool engine: the cap must never be opened hot, and the routine is meant for a cold system.");
+            return TestReport.Stop(CoreText.T("Let the engine cool down first"), CoreText.F($"Coolant is {DisplayUnits.Temperature(hot)}. Bleed a cool engine: the cap must never be opened hot, and the routine is meant for a cold system."));
         var canSeePump = first.ContainsKey("pump_speed") || first.ContainsKey("pump_target");
 
         bool Running(IReadOnlyDictionary<string, double> v) =>
@@ -433,16 +434,16 @@ public static partial class GuidedTests
             var v = await signals.ReadAsync(wanted, ct);
             if (v.TryGetValue("voltage", out var volt) && volt > 1) minVolt = Math.Min(minVolt, volt);
             if (v.TryGetValue("rpm", out var rpm) && rpm > 300)
-                return TestReport.Stop("The engine was started", "The bleed routine only runs with the engine off. Switch it off, ignition on, and start again.");
+                return TestReport.Stop(CoreText.T("The engine was started"), CoreText.T("The bleed routine only runs with the engine off. Switch it off, ignition on, and start again."));
             started = canSeePump ? Running(v) : tick >= 15 * ticksPerSecond;
-            progress?.Report(new("Press the accelerator pedal fully to the floor and hold it for 10 seconds, then let go.",
-                canSeePump ? $"Waiting for the pump to start... ({(int)(tick / ticksPerSecond)} s)" : "Klemme15 can't see the pump on this connection: listen for it at the front of the engine.",
+            progress?.Report(new(CoreText.T("Press the accelerator pedal fully to the floor and hold it for 10 seconds, then let go."),
+                canSeePump ? CoreText.F($"Waiting for the pump to start... ({(int)(tick / ticksPerSecond)} s)") : CoreText.T("Klemme15 can't see the pump on this connection: listen for it at the front of the engine."),
                 0.05 * tick / startTicks));
             await Wait(speed, ct);
         }
         if (!started)
-            return new TestReport([new(TestSeverity.Problem, "The bleed routine didn't start",
-                "The pump never started. Check: engine off but ignition really on (dashboard lit), pedal held fully down for 10 seconds, no fault stored for the water pump. Switch the ignition off for a minute and try again; if it never starts, test the pump itself (Service > Test the electric water pump) and check its connector.")], []);
+            return new TestReport([new(TestSeverity.Problem, CoreText.T("The bleed routine didn't start"),
+                CoreText.T("The pump never started. Check: engine off but ignition really on (dashboard lit), pedal held fully down for 10 seconds, no fault stored for the water pump. Switch the ignition off for a minute and try again; if it never starts, test the pump itself (Service > Test the electric water pump) and check its connector."))], []);
 
         // Phase 2: the routine runs on its own for about 12 minutes.
         var total = (int)(BleedSeconds * ticksPerSecond);
@@ -454,9 +455,9 @@ public static partial class GuidedTests
         {
             var v = await signals.ReadAsync(wanted, ct);
             var sec = tickDone * Tick.TotalSeconds;
-            graph.Add("Pump requested", "pump", sec, v, "pump_target", target: true);
-            graph.Add("Pump actual", "pump", sec, v, "pump_speed");
-            graph.Add("Battery voltage", "V", sec, v, "voltage");
+            graph.Add(CoreText.T("Pump requested"), "pump", sec, v, "pump_target", target: true);
+            graph.Add(CoreText.T("Pump actual"), "pump", sec, v, "pump_speed");
+            graph.Add(CoreText.T("Battery voltage"), "V", sec, v, "voltage");
             if (v.TryGetValue("voltage", out var volt) && volt > 1) minVolt = Math.Min(minVolt, volt);
             if (v.TryGetValue("coolant", out var c)) maxCoolant = Math.Max(maxCoolant, c);
             if (v.TryGetValue("pump_speed", out var ps)) { sumSpeed += ps; speedSamples++; }
@@ -464,30 +465,30 @@ public static partial class GuidedTests
             if (on) { runningTicks++; stoppedFor = 0; } else stoppedFor++;
             if (canSeePump && stoppedFor > 30 * ticksPerSecond) break; // the routine ended by itself
             var left = (int)((total - tickDone) / ticksPerSecond);
-            progress?.Report(new("Leave the ignition on. Top up the expansion tank if the level drops; don't start the engine.",
-                $"{left / 60}:{left % 60:00} left" + (v.TryGetValue("pump_speed", out var sp) ? $", pump {sp:0}" : "") + (v.TryGetValue("voltage", out var vv) ? $", {vv:0.0} V" : ""),
+            progress?.Report(new(CoreText.T("Leave the ignition on. Top up the expansion tank if the level drops; don't start the engine."),
+                CoreText.F($"{left / 60}:{left % 60:00} left") + (v.TryGetValue("pump_speed", out var sp) ? CoreText.F($", pump {sp:0}") : "") + (v.TryGetValue("voltage", out var vv) ? $", {vv:0.0} V" : ""),
                 0.05 + 0.95 * tickDone / total, tickDone % 4 == 0 ? graph.Snapshot() : null));
             await Wait(speed, ct);
         }
-        progress?.Report(new("Done. Check the coolant level.", "", 1));
+        progress?.Report(new(CoreText.T("Done. Check the coolant level."), "", 1));
 
         var minutes = runningTicks / ticksPerSecond / 60;
         var findings = new List<TestFinding>();
         if (!canSeePump)
-            findings.Add(new(TestSeverity.Unknown, "The 12-minute cycle is over",
-                "Klemme15 couldn't read the pump speed on this connection (download the engine readings in the Garage to see it next time). If you heard the pump run the whole time, the cycle worked."));
+            findings.Add(new(TestSeverity.Unknown, CoreText.T("The 12-minute cycle is over"),
+                CoreText.T("Klemme15 couldn't read the pump speed on this connection (download the engine readings in the Garage to see it next time). If you heard the pump run the whole time, the cycle worked.")));
         else if (minutes >= 10)
-            findings.Add(new(TestSeverity.Ok, $"The pump ran the bleed cycle ({minutes:0} minutes)", "The engine computer completed its bleed routine."));
+            findings.Add(new(TestSeverity.Ok, CoreText.F($"The pump ran the bleed cycle ({minutes:0} minutes)"), CoreText.T("The engine computer completed its bleed routine.")));
         else
-            findings.Add(new(TestSeverity.Watch, $"The pump only ran {minutes:0.0} minutes",
-                "The routine ended early. Usually the ignition went off, the voltage dropped or the routine was interrupted. Wait 5 minutes with the ignition off, top up, and run it again."));
+            findings.Add(new(TestSeverity.Watch, CoreText.F($"The pump only ran {minutes:0.0} minutes"),
+                CoreText.T("The routine ended early. Usually the ignition went off, the voltage dropped or the routine was interrupted. Wait 5 minutes with the ignition off, top up, and run it again.")));
         if (minVolt < 12.0)
-            findings.Add(new(TestSeverity.Watch, $"The battery dropped to {minVolt:0.0} V", "Twelve minutes with the ignition on drains the battery. Connect a charger before repeating the cycle."));
-        findings.Add(new(TestSeverity.Unknown, "Finish the job",
-            "Top up the expansion tank to the MAX mark. If you still hear gurgling behind the dashboard, or the level kept dropping, wait 5 minutes with the ignition off and run the cycle again. Then start the engine, let it warm up with the heater on, and check for leaks and the level once it has cooled."));
-        var values = new List<KeyValuePair<string, double>> { new("Minutes the pump ran", Math.Round(minutes, 1)) };
-        if (speedSamples > 0) values.Add(new("Average pump speed", Math.Round(sumSpeed / speedSamples, 0)));
-        if (minVolt < 99) values.Add(new("Lowest battery voltage", Math.Round(minVolt, 1)));
+            findings.Add(new(TestSeverity.Watch, CoreText.F($"The battery dropped to {minVolt:0.0} V"), CoreText.T("Twelve minutes with the ignition on drains the battery. Connect a charger before repeating the cycle.")));
+        findings.Add(new(TestSeverity.Unknown, CoreText.T("Finish the job"),
+            CoreText.T("Top up the expansion tank to the MAX mark. If you still hear gurgling behind the dashboard, or the level kept dropping, wait 5 minutes with the ignition off and run the cycle again. Then start the engine, let it warm up with the heater on, and check for leaks and the level once it has cooled.")));
+        var values = new List<KeyValuePair<string, double>> { new(CoreText.T("Minutes the pump ran"), Math.Round(minutes, 1)) };
+        if (speedSamples > 0) values.Add(new(CoreText.T("Average pump speed"), Math.Round(sumSpeed / speedSamples, 0)));
+        if (minVolt < 99) values.Add(new(CoreText.T("Lowest battery voltage"), Math.Round(minVolt, 1)));
         return new TestReport(findings, values) { Traces = graph.Snapshot() };
     }
 
@@ -504,15 +505,15 @@ public static partial class GuidedTests
             // average lands near zero for some cylinders and makes the others look rough by comparison.
             for (var i = 0; i < 8; i++)
                 if (v.TryGetValue(names[i], out var d)) { sums[i] += Math.Abs(d); counts[i]++; }
-            progress?.Report(new("Let the engine idle. Don't touch the pedal.", $"{v.GetValueOrDefault("rpm"):0} rpm", (double)tick / ticks));
+            progress?.Report(new(CoreText.T("Let the engine idle. Don't touch the pedal."), CoreText.F($"{v.GetValueOrDefault("rpm"):0} rpm"), (double)tick / ticks));
             await Wait(speed, ct);
         }
         var cylinders = Enumerable.Range(0, 8).Where(i => counts[i] > 0).ToList();
         if (cylinders.Count < 3)
-            return TestReport.Stop("Per-cylinder values aren't available", "This engine computer didn't report per-cylinder roughness with this connection. It needs BMW's measurement values: download the engine readings in the Garage, or connect with your BMW files.");
+            return TestReport.Stop(CoreText.T("Per-cylinder values aren't available"), CoreText.T("This engine computer didn't report per-cylinder roughness with this connection. It needs BMW's measurement values: download the engine readings in the Garage, or connect with your BMW files."));
         // Cylinders the engine doesn't have report nothing (or always zero) and are left out.
         var averages = cylinders.Select(i => sums[i] / counts[i]).ToList();
-        var values = cylinders.Select((c, k) => new KeyValuePair<string, double>($"Cylinder {c + 1}", averages[k])).ToList();
+        var values = cylinders.Select((c, k) => new KeyValuePair<string, double>(CoreText.F($"Cylinder {c + 1}"), averages[k])).ToList();
         return new TestReport(GuidedAnalysis.Roughness(averages), values);
     }
 }

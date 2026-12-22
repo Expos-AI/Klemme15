@@ -191,9 +191,9 @@ public static class CheckControlDescriber
         return new CheckControlMessage
         {
             Id = id,
-            Title = info?.Title ?? official?.Text ?? $"Dash message {id} (Check Control)",
+            Title = info?.Title ?? official?.Text ?? CoreText.F($"Dash message {id} (Check Control)"),
             Description = info?.Description ?? (official is null
-                ? "Not in Klemme15's list yet: check the text on the dash, and please tell us what it says."
+                ? CoreText.T("Not in Klemme15's list yet: check the text on the dash, and please tell us what it says.")
                 : null),
             Severity = info?.Severity ?? CcSeverity.Warning,
             Hint = info?.Hint,
@@ -226,8 +226,8 @@ public static class CheckControlDescriber
 
     public static string SeverityLabel(CcSeverity s) => s switch
     {
-        CcSeverity.Critical => "Red: stop safely",
-        CcSeverity.Warning => "Yellow: get it looked at",
-        _ => "Yellow: advisory",
+        CcSeverity.Critical => CoreText.T("Red: stop safely"),
+        CcSeverity.Warning => CoreText.T("Yellow: get it looked at"),
+        _ => CoreText.T("Yellow: advisory"),
     };
 }

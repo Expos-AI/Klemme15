@@ -32,7 +32,7 @@ The name comes from terminal 15 (Klemme 15 in BMW's wiring diagrams), the wire t
   <tr><td width="120">Runs on</td><td>Windows 10 and 11, macOS (Apple chip or Intel) and Linux. Nothing else to install.</td></tr>
   <tr><td width="120">Cars</td><td>E-series BMWs from 1996 on: E46, the E90 family, E60, E70, X1, Z4 and more (<a href="#will-it-work-on-my-car">the full list</a>).</td></tr>
   <tr><td width="120">You need</td><td>A K+DCAN USB cable with a switch (<a href="#what-you-need">which one</a>). BMW's own software is optional.</td></tr>
-  <tr><td width="120">Language</td><td>English or German, including every fault meaning, guide, Check Control message and service description. It follows your computer, and you can switch in the Garage (<a href="docs/TRANSLATING.md">details</a>).</td></tr>
+  <tr><td width="120">Language</td><td>English or German, including every fault meaning, guide, guided test, Check Control message and service description. It follows your computer, and you can switch in the Garage (<a href="docs/TRANSLATING.md">details</a>).</td></tr>
   <tr><td width="120">Your data</td><td>Stays on your computer. No telemetry, no server, and it only goes online when you ask.</td></tr>
   <tr><td width="120">Status</td><td>Beta. The core is confirmed on a real E90; anything that writes to the car stays experimental until it's confirmed too (<a href="#status">details</a>).</td></tr>
 </table>

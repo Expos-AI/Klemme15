@@ -46,8 +46,8 @@ public static class IdleAnalysis
     public static IReadOnlyList<TestFinding> Analyze(IdlePhase off, IdlePhase? on, double? lowestAfterEngage, bool acReported)
     {
         var findings = new List<TestFinding>();
-        Steadiness(findings, off, "with the air conditioning off");
-        if (on is not null) Steadiness(findings, on, "with the air conditioning on");
+        Steadiness(findings, off, CoreText.T("with the air conditioning off"));
+        if (on is not null) Steadiness(findings, on, CoreText.T("with the air conditioning on"));
 
         // The moment the compressor engages: the engine computer should catch the extra load.
         if (on is not null && lowestAfterEngage is { } low)
@@ -55,52 +55,52 @@ public static class IdleAnalysis
             var reference = on.Target ?? off.Target ?? off.Mean;
             var drop = reference - low;
             if (drop >= DipProblem)
-                findings.Add(new(TestSeverity.Problem, "The engine chugs when the air conditioning engages",
-                    $"Engine speed fell to {low:0} rpm, {drop:0} rpm below {((on.Target ?? off.Target) is not null ? "the engine computer's target" : "the idle before")}. The engine computer raises idle torque when the compressor switches in; when it can't keep up, look for intake air leaks (crankcase vent valve, intake boot, oil filler cap seal), a dirty throttle body, and the compressor itself: a compressor or clutch that drags loads the engine hard."));
+                findings.Add(new(TestSeverity.Problem, CoreText.T("The engine chugs when the air conditioning engages"),
+                    CoreText.F($"Engine speed fell to {low:0} rpm, {drop:0} rpm below {((on.Target ?? off.Target) is not null ? CoreText.T("the engine computer's target") : CoreText.T("the idle before"))}. The engine computer raises idle torque when the compressor switches in; when it can't keep up, look for intake air leaks (crankcase vent valve, intake boot, oil filler cap seal), a dirty throttle body, and the compressor itself: a compressor or clutch that drags loads the engine hard.")));
             else if (drop >= SwingWatch)
-                findings.Add(new(TestSeverity.Watch, "The engine dips a little when the air conditioning engages",
-                    $"Engine speed fell to {low:0} rpm, {drop:0} rpm below where it should be, and recovered. A small dip is normal; a bigger one each time is worth watching."));
+                findings.Add(new(TestSeverity.Watch, CoreText.T("The engine dips a little when the air conditioning engages"),
+                    CoreText.F($"Engine speed fell to {low:0} rpm, {drop:0} rpm below where it should be, and recovered. A small dip is normal; a bigger one each time is worth watching.")));
         }
         else if (on is not null && !acReported)
-            findings.Add(new(TestSeverity.Unknown, "The engine computer doesn't report the air conditioning",
-                "Klemme15 compared the two halves by time instead. If the engine chugged when you switched it on, the Ghost Hunter's \"Catch a chug at idle\" captures the moment."));
+            findings.Add(new(TestSeverity.Unknown, CoreText.T("The engine computer doesn't report the air conditioning"),
+                CoreText.T("Klemme15 compared the two halves by time instead. If the engine chugged when you switched it on, the Ghost Hunter's \"Catch a chug at idle\" captures the moment.")));
 
         // A cylinder that only stands out under the compressor's load is a weak cylinder (coil, plug, injector).
         Cylinders(findings, off, on);
 
         // Mixture at idle.
-        foreach (var (phase, when) in new[] { (off, "at idle"), (on, "at idle with the air conditioning on") })
+        foreach (var (phase, when) in new[] { (off, CoreText.T("at idle")), (on, CoreText.T("at idle with the air conditioning on")) })
         {
             if (phase is null) continue;
             var worst = new[] { phase.Trim1, phase.Trim2 }.OfType<double>().DefaultIfEmpty(0).MaxBy(Math.Abs);
             if (Math.Abs(worst) >= 10)
             {
-                findings.Add(new(TestSeverity.Problem, worst > 0 ? $"Running lean {when}" : $"Running rich {when}",
-                    $"The engine computer corrects the mixture by {worst:+0.0;-0.0} % {when}. " + (worst > 0
-                        ? "Lean at idle is the classic sign of an intake air leak, which also makes the idle rough and hunting: crankcase vent valve, intake boot, oil filler cap seal, vacuum lines. The fuel trim test on this page narrows it down."
-                        : "Rich at idle points to a leaking injector, the purge valve or an oxygen sensor. The fuel trim test on this page narrows it down.")));
+                findings.Add(new(TestSeverity.Problem, worst > 0 ? CoreText.F($"Running lean {when}") : CoreText.F($"Running rich {when}"),
+                    CoreText.F($"The engine computer corrects the mixture by {worst:+0.0;-0.0} % {when}. ") + (worst > 0
+                        ? CoreText.T("Lean at idle is the classic sign of an intake air leak, which also makes the idle rough and hunting: crankcase vent valve, intake boot, oil filler cap seal, vacuum lines. The fuel trim test on this page narrows it down.")
+                        : CoreText.T("Rich at idle points to a leaking injector, the purge valve or an oxygen sensor. The fuel trim test on this page narrows it down."))));
                 break;
             }
         }
 
         if (findings.All(f => f.Severity == TestSeverity.Ok))
-            findings.Add(new(TestSeverity.Ok, "The engine itself idles cleanly",
-                "Steady speed, even cylinders and a normal mixture. If the car still shakes at idle, especially with the air conditioning on or in Drive, the engine may be fine and the shake reaching you through worn engine or gearbox mounts, which is common on these cars."));
+            findings.Add(new(TestSeverity.Ok, CoreText.T("The engine itself idles cleanly"),
+                CoreText.T("Steady speed, even cylinders and a normal mixture. If the car still shakes at idle, especially with the air conditioning on or in Drive, the engine may be fine and the shake reaching you through worn engine or gearbox mounts, which is common on these cars.")));
         return findings;
     }
 
     private static void Steadiness(List<TestFinding> findings, IdlePhase p, string when)
     {
         var below = p.Target is { } t ? t - p.Min : 0;
-        var targetText = p.Target is { } tt ? $" The engine computer aimed for {tt:0} rpm." : "";
+        var targetText = p.Target is { } tt ? CoreText.F($" The engine computer aimed for {tt:0} rpm.") : "";
         if (p.Swing >= SwingProblem || below >= DipProblem)
-            findings.Add(new(TestSeverity.Problem, $"Idle hunts {when}",
-                $"Engine speed moved between {p.Min:0} and {p.Max:0} rpm.{targetText} A warm idle should hold within a few dozen rpm. Common causes on these engines: an intake air leak (crankcase vent valve, intake boot, oil filler cap seal), a dirty throttle body, a misfiring cylinder, or on Valvetronic engines a worn or dirty eccentric shaft sensor or motor."));
+            findings.Add(new(TestSeverity.Problem, CoreText.F($"Idle hunts {when}"),
+                CoreText.F($"Engine speed moved between {p.Min:0} and {p.Max:0} rpm.{targetText} A warm idle should hold within a few dozen rpm. Common causes on these engines: an intake air leak (crankcase vent valve, intake boot, oil filler cap seal), a dirty throttle body, a misfiring cylinder, or on Valvetronic engines a worn or dirty eccentric shaft sensor or motor.")));
         else if (p.Swing >= SwingWatch)
-            findings.Add(new(TestSeverity.Watch, $"Idle a little unsteady {when}",
-                $"Engine speed moved between {p.Min:0} and {p.Max:0} rpm.{targetText} Not bad, but steadier than this is normal for a warm engine."));
+            findings.Add(new(TestSeverity.Watch, CoreText.F($"Idle a little unsteady {when}"),
+                CoreText.F($"Engine speed moved between {p.Min:0} and {p.Max:0} rpm.{targetText} Not bad, but steadier than this is normal for a warm engine.")));
         else
-            findings.Add(new(TestSeverity.Ok, $"Idle steady {when}", $"Engine speed held between {p.Min:0} and {p.Max:0} rpm.{targetText}"));
+            findings.Add(new(TestSeverity.Ok, CoreText.F($"Idle steady {when}"), CoreText.F($"Engine speed held between {p.Min:0} and {p.Max:0} rpm.{targetText}")));
     }
 
     private static void Cylinders(List<TestFinding> findings, IdlePhase off, IdlePhase? on)
@@ -116,14 +116,14 @@ public static class IdleAnalysis
             var rOn = Ratio(on.Roughness, iOn);
             if (rOn >= 2 && rOff < 2)
             {
-                findings.Add(new(rOn >= 3 ? TestSeverity.Problem : TestSeverity.Watch, $"Cylinder {iOn + 1} struggles under the air conditioning's load",
-                    $"It runs about {rOn:0.0}× rougher than the others with the air conditioning on, but evenly without it. A cylinder that only falters under load is typically a weak ignition coil or spark plug: swap its coil with a neighbouring cylinder and test again. If the problem moves, it's the coil."));
+                findings.Add(new(rOn >= 3 ? TestSeverity.Problem : TestSeverity.Watch, CoreText.F($"Cylinder {iOn + 1} struggles under the air conditioning's load"),
+                    CoreText.F($"It runs about {rOn:0.0}× rougher than the others with the air conditioning on, but evenly without it. A cylinder that only falters under load is typically a weak ignition coil or spark plug: swap its coil with a neighbouring cylinder and test again. If the problem moves, it's the coil.")));
                 return;
             }
         }
         if (rOff >= 2)
-            findings.Add(new(rOff >= 3 ? TestSeverity.Problem : TestSeverity.Watch, $"Cylinder {iOff + 1} runs rougher than the others",
-                $"About {rOff:0.0}× the others at idle. Swap its ignition coil with a neighbouring cylinder and test again: if the problem moves, it's the coil; if not, check the spark plug, then the injector."));
+            findings.Add(new(rOff >= 3 ? TestSeverity.Problem : TestSeverity.Watch, CoreText.F($"Cylinder {iOff + 1} runs rougher than the others"),
+                CoreText.F($"About {rOff:0.0}× the others at idle. Swap its ignition coil with a neighbouring cylinder and test again: if the problem moves, it's the coil; if not, check the spark plug, then the injector.")));
     }
 }
 
@@ -151,8 +151,8 @@ public static partial class GuidedTests
         {
             var v = await signals.ReadAsync(IdleSignals, ct);
             var sec = clock++ * Tick.TotalSeconds;
-            graph.Add("Engine speed", "rpm", sec, v, "rpm");
-            graph.Add("Idle target", "rpm", sec, v, "idle_target", target: true);
+            graph.Add(CoreText.T("Engine speed"), "rpm", sec, v, "rpm");
+            graph.Add(CoreText.T("Idle target"), "rpm", sec, v, "idle_target", target: true);
             progress?.Report(new(instruction, status, fraction, graph.Snapshot()));
             return v;
         }
@@ -163,9 +163,9 @@ public static partial class GuidedTests
         if (AcOn(first) == true)
             for (var i = 0; i < 60; i++)
             {
-                var v = await Read("Switch the air conditioning OFF and keep the engine idling.", "Waiting for the air conditioning to switch off", 0);
+                var v = await Read(CoreText.T("Switch the air conditioning OFF and keep the engine idling."), CoreText.T("Waiting for the air conditioning to switch off"), 0);
                 if (AcOn(v) == false) break;
-                if (i == 59) return TestReport.Stop("The air conditioning stayed on", "The test starts with the air conditioning off. Switch it off (the AC button's light goes out) and run the test again.");
+                if (i == 59) return TestReport.Stop(CoreText.T("The air conditioning stayed on"), CoreText.T("The test starts with the air conditioning off. Switch it off (the AC button's light goes out) and run the test again."));
                 await Wait(speed, ct);
             }
 
@@ -175,7 +175,7 @@ public static partial class GuidedTests
             var rough = new double[8]; var roughN = new int[8];
             for (var tick = 0; tick < phaseTicks; tick++)
             {
-                var v = await Read(instruction, $"{v0(rpm)}measuring ({tick + 1}/{phaseTicks})", start + 0.5 * tick / phaseTicks);
+                var v = await Read(instruction, CoreText.F($"{v0(rpm)}measuring ({tick + 1}/{phaseTicks})"), start + 0.5 * tick / phaseTicks);
                 if (v.TryGetValue("rpm", out var r) && r is > 300 and < 1500 && v.GetValueOrDefault("speed") < 3) rpm.Add(r);
                 if (v.TryGetValue("idle_target", out var it)) target.Add(it);
                 if (v.TryGetValue("stft1", out var s1) && v.TryGetValue("ltft1", out var l1)) t1.Add(s1 + l1);
@@ -190,41 +190,41 @@ public static partial class GuidedTests
                 Roughness = Enumerable.Range(0, 8).Where(c => roughN[c] > 0).Select(c => rough[c] / roughN[c]).ToList(),
                 Trim1 = t1.Count > 0 ? t1.Average() : null, Trim2 = t2.Count > 0 ? t2.Average() : null,
             };
-            static string v0(List<double> r) => r.Count > 0 ? $"{r[^1]:0} rpm: " : "";
+            static string v0(List<double> r) => r.Count > 0 ? CoreText.F($"{r[^1]:0} rpm: ") : "";
         }
 
-        var off = await Phase("Let the engine idle with the air conditioning OFF. Don't touch the pedal.", 0);
-        if (off is null) return TestReport.Stop("No steady idle reading", "Engine speed couldn't be read at idle. Keep the car stopped with the engine idling and try again.");
+        var off = await Phase(CoreText.T("Let the engine idle with the air conditioning OFF. Don't touch the pedal."), 0);
+        if (off is null) return TestReport.Stop(CoreText.T("No steady idle reading"), CoreText.T("Engine speed couldn't be read at idle. Keep the car stopped with the engine idling and try again."));
 
         // 2. Switch it on, and watch the moment the compressor engages.
         double? lowest = null;
         var engaged = false;
         for (var i = 0; i < (acReported ? 60 : 16); i++)
         {
-            var v = await Read("Now switch the air conditioning ON: coldest setting, fan on. Don't touch the pedal.",
-                acReported ? "Waiting for the compressor to engage" : "Switch it on now", 0.5);
+            var v = await Read(CoreText.T("Now switch the air conditioning ON: coldest setting, fan on. Don't touch the pedal."),
+                acReported ? CoreText.T("Waiting for the compressor to engage") : CoreText.T("Switch it on now"), 0.5);
             if (acReported && AcOn(v) == true) { engaged = true; break; }
             await Wait(speed, ct);
         }
         if (acReported && !engaged)
-            return TestReport.Stop("The air conditioning didn't come on", "Klemme15 waited 30 seconds for the compressor to engage. Press the AC button (its light comes on), set the coldest temperature and the fan on, and run the test again. On a cold day the compressor may not run at all.");
+            return TestReport.Stop(CoreText.T("The air conditioning didn't come on"), CoreText.T("Klemme15 waited 30 seconds for the compressor to engage. Press the AC button (its light comes on), set the coldest temperature and the fan on, and run the test again. On a cold day the compressor may not run at all."));
         for (var i = 0; i < 10; i++)   // the 5 seconds after it engages
         {
-            var v = await Read("Air conditioning on. Don't touch the pedal.", "Watching the engine take the load", 0.5);
+            var v = await Read(CoreText.T("Air conditioning on. Don't touch the pedal."), CoreText.T("Watching the engine take the load"), 0.5);
             // Only idle readings count: a blip of the pedal isn't the compressor's dip.
             if (v.TryGetValue("rpm", out var r) && r is > 300 and < 1500 && v.GetValueOrDefault("speed") < 3) lowest = lowest is { } l ? Math.Min(l, r) : r;
             await Wait(speed, ct);
         }
-        var on = await Phase("Keep idling with the air conditioning ON. Don't touch the pedal.", 0.5);
-        progress?.Report(new("Done. You can switch the air conditioning back as you like it.", "", 1, graph.Snapshot()));
+        var on = await Phase(CoreText.T("Keep idling with the air conditioning ON. Don't touch the pedal."), 0.5);
+        progress?.Report(new(CoreText.T("Done. You can switch the air conditioning back as you like it."), "", 1, graph.Snapshot()));
 
         var values = new List<KeyValuePair<string, double>>
         {
-            new("Idle, AC off: average rpm", Math.Round(off.Mean)), new("Idle, AC off: swing rpm", Math.Round(off.Swing)),
+            new(CoreText.T("Idle, AC off: average rpm"), Math.Round(off.Mean)), new(CoreText.T("Idle, AC off: swing rpm"), Math.Round(off.Swing)),
         };
-        if (off.Target is { } t) values.Add(new("Idle target rpm", Math.Round(t)));
-        if (on is not null) { values.Add(new("Idle, AC on: average rpm", Math.Round(on.Mean))); values.Add(new("Idle, AC on: swing rpm", Math.Round(on.Swing))); }
-        if (lowest is { } low) values.Add(new("Lowest rpm as the AC engaged", Math.Round(low)));
+        if (off.Target is { } t) values.Add(new(CoreText.T("Idle target rpm"), Math.Round(t)));
+        if (on is not null) { values.Add(new(CoreText.T("Idle, AC on: average rpm"), Math.Round(on.Mean))); values.Add(new(CoreText.T("Idle, AC on: swing rpm"), Math.Round(on.Swing))); }
+        if (lowest is { } low) values.Add(new(CoreText.T("Lowest rpm as the AC engaged"), Math.Round(low)));
         return new TestReport(IdleAnalysis.Analyze(off, on, lowest, acReported), values) { Traces = graph.Snapshot() };
     }
 }

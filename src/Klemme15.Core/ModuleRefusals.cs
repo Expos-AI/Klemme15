@@ -57,16 +57,16 @@ public static class ModuleRefusals
     public static string? Explain(RefusalKind kind, string module) => kind switch
     {
         RefusalKind.GeneralReject =>
-            $"The {module} received the request and refused it without giving a reason. Most often the car isn't in the state the job needs (ignition, engine, speed, gear), or the module is in its fallback mode because of a fault. Go through 'Before you start' again and read this module's faults before you try again.",
+            CoreText.F($"The {module} received the request and refused it without giving a reason. Most often the car isn't in the state the job needs (ignition, engine, speed, gear), or the module is in its fallback mode because of a fault. Go through 'Before you start' again and read this module's faults before you try again."),
         RefusalKind.Conditions =>
-            $"The {module} says the car isn't in the state this job needs, or a step came in the wrong order. Go through 'Before you start' again. Faults stored in this module can also stop it: read them before you try again.",
+            CoreText.F($"The {module} says the car isn't in the state this job needs, or a step came in the wrong order. Go through 'Before you start' again. Faults stored in this module can also stop it: read them before you try again."),
         RefusalKind.NotSupported =>
-            $"The {module} doesn't accept this request. Its software may be a different version from the one this procedure was written for, so trying again won't help.",
-        RefusalKind.Busy => $"The {module} was busy. Wait a few seconds and try once more.",
-        RefusalKind.NotFinished => $"The {module} started but hasn't finished yet. Wait, then check the result before you start it again.",
-        RefusalKind.OutOfRange => $"The {module} rejected a value in the request. Check what you entered.",
-        RefusalKind.Security => $"The {module} wants to be unlocked first. Klemme15 doesn't unlock modules, so this can't run here.",
-        RefusalKind.NoAnswer => $"The {module} didn't answer. Check the ignition is on and the cable is plugged in at both ends.",
+            CoreText.F($"The {module} doesn't accept this request. Its software may be a different version from the one this procedure was written for, so trying again won't help."),
+        RefusalKind.Busy => CoreText.F($"The {module} was busy. Wait a few seconds and try once more."),
+        RefusalKind.NotFinished => CoreText.F($"The {module} started but hasn't finished yet. Wait, then check the result before you start it again."),
+        RefusalKind.OutOfRange => CoreText.F($"The {module} rejected a value in the request. Check what you entered."),
+        RefusalKind.Security => CoreText.F($"The {module} wants to be unlocked first. Klemme15 doesn't unlock modules, so this can't run here."),
+        RefusalKind.NoAnswer => CoreText.F($"The {module} didn't answer. Check the ignition is on and the cable is plugged in at both ends."),
         _ => null,
     };
 }

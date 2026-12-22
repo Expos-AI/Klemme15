@@ -97,5 +97,6 @@
  "Faults stored in the {0} (deal with these first; the Faults page explains them):": "Im Steuergerät {0} gespeicherte Fehler (kümmern Sie sich zuerst darum; die Seite Fehler erklärt sie):",
  "Klemme15 couldn't read the {0}'s faults ({1}). Run the quick test and look at this module on the Faults page.": "Klemme15 konnte die Fehler von {0} nicht lesen ({1}). Führen Sie den Kurztest aus und sehen Sie sich dieses Steuergerät auf der Seite Fehler an.",
  " (active)": " (aktiv)",
- "  ...and {0} more on the Faults page.": "  ... und {0} weitere auf der Seite Fehler."
+ "  ...and {0} more on the Faults page.": "  ... und {0} weitere auf der Seite Fehler.",
+ "{0} (The module's answer: {1})": "{0} (Antwort des Steuergeräts: {1})"
 }

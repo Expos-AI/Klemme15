@@ -43,9 +43,9 @@ public static partial class RootCause
         var supply = all.Where(x => FaultTriage.IsSupply(x.Fault)).ToList();
         if (Several(supply))
         {
-            var volts = scan.BatteryVoltage is { } v ? $" The battery reads {v:0.0} V now." : "";
-            groups.Add(new($"{supply.Count} faults point at one low-voltage event",
-                $"{Modules(supply)} all logged low or interrupted supply voltage{SameMileage(supply)}. That is usually one flat battery, a jump start or battery work, not {supply.Count} separate problems. Check the battery and charging first, then clear them and see what returns.{volts}",
+            var volts = scan.BatteryVoltage is { } v ? CoreText.F($" The battery reads {v:0.0} V now.") : "";
+            groups.Add(new(CoreText.F($"{supply.Count} faults point at one low-voltage event"),
+                CoreText.F($"{Modules(supply)} all logged low or interrupted supply voltage{SameMileage(supply)}. That is usually one flat battery, a jump start or battery work, not {supply.Count} separate problems. Check the battery and charging first, then clear them and see what returns.{volts}"),
                 supply.Select(Label).ToList()));
             used.UnionWith(supply.Select(x => x.Fault));
         }
@@ -62,17 +62,17 @@ public static partial class RootCause
             if (named.Ecu is { } target)
             {
                 var answered = scan.Ecus.FirstOrDefault(e => e.Ecu.Id == target.Id)?.Status is EcuScanStatus.Ok or EcuScanStatus.Faults;
-                groups.Add(new($"{named.By.Select(x => x.Ecu.Id).Distinct().Count()} modules lost contact with {target.Name}",
-                    $"{Modules(named.By)} each report missing messages from {Short(target)}{SameMileage(named.By)}. Look at {Short(target)} first (its fuse, ground and connector) rather than at each module that complains. " +
-                    (answered ? $"{Short(target)} answers now, so the fault was likely temporary: a voltage dip or a loose connector." : $"{Short(target)} didn't answer the quick test, which fits."),
+                groups.Add(new(CoreText.F($"{named.By.Select(x => x.Ecu.Id).Distinct().Count()} modules lost contact with {target.Name}"),
+                    CoreText.F($"{Modules(named.By)} each report missing messages from {Short(target)}{SameMileage(named.By)}. Look at {Short(target)} first (its fuse, ground and connector) rather than at each module that complains. ") +
+                    (answered ? CoreText.F($"{Short(target)} answers now, so the fault was likely temporary: a voltage dip or a loose connector.") : CoreText.F($"{Short(target)} didn't answer the quick test, which fits.")),
                     named.By.Select(Label).ToList()));
                 used.UnionWith(named.By.Select(x => x.Fault));
                 bus = bus.Where(x => !used.Contains(x.Fault)).ToList();
             }
             if (Several(bus))
             {
-                groups.Add(new($"{bus.Count} communication faults in {bus.Select(x => x.Ecu.Id).Distinct().Count()} modules",
-                    $"{Modules(bus)} logged missing messages or bus faults{SameMileage(bus)}. These are usually stored together when the battery was disconnected or ran low, or a module was asleep. Clear them and investigate only what returns.",
+                groups.Add(new(CoreText.F($"{bus.Count} communication faults in {bus.Select(x => x.Ecu.Id).Distinct().Count()} modules"),
+                    CoreText.F($"{Modules(bus)} logged missing messages or bus faults{SameMileage(bus)}. These are usually stored together when the battery was disconnected or ran low, or a module was asleep. Clear them and investigate only what returns."),
                     bus.Select(Label).ToList()));
                 used.UnionWith(bus.Select(x => x.Fault));
             }
@@ -87,8 +87,8 @@ public static partial class RootCause
             while (j + 1 < dated.Count && dated[j + 1].Km - dated[j].Km <= SameMomentKm) j++;
             var cluster = dated.GetRange(i, j - i + 1).Select(x => (x.Ecu, x.Fault)).ToList();
             if (Several(cluster))
-                groups.Add(new($"{cluster.Count} faults were recorded at about {DisplayUnits.Distance(dated[i].Km!.Value)}",
-                    $"{Modules(cluster)} stored these within a few kilometres of each other, so they most likely happened together. Look for one cause they share (a voltage dip, one sensor several modules use, water in a connector) before treating them separately.",
+                groups.Add(new(CoreText.F($"{cluster.Count} faults were recorded at about {DisplayUnits.Distance(dated[i].Km!.Value)}"),
+                    CoreText.F($"{Modules(cluster)} stored these within a few kilometres of each other, so they most likely happened together. Look for one cause they share (a voltage dip, one sensor several modules use, water in a connector) before treating them separately."),
                     cluster.Select(Label).ToList()));
             i = j + 1;
         }
@@ -101,14 +101,14 @@ public static partial class RootCause
     private static string SameMileage(List<(EcuDefinition Ecu, Fault Fault)> g)
     {
         var km = g.Select(x => Km(x.Fault)).ToList();
-        return km.All(k => k is not null) && km.Max() - km.Min() <= SameMomentKm ? $", all at about {DisplayUnits.Distance(km.Min()!.Value)}" : "";
+        return km.All(k => k is not null) && km.Max() - km.Min() <= SameMomentKm ? CoreText.F($", all at about {DisplayUnits.Distance(km.Min()!.Value)}") : "";
     }
 
     private static string Join(IReadOnlyList<string> names) => names.Count switch
     {
         0 => "",
         1 => names[0],
-        <= 4 => string.Join(", ", names.Take(names.Count - 1)) + " and " + names[^1],
-        _ => string.Join(", ", names.Take(3)) + $" and {names.Count - 3} more modules",
+        <= 4 => string.Join(", ", names.Take(names.Count - 1)) + CoreText.T(" and ") + names[^1],
+        _ => string.Join(", ", names.Take(3)) + CoreText.F($" and {names.Count - 3} more modules"),
     };
 }

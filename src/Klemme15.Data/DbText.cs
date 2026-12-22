@@ -29,6 +29,9 @@ public static class DbText
     /// <summary>The file with the texts Klemme15's own code puts together (fault fallbacks, "Tip:" and the like).</summary>
     public const string CodeFile = "code.json";
 
+    /// <summary>The file with Klemme15.Core's sentences: guided tests, their results, what the quick test concludes.</summary>
+    public const string CoreFile = "core.json";
+
     private static readonly Lazy<IReadOnlyDictionary<string, string[]>> FieldList = new(LoadFields);
     private static Dictionary<string, string> _table = new(StringComparer.Ordinal);
 
@@ -40,6 +43,8 @@ public static class DbText
     {
         Language = language is null or "" or "en" || TableFor(language).Count == 0 ? "en" : language;
         _table = Language == "en" ? new(StringComparer.Ordinal) : TableFor(Language);
+        // Klemme15.Core sits below this project, so it's handed the lookup for its own sentences.
+        Core.CoreText.Lookup = Translated ? text => T(text) : null;
     }
 
     /// <summary>True when database texts are shown in a language other than English.</summary>

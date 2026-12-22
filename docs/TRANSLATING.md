@@ -69,12 +69,18 @@ src/Klemme15.Data/db/
   de/guides.json          {"English text": "German text", ...}
   translatable.json       which fields of each file are shown to owners
   de/code.json            sentences Klemme15's own code puts together
+  de/core.json            the guided tests and the quick test's conclusions (Klemme15.Core)
 ```
 
 A translation is keyed by the whole English text. When an English text changes, its old translation no longer
 matches and the English shows until someone translates the new one, so a German text never says something the
 English stopped saying. Only the fields listed in `translatable.json` are translated; ids, fault codes, job names,
 engine codes, sources and the keywords guides match on stay as they are.
+
+The guided tests and the conclusions of the quick test and health history are written in `src/Klemme15.Core`, as
+`CoreText.T("Done.")` or `CoreText.F($"Coolant is {temp:0}.")`. The English in the source is the key: a value in the
+middle becomes `{0}`, with its format, so the second one is `"Coolant is {0:0}."` in `core.json`. The tests read the
+source, list every sentence without German, and list German whose English is gone.
 
 In German, a fault's meaning comes from BMW's own German text when your BMW files or the optional fault database
 have it, then from Klemme15's researched meaning in German. Klemme15 keeps the English meaning alongside, so guides
@@ -95,11 +101,11 @@ are; outside them, write decimals the German way (12,45 V).
 
 ## What stays English for now
 
-- Names and texts that come from `src/Klemme15.Core`: the guided tests' names and results, the quick test's
-  summaries and the buying check. The database's German text names those tests in English, in quotes, so you can
-  find them on the Tests page.
-- The safety, legal and privacy notice (`docs/LEGAL.md`). The app frames it in German and says the notice itself is
-  in English, the version that counts.
+- The buying check and the battery drain finder, whose texts are in `src/Klemme15.Core` and not wrapped yet (see
+  above for how).
+- The original of the safety, legal and privacy notice, `docs/LEGAL.md`. `docs/de/LEGAL.md` is its translation, shown
+  in the app in German, and says that the English version counts. Change both together; a test compares their
+  sections, bullets and links.
 - The headings and layout of reports, exports and recordings Klemme15 writes, so files can be shared and read by
   anyone. Fault meanings and module names in a report follow the app's language.
 - The command-line tool and the phone dashboard.
