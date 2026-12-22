@@ -381,6 +381,14 @@ public sealed record VehicleFamily(string Id, string Name, string Years, string 
     /// <summary>A note for families that are still being mapped with testers (shown in the Garage), or null.</summary>
     public string? Note { get; init; }
 
+    /// <summary>The model by its id or name. Where one entry covers several ("316i / 318i / 320i"), any of them finds it.</summary>
+    public VehicleModel? FindModel(string? wanted)
+    {
+        bool Is(string s) => s.Equals(wanted, StringComparison.OrdinalIgnoreCase);
+        return Models.FirstOrDefault(m => Is(m.Id) || Is(m.Name))
+            ?? Models.FirstOrDefault(m => m.Name.Split(" / ").Any(Is));
+    }
+
     /// <summary>In beta: not yet tested on a real car.</summary>
     public bool IsBeta => Note is not null;
 }

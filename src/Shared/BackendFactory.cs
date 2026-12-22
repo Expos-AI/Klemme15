@@ -106,7 +106,7 @@ public static class BackendFactory
                 throw new DiagnosticException("EDIABAS mode needs a USB cable for now. Untick 'Use my own BMW files (EDIABAS mode)' to use a Wi-Fi cable.");
 #if EDIABAS
             var engine = vehicle.Modules.FirstOrDefault(m => m.IsEngine);
-            model ??= vehicle.Models.FirstOrDefault(m => m.Id == settings.ModelId) ?? vehicle.Models.FirstOrDefault();
+            model ??= vehicle.Models.FirstOrDefault(m => m.Id == settings.ModelId);   // unknown stays unknown: never guess a real car's model
             var recorder = settings.RecordTo is { } ediabasFile
                 ? StartRecording(ediabasFile, new K15LogInfo(AppVersion, vehicle.Id, model?.Id, EdiabasCable, DateTimeOffset.Now), log)
                 : null;
@@ -134,7 +134,7 @@ public static class BackendFactory
 #endif
         }
 
-        model ??= vehicle.Models.FirstOrDefault(m => m.Id == settings.ModelId) ?? vehicle.Models.FirstOrDefault();
+        model ??= vehicle.Models.FirstOrDefault(m => m.Id == settings.ModelId) ?? (settings.Demo ? vehicle.Models.FirstOrDefault() : null);
         ITransport transport = settings.Demo
             ? (model is not null ? VirtualCar.ForModel(model, vehicle.Modules)
                : mode == CableMode.KLine ? VirtualCar.E46_325i() : VirtualCar.E90_325i())

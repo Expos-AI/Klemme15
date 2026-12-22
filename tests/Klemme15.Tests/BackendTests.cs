@@ -10,6 +10,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+using Klemme15.Protocols.Channels;
 using Klemme15.Core;
 using Klemme15.Data;
 using Klemme15.Protocols;
@@ -394,6 +395,33 @@ public class NativeBackendTests
         // A module that refuses the status request leaves every state unknown.
         var (refused, _) = await Read(null);
         Assert.All(refused, f => Assert.Equal(FaultState.Unknown, f.State));
+    }
+
+    [Fact]
+    public void A_connection_that_loses_rushed_requests_learns_to_pause_and_a_healthy_one_stays_fast()
+    {
+        // As on the E91 318i in issue #41: a request sent right after an answer gets lost.
+        static (int Lost, TimeSpan Pause) Run(TimeSpan loses)
+        {
+            var car = VirtualCar.E90_325i();
+            car.LosesRequestsWithin = loses;
+            var channel = new BmwFastChannel(car);
+            channel.Open();
+            var lost = 0;
+            for (var i = 0; i < 24; i++)
+            {
+                if (channel.Request(0x12, [0x01, 0x05], TimeSpan.FromMilliseconds(100)) is null && i >= 12) lost++;
+                channel.Request(0x7A, [0x1A, 0x80], TimeSpan.FromMilliseconds(5));   // no such module: teaches nothing
+            }
+            for (var i = 0; i < 12; i++)
+                if (channel.Request(0x12, [0x01, 0x05], TimeSpan.FromMilliseconds(100)) is null && i >= 8) lost++;
+            return (lost, channel.Pause);
+        }
+
+        var car41 = Run(TimeSpan.FromMilliseconds(25));
+        Assert.Equal(0, car41.Lost);
+        Assert.InRange(car41.Pause.TotalMilliseconds, 25, 60);
+        Assert.Equal(TimeSpan.Zero, Run(TimeSpan.Zero).Pause);
     }
 
     [Fact]

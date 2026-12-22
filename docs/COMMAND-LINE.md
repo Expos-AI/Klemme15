@@ -6,7 +6,7 @@ The `klemme15` command-line tool ships in the `cli/` folder of every download. I
 klemme15 ports                                   # find the cable
 klemme15 scan --vehicle E9x --port COM3 --report scan.html
 klemme15 live --vehicle E46 --port /dev/ttyUSB0 --pids rpm,coolant,stft1,ltft1 --csv drive.csv
-klemme15 faults --module DME --port COM3
+klemme15 faults --module DME --model 318i --port COM3   # your model narrows down what a fault means
 klemme15 readings --module DME --port COM3 --ediabas "C:\ISTA\Ediabas\Ecu" --filter lambda
 klemme15 clear --module DME --port COM3
 klemme15 clear --all --port COM3                # every module: faults and Shadow / Info memory

@@ -39,6 +39,17 @@ public static class ValueExplorer
         reply is { Length: > 2 } && reply[0] == ReadByLocalId + 0x40 && reply[1] == localId;
 
     /// <summary>
+    /// Asks for one local identifier, and once more when nothing came back: a request can get lost (issue #41), and an
+    /// identifier missed in the first step would never be recorded. A refusal is an answer, so it isn't asked again.
+    /// </summary>
+    public static async Task<byte[]?> AskAsync(byte localId, Func<byte[], Task<byte[]?>> ask) =>
+        await ask([ReadByLocalId, localId]) ?? await ask([ReadByLocalId, localId]);
+
+    /// <summary>The share of expected answers (0 to 1) that never came during the recording.</summary>
+    public static double Unanswered(IReadOnlyList<ExploreSample> samples, int identifiers) =>
+        samples.Count == 0 || identifiers == 0 ? 0 : 1 - samples.Sum(s => s.Replies.Count) / (double)(samples.Count * identifiers);
+
+    /// <summary>
     /// Pearson correlation of each changing byte (and each big-endian pair) with the reference, best first. Only
     /// candidates at or above <paramref name="minCorrelation"/> (either sign) are kept.
     /// </summary>

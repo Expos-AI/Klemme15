@@ -89,4 +89,30 @@ public class ValueExplorerTests
         Assert.Equal("seconds,coolant,rpm,21 05", csv[0]);
         Assert.StartsWith("0.0,20,800,6105", csv[1]);
     }
+
+    [Fact]
+    public async Task A_lost_request_is_asked_once_more_but_a_refusal_is_not()
+    {
+        var asked = 0;
+        Assert.Equal([0x61, 0x55, 0x52], await ValueExplorer.AskAsync(0x55, r => { Assert.Equal([0x21, 0x55], r); return Task.FromResult<byte[]?>(++asked == 1 ? null : [0x61, 0x55, 0x52]); }));
+        Assert.Equal(2, asked);
+
+        asked = 0;
+        Assert.False(ValueExplorer.IsAnswer(0x56, await ValueExplorer.AskAsync(0x56, _ => { asked++; return Task.FromResult<byte[]?>([0x7F, 0x21, 0x12]); })));
+        Assert.Equal(1, asked);
+
+        asked = 0;
+        Assert.Null(await ValueExplorer.AskAsync(0x57, _ => { asked++; return Task.FromResult<byte[]?>(null); }));
+        Assert.Equal(2, asked);
+    }
+
+    [Fact]
+    public void The_share_of_missing_answers_is_counted()
+    {
+        var none = new Dictionary<string, double>();
+        var both = new Dictionary<byte, byte[]> { [1] = [0x61, 1, 0], [2] = [0x61, 2, 0] };
+        var one = new Dictionary<byte, byte[]> { [1] = [0x61, 1, 0] };
+        Assert.Equal(0.25, ValueExplorer.Unanswered([new(0, none, both), new(1, none, one)], 2));
+        Assert.Equal(0, ValueExplorer.Unanswered([], 2));
+    }
 }

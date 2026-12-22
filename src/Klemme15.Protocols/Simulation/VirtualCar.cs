@@ -105,6 +105,10 @@ public sealed class VirtualCar : ITransport
     /// <summary>Delay before an ECU answers, to make timing code honest.</summary>
     public TimeSpan ResponseDelay { get; set; } = TimeSpan.FromMilliseconds(5);
 
+    /// <summary>Requests sent sooner than this after an answer are lost, as on the car in issue #41. Zero: none are.</summary>
+    public TimeSpan LosesRequestsWithin { get; set; }
+    private TimeSpan? _answeredAt;
+
     public void Open() => IsOpen = true;
     public void Close() => IsOpen = false;
     public void Dispose() => Close();
@@ -156,6 +160,7 @@ public sealed class VirtualCar : ITransport
     public void Write(ReadOnlySpan<byte> data)
     {
         if (!IsOpen) throw new InvalidOperationException("Port not open");
+        if (_answeredAt is { } at && _clock.Elapsed - at < LosesRequestsWithin) return;
         var kLine = _baud != 115200;
         if (kLine) Enqueue(data);   // half-duplex K-line: we hear our own transmission
 
@@ -169,6 +174,7 @@ public sealed class VirtualCar : ITransport
         if (reply is null) return;
         if (ResponseDelay > TimeSpan.Zero) Thread.Sleep(ResponseDelay);
         Enqueue(reply);
+        _answeredAt = _clock.Elapsed;
     }
 
     private void Enqueue(ReadOnlySpan<byte> data)

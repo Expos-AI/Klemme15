@@ -56,7 +56,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - Validate the water pump tests, VANOS test and more service functions from field reports.
 - Deeper E46, E39 and E53 support without BMW files: each module's confirmed fault layout and meanings, module readings, and BMW's own engine values (VANOS, cylinder roughness), once they can be validated on vehicles. Health history, the OBD-based tests, meanings for the E46 body module and the MS42, and 14 E46 fix guides already work. Next: owners confirming those meanings on their cars, and the same for the MS43, whose fault numbers are different.
 - The first community coding maps, checks and chains in the library, and the first real baselines (three or more healthy cars per engine, starting with the N52).
-- The first community reading maps, starting with the MEV9.2's oil temperature and oil level found with `klemme15 explore` (#41).
+- The first community reading maps, starting with the MEV9.2's oil temperature and oil level found with `klemme15 explore` (#41). The first recording found the coolant temperature but no oil temperature yet.
 - Drift on live data while you drive, and the electric water pump's requested and actual speed against your own car's baseline, once the value names are validated on vehicles. A failure forecast needs logs from parts that later failed; until those exist Klemme15 reports drift, not a prediction.
 - Wheel speeds on the car drawing, from the stability control module, once the value names are validated on vehicles.
 - More chains: misfire triage, boost leaks on the N54/N55.

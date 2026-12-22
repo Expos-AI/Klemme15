@@ -21,19 +21,31 @@ Status: the decoder is tested; reading a car with a map is **pending field valid
 
 ## Finding where a value sits
 
-On a D-CAN module, `klemme15 explore` does the searching for you. It is pending field validation.
+On a D-CAN module, `klemme15 explore` does the searching for you. It has been run on one car so far, an E91 318i ([what it found](#found-so-far)).
 
 ```
 klemme15 explore --vehicle E9x --module DME --port COM3 --minutes 15
 ```
 
-1. It asks the module for each local identifier from `21 01` to `21 FE` and keeps the ones it answers. That takes a minute or two. If it answers none, it says so: that module reads its values some other way, and exploring can't help there.
-2. For the time you give (15 minutes unless you say otherwise, at most 60), it reads those identifiers about once a second, together with the coolant temperature, engine speed and intake air temperature over OBD-II. Start with a cold engine, let it idle, and rev it now and then. Ctrl+C stops early.
+1. It asks the module for each local identifier from `21 01` to `21 FE` and keeps the ones it answers, asking twice when nothing comes back. That takes a minute or two. If it answers none, it says so: that module reads its values some other way, and exploring can't help there.
+2. For the time you give (15 minutes unless you say otherwise, at most 60), it reads those identifiers over and over (a module with many of them takes several seconds per round), together with the coolant temperature, engine speed and intake air temperature over OBD-II. Start with a cold engine, let it idle, and rev it now and then. Ctrl+C stops early.
 3. It saves everything to a `.csv` (no VIN, only the module's replies and the OBD-II values) and lists the bytes that moved with each reference value, best first, with the scale that fits them, for example `21 05  byte 3  r = 0.999  raw 91 -> 182  (fits as raw x 0.75 - 48)`.
 
 What it lists are candidates. A byte that rose with the coolant could be the oil temperature, the module's own coolant or intake model, or anything else that warms up. Check a candidate against something you can measure another way (an oil thermometer on the dipstick, the oil level after topping up), then write the map with what you did in `observed`.
 
 Only read requests are sent: `21` to the module you name, and the standard OBD-II reads to the engine.
+
+## Found so far
+
+From an owner's 15-minute cold start of an E91 318i (N46B20B, MEV9N46L engine computer), shared in [issue #41](https://github.com/Expos-AI/Klemme15/issues/41). The scale raw x 0.75 - 48 fits all three; what each one measures is our reading of the recording, not confirmed.
+
+| Request | First data byte | What it did | Probably |
+|---|---|---|---|
+| `21 55` | 82 to 153 | 13.5 to 66.75 °C, together with the coolant over OBD-II (r = 0.999) | coolant temperature |
+| `21 54` | 82 to 86 | 13.5 to 16.5 °C | a temperature that hardly warms at idle, such as the intake air |
+| `21 5C` | 82 to 84 | 13.5 to 15 °C | the same kind of temperature |
+
+No oil temperature among the 78 identifiers recorded. That version of `explore` asked for each one only once and this car lost about a quarter of the answers, so some identifiers may have been missed. The car also has an oil sensor fault stored (2F9E), which could keep the value from moving.
 
 ## The file
 

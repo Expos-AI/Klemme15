@@ -2,6 +2,12 @@
 
 Every Klemme15 release, newest first. The downloads are on the [Releases page](https://github.com/Expos-AI/Klemme15/releases).
 
+## 0.99.75
+
+- Fewer lost answers on D-CAN cars. On an E91 318i about a quarter of the answers went missing, because a request sent right after an answer was lost. Klemme15 now notices this and leaves a short pause on cars that need it; other cars stay as fast as before. Tested on the simulated car so far, so it still needs confirming on a real one ([#41](https://github.com/Expos-AI/Klemme15/issues/41)).
+- `klemme15 explore` asks a second time when an answer is missing, so it no longer skips data blocks the module does have, and tells you if many answers are still missing.
+- The command-line tool no longer takes every E9x for a 325i. Without `--model` it names just the car family and doesn't assume an engine, so a fault on another engine isn't explained with the 325i's meaning. `--model 318i` now finds the entry that covers the 316i, 318i and 320i.
+
 ## 0.99.74
 
 - More E46 faults explained without any download: 212 fault meanings for the body module (windows, locks, wipers, lights, mirrors, alarm) and for the MS42 engine computer of the early M52TU cars, in English and German, each with its sources. The two public lists they come from agree on every shared code, but may have the same origin, and no car has confirmed them yet, so tell us if one doesn't fit.

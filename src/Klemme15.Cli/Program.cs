@@ -85,7 +85,7 @@ internal static class Cli
 
         Options
           --vehicle <id>     E46, E39, E53, E38, E85, E83 beta, E36 beta (K-line) or E9x, E8x, E60, E70, E84, E89 (D-CAN); default E9x
-          --model <name>     e.g. 325i or 335i (picks the demo car; see 'klemme15 vehicles')
+          --model <name>     your car's model, e.g. 318i or 335i (its engine narrows down fault meanings; see 'klemme15 vehicles')
           --port <name>      Cable port, e.g. COM3 or /dev/ttyUSB0
           --demo             Use the built-in virtual car instead of a cable
           --ediabas <dir>    Use your own SGBD files from this folder (Windows build)
@@ -207,9 +207,10 @@ internal static class Cli
         Console.WriteLine($"Exploring {ecu.Name}. Only read requests are sent: '21 xx' to the module, OBD-II to the engine.");
         Console.WriteLine("Step 1: which local identifiers does it answer?");
         var answering = new List<byte>();
+        Task<byte[]?> Ask(byte[] request) => raw.RequestAsync(ecu, request, ct);
         for (var id = 1; id <= 0xFE && !ct.IsCancellationRequested; id++)
         {
-            var reply = await raw.RequestAsync(ecu, [ValueExplorer.ReadByLocalId, (byte)id], ct);
+            var reply = await ValueExplorer.AskAsync((byte)id, Ask);
             if (ValueExplorer.IsAnswer((byte)id, reply)) answering.Add((byte)id);
         }
         if (answering.Count == 0)
@@ -236,7 +237,7 @@ internal static class Cli
                         if (v.Value is { } value) refs[v.Parameter.Id] = value;
                 var replies = new Dictionary<byte, byte[]>();
                 foreach (var id in answering)
-                    if (await raw.RequestAsync(ecu, [ValueExplorer.ReadByLocalId, id], ct) is { } reply && ValueExplorer.IsAnswer(id, reply))
+                    if (await ValueExplorer.AskAsync(id, Ask) is { } reply && ValueExplorer.IsAnswer(id, reply))
                         replies[id] = reply;
                 var seconds = clock.Elapsed.TotalSeconds;
                 samples.Add(new ExploreSample(seconds, refs, replies));
@@ -254,6 +255,9 @@ internal static class Cli
         File.WriteAllText(file, ValueExplorer.ToCsv(samples));
         Console.WriteLine($"Saved {samples.Count} samples to {file}. It has no VIN, only the module's replies and the reference values.");
 
+        var missed = ValueExplorer.Unanswered(samples, answering.Count);
+        if (missed >= 0.05) Console.WriteLine(FormattableString.Invariant($"{missed:P0} of the module's answers are missing even after asking twice. Please say so when you share the file."));
+
         Console.WriteLine("Step 3: bytes that moved with a reference value");
         var any = false;
         foreach (var reference in new[] { "coolant", "rpm", "iat" })
@@ -263,7 +267,7 @@ internal static class Cli
             any = true;
             Console.WriteLine($"  With {references.FirstOrDefault(p => p.Id == reference)?.Name ?? reference}:");
             foreach (var c in found)
-                Console.WriteLine($"    {c.Request}  byte {c.Byte}{(c.Bits == 16 ? "-" + (c.Byte + 1) : "")}  r = {c.Correlation:0.000}  raw {c.FirstRaw:0} -> {c.LastRaw:0}  (fits as raw x {c.Factor} {(c.Offset < 0 ? "-" : "+")} {Math.Abs(c.Offset)})");
+                Console.WriteLine(FormattableString.Invariant($"    {c.Request}  byte {c.Byte}{(c.Bits == 16 ? "-" + (c.Byte + 1) : "")}  r = {c.Correlation:0.000}  raw {c.FirstRaw:0} -> {c.LastRaw:0}  (fits as raw x {c.Factor} {(c.Offset < 0 ? "-" : "+")} {Math.Abs(c.Offset)})"));
         }
         if (!any) Console.WriteLine("  None moved clearly with them. A longer warm-up, or a cold start, gives the values room to move.");
         Console.WriteLine();
@@ -383,7 +387,7 @@ internal static class Cli
         if (a.Positional.Count < 2) { Console.Error.WriteLine("usage: klemme15 code <module id> <code> [--model 325i] [--variant name]"); return 2; }
         var ecu = db.Modules.FirstOrDefault(m => m.Id.Equals(a.Positional[0], StringComparison.OrdinalIgnoreCase));
         if (ecu is null) { Console.Error.WriteLine($"Unknown module {a.Positional[0]}. See 'klemme15 vehicles'."); return 1; }
-        var model = a.Get("model") is { } mn ? db.FindModel(mn) ?? db.FindVehicle(ecu.Chassis[0])?.Models.FirstOrDefault(x => x.Name.Equals(mn, StringComparison.OrdinalIgnoreCase)) : null;
+        var model = a.Get("model") is { } mn ? db.FindModel(mn) ?? db.FindVehicle(ecu.Chassis[0])?.FindModel(mn) : null;
         var identity = a.Get("variant") is { } v ? new EcuIdentity { Variant = v } : null;
         var code = a.Positional[1].ToUpperInvariant();
         var fault = new Fault { EcuId = ecu.Id, Code = code, Source = code.Length == 5 && char.IsLetter(code[0]) ? FaultSource.Obd2 : FaultSource.Bmw };
@@ -497,13 +501,16 @@ internal static class Cli
         if (vehicle.Note is { } note && !a.Has("demo")) Console.Error.WriteLine($"Beta: {note}");
 
         var model = (a.Get("model") ?? replay?.Info.Model) is { } wanted
-            ? vehicle.Models.FirstOrDefault(m => m.Name.Equals(wanted, StringComparison.OrdinalIgnoreCase) || m.Id.Equals(wanted, StringComparison.OrdinalIgnoreCase))
-            : vehicle.Models.FirstOrDefault(m => m.Name == "325i") ?? vehicle.Models.FirstOrDefault();
+            ? vehicle.FindModel(wanted)
+            : a.Has("demo") ? vehicle.FindModel("325i") ?? vehicle.Models.FirstOrDefault()
+            : null;   // a real car's model is only known when the owner says so
         if (a.Get("model") is { } asked && model is null)
         {
             Console.Error.WriteLine($"Unknown model '{asked}' for {vehicle.Id}. Known: {string.Join(", ", vehicle.Models.Select(m => m.Name))}");
             return 2;
         }
+        if (model is null)
+            Console.Error.WriteLine($"No --model given. Klemme15 can say more about a fault when it knows the engine, e.g. --model \"{vehicle.Models.FirstOrDefault()?.Name}\" (see 'klemme15 vehicles').");
         IFaultCodeDatabase codes = a.Has("demo") && model is not null ? db.ForDemo(model) : db.ForEngine(model?.EngineCode);
 
         var settings = new ConnectionSettings
@@ -532,7 +539,7 @@ internal static class Cli
         try
         {
             await using var backend = BackendFactory.Create(settings, vehicle, log, model);
-            Console.WriteLine($"Connecting: {vehicle.Id} {model?.Name} via {backend.Name}{(settings.Demo ? " [demo car]" : "")}");
+            Console.WriteLine($"Connecting: {vehicle.Id}{(model is null ? "" : " " + model.Name)} via {backend.Name}{(settings.Demo ? " [demo car]" : "")}");
             await backend.ConnectAsync(cts.Token);
             if (backend.IgnitionOn is { } ign) Console.WriteLine($"Ignition: {(ign ? "on" : "OFF")}");
 
@@ -848,7 +855,7 @@ internal static class Cli
                 Manifest = new SnapshotManifest
                 {
                     App = typeof(Program).Assembly.GetName().Version?.ToString(3), Created = DateTimeOffset.Now,
-                    FamilyId = vehicle.Id, ModelId = vehicle.Models.FirstOrDefault(m => m.Name.Equals(a.Get("model"), StringComparison.OrdinalIgnoreCase) || m.Id == a.Get("model"))?.Id,
+                    FamilyId = vehicle.Id, ModelId = vehicle.FindModel(a.Get("model"))?.Id,
                     ModelName = a.Get("model"), Chassis = scan.Chassis ?? vehicle.Id, Note = a.Get("note"),
                 },
                 Scan = scan,

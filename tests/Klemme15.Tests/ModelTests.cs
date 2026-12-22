@@ -253,4 +253,16 @@ public class ModelTests
             Assert.NotNull(Db.Locate(fault, ecu, model));
         }
     }
+
+    [Fact]
+    public void A_model_is_found_by_any_of_the_names_it_covers_and_never_guessed()
+    {
+        var e9x = VehicleDatabase.Load(Path.Combine(Path.GetTempPath(), "k15-none")).FindVehicle("E9x")!;
+        Assert.Equal("E9x-320i", e9x.FindModel("318i")?.Id);
+        Assert.Equal("E9x-320i", e9x.FindModel("e9x-320i")?.Id);
+        Assert.Equal("E9x-320i", e9x.FindModel("316i / 318i / 320i")?.Id);
+        Assert.Equal("E9x-325i", e9x.FindModel("325i")?.Id);
+        Assert.Null(e9x.FindModel("18i"));
+        Assert.Null(e9x.FindModel(null));
+    }
 }
