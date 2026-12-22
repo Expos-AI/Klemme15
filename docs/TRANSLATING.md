@@ -60,7 +60,7 @@ have their own setting next to the language.
 
 The module database is in German too: fault code meanings and tips, module names and notes, Check Control
 messages, troubleshooting guides and hands-on checks, symptoms, guided test texts, service-function descriptions
-and confirmations, retrofit notes and car names. It's written in English with sources, and each translation sits
+and confirmations, retrofit notes, car names and engine descriptions. It's written in English with sources, and each translation sits
 next to it:
 
 ```
@@ -69,7 +69,7 @@ src/Klemme15.Data/db/
   de/guides.json          {"English text": "German text", ...}
   translatable.json       which fields of each file are shown to owners
   de/code.json            sentences Klemme15's own code puts together
-  de/core.json            the guided tests and the quick test's conclusions (Klemme15.Core)
+  de/core.json            sentences in the code outside the app's own screens (CoreText)
 ```
 
 A translation is keyed by the whole English text. When an English text changes, its old translation no longer
@@ -81,6 +81,11 @@ The guided tests and the conclusions of the quick test and health history are wr
 `CoreText.T("Done.")` or `CoreText.F($"Coolant is {temp:0}.")`. The English in the source is the key: a value in the
 middle becomes `{0}`, with its format, so the second one is `"Coolant is {0:0}."` in `core.json`. The tests read the
 source, list every sentence without German, and list German whose English is gone.
+
+The buying check, the drain finder, the reports, coding results, Ghost Hunter and the connection messages work the same
+way. Never compare or save a translated text. When code needs a name as data (a signal's name, a group, a CSV column),
+mark the English with `CoreText.Key("Engine speed")` and translate it where it's shown, with `CoreText.T(name)`.
+`GermanTextTests` fails when a sentence in these files skips `CoreText`.
 
 In German, a fault's meaning comes from BMW's own German text when your BMW files or the optional fault database
 have it, then from Klemme15's researched meaning in German. Klemme15 keeps the English meaning alongside, so guides
@@ -101,13 +106,12 @@ are; outside them, write decimals the German way (12,45 V).
 
 ## What stays English for now
 
-- The buying check and the battery drain finder, whose texts are in `src/Klemme15.Core` and not wrapped yet (see
-  above for how).
 - The original of the safety, legal and privacy notice, `docs/LEGAL.md`. `docs/de/LEGAL.md` is its translation, shown
   in the app in German, and says that the English version counts. Change both together; a test compares their
   sections, bullets and links.
-- The headings and layout of reports, exports and recordings Klemme15 writes, so files can be shared and read by
-  anyone. Fault meanings and module names in a report follow the app's language.
+- Names inside files other people or programs read: the column names of a recording (CSV), the labels in the JSON
+  report, and the saved Ghost Hunter rules. A file saved in German opens in English and the other way round. HTML and
+  text reports and the forum post are in the app's language.
 - The command-line tool and the phone dashboard.
 - Messages for developers in the log and in crash reports.
 
