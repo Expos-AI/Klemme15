@@ -183,6 +183,8 @@ public sealed class FaultsViewModel : PageViewModel
         _session.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName is nameof(SessionState.Backend) or nameof(SessionState.LastScan)) RefreshCommand.RaiseCanExecuteChanged();
+            // An error about the last car says nothing about this one.
+            if (e.PropertyName is nameof(SessionState.Backend)) OnUi(() => Error = null);
             // Something else took or gave back the cable: the re-read and every Clear button follow.
             if (e.PropertyName is nameof(SessionState.BusyWith) or nameof(SessionState.IsWatching))
                 OnUi(() =>

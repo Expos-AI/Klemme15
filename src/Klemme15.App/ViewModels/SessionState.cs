@@ -85,7 +85,14 @@ public sealed class SessionState : ViewModelBase
     /// doesn't start a second conversation with the car alongside it. Null when nothing is.
     /// </summary>
     /// <summary>Redraws everything built from the last quick test (after the display units change).</summary>
-    public void RefreshViews() => ScanUpdated?.Invoke();
+    public void RefreshViews()
+    {
+        UnitsChanged?.Invoke();
+        ScanUpdated?.Invoke();
+    }
+
+    /// <summary>Raised when the owner switches between km/°C and miles/°F.</summary>
+    public event Action? UnitsChanged;
 
     public string? BusyWith { get => _busyWith; private set => Set(ref _busyWith, value); }
 
@@ -405,11 +412,14 @@ public sealed class SessionState : ViewModelBase
     /// <summary>The port the car's cable is on, so nothing else (a wideband) is pointed at it by mistake.</summary>
     public string? Port { get; private set; }
 
+    /// <summary>Makes the connection for the chosen settings; tests put a scripted car here.</summary>
+    internal Func<ConnectionSettings, VehicleFamily, TrafficLog, VehicleModel?, IDiagnosticBackend> CreateBackend { get; set; } = BackendFactory.Create;
+
     public async Task ConnectAsync(ConnectionSettings settings, VehicleFamily vehicle, VehicleModel? model, CancellationToken ct)
     {
         await DisconnectAsync();
         Status = Tr.Get("session.connecting");
-        var backend = BackendFactory.Create(settings, vehicle, Log, model);
+        var backend = CreateBackend(settings, vehicle, Log, model);
         try
         {
             await backend.ConnectAsync(ct);
@@ -446,8 +456,12 @@ public sealed class SessionState : ViewModelBase
         _engineIdentity = null;
         if (!settings.Demo && vehicle.Modules.FirstOrDefault(m => m.IsEngine) is { } engine)
         {
-            try { _engineIdentity = await backend.IdentifyAsync(engine, ct); }
+            EcuIdentity? identity = null;
+            try { identity = await backend.IdentifyAsync(engine, ct); }
             catch (Exception e) when (e is DiagnosticException or TimeoutException or OperationCanceledException) { }
+            // The cable came off meanwhile: there's no car to go on with, whatever the late answer said.
+            if (!ReferenceEquals(_backend, backend)) throw new DiagnosticException(Tr.Get("session.cableLost"));
+            _engineIdentity = identity;
         }
         // A test that drove the water pump was cut off: send the switch-off again, once, and only to the same car model.
         if (!settings.Demo && settings.Replay is null && _interrupted is { StopAction: "pump" } cut && cut.Car == $"{vehicle.Id} {model?.Name}".Trim()
@@ -476,6 +490,7 @@ public sealed class SessionState : ViewModelBase
         TestResults.Clear();
         CodingReads.Clear();
         Backend = null;
+        Port = null;
         Voltage = null;
         PublishScan(null);
         Connection = Tr.Get("session.notConnected");

@@ -23,6 +23,7 @@ namespace Klemme15.App.ViewModels;
 public sealed class LiveParameterViewModel(LiveParameter parameter) : ViewModelBase
 {
     private const int HistoryLength = 120;
+    // In the car's own unit; converted when shown, so switching units never mixes the two.
     private readonly Queue<double> _history = new();
     private bool _isSelected;
     private string _value = "--";
@@ -47,7 +48,7 @@ public sealed class LiveParameterViewModel(LiveParameter parameter) : ViewModelB
     public bool IsSelected { get => _isSelected; set => Set(ref _isSelected, value); }
     public string Value { get => _value; private set => Set(ref _value, value); }
     public IReadOnlyList<double> Points { get => _points; private set => Set(ref _points, value); }
-    public string Range => _min is null ? "" : Tr.F("live.range", _min.Value.ToString("0.#", CultureInfo.CurrentCulture), _max!.Value.ToString("0.#", CultureInfo.CurrentCulture));
+    public string Range => _min is null ? "" : Tr.F("live.range", Shown(_min.Value).ToString("0.#", CultureInfo.CurrentCulture), Shown(_max!.Value).ToString("0.#", CultureInfo.CurrentCulture));
     public double? Latest { get; private set; }
 
     /// <summary>What a healthy car shows for this value (from a cited source), most specific first; empty when not known.</summary>
@@ -67,19 +68,32 @@ public sealed class LiveParameterViewModel(LiveParameter parameter) : ViewModelB
 
     public string NormalSources => Tr.F("live.normalSource", string.Join("\n", Normal.Select(n => n.Source).Distinct()));
 
+    private double Shown(double raw) => DisplayUnits.Convert(raw, Parameter.Unit).Value;
+
+    private static string Text(double d) => d.ToString(Math.Abs(d) >= 100 ? "0" : "0.#", CultureInfo.CurrentCulture);
+
+    /// <summary>Shows what's already here in the units just chosen.</summary>
+    public void UnitsChanged()
+    {
+        if (Latest is { } raw) Value = Text(Shown(raw));
+        Points = _history.Select(Shown).ToArray();
+        Raise(nameof(Unit));
+        Raise(nameof(Range));
+        Raise(nameof(NormalText));
+    }
+
     public void Update(LiveValue v)
     {
-        var shown = v.Value is { } raw ? DisplayUnits.Convert(raw, Parameter.Unit).Value : (double?)null;
-        Value = shown is { } d ? d.ToString(Math.Abs(d) >= 100 ? "0" : "0.#", CultureInfo.CurrentCulture) : "--";
+        Value = v.Value is { } raw ? Text(Shown(raw)) : "--";
         HasNumber = v.Value is not null;
         Note = v.Value is null ? v.Text : null;
         Latest = v.Value;
-        if (shown is not { } x) return;
+        if (v.Value is not { } x) return;
         _min = _min is null ? x : Math.Min(_min.Value, x);
         _max = _max is null ? x : Math.Max(_max.Value, x);
         _history.Enqueue(x);
         while (_history.Count > HistoryLength) _history.Dequeue();
-        Points = _history.ToArray();
+        Points = _history.Select(Shown).ToArray();
         Raise(nameof(Range));
     }
 
@@ -222,6 +236,7 @@ public sealed partial class LiveViewModel : PageViewModel
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Error = Tr.F("live.openFailed", e.Message); }
         });
         DiscardRecoveredCommand = new RelayCommand(() => ForgetRecovered(delete: true));
+        _session.UnitsChanged += () => OnUi(() => { foreach (var p in Parameters) p.UnitsChanged(); });
         _session.PropertyChanged += (_, e) =>
         {
             // A new car or a lost cable: LoadParameters stops a running live session first, as the Ghost Hunter does.
@@ -403,10 +418,13 @@ public sealed partial class LiveViewModel : PageViewModel
             if (_catalog is null)
             {
                 FindStatus = Tr.Get("live.find.looking");
-                _catalog = await readings.ListReadingsAsync(engine);
+                var backend = _session.Backend;
+                var list = await readings.ListReadingsAsync(engine);
+                if (!ReferenceEquals(_session.Backend, backend)) return;   // that list belongs to another car
+                _catalog = list;
             }
         }
-        catch (Exception e) when (e is DiagnosticException or NotSupportedException)
+        catch (Exception e) when (e is DiagnosticException or NotSupportedException or TimeoutException)
         {
             FindStatus = Tr.F("live.find.listFailed", e.Message);
             return;
@@ -439,7 +457,7 @@ public sealed partial class LiveViewModel : PageViewModel
         Error = null;
         IReadOnlyList<ReadingValue> values;
         try { values = await readings.ReadAsync(engine, found.Job); }
-        catch (Exception e) when (e is DiagnosticException or NotSupportedException)
+        catch (Exception e) when (e is DiagnosticException or NotSupportedException or TimeoutException)
         {
             FindStatus = Tr.F("live.find.didntGive", found.Title, e.Message);
             return;
@@ -550,9 +568,10 @@ public sealed partial class LiveViewModel : PageViewModel
                 foreach (var p in selected)
                     shown.TryAdd(string.IsNullOrEmpty(p.Parameter.Unit) ? p.Name : $"{p.Name} ({p.Parameter.Unit})", p.Latest);
                 _session.LiveBuffer.Add(DateTimeOffset.Now, shown);
+                // By id, not by the entry the column started with: reconnecting makes a new list of values.
                 if (_recording is not null)
                     Row((DateTime.UtcNow - _recordingStarted).TotalSeconds.ToString("0.000", CultureInfo.InvariantCulture) + "," +
-                        string.Join(",", _columns.Select(p => byId.ContainsKey(p.Parameter.Id) ? p.Latest?.ToString(CultureInfo.InvariantCulture) ?? "" : "")));
+                        string.Join(",", _columns.Select(p => byId.TryGetValue(p.Parameter.Id, out var now) ? now.Latest?.ToString(CultureInfo.InvariantCulture) ?? "" : "")));
                 frames++;
                 var seconds = (DateTime.UtcNow - started).TotalSeconds;
                 if (seconds > 0) Rate = Tr.F("live.rate", (frames / seconds).ToString("0.0", CultureInfo.CurrentCulture));
