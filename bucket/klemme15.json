@@ -1,13 +1,13 @@
 {
-    "version": "0.99.72",
+    "version": "0.99.73",
     "description": "Open-source BMW E-series diagnostics: scan modules, read and clear faults, live data, guided tests and service functions with a K+DCAN cable.",
     "homepage": "https://github.com/Expos-AI/Klemme15",
     "license": "GPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Expos-AI/Klemme15/releases/download/v0.99.72/Klemme15-v0.99.72-win-x64.zip",
-            "hash": "9dc222e55533ab01cd8c62059932337521c49d903d4429503fb3e63948e1425f",
-            "extract_dir": "Klemme15-v0.99.72-win-x64"
+            "url": "https://github.com/Expos-AI/Klemme15/releases/download/v0.99.73/Klemme15-v0.99.73-win-x64.zip",
+            "hash": "013747d81ec13943e7cb1c3d7cd3f35dc79dea3d60c5da478e837c20bf3c5145",
+            "extract_dir": "Klemme15-v0.99.73-win-x64"
         }
     },
     "bin": [
