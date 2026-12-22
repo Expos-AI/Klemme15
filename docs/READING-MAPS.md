@@ -19,6 +19,22 @@ Status: the decoder is tested; reading a car with a map is **pending field valid
 
 `klemme15 decode --map my-map.json --reply "61 05 07 D0 80"` decodes a single reply.
 
+## Finding where a value sits
+
+On a D-CAN module, `klemme15 explore` does the searching for you. It is pending field validation.
+
+```
+klemme15 explore --vehicle E9x --module DME --port COM3 --minutes 15
+```
+
+1. It asks the module for each local identifier from `21 01` to `21 FE` and keeps the ones it answers. That takes a minute or two. If it answers none, it says so: that module reads its values some other way, and exploring can't help there.
+2. For the time you give (15 minutes unless you say otherwise, at most 60), it reads those identifiers about once a second, together with the coolant temperature, engine speed and intake air temperature over OBD-II. Start with a cold engine, let it idle, and rev it now and then. Ctrl+C stops early.
+3. It saves everything to a `.csv` (no VIN, only the module's replies and the OBD-II values) and lists the bytes that moved with each reference value, best first, with the scale that fits them, for example `21 05  byte 3  r = 0.999  raw 91 -> 182  (fits as raw x 0.75 - 48)`.
+
+What it lists are candidates. A byte that rose with the coolant could be the oil temperature, the module's own coolant or intake model, or anything else that warms up. Check a candidate against something you can measure another way (an oil thermometer on the dipstick, the oil level after topping up), then write the map with what you did in `observed`.
+
+Only read requests are sent: `21` to the module you name, and the standard OBD-II reads to the engine.
+
 ## The file
 
 ```json

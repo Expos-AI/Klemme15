@@ -27,6 +27,7 @@ klemme15 recording drive.k15log --text           # what a recording holds, reque
 klemme15 decode --map my-map.json --recording drive.k15log   # apply a community reading map to a recording
 klemme15 capture capture.json                    # check a shared service capture and print its recipe
 klemme15 mapped --map my-map.json --module DME --port COM3   # read values with a map (read-only)
+klemme15 explore --module DME --port COM3 --minutes 15      # find where a value sits, for a new reading map (read-only)
 klemme15 discover --port COM3                    # look for modules the database doesn't list
 klemme15 scan --port COM3 --log traffic.txt      # save the raw cable traffic for a bug report
 ```

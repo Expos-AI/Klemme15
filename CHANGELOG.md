@@ -2,6 +2,10 @@
 
 Every Klemme15 release, newest first. The downloads are on the [Releases page](https://github.com/Expos-AI/Klemme15/releases).
 
+## 0.99.72
+
+- Klemme15 can now help find where a D-CAN module keeps a value, without anyone's BMW files. `klemme15 explore --module DME --port COM3` reads every local identifier the module answers while you let the engine warm up, then lists the bytes that rose with the coolant temperature or followed the engine speed, with a likely scale for each. It only sends read requests. What it finds are candidates to confirm on the car and then share as a community reading map; it's how the oil temperature and oil level on the MEV9.2 in #41 can be found. Pending field validation: it hasn't been run on a real car yet, and some engine computers may not answer this kind of read at all, which it tells you.
+
 ## 0.99.71
 
 - Klemme15 now uses the variant index a module gives when it identifies itself, the number BMW's own tools use to pick which version of a module they're talking to. With the optional fault database, that settles the exact version where the part number alone can't: the E91 318i in #41 is now recognised as an MEV9N46L for certain, not just as "an MEV9". It also makes fault texts and readings more exact on other modules. Use Update fault database in the Garage once to pick up the change.
