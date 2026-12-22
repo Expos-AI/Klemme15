@@ -12,6 +12,7 @@ Every Klemme15 release, newest first. The downloads are on the [Releases page](h
 - Coding is refused while the engine runs or the car moves, and Klemme15 checks right before writing that it's still talking to the same module. A part it switched on is only called off once the car confirms it.
 - More ways to type a forbidden job (flashing, keys, immobiliser, mileage) are refused, and the command-line tool now asks for the same confirmation and battery check as the app before a job that writes or drives a part.
 - A log saved with **Save log...** no longer contains the VIN. Older saved logs can, so check them before posting.
+- The Mac app's signature no longer breaks when the download is zipped. Every download is now unpacked and checked before it's published.
 - Fewer modules shown as not fitted because one answer got lost, and Wi-Fi cables use the right setting for E46-era modules.
 - Steadier app: a damaged settings file no longer resets everything, switching units converts what's on screen, recordings carry on after a reconnect, and screen readers read out every page's buttons and fields.
 - In German, the rest of the app is German too: the buying check, the battery drain finder, reports, the snapshot comparison, the cable check, coding results and error messages. Only the command-line tool is still English.

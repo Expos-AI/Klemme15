@@ -23,7 +23,10 @@ app="$out/Klemme15.app"
 
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 mv "$out/Klemme15" "$app/Contents/MacOS/Klemme15"
-mv "$out/EdiabasLib.config" "$app/Contents/MacOS/EdiabasLib.config"
+# Not next to the program: there macOS signs every file by itself and keeps a text file's signature in extended
+# attributes, which the zip leaves out, so the app's signature was broken once unpacked. (EdiabasLib doesn't read this
+# file in a single-file build; Klemme15 sets what it needs in code.)
+mv "$out/EdiabasLib.config" "$app/Contents/Resources/EdiabasLib.config"
 
 # The icon, from the brand PNG (1024 x 1024), at every size macOS asks for.
 iconset="$(mktemp -d)/Klemme15.iconset"
