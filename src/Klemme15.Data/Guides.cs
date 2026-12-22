@@ -48,10 +48,13 @@ public sealed record Guide(
     public bool IsFor(Fault fault)
     {
         var variant = fault.ProvenVariant;
+        // EDIABAS mode writes an older module's one-byte code with four digits (003D).
+        bool Same(string code) => code.Equals(fault.Code, StringComparison.OrdinalIgnoreCase)
+            || code.Length == 2 && fault.Code.Length == 4 && fault.Code.StartsWith("00", StringComparison.Ordinal) && fault.Code.EndsWith(code, StringComparison.OrdinalIgnoreCase);
         return FaultList.Any(f => f.Split('/') switch
         {
-            [var ecu, var code] => ecu.Equals(fault.EcuId, StringComparison.OrdinalIgnoreCase) && code.Equals(fault.Code, StringComparison.OrdinalIgnoreCase),
-            [var ecu, var vr, var code] => ecu.Equals(fault.EcuId, StringComparison.OrdinalIgnoreCase) && code.Equals(fault.Code, StringComparison.OrdinalIgnoreCase)
+            [var ecu, var code] => ecu.Equals(fault.EcuId, StringComparison.OrdinalIgnoreCase) && Same(code),
+            [var ecu, var vr, var code] => ecu.Equals(fault.EcuId, StringComparison.OrdinalIgnoreCase) && Same(code)
                                            && vr.Equals(variant, StringComparison.OrdinalIgnoreCase),
             _ => false,
         });

@@ -22,7 +22,7 @@ namespace Klemme15.Serial;
 /// wake-up went out 805 ms after the line was set up instead of 400, so the 25 ms pulse had lasted about 0.4 s.
 /// The TIOCSBRK and TIOCCBRK calls do what BreakState does on Windows. They still need confirming on a car.
 /// </summary>
-internal static class UnixBreak
+public static class UnixBreak
 {
     /// <summary>The ioctl number: _IO('t', 123) and _IO('t', 122) on macOS, 0x5427 and 0x5428 on Linux (x64 and Arm).</summary>
     internal static nuint Request(bool macOs, bool on) => (macOs, on) switch

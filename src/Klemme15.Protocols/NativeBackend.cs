@@ -263,11 +263,21 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                 // issue #40) still answers DS2, so its own fault memory is read instead.
                 if (!_noObd.Contains(ecu.Address))
                 {
+                    // BMW's own fault memory as well, when the part number says which engine computer this is: it holds
+                    // faults the standard codes don't. It's asked first, before OBD-II starts a session of its own.
+                    var own = OwnEngineFaults(ecu, ct);
                     try
                     {
                         UseObd();
                         foreach (var p in _obd.Request([0x03], ct))
                             faults.AddRange(ObdFaults(ecu, Obd2.DecodeDtcs(p, hasCountByte: false)));
+                        faults.InsertRange(0, own ?? []);
+                        break;
+                    }
+                    catch (DiagnosticException) when (own is not null)
+                    {
+                        _noObd.Add(ecu.Address);   // awake, and still no OBD-II
+                        faults.AddRange(own);
                         break;
                     }
                     catch (DiagnosticException) { /* DS2 below */ }
@@ -328,6 +338,12 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                 UseObd();
                 if (!_obd.Request([0x04], ct).Any(p => p.Length > 0 && p[0] == 0x44))
                     throw new DiagnosticException("Clearing the engine codes: the engine computer didn't confirm it. Switch the engine off, leave the ignition on, and try again.");
+                if (_ownFaults.Contains(ecu.Address))
+                {
+                    // Its own fault memory was read too, so it's cleared too.
+                    UseDs2();
+                    Ds2Channel.EnsureOk(_ds2.Request(ecu.Address, [Ds2.ClearFaultMemory], ct: ct), $"Clearing faults in {ecu.Name}");
+                }
                 break;
         }
         return true;
@@ -449,6 +465,28 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
             }
             return values;
         }, ct);
+
+    /// <summary>Engine computers that gave their own fault memory over DS2 next to the standard OBD-II codes.</summary>
+    private readonly HashSet<byte> _ownFaults = [];
+
+    /// <summary>
+    /// The faults in a DS2 engine computer's own memory, or null when it didn't give them or its version isn't known
+    /// (the same number means different things on different engine computers). A bonus next to OBD-II, so it never fails.
+    /// </summary>
+    private IReadOnlyList<Fault>? OwnEngineFaults(EcuDefinition ecu, CancellationToken ct)
+    {
+        if (ecu.VariantParts.Count == 0) return null;
+        try
+        {
+            UseDs2();
+            var part = Ds2Part(ecu, ct);
+            if (ecu.VariantOfPart(part) is null) return null;
+            var faults = Ds2FaultMemory.Read(ecu, request => _ds2.Request(ecu.Address, request, ct: ct), part);
+            if (faults is not null) _ownFaults.Add(ecu.Address);
+            return faults;
+        }
+        catch (Exception e) when (e is DiagnosticException or NotSupportedException) { return null; }
+    }
 
     /// <summary>
     /// The part number of a DS2 module whose fault meanings depend on it (the airbag module, the engine computer), asking its ident when the

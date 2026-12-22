@@ -65,6 +65,29 @@ public static class Ds2FaultMemory
         [0x44] = "immobiliser, 2 bytes per fault (DS2PlusPlus; fits a real E46 in issue #40)",
     };
 
+    /// <summary>
+    /// The size of one fault on page 1, where it's known: the E46 modules in <see cref="ConfirmedLayouts"/>, and the MS42,
+    /// whose DS2PlusPlus list (dpp-json/dme/ms-42.0) puts its faults ten bytes apart. Null where it has to be worked out.
+    /// </summary>
+    private static int? RecordSize(EcuDefinition ecu, string? variant) => (ecu.Address, ecu.Id.StartsWith("E46.", StringComparison.Ordinal)) switch
+    {
+        (0x57, true) => 3,
+        (0x5B, true) => 10,
+        (0x80, true) => 14,
+        (0x44, true) => 2,
+        (0x12, _) when IsMs42(variant) => 10,
+        _ => null,
+    };
+
+    private static bool IsMs42(string? variant) => variant?.StartsWith("ms42", StringComparison.OrdinalIgnoreCase) == true;
+
+    /// <summary>
+    /// The E38, E39 and E53 body module (GM3) answers page 1 without the count in front, so its first fault comes right
+    /// after the status (DS2PlusPlus, dpp-json/zke/zke3-gm1).
+    /// </summary>
+    private static bool NoCountOnPage1(EcuDefinition ecu) => ecu.Address == 0x00
+        && (ecu.Id.StartsWith("E38.", StringComparison.Ordinal) || ecu.Id.StartsWith("E39.", StringComparison.Ordinal) || ecu.Id.StartsWith("E53.", StringComparison.Ordinal));
+
     /// <summary>More stored faults than this means the reply isn't a count.</summary>
     private const int MaxFaults = 32;
 
@@ -109,10 +132,20 @@ public static class Ds2FaultMemory
         }
 
         // Data after the status and the count byte.
-        static byte[]? After(Ds2Frame? f) => IsOk(f) && f!.Data.Length > 2 ? f.Data[2..] : null;
+        var skip = NoCountOnPage1(ecu) ? 1 : 2;
+        byte[]? After(Ds2Frame? f) => IsOk(f) && f!.Data.Length > skip ? f.Data[skip..] : null;
+        var variant = ecu.VariantOfPart(part);
+        var size = NoCountOnPage1(ecu) ? 2 : RecordSize(ecu, variant);
         var p1 = After(request([Ds2.ReadFaultMemory, 0x01]));
         List<byte[]> entries = [];
-        if (p1 is not null)
+        if (p1 is not null && size is { } known && p1.Length >= known * (IsMs42(variant) ? Math.Min((int)count, 8) : count))
+        {
+            entries = Records(p1, known, count);
+            // The MS42 keeps eight faults on page 1 and the rest from page 9 on (DS2PlusPlus).
+            if (entries.Count < count && IsMs42(variant) && After(request([Ds2.ReadFaultMemory, 0x09])) is { } rest)
+                entries.AddRange(Records(rest, known, count - entries.Count));
+        }
+        else if (p1 is not null)
         {
             var p2 = count > 1 ? After(request([Ds2.ReadFaultMemory, 0x02])) : null;
             if (p2 is not null && p2.Length == p1.Length && !p2.AsSpan().SequenceEqual(p1))
@@ -140,8 +173,10 @@ public static class Ds2FaultMemory
         }
 
         var partial = entries.Count < count ? $"The module says it has {count} faults; Klemme15 decoded {entries.Count}." : null;
-        var confirmed = ConfirmedLayouts.ContainsKey(ecu.Address);
-        var variant = ecu.VariantOfPart(part);
+        // The layouts were checked on an E46; other cars have other modules at the same addresses.
+        // The MS42's was seen on the E46 in issue #40: one fault, ten bytes, as DS2PlusPlus has it.
+        var confirmed = ConfirmedLayouts.ContainsKey(ecu.Address) && ecu.Id.StartsWith("E46.", StringComparison.Ordinal)
+                        || IsMs42(variant) && entries.All(e => e.Length == size);
         var circuits = airbag && variant == "mrs3" && entries.Any(e => IsCircuitCode(e[0])) ? Circuits(request) : null;
         return entries.Select(e => ToFault(ecu, e, partial, confirmed, variant, circuits)).DistinctBy(f => f.Code).ToList();
     }
@@ -170,16 +205,23 @@ public static class Ds2FaultMemory
 
     /// <summary>
     /// Splits page data into <paramref name="count"/> equal entries. Trailing zeros are padding on some modules, so they
-    /// are dropped before working out the entry size.
+    /// are dropped before working out the size, which is rounded up because the last entry may end in a zero of its own.
     /// </summary>
     public static List<byte[]> Split(ReadOnlySpan<byte> data, int count)
     {
         var end = Trim(data).Length;
         if (count <= 0 || end == 0) return [];
-        var size = end / count;
-        if (size < 1) return [];
+        if (end < count) return [];
+        var size = (end + count - 1) / count;
+        if (size * count > data.Length) size = end / count;
+        return Records(data, size, count);
+    }
+
+    /// <summary>The first <paramref name="count"/> whole entries of a known size.</summary>
+    private static List<byte[]> Records(ReadOnlySpan<byte> data, int size, int count)
+    {
         var list = new List<byte[]>();
-        for (var i = 0; i < count && (i + 1) * size <= end; i++) list.Add(data.Slice(i * size, size).ToArray());
+        for (var i = 0; i < count && (i + 1) * size <= data.Length; i++) list.Add(data.Slice(i * size, size).ToArray());
         return list;
     }
 

@@ -47,7 +47,7 @@ internal sealed class MacSerialAdapter(EdiabasNet ediabas, string portName) : ID
         iface.InterfaceSetDtrFunc = dtr => Try(p => p.DtrEnable = dtr);
         iface.InterfaceSetRtsFunc = rts => Try(p => p.RtsEnable = rts);
         iface.InterfaceGetDsrFunc = GetDsr;
-        iface.InterfaceSetBreakFunc = on => Try(p => p.BreakState = on);
+        iface.InterfaceSetBreakFunc = on => Try(p => { if (!UnixBreak.TrySet(p, on)) p.BreakState = on; });
         iface.InterfacePurgeInBufferFunc = () => Try(p => p.DiscardInBuffer());
         iface.InterfaceSendDataFunc = Send;
         iface.InterfaceReceiveDataFunc = Receive;
