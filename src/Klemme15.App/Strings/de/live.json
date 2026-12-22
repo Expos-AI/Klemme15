@@ -19,7 +19,7 @@
   "live.saveTicked": "Angehakte Werte speichern",
   "live.deletePreset": "Vorlage löschen",
   "live.formulas": "Formeln",
-  "live.formulasHelp": "Berechnet einen Wert aus anderen. Schreiben Sie deren Namen genau so in geschweifte Klammern, wie sie oben stehen; die Werte sind in den Einheiten des Autos (°C, kPa). Zum Beispiel {Wideband lambda} * 14.7 oder {Intake manifold pressure} - {Barometric pressure}. abs, min, max, round, sqrt und avg gehen auch.",
+  "live.formulasHelp": "Berechnet einen Wert aus anderen. Schreiben Sie deren Namen genau so in geschweifte Klammern, wie sie oben stehen; die Werte sind in den Einheiten des Autos (°C, kPa). Zum Beispiel {Breitband-Lambda} * 14.7 oder {Saugrohrdruck} - {Umgebungsluftdruck}. abs, min, max, round, sqrt und avg gehen auch.",
   "live.formulaNameWatermark": "Name, z. B. Ladedruck",
   "live.unit": "Einheit",
   "live.addFormula": "Formel hinzufügen",

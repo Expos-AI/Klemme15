@@ -134,9 +134,9 @@ public sealed class PurchaseCheckViewModel : ViewModelBase
     {
         var top = MileageAnalysis.FromScan(scan).Select(r => r.Km).DefaultIfEmpty(148_000).Max();
         var list = new List<MileageRecord>();
-        if (answered.FirstOrDefault(e => e.IsEngine) is { } dme) list.Add(new(dme.Name, Tr.Get("faults.buy.demoEngine"), MileageKind.Current, top + 1_240));
+        if (answered.FirstOrDefault(e => e.IsEngine) is { } dme) list.Add(new(dme.Name, Tr.Get("faults.buy.demoEngine"), MileageKind.Current, top + 1_240) { Owner = MileageOwner.Engine });
         if (answered.FirstOrDefault(e => e.Id.EndsWith(".KOMBI", StringComparison.Ordinal) || e.Id.EndsWith(".IKE", StringComparison.Ordinal)) is { } kombi)
-            list.Add(new(kombi.Name, Tr.Get("faults.buy.demoCluster"), MileageKind.Current, top + 1_220));
+            list.Add(new(kombi.Name, Tr.Get("faults.buy.demoCluster"), MileageKind.Current, top + 1_220) { Owner = MileageOwner.Cluster });
         var step = 0;
         foreach (var e in answered.Take(6)) list.Add(new(e.Name, Tr.Get("faults.buy.demoProgrammed"), MileageKind.Programmed, Math.Max(1_000, top - 60_000 + 7_300 * step++)));
         return list;

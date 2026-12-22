@@ -52,9 +52,9 @@ public sealed class NativeReadings(IRawRequests raw, IMeasurementTables tables, 
 
     public async Task<IReadOnlyList<ReadingValue>> ReadAsync(EcuDefinition ecu, string job, CancellationToken ct = default)
     {
-        if (variantOf(ecu) is not { } v) throw new DiagnosticException("The module version isn't known yet; run the quick test first.");
+        if (variantOf(ecu) is not { } v) throw new DiagnosticException(CoreText.T("The module version isn't known yet; run the quick test first."));
         var def = tables.MeasurementsOf(v).FirstOrDefault(m => m.Result.Equals(job, StringComparison.OrdinalIgnoreCase))
-                  ?? throw new DiagnosticException($"{job} is not in {v.ToUpperInvariant()}'s measurement table.");
+                  ?? throw new DiagnosticException(CoreText.F($"{job} is not in {v.ToUpperInvariant()}'s measurement table."));
         var data = (await ReadRawAsync(ecu, [def], ct))[0];
         var number = Decode(def, data);
         log?.Note($"Reading {def.Result} (0x{def.Id:X4}): raw {Convert.ToHexString(data)} -> {number?.ToString(CultureInfo.InvariantCulture) ?? "?"} {def.Unit}");
@@ -165,22 +165,22 @@ public sealed class NativeReadings(IRawRequests raw, IMeasurementTables tables, 
     private async Task<byte[][]> ReadRawAsync(EcuDefinition ecu, IReadOnlyList<MeasurementDef> defs, CancellationToken ct)
     {
         var clear = await raw.RequestAsync(ecu, [DynamicallyDefineLocalIdentifier, RecordId, 0x04], ct)
-                    ?? throw new DiagnosticException("No reply from the module.");
+                    ?? throw new DiagnosticException(CoreText.T("No reply from the module."));
         if (clear[0] == 0x7F)
         {
             if (defs.Count == 1) return [await ReadByCommonIdentifierAsync(ecu, defs[0], ct)];
-            throw new DiagnosticException($"The module declined a measurement record ({Kwp2000.NegativeResponseText(clear.Length > 2 ? clear[2] : (byte)0)}).");
+            throw new DiagnosticException(CoreText.F($"The module declined a measurement record ({Kwp2000.NegativeResponseText(clear.Length > 2 ? clear[2] : (byte)0)})."));
         }
-        var define = await raw.RequestAsync(ecu, DefineRequest(defs), ct) ?? throw new DiagnosticException("No reply from the module.");
+        var define = await raw.RequestAsync(ecu, DefineRequest(defs), ct) ?? throw new DiagnosticException(CoreText.T("No reply from the module."));
         if (define[0] != DynamicallyDefineLocalIdentifier + 0x40)
             throw new DiagnosticException(define[0] == 0x7F && define.Length > 2
-                ? $"The module doesn't offer {(defs.Count == 1 ? "this value" : "one of these values")} ({Kwp2000.NegativeResponseText(define[2])})."
-                : $"Unexpected reply {Convert.ToHexString(define)}.");
-        var reply = await raw.RequestAsync(ecu, [ReadDataByLocalIdentifier, RecordId], ct) ?? throw new DiagnosticException("No reply from the module.");
+                ? defs.Count == 1 ? CoreText.F($"The module doesn't offer this value ({Kwp2000.NegativeResponseText(define[2])}).") : CoreText.F($"The module doesn't offer one of these values ({Kwp2000.NegativeResponseText(define[2])}).")
+                : CoreText.F($"Unexpected reply {Convert.ToHexString(define)}."));
+        var reply = await raw.RequestAsync(ecu, [ReadDataByLocalIdentifier, RecordId], ct) ?? throw new DiagnosticException(CoreText.T("No reply from the module."));
         if (reply.Length < 2 || reply[0] != ReadDataByLocalIdentifier + 0x40 || reply[1] != RecordId)
             throw new DiagnosticException(reply[0] == 0x7F && reply.Length > 2
-                ? $"The module declined the reading ({Kwp2000.NegativeResponseText(reply[2])})."
-                : $"Unexpected reply {Convert.ToHexString(reply)}.");
+                ? CoreText.F($"The module declined the reading ({Kwp2000.NegativeResponseText(reply[2])}).")
+                : CoreText.F($"Unexpected reply {Convert.ToHexString(reply)}."));
 
         var data = reply.AsSpan(2);
         var result = new byte[defs.Count][];
@@ -188,7 +188,7 @@ public sealed class NativeReadings(IRawRequests raw, IMeasurementTables tables, 
         for (var i = 0; i < defs.Count; i++)
         {
             var size = SizeOf(defs[i]) is > 0 and var s ? s : 2;
-            if (offset + size > data.Length) throw new DiagnosticException($"The reply was shorter than expected ({Convert.ToHexString(reply)}).");
+            if (offset + size > data.Length) throw new DiagnosticException(CoreText.F($"The reply was shorter than expected ({Convert.ToHexString(reply)})."));
             result[i] = data.Slice(offset, size).ToArray();
             offset += size;
         }
@@ -198,11 +198,11 @@ public sealed class NativeReadings(IRawRequests raw, IMeasurementTables tables, 
     private async Task<byte[]> ReadByCommonIdentifierAsync(EcuDefinition ecu, MeasurementDef def, CancellationToken ct)
     {
         byte[] request = [ReadDataByCommonIdentifier, (byte)(def.Id >> 8), (byte)def.Id];
-        var reply = await raw.RequestAsync(ecu, request, ct) ?? throw new DiagnosticException("No reply from the module.");
+        var reply = await raw.RequestAsync(ecu, request, ct) ?? throw new DiagnosticException(CoreText.T("No reply from the module."));
         if (reply.Length >= 3 && reply[0] == 0x7F)
-            throw new DiagnosticException($"The module declined this reading ({Kwp2000.NegativeResponseText(reply[2])}). Please send the traffic log so it can be supported.");
+            throw new DiagnosticException(CoreText.F($"The module declined this reading ({Kwp2000.NegativeResponseText(reply[2])}). Please send the traffic log so it can be supported."));
         if (reply.Length < 4 || reply[0] != ReadDataByCommonIdentifier + 0x40 || reply[1] != request[1] || reply[2] != request[2])
-            throw new DiagnosticException($"Unexpected reply {Convert.ToHexString(reply)}.");
+            throw new DiagnosticException(CoreText.F($"Unexpected reply {Convert.ToHexString(reply)}."));
         return reply[3..];
     }
 

@@ -20,7 +20,7 @@ namespace Klemme15.Core;
 /// </summary>
 public sealed class SnapshotBackend : IDiagnosticBackend
 {
-    public const string ReadOnlyMessage = "This is a snapshot: nothing is connected, so nothing can be changed. Open it on the car it came from to do that.";
+    public static string ReadOnlyMessage => CoreText.T("This is a snapshot: nothing is connected, so nothing can be changed. Open it on the car it came from to do that.");
 
     private readonly CarSnapshot _snapshot;
     private readonly Dictionary<string, EcuScanResult> _ecus;
@@ -58,7 +58,7 @@ public sealed class SnapshotBackend : IDiagnosticBackend
     public Task<IReadOnlyList<Fault>> ReadFaultsAsync(EcuDefinition ecu, CancellationToken ct = default) =>
         _ecus.TryGetValue(ecu.Id, out var e) && e.Status is EcuScanStatus.Ok or EcuScanStatus.Faults
             ? Task.FromResult(e.Faults)
-            : throw new DiagnosticException($"{ecu.Name} didn't answer when the snapshot was taken.");
+            : throw new DiagnosticException(CoreText.F($"{ecu.Name} didn't answer when the snapshot was taken."));
 
     public Task ClearFaultsAsync(EcuDefinition ecu, CancellationToken ct = default) => throw new DiagnosticException(ReadOnlyMessage);
 

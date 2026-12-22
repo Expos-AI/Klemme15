@@ -109,17 +109,21 @@ public sealed partial class LiveViewModel
         Formula formula;
         try { formula = Formula.Parse(_formulaText); }
         catch (FormatException e) { ToolsStatus = e.Message; return; }
-        if (Parameters.Any(p => p.Name.Equals(name, StringComparison.OrdinalIgnoreCase) && !p.Parameter.Source.StartsWith("calc:", StringComparison.Ordinal)))
+        if (Parameters.Any(p => p.IsCalled(name) && !p.Parameter.Source.StartsWith("calc:", StringComparison.Ordinal)))
         {
             ToolsStatus = Tr.F("live.formula.nameTaken", name);
             return;
         }
-        var unknown = formula.References.Where(r => Parameters.All(p => !p.Name.Equals(r, StringComparison.OrdinalIgnoreCase))).ToList();
+        var unknown = formula.References.Where(r => Parameters.All(p => !p.IsCalled(r))).ToList();
         if (unknown.Count > 0)
         {
             ToolsStatus = Tr.F("live.formula.unknown", string.Join(" " + Tr.Get("live.formula.or") + " ", unknown.Select(u => $"{{{u}}}")));
             return;
         }
+        // Saved with the names recordings use, so it still works after the language is changed.
+        foreach (var r in formula.References)
+            if (Parameters.First(p => p.IsCalled(r)).Parameter.Name is var recorded && !recorded.Equals(r, StringComparison.OrdinalIgnoreCase))
+                formula = Formula.Parse(formula.Text.Replace($"{{{r}}}", $"{{{recorded}}}", StringComparison.OrdinalIgnoreCase));
         _settings.LiveFormulas.RemoveAll(f => f.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
         var saved = new AppSettings.LiveFormula { Name = name, Unit = _formulaUnit.Trim(), Expression = formula.Text };
         _settings.LiveFormulas.Add(saved);
@@ -173,8 +177,8 @@ public sealed partial class LiveViewModel
         while (pending.Count > 0)
         {
             if (!_formulas.TryGetValue(pending.Dequeue().Parameter.Source, out var formula)) continue;
-            var names = formula.References.ToHashSet(StringComparer.OrdinalIgnoreCase);
-            foreach (var p in Parameters.Where(p => names.Contains(p.Name) && seen.Add(p)))
+            var names = formula.References;
+            foreach (var p in Parameters.Where(p => names.Any(p.IsCalled) && seen.Add(p)))
             {
                 found.Add(p);
                 pending.Enqueue(p);
@@ -186,7 +190,7 @@ public sealed partial class LiveViewModel
     /// <summary>Works out every ticked formula from the latest values (in the car's own units).</summary>
     private IEnumerable<LiveValue> EvaluateFormulas(IEnumerable<LiveParameterViewModel> selected)
     {
-        double? ValueOf(string name) => Parameters.FirstOrDefault(p => p.Name.Equals(name, StringComparison.OrdinalIgnoreCase))?.Latest;
+        double? ValueOf(string name) => Parameters.FirstOrDefault(p => p.IsCalled(name))?.Latest;
         foreach (var p in selected)
             if (_formulas.TryGetValue(p.Parameter.Source, out var formula))
             {

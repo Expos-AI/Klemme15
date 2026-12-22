@@ -50,7 +50,7 @@ public sealed class WidebandReader : IAsyncDisposable
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or InvalidOperationException)
         {
             port.Dispose();
-            throw new DiagnosticException($"Klemme15 couldn't open the wideband's port {setup.Port} ({e.Message}). Check it's the wideband's port, not the car's cable, and that no other program has it open.");
+            throw new DiagnosticException(CoreText.F($"Klemme15 couldn't open the wideband's port {setup.Port} ({e.Message}). Check it's the wideband's port, not the car's cable, and that no other program has it open."));
         }
         return new WidebandReader(setup, port);
     }

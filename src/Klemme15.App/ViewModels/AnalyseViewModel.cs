@@ -23,7 +23,8 @@ namespace Klemme15.App.ViewModels;
 public sealed class ChannelChoice(LogChannel channel)
 {
     public LogChannel Channel { get; } = channel;
-    public string Label => Channel.Unit.Length > 0 ? $"{Channel.Name} ({Channel.Unit})" : Channel.Name;
+    public string Name => Klemme15.Core.GhostHunter.SignalLabels.ShownColumn(Channel.Name);
+    public string Label => Channel.Unit.Length > 0 ? $"{Name} ({DisplayUnits.Name(Channel.Unit)})" : Name;
     public override string ToString() => Label;
 }
 
@@ -31,8 +32,8 @@ public sealed class ChannelChoice(LogChannel channel)
 public sealed class ChannelReadoutViewModel(LogChannel channel) : ViewModelBase
 {
     private string _value = "–";
-    public string Name => channel.Name;
-    public string Unit => channel.Unit;
+    public string Name => Klemme15.Core.GhostHunter.SignalLabels.ShownColumn(channel.Name);
+    public string Unit => DisplayUnits.Name(channel.Unit);
     public string Value { get => _value; private set => Set(ref _value, value); }
 
     public void ShowSample(int i)
@@ -101,9 +102,9 @@ public sealed partial class AnalyseViewModel : PageViewModel
     public Bin[,]? MapBins =>
         _mapX is { } x && _mapY is { } y && _mapValue is { } v ? _log.Map(x.Channel, y.Channel, v.Channel) : null;
 
-    public string ScatterCaption => _scatterX is { } x && _scatterY is { } y ? Tr.F("analyse.scatterCaption", y.Channel.Name, x.Channel.Name) : "";
+    public string ScatterCaption => _scatterX is { } x && _scatterY is { } y ? Tr.F("analyse.scatterCaption", y.Name, x.Name) : "";
     public string MapCaption => _mapX is { } x && _mapY is { } y && _mapValue is { } v
-        ? Tr.F("analyse.mapCaption", v.Channel.Name, x.Channel.Name, y.Channel.Name) : "";
+        ? Tr.F("analyse.mapCaption", v.Name, x.Name, y.Name) : "";
     public string MapAxes => _mapX is { } x && _mapY is { } y ? $"→ {x.Label}      ↑ {y.Label}" : "";
 
     /// <summary>Whether the map's value is a fuel trim, so the colours centre on zero.</summary>

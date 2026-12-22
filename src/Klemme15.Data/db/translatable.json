@@ -1,12 +1,13 @@
 {
- "$comment": "Which texts in each database file are shown to owners and get translated. Paths: '.key' is a field, '[]' every item of a list, '*' every key of an object. Everything else (ids, codes, job names, keywords, engine names, sources) stays as it is. Translations live in db/<language>/<file>, keyed by the English text, so a changed English text is never shown with an old translation. See docs/TRANSLATING.md.",
+ "$comment": "Which texts in each database file are shown to owners and get translated. Paths: '.key' is a field, '[]' every item of a list, '*' every key of an object. Everything else (ids, codes, job names, keywords, sources) stays as it is. Translations live in db/<language>/<file>, keyed by the English text, so a changed English text is never shown with an old translation. See docs/TRANSLATING.md.",
  "files": {
   "bmw-codes.json": [".modules.*.*.text", ".modules.*.*.hint", ".modules.*.*[].text", ".modules.*.*[].hint"],
   "obd-codes.json": [".codes.*.text", ".codes.*.hint"],
   "obd-generic.json": [".codes.*"],
   "check-control.json": [".messages[].title", ".messages[].description", ".messages[].hint", ".messages[].module", ".messages[].note"],
   "modules.json": [".modules[].name", ".modules[].note"],
-  "vehicles.json": [".vehicles[].name", ".vehicles[].note", ".vehicles[].models[].body", ".vehicles[].models[].drive"],
+  "vehicles.json": [".vehicles[].name", ".vehicles[].note", ".vehicles[].models[].body", ".vehicles[].models[].drive",
+                    ".vehicles[].models[].engine", ".vehicles[].models[].years"],
   "components.json": [".components.*.name"],
   "service.json": [".functions[].title", ".functions[].category", ".functions[].summary", ".functions[].when", ".functions[].caution",
                    ".functions[].confirmedOn[]", ".functions[].before[]", ".functions[].after[]", ".functions[].checks.confirm[]",

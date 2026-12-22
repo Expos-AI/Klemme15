@@ -39,28 +39,28 @@ public static partial class BaselineContribution
     {
         var problems = new List<string>();
         if (engine is null || !EngineCode().IsMatch(engine.ToUpperInvariant()))
-            problems.Add("Klemme15 needs the engine code (for example N52B30). Connect to the car, or type it in.");
-        if (!BaselineSignals.Has(log, "rpm")) problems.Add("The log has no engine speed.");
-        if (!BaselineSignals.Has(log, "coolant")) problems.Add("The log has no coolant temperature, so warm-engine readings can't be told apart.");
+            problems.Add(CoreText.T("Klemme15 needs the engine code (for example N52B30). Connect to the car, or type it in."));
+        if (!BaselineSignals.Has(log, "rpm")) problems.Add(CoreText.T("The log has no engine speed."));
+        if (!BaselineSignals.Has(log, "coolant")) problems.Add(CoreText.T("The log has no coolant temperature, so warm-engine readings can't be told apart."));
         if (!BaselineSignals.Has(log, "stft1+ltft1") && !BaselineSignals.Has(log, "maf"))
-            problems.Add("The log needs fuel trims (short- and long-term, bank 1) or air mass.");
+            problems.Add(CoreText.T("The log needs fuel trims (short- and long-term, bank 1) or air mass."));
         if (problems.Count > 0) return problems;
 
-        if (log.Duration < TimeSpan.FromSeconds(60)) problems.Add($"The log is only {log.Duration.TotalSeconds:0} s long. Record at least a minute, ideally a 10-minute drive.");
+        if (log.Duration < TimeSpan.FromSeconds(60)) problems.Add(CoreText.F($"The log is only {log.Duration.TotalSeconds:0} s long. Record at least a minute, ideally a 10-minute drive."));
         var cache = new Dictionary<string, LogChannel?>();
         var warm = Enumerable.Range(0, log.Count)
             .Select(i => (rpm: BaselineSignals.At(log, "rpm", i, cache), coolant: BaselineSignals.At(log, "coolant", i, cache)))
             .Where(x => x.rpm is > 300 && x.coolant is > 70).Select(x => x.rpm!.Value).ToList();
         if (warm.Count < MinWarmSamples)
-            problems.Add($"Only {warm.Count} readings with a warm engine (coolant above 70 °C, engine running); at least {MinWarmSamples} are needed. Record after the engine has warmed up.");
+            problems.Add(CoreText.F($"Only {warm.Count} readings with a warm engine (coolant above 70 °C, engine running); at least {MinWarmSamples} are needed. Record after the engine has warmed up."));
         else
         {
             if (warm.Count(r => r < 1000) < MinIdleSamples)
-                problems.Add($"Not enough warm idle: let it idle for at least {MinIdleSamples / 2} seconds in the log.");
+                problems.Add(CoreText.F($"Not enough warm idle: let it idle for at least {MinIdleSamples / 2} seconds in the log."));
             if (warm.Max() < MinTopRpm)
-                problems.Add($"The log only reaches {warm.Max():0} rpm with a warm engine. Include some driving that goes past {MinTopRpm} rpm: the wider the range, the more useful the baseline.");
+                problems.Add(CoreText.F($"The log only reaches {warm.Max():0} rpm with a warm engine. Include some driving that goes past {MinTopRpm} rpm: the wider the range, the more useful the baseline."));
             var bins = warm.Select(r => Math.Round(r / 250) * 250).Distinct().Count();
-            if (bins < MinBins) problems.Add($"The log covers only {bins} engine speed steps of 250 rpm; at least {MinBins} are needed. Drive through a range of speeds.");
+            if (bins < MinBins) problems.Add(CoreText.F($"The log covers only {bins} engine speed steps of 250 rpm; at least {MinBins} are needed. Drive through a range of speeds."));
         }
         return problems;
     }

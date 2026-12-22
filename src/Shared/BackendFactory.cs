@@ -71,7 +71,7 @@ public static class BackendFactory
         if (settings.Replay is { Info.Cable: EdiabasCable } ediabasRecording)
         {
             if (string.IsNullOrWhiteSpace(settings.EdiabasPath))
-                throw new DiagnosticException("This recording was made in EDIABAS mode. Tick 'Use my own BMW files (EDIABAS mode)' and choose the same BMW files to play it back.");
+                throw new DiagnosticException(CoreText.T("This recording was made in EDIABAS mode. Tick 'Use my own BMW files (EDIABAS mode)' and choose the same BMW files to play it back."));
 #if EDIABAS
             return new EdiabasBackend(new EdiabasOptions
             {
@@ -83,7 +83,7 @@ public static class BackendFactory
                 Replay = ediabasRecording,
             });
 #else
-            throw new DiagnosticException("This build of Klemme15 was made without EDIABAS mode, which this recording needs. Download a release build to play it back.");
+            throw new DiagnosticException(CoreText.T("This build of Klemme15 was made without EDIABAS mode, which this recording needs. Download a release build to play it back."));
 #endif
         }
 
@@ -97,13 +97,13 @@ public static class BackendFactory
         if (settings.Elm327 && !settings.Demo && settings.Replay is null)
         {
             if (mode != CableMode.DCan)
-                throw new DiagnosticException("An ELM327 adapter can't talk to this car: it uses BMW's K-line, which ELM327 adapters don't support. Use a K+DCAN cable with its switch on K-line.");
+                throw new DiagnosticException(CoreText.T("An ELM327 adapter can't talk to this car: it uses BMW's K-line, which ELM327 adapters don't support. Use a K+DCAN cable with its switch on K-line."));
         }
 
         if (!string.IsNullOrWhiteSpace(settings.EdiabasPath) && !settings.Demo)
         {
             if (NetworkTransport.IsNetworkAddress(settings.Port))
-                throw new DiagnosticException("EDIABAS mode needs a USB cable for now. Untick 'Use my own BMW files (EDIABAS mode)' to use a Wi-Fi cable.");
+                throw new DiagnosticException(CoreText.T("EDIABAS mode needs a USB cable for now. Untick 'Use my own BMW files (EDIABAS mode)' to use a Wi-Fi cable."));
 #if EDIABAS
             var engine = vehicle.Modules.FirstOrDefault(m => m.IsEngine);
             model ??= vehicle.Models.FirstOrDefault(m => m.Id == settings.ModelId);   // unknown stays unknown: never guess a real car's model
@@ -114,7 +114,7 @@ public static class BackendFactory
             {
                 Recorder = recorder,
                 EcuPath = settings.EdiabasPath,
-                ComPort = settings.Port ?? throw new DiagnosticException("Choose the cable's port"),
+                ComPort = settings.Port ?? throw new DiagnosticException(CoreText.T("Choose the cable's port")),
                 Elm327 = settings.Elm327,
                 VinSgbds = engine?.Sgbd ?? [],
                 // One native broadcast first, so EDIABAS doesn't wait several seconds on each module the car doesn't have.
@@ -130,7 +130,7 @@ public static class BackendFactory
                 Log = log,
             });
 #else
-            throw new DiagnosticException("This build of Klemme15 was made without EDIABAS mode (EdiabasLib was not fetched). Download a release build to use your BMW files.");
+            throw new DiagnosticException(CoreText.T("This build of Klemme15 was made without EDIABAS mode (EdiabasLib was not fetched). Download a release build to use your BMW files."));
 #endif
         }
 
@@ -139,10 +139,10 @@ public static class BackendFactory
             ? (model is not null ? VirtualCar.ForModel(model, vehicle.Modules)
                : mode == CableMode.KLine ? VirtualCar.E46_325i() : VirtualCar.E90_325i())
             : settings.Elm327
-                ? ElmAdapter(settings.Port ?? throw new DiagnosticException("Choose the adapter's port"))
+                ? ElmAdapter(settings.Port ?? throw new DiagnosticException(CoreText.T("Choose the adapter's port")))
             : NetworkTransport.IsNetworkAddress(settings.Port)
                 ? new NetworkTransport(settings.Port!)
-                : new SerialPortTransport(settings.Port ?? throw new DiagnosticException("Choose the cable's port"))
+                : new SerialPortTransport(settings.Port ?? throw new DiagnosticException(CoreText.T("Choose the cable's port")))
                 {
                     TrustDsrForIgnition = settings.TrustDsr,
                 };
@@ -183,7 +183,7 @@ public static class BackendFactory
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            throw new DiagnosticException($"Klemme15 couldn't start the recording ({e.Message}). Choose another place for it, or connect without recording.");
+            throw new DiagnosticException(CoreText.F($"Klemme15 couldn't start the recording ({e.Message}). Choose another place for it, or connect without recording."));
         }
     }
 
@@ -192,6 +192,6 @@ public static class BackendFactory
 #if EDIABAS
         new ElmTransport(port);
 #else
-        throw new DiagnosticException("This build of Klemme15 was made without EdiabasLib, which its ELM327 support uses. Download a release build to use an ELM327 adapter.");
+        throw new DiagnosticException(CoreText.T("This build of Klemme15 was made without EdiabasLib, which its ELM327 support uses. Download a release build to use an ELM327 adapter."));
 #endif
 }

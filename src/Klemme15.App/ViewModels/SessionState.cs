@@ -288,7 +288,7 @@ public sealed class SessionState : ViewModelBase
     {
         await DisconnectAsync();
         var family = (snapshot.Manifest.FamilyId is { } f ? Database.FindVehicle(f) : null) ?? Database.Vehicles.FirstOrDefault()
-                     ?? throw new DiagnosticException("No vehicle families are loaded.");
+                     ?? throw new DiagnosticException(CoreText.T("No vehicle families are loaded."));
         // Modules the snapshot knows but this version's database doesn't still show, with the snapshot's own definition.
         Vehicle = family;
         Model = family.Models.FirstOrDefault(m => m.Id == snapshot.Manifest.ModelId);

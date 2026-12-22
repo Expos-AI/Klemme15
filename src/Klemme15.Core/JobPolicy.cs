@@ -39,17 +39,17 @@ public static partial class JobPolicy
         // Jobs that start with an underscore only look something up in the file; nothing is sent to the car.
         if (!j.StartsWith('_') && !string.IsNullOrWhiteSpace(arguments) && ArgumentRefusal(j, arguments) is { } named) return named;
         if (Flash().IsMatch(j))
-            return $"Klemme15 never flashes or reprograms a module's software, so it won't run {job}.";
+            return CoreText.F($"Klemme15 never flashes or reprograms a module's software, so it won't run {job}.");
         if (Immobiliser().IsMatch(j) || !IsRead(j) && ImmobiliserWrite().IsMatch(j))
-            return $"Klemme15 never reads or changes keys or the immobiliser, so it won't run {job}.";
+            return CoreText.F($"Klemme15 never reads or changes keys or the immobiliser, so it won't run {job}.");
         if (Mileage().IsMatch(j) && !IsRead(j))
-            return $"Klemme15 only ever reads mileage, so it won't run {job}.";
+            return CoreText.F($"Klemme15 only ever reads mileage, so it won't run {job}.");
         if ((s.StartsWith("CAS", StringComparison.Ordinal) || s.StartsWith("D_CAS", StringComparison.Ordinal) || s == "D_0040") && !IsRead(j) && !KeyModuleWrites.Contains(j))
-            return $"Klemme15 doesn't write to the key module (CAS), apart from clearing the steering lock's counters, so it won't run {job}.";
+            return CoreText.F($"Klemme15 doesn't write to the key module (CAS), apart from clearing the steering lock's counters, so it won't run {job}.");
         // Older cars have the immobiliser as a module of its own. (Its address group, D_0044, is the sunroof on newer
         // cars, so that name alone says nothing: the EDIABAS backend checks again with the file the group turns out to be.)
         if ((s.StartsWith("EWS", StringComparison.Ordinal) || s.StartsWith("D_EWS", StringComparison.Ordinal)) && !IsRead(j) && j is not ("FS_LOESCHEN" or "IS_LOESCHEN"))
-            return $"Klemme15 doesn't write to the immobiliser module (EWS), so it won't run {job}.";
+            return CoreText.F($"Klemme15 doesn't write to the immobiliser module (EWS), so it won't run {job}.");
         return null;
     }
 
@@ -58,9 +58,9 @@ public static partial class JobPolicy
     {
         foreach (var word in Fold(arguments).Split([';', ',', ' ', '\t'], StringSplitOptions.RemoveEmptyEntries))
         {
-            if (FlashWord().IsMatch(word)) return $"Klemme15 never flashes or reprograms a module's software, so it won't run {job} with {word}.";
-            if (ImmobiliserWord().IsMatch(word)) return $"Klemme15 never reads or changes keys or the immobiliser, so it won't run {job} with {word}.";
-            if (Mileage().IsMatch(word) && !IsRead(job)) return $"Klemme15 only ever reads mileage, so it won't run {job} with {word}.";
+            if (FlashWord().IsMatch(word)) return CoreText.F($"Klemme15 never flashes or reprograms a module's software, so it won't run {job} with {word}.");
+            if (ImmobiliserWord().IsMatch(word)) return CoreText.F($"Klemme15 never reads or changes keys or the immobiliser, so it won't run {job} with {word}.");
+            if (Mileage().IsMatch(word) && !IsRead(job)) return CoreText.F($"Klemme15 only ever reads mileage, so it won't run {job} with {word}.");
         }
         return null;
     }
@@ -71,16 +71,16 @@ public static partial class JobPolicy
     /// </summary>
     public static string? RequestRefusal(EcuDefinition ecu, ReadOnlySpan<byte> request)
     {
-        if (request.IsEmpty) return "Klemme15 won't send an empty request.";
+        if (request.IsEmpty) return CoreText.T("Klemme15 won't send an empty request.");
         var service = request[0];
         var name = CodingProtocol.ShortName(ecu).ToUpperInvariant();
         // Unlocking, a programming session, moving software in or out, and writing raw memory are only for flashing.
         if (service is 0x27 or 0x34 or 0x35 or 0x36 or 0x37 or 0x3D || service == 0x10 && request.Length > 1 && request[1] == 0x85)
-            return $"Klemme15 never unlocks, flashes or reprograms a module, so it won't send {service:X2} to {ecu.Name}.";
+            return CoreText.F($"Klemme15 never unlocks, flashes or reprograms a module, so it won't send {service:X2} to {ecu.Name}.");
         if (name is "CAS" or "EWS" or "ELV" && service is not (0x14 or 0x17 or 0x18 or 0x19 or 0x1A or 0x21 or 0x22 or 0x3E))
-            return $"Klemme15 only reads the key module and the immobiliser, so it won't send {service:X2} to {ecu.Name}.";
+            return CoreText.F($"Klemme15 only reads the key module and the immobiliser, so it won't send {service:X2} to {ecu.Name}.");
         if (service == 0x3B || service == 0x2E && !(CodingProtocol.IsCodable(ecu) && request.Length > 3 && CodingProtocol.IsCodingBlock((ushort)(request[1] << 8 | request[2]))))
-            return $"Klemme15 only writes the coding of comfort and lighting modules, so it won't send {service:X2} to {ecu.Name}.";
+            return CoreText.F($"Klemme15 only writes the coding of comfort and lighting modules, so it won't send {service:X2} to {ecu.Name}.");
         return null;
     }
 

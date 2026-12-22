@@ -68,25 +68,27 @@ public static class WriteGuard
         var floor = FloorFor(target, identity, kind, frm);
         var reported = voltage;
         voltage = Plausible(voltage);
-        var what = kind switch { WriteKind.ClearFaults => "clearing its faults", WriteKind.Coding => "coding it", _ => "this function" };
+        var what = kind switch { WriteKind.ClearFaults => CoreText.T("clearing its faults"), WriteKind.Coding => CoreText.T("coding it"), _ => CoreText.T("this function") };
         if (voltage < DeadBatteryFloor)
-            return new(false, $"Battery at {voltage:0.0} V. That is too low for a module to write reliably, so Klemme15 writes nothing below {DeadBatteryFloor:0.0} V. Charge the battery or connect a charger, then try again.",
+            return new(false, CoreText.F($"Battery at {voltage:0.0} V. That is too low for a module to write reliably, so Klemme15 writes nothing below {DeadBatteryFloor:0.0} V. Charge the battery or connect a charger, then try again."),
                 voltage, Math.Max(floor ?? 0, DeadBatteryFloor), frm);
         if (floor is not { } min) return new(true, null, voltage, null, frm);
         if (voltage is null)
         {
             if (reported is not null && (kind == WriteKind.Coding || frm?.Fragile == true && kind == WriteKind.ServiceFunction))
-                return new(false, $"The car reported a battery voltage of {reported:0.0} V, which can't be right, and {target.Name} needs at least {min:0.0} V for {what}. Measure the battery with a meter, connect a charger, then try again.", null, min, frm);
+                return new(false, CoreText.F($"The car reported a battery voltage of {reported:0.0} V, which can't be right, and {target.Name} needs at least {min:0.0} V for {what}. Measure the battery with a meter, connect a charger, then try again."), null, min, frm);
             // Coding is never done blind. Clearing faults with an unknown voltage is allowed: the scan before it would have
             // shown a low battery, and it's the same small write every dealer tool does.
             return kind == WriteKind.Coding || frm?.Fragile == true && kind == WriteKind.ServiceFunction
-                ? new(false, $"Klemme15 couldn't read the battery voltage, and {target.Name} needs at least {min:0.0} V for {what}. Connect a charger and make sure the engine computer answers, then try again.", null, min, frm)
+                ? new(false, CoreText.F($"Klemme15 couldn't read the battery voltage, and {target.Name} needs at least {min:0.0} V for {what}. Connect a charger and make sure the engine computer answers, then try again."), null, min, frm)
                 : new(true, null, null, min, frm);
         }
         if (voltage < min)
             return new(false, frm?.Fragile == true
-                ? $"Battery at {voltage:0.0} V. {target.Name} is {(frm.Generation == FrmGeneration.Frm3 ? "an FRM3, the type" : "possibly the FRM3 type")} that can corrupt itself if the voltage dips while it writes, so Klemme15 needs at least {min:0.0} V for {what}. Connect a battery charger (not a jump pack) and try again."
-                : $"Battery at {voltage:0.0} V; {what} on {target.Name} needs at least {min:0.0} V. Charge the battery or connect a charger and try again.",
+                ? frm.Generation == FrmGeneration.Frm3
+                    ? CoreText.F($"Battery at {voltage:0.0} V. {target.Name} is an FRM3, the type that can corrupt itself if the voltage dips while it writes, so Klemme15 needs at least {min:0.0} V for {what}. Connect a battery charger (not a jump pack) and try again.")
+                    : CoreText.F($"Battery at {voltage:0.0} V. {target.Name} is possibly the FRM3 type that can corrupt itself if the voltage dips while it writes, so Klemme15 needs at least {min:0.0} V for {what}. Connect a battery charger (not a jump pack) and try again.")
+                : CoreText.F($"Battery at {voltage:0.0} V; {what} on {target.Name} needs at least {min:0.0} V. Charge the battery or connect a charger and try again."),
                 voltage, min, frm);
         return new(true, null, voltage, min, frm);
     }
@@ -104,9 +106,9 @@ public static class WriteGuard
         if (check.Allowed && kind == WriteKind.Coding)
         {
             if (state.Speed > 0)
-                return check with { Allowed = false, Reason = DbText.F("The car is moving ({0:0} km/h). Park it, switch the engine off and leave the ignition on before coding.", state.Speed) };
+                return check with { Allowed = false, Reason = CoreText.F($"The car is moving ({state.Speed:0} km/h). Park it, switch the engine off and leave the ignition on before coding.") };
             if (state.Rpm > 0)
-                return check with { Allowed = false, Reason = DbText.F("The engine is running ({0:0} rpm). Switch it off and leave the ignition on before coding.", state.Rpm) };
+                return check with { Allowed = false, Reason = CoreText.F($"The engine is running ({state.Rpm:0} rpm). Switch it off and leave the ignition on before coding.") };
         }
         return check;
     }

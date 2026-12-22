@@ -155,9 +155,9 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
     private Task ConnectEdiabasAsync(CancellationToken ct) => Locked(() =>
     {
         if (!Directory.Exists(options.EcuPath))
-            throw new DiagnosticException($"SGBD folder not found: {options.EcuPath}");
+            throw new DiagnosticException(CoreText.F($"SGBD folder not found: {options.EcuPath}"));
         if (!Directory.EnumerateFiles(options.EcuPath, "*.prg").Any())
-            throw new DiagnosticException($"No .prg files in {options.EcuPath}. Point Klemme15 at the Ecu folder of your own EDIABAS install.");
+            throw new DiagnosticException(CoreText.F($"No .prg files in {options.EcuPath}. Point Klemme15 at the Ecu folder of your own EDIABAS install."));
 
         _ediabas?.Dispose();
         _silent.Clear();
@@ -169,7 +169,7 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
         {
             // Say what actually went wrong inside EdiabasLib, not just that something did.
             var cause = e.InnerException ?? e;
-            throw new DiagnosticException($"EDIABAS mode couldn't start ({cause.GetType().Name}: {cause.Message}). Please report this with the Log page's contents; Klemme15 still works without EDIABAS mode.", e);
+            throw new DiagnosticException(CoreText.F($"EDIABAS mode couldn't start ({cause.GetType().Name}: {cause.Message}). Please report this with the Log page's contents; Klemme15 still works without EDIABAS mode."), e);
         }
         if (options.Replay is { } replay)
         {
@@ -222,7 +222,7 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
     }
 
     /// <summary>The start of the message for a module whose BMW file isn't in the user's folder (the quick test counts these).</summary>
-    public const string NoFileMessage = CableCheck.EdiabasNoFile;
+    public static string NoFileMessage => CableCheck.EdiabasNoFile;
 
     public async Task<EcuIdentity?> IdentifyAsync(EcuDefinition ecu, CancellationToken ct = default)
     {
@@ -255,7 +255,7 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
         {
             var looked = string.Join(", ", ecu.Sgbd.Append($"D_{ecu.Address:X4}").Distinct());
             options.Log?.Note($"{ecu.Name}: no BMW file for it in {options.EcuPath} (looked for {looked})");
-            throw new DiagnosticException($"{NoFileMessage} (looked for {looked}). Copy the complete Ecu folder from your BMW software, or switch EDIABAS mode off for the quick test.");
+            throw new DiagnosticException(NoFileMessage + CoreText.F($" (looked for {looked}). Copy the complete Ecu folder from your BMW software, or switch EDIABAS mode off for the quick test."));
         }
         // Once this car has shown it answers through the named groups and not the address ones, ask only the named
         // group for every other module: waiting out a silent address group first costs seconds per module.
@@ -341,7 +341,7 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
         {
             var first = group.First();
             var count = group.Count();
-            result.Add(count == 1 ? first : first with { Details = new Dictionary<string, string>(first.Details) { ["Identical entries"] = count.ToString(CultureInfo.InvariantCulture) } });
+            result.Add(count == 1 ? first : first with { Details = new Dictionary<string, string>(first.Details) { [CoreText.Key("Identical entries")] = count.ToString(CultureInfo.InvariantCulture) } });
         }
         return result;
     }
@@ -406,18 +406,18 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
             if (Useful(value)) d[label] = unit is null ? value!.Trim() : $"{value!.Trim()} {unit}";
         }
 
-        Add("Mileage", r.GetValueOrDefault("F_UW_KM"), "km");
-        Add("Occurrences", r.GetValueOrDefault("F_HFK"));
-        Add("Logged", r.GetValueOrDefault("F_LZ"));
-        Add("Status", r.GetValueOrDefault("F_VORHANDEN_TEXT"));
-        Add("Warning lamp", r.GetValueOrDefault("F_WARNUNG_TEXT"));
-        Add("OBD code", r.GetValueOrDefault("F_PCODE_STRING") ?? r.GetValueOrDefault("F_SAE_CODE_STRING"));
+        Add(CoreText.Key("Mileage"), r.GetValueOrDefault("F_UW_KM"), "km");
+        Add(CoreText.Key("Occurrences"), r.GetValueOrDefault("F_HFK"));
+        Add(CoreText.Key("Logged"), r.GetValueOrDefault("F_LZ"));
+        Add(CoreText.Key("Status"), r.GetValueOrDefault("F_VORHANDEN_TEXT"));
+        Add(CoreText.Key("Warning lamp"), r.GetValueOrDefault("F_WARNUNG_TEXT"));
+        Add(CoreText.Key("OBD code"), r.GetValueOrDefault("F_PCODE_STRING") ?? r.GetValueOrDefault("F_SAE_CODE_STRING"));
 
         var types = new List<string>();
         var typeCount = int.TryParse(r.GetValueOrDefault("F_ART_ANZ"), out var tc) ? tc : 6;
         for (var i = 1; i <= Math.Min(typeCount, 9); i++)
             if (r.GetValueOrDefault($"F_ART{i}_TEXT") is { } t && Useful(t)) types.Add(t.Trim());
-        if (types.Count > 0) d["Fault type"] = string.Join("; ", types.Distinct());
+        if (types.Count > 0) d[CoreText.Key("Fault type")] = string.Join("; ", types.Distinct());
 
         var envCount = int.TryParse(r.GetValueOrDefault("F_UW_ANZ"), out var ec) ? ec : 0;
         for (var i = 1; i <= Math.Min(envCount, 12); i++)
@@ -472,7 +472,7 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
             var sgbd = SgbdFor(ecu);
             RunJobCore(sgbd, "FS_LOESCHEN", "", ct);
             try { if (JobExists("IS_LOESCHEN")) RunJobCore(sgbd, "IS_LOESCHEN", "", ct); }
-            catch (DiagnosticException e) { throw new BackgroundNotClearedException($"{e.Message}. Its fault memory was cleared.", e); }
+            catch (DiagnosticException e) { throw new BackgroundNotClearedException(CoreText.F($"{e.Message}. Its fault memory was cleared."), e); }
             return true;
         }, ct);
 
@@ -493,7 +493,7 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
             Dictionary<string, string> results;
             if (!JobPolicy.CanRepeat(group.Key.Job))
             {
-                values.AddRange(group.Select(x => new LiveValue(x.p, null, "this job does more than read, so it isn't run as a live value", DateTimeOffset.Now)));
+                values.AddRange(group.Select(x => new LiveValue(x.p, null, CoreText.T("this job does more than read, so it isn't run as a live value"), DateTimeOffset.Now)));
                 continue;
             }
             try { results = Merge(await RunJobAsync(group.Key.Sgbd, group.Key.Job, group.Key.Args, ct)); }
@@ -506,7 +506,7 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
             {
                 results.TryGetValue(loc!.Value.Result, out var text);
                 double? number = double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var d) ? d : null;
-                values.Add(new LiveValue(p, number, text ?? "no result", DateTimeOffset.Now));
+                values.Add(new LiveValue(p, number, text ?? CoreText.T("no result"), DateTimeOffset.Now));
             }
         }
         return values;
@@ -664,13 +664,13 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
     /// <summary>Runs one job. Caller must hold the lock.</summary>
     private IReadOnlyList<IReadOnlyDictionary<string, string>> RunJobCore(string sgbd, string job, string arguments, CancellationToken ct)
     {
-            var ediabas = _ediabas ?? throw new DiagnosticException("Not connected");
+            var ediabas = _ediabas ?? throw new DiagnosticException(CoreText.T("Not connected"));
             _jobToken = ct;
             lock (_aliases) if (_aliases.TryGetValue(sgbd, out var answered)) sgbd = answered;
             // Only reads skip a module that was silent a moment ago. A switch-off or a write is always sent: the part may be
             // running even though the answer to switching it on got lost.
             if (job != "IDENT" && JobPolicy.IsRead(job) && _silent.TryGetValue(sgbd, out var since) && DateTime.UtcNow - since < SilentFor)
-                throw new DiagnosticException($"{sgbd} {job}: the module didn't answer a moment ago (EDIABAS_IFH_0009), so Klemme15 didn't ask again.");
+                throw new DiagnosticException(CoreText.F($"{sgbd} {job}: the module didn't answer a moment ago (EDIABAS_IFH_0009), so Klemme15 didn't ask again."));
             try
             {
                 options.Log?.Note($"Job {sgbd} {job} {arguments}".TrimEnd());

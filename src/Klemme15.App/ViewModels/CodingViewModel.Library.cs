@@ -25,7 +25,7 @@ public sealed class CodingMapItem(CodingMapEntry entry, bool fitsYourCar)
     public string Title => $"{Map.Module}, {Map.Chassis}";
     public string Detail => Tr.F("coding.map.detail", Map.PartNumber, Map.CodingIndex);
     public string Options => string.Join(", ", Map.Toggles.Keys.Select(id =>
-        CodingToggles.All.FirstOrDefault(t => t.Id == id)?.Title.Split(':')[0] ?? id).Order());
+        CodingToggles.All.FirstOrDefault(t => t.Id == id) is { } t ? CoreText.T(t.Title).Split(':')[0] : id).Order());
     public string Origin => entry.Origin switch
     {
         CodingMapOrigin.Shipped => Tr.Get("coding.map.shipped"),

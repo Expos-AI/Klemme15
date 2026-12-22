@@ -208,20 +208,20 @@ public static class SnapshotFile
     /// <summary>Opens a .k15 file someone shared. Strict: anything unexpected is refused rather than guessed at.</summary>
     public static CarSnapshot Read(byte[] file)
     {
-        if (file.Length > MaxFileBytes) throw new SnapshotException($"This file is {file.Length / 1024 / 1024} MB; snapshots are at most {MaxFileBytes / 1024 / 1024} MB.");
+        if (file.Length > MaxFileBytes) throw new SnapshotException(CoreText.F($"This file is {file.Length / 1024 / 1024} MB; snapshots are at most {MaxFileBytes / 1024 / 1024} MB."));
         try { return Clean(ReadZip(file)); }
         // The zip's own structure is damaged, or a part holds "null" where a list or a name belongs.
-        catch (Exception e) when (e is InvalidDataException or EndOfStreamException) { throw new SnapshotException("This isn't a Klemme15 snapshot (it isn't a valid .k15 file)."); }
+        catch (Exception e) when (e is InvalidDataException or EndOfStreamException) { throw new SnapshotException(CoreText.T("This isn't a Klemme15 snapshot (it isn't a valid .k15 file).")); }
         catch (Exception e) when (e is NullReferenceException or ArgumentException or InvalidOperationException or NotSupportedException or IOException)
         {
-            throw new SnapshotException("The snapshot is damaged: something it needs is missing.");
+            throw new SnapshotException(CoreText.T("The snapshot is damaged: something it needs is missing."));
         }
     }
 
     /// <summary>Refuses a snapshot with holes where every page expects something, so none of them has to check again.</summary>
     private static CarSnapshot Clean(CarSnapshot s)
     {
-        static void Need(bool there) { if (!there) throw new SnapshotException("The snapshot is damaged: something it needs is missing."); }
+        static void Need(bool there) { if (!there) throw new SnapshotException(CoreText.T("The snapshot is damaged: something it needs is missing.")); }
         Need(s.Scan.Ecus is not null && s.Scan.CheckControl is not null && s.Scan.Backend is not null && s.Scan.CheckControl.All(c => c is { Title: not null }));
         Need(s.Scan.Ecus!.All(e => e is { Ecu: { Id: not null, Name: not null }, Faults: not null } && e.Faults.All(f => f is { Code: not null, Details: not null })));
         Need(s.Scan.Ecus!.Select(e => e.Ecu.Id).Distinct(StringComparer.OrdinalIgnoreCase).Count() == s.Scan.Ecus!.Count);
@@ -237,36 +237,36 @@ public static class SnapshotFile
     {
         using (var zip = new ZipArchive(new MemoryStream(file), ZipArchiveMode.Read))
         {
-            if (zip.Entries.Count > MaxEntries) throw new SnapshotException("The file has too many parts to be a Klemme15 snapshot.");
+            if (zip.Entries.Count > MaxEntries) throw new SnapshotException(CoreText.T("The file has too many parts to be a Klemme15 snapshot."));
             var data = new Dictionary<string, byte[]>();
             long total = 0;
             foreach (var entry in zip.Entries)
             {
                 if (entry.FullName.EndsWith('/')) continue; // a folder
                 if (!AllowedName.IsMatch(entry.FullName)) continue; // unknown parts are ignored, never extracted
-                if (entry.Length > MaxEntryBytes) throw new SnapshotException($"Part {entry.FullName} is too large.");
+                if (entry.Length > MaxEntryBytes) throw new SnapshotException(CoreText.F($"Part {entry.FullName} is too large."));
                 var bytes = ReadLimited(entry, MaxEntryBytes);
                 total += bytes.Length;
-                if (total > MaxTotalBytes) throw new SnapshotException("The file unpacks to more than a snapshot can hold.");
+                if (total > MaxTotalBytes) throw new SnapshotException(CoreText.T("The file unpacks to more than a snapshot can hold."));
                 data[entry.FullName] = bytes;
             }
 
-            if (!data.TryGetValue("manifest.json", out var manifestBytes)) throw new SnapshotException("This isn't a Klemme15 snapshot (no manifest).");
+            if (!data.TryGetValue("manifest.json", out var manifestBytes)) throw new SnapshotException(CoreText.T("This isn't a Klemme15 snapshot (no manifest)."));
             var manifest = Parse<SnapshotManifest>(manifestBytes, "manifest");
-            if (manifest.Format != SnapshotManifest.FormatName) throw new SnapshotException("This isn't a Klemme15 snapshot.");
+            if (manifest.Format != SnapshotManifest.FormatName) throw new SnapshotException(CoreText.T("This isn't a Klemme15 snapshot."));
             if (manifest.Version > SnapshotManifest.CurrentVersion)
-                throw new SnapshotException($"This snapshot was made by a newer Klemme15 ({manifest.App ?? "unknown version"}). Update Klemme15 to open it.");
+                throw new SnapshotException(CoreText.F($"This snapshot was made by a newer Klemme15 ({manifest.App ?? "unknown version"}). Update Klemme15 to open it."));
 
             // Every part must match the checksum the manifest lists: a damaged or edited file is refused.
             foreach (var section in manifest.Sections)
             {
-                if (!data.TryGetValue(section.Name, out var bytes)) throw new SnapshotException($"The snapshot is incomplete: {section.Name} is missing.");
-                if (!Hash(bytes).Equals(section.Sha256, StringComparison.OrdinalIgnoreCase)) throw new SnapshotException($"The snapshot is damaged: {section.Name} doesn't match its checksum.");
+                if (!data.TryGetValue(section.Name, out var bytes)) throw new SnapshotException(CoreText.F($"The snapshot is incomplete: {section.Name} is missing."));
+                if (!Hash(bytes).Equals(section.Sha256, StringComparison.OrdinalIgnoreCase)) throw new SnapshotException(CoreText.F($"The snapshot is damaged: {section.Name} doesn't match its checksum."));
             }
             var listed = manifest.Sections.Select(s => s.Name).ToHashSet();
             foreach (var extra in data.Keys.Where(k => k != "manifest.json" && !listed.Contains(k)).ToList()) data.Remove(extra);
 
-            if (!data.TryGetValue("scan.json", out var scanBytes)) throw new SnapshotException("The snapshot has no scan in it.");
+            if (!data.TryGetValue("scan.json", out var scanBytes)) throw new SnapshotException(CoreText.T("The snapshot has no scan in it."));
             var scan = Parse<VehicleScanResult>(scanBytes, "scan") with { Vin = null };
             var tests = data.Where(kv => kv.Key.StartsWith("tests/", StringComparison.Ordinal)).OrderBy(kv => kv.Key, StringComparer.Ordinal)
                 .Select(kv => Parse<SnapshotTest>(kv.Value, kv.Key)).ToList();
@@ -386,7 +386,7 @@ public static class SnapshotFile
         int n;
         while ((n = s.Read(buffer, 0, buffer.Length)) > 0)
         {
-            if (ms.Length + n > limit) throw new SnapshotException($"Part {entry.FullName} unpacks to more than a snapshot can hold.");
+            if (ms.Length + n > limit) throw new SnapshotException(CoreText.F($"Part {entry.FullName} unpacks to more than a snapshot can hold."));
             ms.Write(buffer, 0, n);
         }
         return ms.ToArray();
@@ -394,7 +394,7 @@ public static class SnapshotFile
 
     private static T Parse<T>(byte[] bytes, string what)
     {
-        try { return JsonSerializer.Deserialize<T>(bytes, Json) ?? throw new SnapshotException($"The snapshot's {what} is empty."); }
-        catch (JsonException e) { throw new SnapshotException($"The snapshot's {what} can't be read: {e.Message}"); }
+        try { return JsonSerializer.Deserialize<T>(bytes, Json) ?? throw new SnapshotException(CoreText.F($"The snapshot's {what} is empty.")); }
+        catch (JsonException e) { throw new SnapshotException(CoreText.F($"The snapshot's {what} can't be read: {e.Message}")); }
     }
 }

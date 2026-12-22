@@ -11,6 +11,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 using System.Net.Sockets;
+using Klemme15.Core;
 
 namespace Klemme15.Protocols.Transport;
 
@@ -54,7 +55,7 @@ public sealed class NetworkTransport : ITransport
     public NetworkTransport(string address)
     {
         if (!TryParse(address, out var host, out var port, out var rfc2217))
-            throw new ArgumentException($"Not a network cable address: {address}. Use rfc2217://host:port or tcp://host:port.");
+            throw new ArgumentException(CoreText.F($"Not a network cable address: {address}. Use rfc2217://host:port or tcp://host:port."));
         _host = host;
         _port = port;
         _rfc2217 = rfc2217;
@@ -92,13 +93,13 @@ public sealed class NetworkTransport : ITransport
             if (!client.ConnectAsync(_host, _port).Wait(TimeSpan.FromSeconds(10)))
             {
                 client.Dispose();
-                throw new IOException($"No answer from {_host}:{_port}. Check the adapter's Wi-Fi and address.");
+                throw new IOException(CoreText.F($"No answer from {_host}:{_port}. Check the adapter's Wi-Fi and address."));
             }
         }
         catch (AggregateException e) when (e.InnerException is SocketException se)
         {
             client.Dispose();
-            throw new IOException($"Can't reach {_host}:{_port}: {se.Message}", se);
+            throw new IOException(CoreText.F($"Can't reach {_host}:{_port}: {se.Message}"), se);
         }
         _client = client;
         _stream = client.GetStream();
@@ -198,12 +199,12 @@ public sealed class NetworkTransport : ITransport
     /// <summary>Reads from the socket into the receive queue. False when nothing arrived in time.</summary>
     private bool Pump(TimeSpan wait)
     {
-        var stream = _stream ?? throw new IOException("The network cable is not connected.");
+        var stream = _stream ?? throw new IOException(CoreText.T("The network cable is not connected."));
         var socket = _client!.Client;
         if (socket.Available == 0 && !socket.Poll((int)Math.Max(0, wait.TotalMicroseconds), SelectMode.SelectRead)) return false;
         var chunk = new byte[4096];
         var read = stream.Read(chunk, 0, chunk.Length);
-        if (read == 0) throw new IOException("The network cable closed the connection.");
+        if (read == 0) throw new IOException(CoreText.T("The network cable closed the connection."));
         Feed(chunk.AsSpan(0, read));
         return true;
     }
@@ -279,7 +280,7 @@ public sealed class NetworkTransport : ITransport
 
     private void Send(ReadOnlySpan<byte> data)
     {
-        var stream = _stream ?? throw new IOException("The network cable is not connected.");
+        var stream = _stream ?? throw new IOException(CoreText.T("The network cable is not connected."));
         byte[][] pending;
         lock (_lock)
         {

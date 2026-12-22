@@ -86,11 +86,11 @@ public sealed record NcsLayout(string Id, Func<NcsSetting, (ushort Block, int Of
     public IReadOnlyList<CodingBlock> Apply(NcsSetting s, string value, IReadOnlyList<CodingBlock> blocks)
     {
         var v = s.Values.FirstOrDefault(x => x.Name.Equals(value, StringComparison.OrdinalIgnoreCase))
-                ?? throw new ArgumentException($"{s.Name} has no value '{value}'.");
+                ?? throw new ArgumentException(CoreText.F($"{s.Name} has no value '{value}'."));
         var (block, offset) = Locate(s);
         var list = blocks.ToList();
         var i = list.FindIndex(b => b.Id == block);
-        if (i < 0 || offset < 0 || offset >= list[i].Data.Length) throw new InvalidOperationException($"{s.Name} points outside the module's coding.");
+        if (i < 0 || offset < 0 || offset >= list[i].Data.Length) throw new InvalidOperationException(CoreText.F($"{s.Name} points outside the module's coding."));
         var data = (byte[])list[i].Data.Clone();
         data[offset] = (byte)(data[offset] & ~s.Mask | Encode(s, v.Data));
         list[i] = new CodingBlock(block, data);
@@ -281,7 +281,7 @@ public sealed record NcsVerification(NcsLayout? Layout, int Compared, int Matche
 
     /// <summary>Matches whose stored bits aren't all zero: zero bytes match "off" values by chance, these don't.</summary>
     public int Informative { get; init; }
-    public string Summary => Layout is null ? "No layout matched." : $"{Matched} of {Compared} settings match ({Layout.Id}).";
+    public string Summary => Layout is null ? CoreText.T("No layout matched.") : CoreText.F($"{Matched} of {Compared} settings match ({Layout.Id}).");
 }
 
 /// <summary>Decodes a module's coding with a module map, and checks the map against an NCS Expert trace.</summary>

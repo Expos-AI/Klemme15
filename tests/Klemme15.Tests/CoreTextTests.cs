@@ -26,11 +26,11 @@ public class CoreTextTests
     private static string Root([System.Runtime.CompilerServices.CallerFilePath] string here = "") =>
         Path.GetFullPath(Path.Combine(Path.GetDirectoryName(here)!, "..", ".."));
 
-    /// <summary>Every text the source passes to CoreText.T or CoreText.F, as it's looked up ($"{rpm:0} rpm" is "{0:0} rpm").</summary>
+    /// <summary>Every text the source passes to CoreText.T, F or Key, as it's looked up ($"{rpm:0} rpm" is "{0:0} rpm").</summary>
     internal static IReadOnlyList<string> TextsIn(string source)
     {
         var found = new List<string>();
-        foreach (Match call in Regex.Matches(source, @"CoreText\.[TF]\(\s*(\$?)"""))
+        foreach (Match call in Regex.Matches(source, @"CoreText\.(?:[TF]|Key|Inline)\(\s*(\$?)"""))
         {
             var interpolated = call.Groups[1].Length > 0;
             var key = new StringBuilder();
@@ -73,8 +73,8 @@ public class CoreTextTests
 
     private static HashSet<string> Texts()
     {
-        var core = Path.Combine(Root(), "src", "Klemme15.Core");
-        var texts = Directory.EnumerateFiles(core, "*.cs", SearchOption.AllDirectories)
+        // Core and everything under it that reports to the owner: the cable, the protocols, EDIABAS mode, the data.
+        var texts = Directory.EnumerateFiles(Path.Combine(Root(), "src"), "*.cs", SearchOption.AllDirectories)
             .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
             .SelectMany(f => TextsIn(File.ReadAllText(f))).ToHashSet(StringComparer.Ordinal);
         // The names a chain gives its measurements head the values it shows.

@@ -359,7 +359,7 @@ public sealed class FaultItemViewModel(Fault fault, EcuDefinition ecu, string? o
     public bool IsStored => !IsActive && !Fault.IsInfo;
     public bool IsInfo => Fault.IsInfo;
 
-    public string StateText => Fault.IsShadow || Fault.IsInfo ? Fault.InfoMemoryLabel : Fault.State switch
+    public string StateText => Fault.IsShadow || Fault.IsInfo ? CoreText.T(Fault.InfoMemoryLabel) : Fault.State switch
     {
         // The MRS3 airbag module's circuit status (issue #40) isn't confirmed on a car yet, so it says so.
         FaultState.Present when Fault.Details.ContainsKey(ClearCheck.CameBack) => Tr.Get("fault.activeCameBack"),
@@ -386,7 +386,7 @@ public sealed class FaultItemViewModel(Fault fault, EcuDefinition ecu, string? o
     private IEnumerable<KeyValuePair<string, string>> StoredDetails =>
         Fault.Details.Where(kv => kv.Key is not (ClearCheck.CameBack or "state"));
 
-    public string Details => string.Join("   ", StoredDetails.Select(kv => $"{kv.Key}: {Klemme15.Data.DbText.T(kv.Value)}"));
+    public string Details => string.Join("   ", StoredDetails.Select(kv => $"{CoreText.T(kv.Key)}: {Klemme15.Data.DbText.T(kv.Value)}"));
     public bool HasDetails => StoredDetails.Any();
 
     public MarkerViewModel? Marker { get; set; }

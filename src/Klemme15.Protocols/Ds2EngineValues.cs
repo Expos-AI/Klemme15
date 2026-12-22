@@ -45,14 +45,14 @@ public static class Ds2EngineValues
 
     private static readonly Value[] Ms42 =
     [
-        new("rpm", "Engine speed (DS2)", "rpm", 1, 2, 1, 0, 0, 8000),
-        new("speed", "Vehicle speed (DS2)", "km/h", 3, 1, 1, 0, 0, 260),
-        new("iat", "Intake air temperature (DS2)", "°C", 8, 1, 0.75, -48, -40, 120),
-        new("coolant", "Coolant temperature (DS2)", "°C", 9, 1, 0.75, -48, -40, 130),
-        new("oil", "Oil temperature (DS2)", "°C", 10, 1, 0.7961, -48, -40, 160),
-        new("coolant-out", "Radiator outlet temperature (DS2)", "°C", 11, 1, 0.75, -48, -40, 130),
-        new("timing", "Ignition timing (DS2)", "°", 12, 1, 0.375, -60, -20, 60),
-        new("voltage", "Battery voltage (DS2)", "V", 21, 1, 0.10196, 0, 0, 18),
+        new("rpm", CoreText.Key("Engine speed (DS2)"), "rpm", 1, 2, 1, 0, 0, 8000),
+        new("speed", CoreText.Key("Vehicle speed (DS2)"), "km/h", 3, 1, 1, 0, 0, 260),
+        new("iat", CoreText.Key("Intake air temperature (DS2)"), "°C", 8, 1, 0.75, -48, -40, 120),
+        new("coolant", CoreText.Key("Coolant temperature (DS2)"), "°C", 9, 1, 0.75, -48, -40, 130),
+        new("oil", CoreText.Key("Oil temperature (DS2)"), "°C", 10, 1, 0.7961, -48, -40, 160),
+        new("coolant-out", CoreText.Key("Radiator outlet temperature (DS2)"), "°C", 11, 1, 0.75, -48, -40, 130),
+        new("timing", CoreText.Key("Ignition timing (DS2)"), "°", 12, 1, 0.375, -60, -20, 60),
+        new("voltage", CoreText.Key("Battery voltage (DS2)"), "V", 21, 1, 0.10196, 0, 0, 18),
     ];
 
     public static IReadOnlyList<LiveParameter> Parameters { get; } = Ms42.Select(v => new LiveParameter
@@ -67,8 +67,8 @@ public static class Ds2EngineValues
 
     public static bool IsDs2(LiveParameter p) => p.Source.StartsWith(Prefix, StringComparison.Ordinal);
 
-    public const string UnknownEngine =
-        "only known for the MS42 engine computer (part 7500255) so far";
+    public static string UnknownEngine =>
+        CoreText.T("only known for the MS42 engine computer (part 7500255) so far");
 
     /// <summary>
     /// The value from a status answer (status byte first), or null when the answer is too short or not accepted.

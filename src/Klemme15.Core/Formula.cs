@@ -39,12 +39,12 @@ public sealed class Formula
     /// <summary>Reads a formula. Throws <see cref="FormatException"/> saying, in plain words, what's wrong with it.</summary>
     public static Formula Parse(string text)
     {
-        if (string.IsNullOrWhiteSpace(text)) throw new FormatException("The formula is empty.");
-        if (text.Length > 500) throw new FormatException("That formula is too long (500 characters at most).");
+        if (string.IsNullOrWhiteSpace(text)) throw new FormatException(CoreText.T("The formula is empty."));
+        if (text.Length > 500) throw new FormatException(CoreText.T("That formula is too long (500 characters at most)."));
         var parser = new Parser(text);
         var root = parser.Expression();
         parser.SkipSpace();
-        if (!parser.AtEnd) throw new FormatException($"Klemme15 didn't understand the formula from \"{text[parser.Position..]}\".");
+        if (!parser.AtEnd) throw new FormatException(CoreText.F($"Klemme15 didn't understand the formula from \"{text[parser.Position..]}\"."));
         return new Formula(text.Trim(), root, parser.References.Distinct(StringComparer.OrdinalIgnoreCase).ToList());
     }
 
@@ -142,7 +142,7 @@ public sealed class Formula
 
         public Node Expression()
         {
-            if (++_depth > 50) throw new FormatException("That formula has too many brackets inside each other.");
+            if (++_depth > 50) throw new FormatException(CoreText.T("That formula has too many brackets inside each other."));
             var node = Term();
             while (true)
             {
@@ -182,21 +182,21 @@ public sealed class Formula
         private Node Primary()
         {
             SkipSpace();
-            if (AtEnd) throw new FormatException("The formula ends too early: a number, a {value} or a bracket is missing at the end.");
+            if (AtEnd) throw new FormatException(CoreText.F($"The formula ends too early: a number, a {"{" + CoreText.T("value") + "}"} or a bracket is missing at the end."));
             var c = text[Position];
             if (c == '(')
             {
                 Position++;
                 var inner = Expression();
-                if (!Take(')')) throw new FormatException("A closing bracket ) is missing.");
+                if (!Take(')')) throw new FormatException(CoreText.T("A closing bracket ) is missing."));
                 return inner;
             }
             if (c == '{')
             {
                 var end = text.IndexOf('}', Position + 1);
-                if (end < 0) throw new FormatException("A closing brace } is missing after a value's name.");
+                if (end < 0) throw new FormatException(CoreText.T("A closing brace } is missing after a value's name."));
                 var name = text[(Position + 1)..end].Trim();
-                if (name.Length == 0) throw new FormatException("There's an empty {} in the formula: put a value's name inside, like {Engine speed}.");
+                if (name.Length == 0) throw new FormatException(CoreText.F($"There's an empty {"{}"} in the formula: put a value's name inside, like {"{" + CoreText.T("Engine speed") + "}"}."));
                 Position = end + 1;
                 References.Add(name);
                 return new Reference(name);
@@ -206,7 +206,7 @@ public sealed class Formula
                 var start = Position;
                 while (!AtEnd && (char.IsDigit(text[Position]) || text[Position] == '.')) Position++;
                 if (!double.TryParse(text[start..Position], NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var value))
-                    throw new FormatException($"\"{text[start..Position]}\" isn't a number (use a point for decimals, like 14.7).");
+                    throw new FormatException(CoreText.F($"\"{text[start..Position]}\" isn't a number (use a point for decimals, like 14.7)."));
                 return new Number(value);
             }
             if (char.IsLetter(c))
@@ -215,18 +215,18 @@ public sealed class Formula
                 while (!AtEnd && char.IsLetter(text[Position])) Position++;
                 var name = text[start..Position].ToLowerInvariant();
                 if (!Functions.TryGetValue(name, out var count))
-                    throw new FormatException($"\"{text[start..Position]}\" isn't something a formula can use. Put a value's name in braces, like {{{text[start..Position]}}}, or use abs, min, max, round, sqrt or avg.");
-                if (!Take('(')) throw new FormatException($"{name} needs brackets, like {name}(...).");
+                    throw new FormatException(CoreText.F($"\"{text[start..Position]}\" isn't something a formula can use. Put a value's name in braces, like {"{" + text[start..Position] + "}"}, or use abs, min, max, round, sqrt or avg."));
+                if (!Take('(')) throw new FormatException(CoreText.F($"{name} needs brackets, like {name}(...)."));
                 var args = new List<Node> { Expression() };
                 while (Take(',')) args.Add(Expression());
-                if (!Take(')')) throw new FormatException($"A closing bracket ) is missing after {name}(...).");
+                if (!Take(')')) throw new FormatException(CoreText.F($"A closing bracket ) is missing after {name}(...)."));
                 if (args.Count < count.Min || args.Count > count.Max)
                     throw new FormatException(count.Min == count.Max
-                        ? $"{name} takes {count.Min} value."
-                        : $"{name} takes {count.Min} to {count.Max} values.");
+                        ? CoreText.F($"{name} takes {count.Min} value.")
+                        : CoreText.F($"{name} takes {count.Min} to {count.Max} values."));
                 return new Call(name, args);
             }
-            throw new FormatException($"Klemme15 didn't understand \"{c}\" in the formula.");
+            throw new FormatException(CoreText.F($"Klemme15 didn't understand \"{c}\" in the formula."));
         }
     }
 }

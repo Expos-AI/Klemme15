@@ -318,11 +318,11 @@ public static class ServiceRunner
         foreach (var input in f.Inputs)
         {
             if (!values.TryGetValue(input.Id, out var v) || string.IsNullOrWhiteSpace(v)) return DbText.F("Choose or enter: {0}.", input.Label);
-            if (input.IsChoice && input.Choices.All(c => c.Value != v)) return $"'{v}' isn't one of the choices for {input.Label}.";
+            if (input.IsChoice && input.Choices.All(c => c.Value != v)) return CoreText.F($"'{v}' isn't one of the choices for {input.Label}.");
             if (!input.IsChoice && input.Pattern is { } pattern && !System.Text.RegularExpressions.Regex.IsMatch(v.Trim(), pattern))
                 return (input.Hint is null ? DbText.F("That doesn't look right for {0}.", input.Label) : DbText.F("That doesn't look right for {0}: {1}", input.Label, input.Hint));
             if (impl is not null && !impl.Supports(input.Id, v))
-                return $"'{input.Choices.FirstOrDefault(c => c.Value == v)?.Label ?? v}' isn't available on this module version.";
+                return CoreText.F($"'{input.Choices.FirstOrDefault(c => c.Value == v)?.Label ?? v}' isn't available on this module version.");
         }
         return null;
     }
@@ -445,7 +445,7 @@ public static class ServiceRunner
                         while (DateTime.UtcNow < until)
                         {
                             var left = (int)Math.Ceiling((until - DateTime.UtcNow).TotalSeconds);
-                            progress?.Report($"{step.Say ?? "Running"} ({left} s left)");
+                            progress?.Report(CoreText.F($"{step.Say ?? CoreText.T("Running")} ({left} s left)"));
                             await Task.Delay(TimeSpan.FromMilliseconds(Math.Min(1000, Math.Max(50, (until - DateTime.UtcNow).TotalMilliseconds))), ct);
                         }
                     }
@@ -462,20 +462,20 @@ public static class ServiceRunner
                     progress?.Report(step.Say ?? (sequence.Count > 1 ? DbText.F("Step {0} of {1}", i + 1, sequence.Count) : DbText.T("Sending the request...")));
                     started = true;
                     var reply = await raw.RequestAsync(ecu, step.Send, ct) ?? throw new DiagnosticException(DbText.T("No reply from the module."));
-                    details.Add($"Sent {Convert.ToHexString(step.Send)}, reply {Convert.ToHexString(reply)}");
+                    details.Add(CoreText.F($"Sent {Convert.ToHexString(step.Send)}, reply {Convert.ToHexString(reply)}"));
                     if (reply.Length >= 3 && reply[0] == 0x7F)
                         throw new RefusedException(ModuleRefusals.FromCode(reply[2]), DbText.F("The module refused ({0}).", NegativeResponse(reply[2])));
                     if (step.Expect is { } expect && !reply.AsSpan().StartsWith(expect))
                         throw new DiagnosticException(DbText.T("The module's reply wasn't the expected confirmation."));
                     if (step.Show && reply.Length > step.Send.Length)
-                        details.Add($"Module reports: {Convert.ToHexString(reply.AsSpan(Math.Min(reply.Length, step.Send.Length)))}");
+                        details.Add(CoreText.F($"Module reports: {Convert.ToHexString(reply.AsSpan(Math.Min(reply.Length, step.Send.Length)))}"));
                     if (step.Wait > 0)
                     {
                         var until = DateTime.UtcNow.AddSeconds(step.Wait);
                         while (DateTime.UtcNow < until)
                         {
                             var left = (int)Math.Ceiling((until - DateTime.UtcNow).TotalSeconds);
-                            progress?.Report($"{step.Say ?? "Running"} ({left} s left)");
+                            progress?.Report(CoreText.F($"{step.Say ?? CoreText.T("Running")} ({left} s left)"));
                             await Task.Delay(TimeSpan.FromMilliseconds(Math.Min(1000, Math.Max(50, (until - DateTime.UtcNow).TotalMilliseconds))), ct);
                         }
                     }
@@ -569,13 +569,13 @@ public static class ServiceRunner
 
     internal static string NegativeResponse(byte code) => code switch
     {
-        0x10 => "general reject",
-        0x11 => "service not supported",
-        0x12 => "not supported in this form",
-        0x22 => "conditions not correct (check ignition, engine, voltage)",
-        0x31 => "request out of range",
-        0x33 => "security access denied",
-        0x78 => "still busy",
-        _ => $"code 0x{code:X2}",
+        0x10 => CoreText.T("general reject"),
+        0x11 => CoreText.T("service not supported"),
+        0x12 => CoreText.T("not supported in this form"),
+        0x22 => CoreText.T("conditions not correct (check ignition, engine, voltage)"),
+        0x31 => CoreText.T("request out of range"),
+        0x33 => CoreText.T("security access denied"),
+        0x78 => CoreText.T("still busy"),
+        _ => CoreText.F($"code 0x{code:X2}"),
     };
 }

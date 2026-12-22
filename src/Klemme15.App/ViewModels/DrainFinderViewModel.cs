@@ -95,7 +95,7 @@ public sealed class DrainFinderViewModel : ViewModelBase
             foreach (var s in BatteryDrain.Hunt(_session.Vehicle?.Id)) Steps.Add(new DrainStepViewModel(n++, s));
         }
         if (string.IsNullOrEmpty(_volts) && _session.LastScan?.BatteryVoltage is { } v and < 13.0)
-            _volts = v.ToString("0.0#", CultureInfo.InvariantCulture);
+            _volts = v.ToString("0.0#", CultureInfo.CurrentCulture);
         Raise(nameof(HasClues)); Raise(nameof(CluesHeadline)); Raise(nameof(RestingVolts));
         Recalculate();
     }

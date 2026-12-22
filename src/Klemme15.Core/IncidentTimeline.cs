@@ -73,7 +73,7 @@ public static class IncidentTimeline
             foreach (var f in e.Faults.Where(f => !f.IsInfo && !f.IsShadow))
             {
                 if (f.Details.TryGetValue("Mileage", out var text) && MileageReader.Parse(text) is { } km)
-                    faults.Add(new(e.Ecu.Name, f.Code, f.DisplayDescription, f.State == FaultState.Present, km, FaultTriage.IsSupply(f)));
+                    faults.Add(new(e.Ecu.Name, f.Code, f.ShownDescription, f.State == FaultState.Present, km, FaultTriage.IsSupply(f)));
                 else without++;
             }
 

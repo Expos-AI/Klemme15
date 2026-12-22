@@ -42,7 +42,7 @@ public static class ModuleRefusals
         if (m.Contains("GENERAL_REJECT")) return RefusalKind.GeneralReject;
         if (m.Contains("CONDITIONS_NOT_CORRECT") || m.Contains("SEQUENCE_ERROR")) return RefusalKind.Conditions;
         if (m.Contains("NOT_SUPPORTED")) return RefusalKind.NotSupported;
-        if (m.Contains("BUSY") || m.Contains("RESPONSE_PENDING")) return RefusalKind.Busy;
+        if (m.Contains("BUSY") || m.Contains("BESCHÄFTIGT") || m.Contains("RESPONSE_PENDING")) return RefusalKind.Busy;
         if (m.Contains("ROUTINE_NOT_COMPLETE")) return RefusalKind.NotFinished;
         if (m.Contains("OUT_OF_RANGE")) return RefusalKind.OutOfRange;
         if (m.Contains("SECURITY_ACCESS") || m.Contains("INVALID_KEY") || m.Contains("EXCEED_NUMBER_OF_ATTEMPTS") || m.Contains("TIME_DELAY")) return RefusalKind.Security;

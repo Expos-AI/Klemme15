@@ -47,8 +47,8 @@ public sealed record TriggerCapture(TriggerEvent Event, IReadOnlyList<DatalogFra
         {
             Created = Event.At,
             Trigger = Event,
-            Note = $"Ghost Hunter caught: {Event.Title} ({Event.Rule}) at {Event.At.LocalDateTime:HH:mm:ss}" +
-                   (Event.Partial ? ". Watching stopped before the full time after the event was recorded." : "."),
+            Note = CoreText.F($"Ghost Hunter caught: {CoreText.T(Event.Title)} ({Event.Rule}) at {Event.At.LocalDateTime:HH:mm:ss}") +
+                   (Event.Partial ? CoreText.T(". Watching stopped before the full time after the event was recorded.") : "."),
         },
     };
 }
@@ -58,20 +58,34 @@ public static class SignalLabels
 {
     private static readonly Dictionary<string, (string Name, string Unit, int Order)> Known = new()
     {
-        ["rpm"] = ("Engine speed", "rpm", 0), ["speed"] = ("Vehicle speed", "km/h", 1), ["coolant"] = ("Coolant temperature", "°C", 2),
-        ["voltage"] = ("Battery voltage", "V", 3), ["load"] = ("Engine load", "%", 4), ["maf"] = ("Air mass", "g/s", 5),
-        ["iat"] = ("Intake air", "°C", 6), ["throttle"] = ("Throttle", "%", 7), ["map"] = ("Manifold pressure", "kPa", 8),
-        ["stft1"] = ("Short-term trim bank 1", "%", 9), ["ltft1"] = ("Long-term trim bank 1", "%", 10),
-        ["stft2"] = ("Short-term trim bank 2", "%", 11), ["ltft2"] = ("Long-term trim bank 2", "%", 12),
-        ["oiltemp"] = ("Oil temperature", "°C", 13), ["timing"] = ("Ignition timing", "°", 14),
-        ["stftmax"] = ("Short-term trim, leaner bank", "%", 15), ["stftmin"] = ("Short-term trim, richer bank", "%", 16),
-        ["roughratio"] = ("Roughest cylinder vs the rest", "×", 17), ["roughcyl"] = ("Roughest cylinder", "", 18),
-        ["idle_target"] = ("Idle target speed", "rpm", 19), ["ac"] = ("Air conditioning on (1 = on)", "", 20),
-        ["ac_compressor"] = ("AC compressor engaged (1 = yes)", "", 21),
+        ["rpm"] = (CoreText.Key("Engine speed"), "rpm", 0), ["speed"] = (CoreText.Key("Vehicle speed"), "km/h", 1), ["coolant"] = (CoreText.Key("Coolant temperature"), "°C", 2),
+        ["voltage"] = (CoreText.Key("Battery voltage"), "V", 3), ["load"] = (CoreText.Key("Engine load"), "%", 4), ["maf"] = (CoreText.Key("Air mass"), "g/s", 5),
+        ["iat"] = (CoreText.Key("Intake air"), "°C", 6), ["throttle"] = (CoreText.Key("Throttle"), "%", 7), ["map"] = (CoreText.Key("Manifold pressure"), "kPa", 8),
+        ["stft1"] = (CoreText.Key("Short-term trim bank 1"), "%", 9), ["ltft1"] = (CoreText.Key("Long-term trim bank 1"), "%", 10),
+        ["stft2"] = (CoreText.Key("Short-term trim bank 2"), "%", 11), ["ltft2"] = (CoreText.Key("Long-term trim bank 2"), "%", 12),
+        ["oiltemp"] = (CoreText.Key("Oil temperature"), "°C", 13), ["timing"] = (CoreText.Key("Ignition timing"), "°", 14),
+        ["stftmax"] = (CoreText.Key("Short-term trim, leaner bank"), "%", 15), ["stftmin"] = (CoreText.Key("Short-term trim, richer bank"), "%", 16),
+        ["roughratio"] = (CoreText.Key("Roughest cylinder vs the rest"), "×", 17), ["roughcyl"] = (CoreText.Key("Roughest cylinder"), "", 18),
+        ["idle_target"] = (CoreText.Key("Idle target speed"), "rpm", 19), ["ac"] = (CoreText.Key("Air conditioning on (1 = on)"), "", 20),
+        ["ac_compressor"] = (CoreText.Key("AC compressor engaged (1 = yes)"), "", 21),
     };
 
     public static string Name(string id) =>
         Known.TryGetValue(id, out var k) ? k.Name : id.StartsWith("rough", StringComparison.Ordinal) ? $"Cylinder {id[5..]} roughness" : id;
+
+    /// <summary>The name as shown on screen. <see cref="Name"/> heads the columns of recordings, so that one stays English.</summary>
+    public static string Shown(string id) =>
+        id.StartsWith("rough", StringComparison.Ordinal) && !Known.ContainsKey(id) ? CoreText.F($"Cylinder {id[5..]} roughness") : CoreText.T(Name(id));
+
+    /// <summary>The shown name in the middle of a sentence.</summary>
+    public static string Inline(string id) => CoreText.Translated ? Shown(id) : Name(id).ToLowerInvariant();
+
+    /// <summary>A recording's column name ("Coolant temperature", "Cylinder 3 roughness") as shown on screen.</summary>
+    public static string ShownColumn(string name) =>
+        name.StartsWith("Cylinder ", StringComparison.Ordinal) && name.EndsWith(" roughness", StringComparison.Ordinal) && name.Length > 19
+            ? CoreText.F($"Cylinder {name[9..^10]} roughness") : CoreText.T(name);
+
+    public static string ShownHeader(string id) => Unit(id).Length > 0 ? $"{Shown(id)} ({DisplayUnits.Name(Unit(id))})" : Shown(id);
 
     public static string Unit(string id) => Known.TryGetValue(id, out var k) ? k.Unit : "";
 

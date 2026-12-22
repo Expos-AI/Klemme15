@@ -112,6 +112,7 @@ public sealed class ReadingItemViewModel : ViewModelBase
         || Title.Contains(filter, StringComparison.OrdinalIgnoreCase)
         || Job.Contains(filter, StringComparison.OrdinalIgnoreCase)
         || Group.Contains(filter, StringComparison.OrdinalIgnoreCase)
+        || CoreText.T(Group).Contains(filter, StringComparison.OrdinalIgnoreCase)
         || (Reading.Comment?.Contains(filter, StringComparison.OrdinalIgnoreCase) ?? false);
 }
 
@@ -342,7 +343,7 @@ public sealed class ReadingsViewModel : PageViewModel
         foreach (var name in ReadingLabels.GroupOrder)
         {
             var items = visible.Where(i => i.Group == name).OrderBy(i => i.Title, StringComparer.CurrentCultureIgnoreCase).ToList();
-            if (items.Count > 0) Groups.Add(new ReadingGroupViewModel(name, items));
+            if (items.Count > 0) Groups.Add(new ReadingGroupViewModel(CoreText.T(name), items));
         }
     }
 

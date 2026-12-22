@@ -11,6 +11,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 using System.Text.RegularExpressions;
+using Klemme15.Core;
 
 namespace Klemme15.Data;
 
@@ -23,24 +24,24 @@ public static class ReadingLabels
     /// <summary>Groups in display order; first match on the job name (and comment) wins.</summary>
     private static readonly (string Group, Regex Match)[] Groups =
     [
-        ("Oxygen sensors and mixture", R(@"L_?SONDE|LAMBDA|LSH|LSU|GEMISCH|\bLS\b|LS[ _-]?HEIZ|NERNST|\bADD\b|STATUS_ADD|STATUS_INT|ADAPTION_GEMISCH|INTEGRATOR|TRIM")),
-        ("Misfires and smooth running", R(@"LAUFRUHE|\bAUSSETZER|VERBRENNUNGSAUSSETZ|\bLRP|MISFIRE|SEGMENTZEIT|\bLUR\b")),
-        ("VANOS and camshafts", R(@"VANOS|NOCKEN|\bENWS|\bANWS|^NW|_NW|EXZENTER|\bVVT|VALVETRONIC|\bEXWE")),
-        ("Ignition and knock", R(@"KLOPF|^KB\d|ZUEND|^ZW_|^ZS\d|IGNITION")),
-        ("Fuel system", R(@"^EV\d|INJEKT|KRAFTSTOFF|^EKP|RAIL|^HDP|MENGEN|TANK|^DMTL|^TEV|EINSPRITZ")),
-        ("Intake, exhaust, throttle and pedal", R(@"ABGAS|^AGK|PEDAL|FAHRERWUNSCH|LUFTFUELLUNG|DROSSEL|^DK|_DK|^PWG|^FWV|^LMM|^HFM|LUFTMASSE|SAUG|^DISA|ANSAUG|AN_LUFT|LADEDRUCK|^SDF|BOOST|WASTEGATE|^UDF|UMGEBUNGSDRUCK|^SLP|^SLV|SEKUNDAER")),
-        ("Switches and states", R(@"SCHALTER|TASTER|DIGITAL|FUNKTION|BETRIEBSZUST|^STATE|^SPT$|^TTEMP|^ODS$|OELDRUCKSCH")),
-        ("Engine oil", R(@"OELSTAND|OELNIVEAU|OELWECHSEL|OELQUAL|OELDRUCK|OELZUSTAND|\bOEL\b|^OEL|^ODS$")),
-        ("Temperatures", R(@"TEMP|THERMOSTAT|^KFT|KUEHL|^TKA|^TOEL")),
-        ("Battery, alternator and power", R(@"^UBAT|BATTERIE|SPANNUNG|^IBS|GENERATOR|DFMONITOR|STROM|^BSD|ENERGIE|KL15|KL30|KLEMME|^SR$|STARTRELAIS")),
-        ("Wheels, brakes and stability", R(@"^RAD|RADGESCHW|RADDREHZ|BREMS|^BLS|^BLTS|DRUCK_HZ|GIER|QUER|LENKW|^LWS|^DSC|^ABS")),
-        ("Gearbox and clutch", R(@"GETRIEBE|^GANG|^KUP|KUPPLUNG|WAHL|^EGS|WANDLER")),
-        ("Lights and warning lamps", R(@"LICHT|LAMPE|LEUCHTE|BLINK|SCHEINW|XENON|^LED|^MIL$|^EML$|^FGRL")),
-        ("Climate, fans and comfort", R(@"KLIMA|GEBLAESE|HEIZ|KOMPRESSOR|^KOREL|LUEFTER|^EBL|SITZ|FENSTER|SPIEGEL|TUER|^ZV_|VERRIEGEL")),
-        ("Counters and identification", R(@"ZAEHLER|STUNDEN|KM_|KILOMETER|IDENT|NUMMER|VERSION|CODIER")),
+        (CoreText.Key("Oxygen sensors and mixture"), R(@"L_?SONDE|LAMBDA|LSH|LSU|GEMISCH|\bLS\b|LS[ _-]?HEIZ|NERNST|\bADD\b|STATUS_ADD|STATUS_INT|ADAPTION_GEMISCH|INTEGRATOR|TRIM")),
+        (CoreText.Key("Misfires and smooth running"), R(@"LAUFRUHE|\bAUSSETZER|VERBRENNUNGSAUSSETZ|\bLRP|MISFIRE|SEGMENTZEIT|\bLUR\b")),
+        (CoreText.Key("VANOS and camshafts"), R(@"VANOS|NOCKEN|\bENWS|\bANWS|^NW|_NW|EXZENTER|\bVVT|VALVETRONIC|\bEXWE")),
+        (CoreText.Key("Ignition and knock"), R(@"KLOPF|^KB\d|ZUEND|^ZW_|^ZS\d|IGNITION")),
+        (CoreText.Key("Fuel system"), R(@"^EV\d|INJEKT|KRAFTSTOFF|^EKP|RAIL|^HDP|MENGEN|TANK|^DMTL|^TEV|EINSPRITZ")),
+        (CoreText.Key("Intake, exhaust, throttle and pedal"), R(@"ABGAS|^AGK|PEDAL|FAHRERWUNSCH|LUFTFUELLUNG|DROSSEL|^DK|_DK|^PWG|^FWV|^LMM|^HFM|LUFTMASSE|SAUG|^DISA|ANSAUG|AN_LUFT|LADEDRUCK|^SDF|BOOST|WASTEGATE|^UDF|UMGEBUNGSDRUCK|^SLP|^SLV|SEKUNDAER")),
+        (CoreText.Key("Switches and states"), R(@"SCHALTER|TASTER|DIGITAL|FUNKTION|BETRIEBSZUST|^STATE|^SPT$|^TTEMP|^ODS$|OELDRUCKSCH")),
+        (CoreText.Key("Engine oil"), R(@"OELSTAND|OELNIVEAU|OELWECHSEL|OELQUAL|OELDRUCK|OELZUSTAND|\bOEL\b|^OEL|^ODS$")),
+        (CoreText.Key("Temperatures"), R(@"TEMP|THERMOSTAT|^KFT|KUEHL|^TKA|^TOEL")),
+        (CoreText.Key("Battery, alternator and power"), R(@"^UBAT|BATTERIE|SPANNUNG|^IBS|GENERATOR|DFMONITOR|STROM|^BSD|ENERGIE|KL15|KL30|KLEMME|^SR$|STARTRELAIS")),
+        (CoreText.Key("Wheels, brakes and stability"), R(@"^RAD|RADGESCHW|RADDREHZ|BREMS|^BLS|^BLTS|DRUCK_HZ|GIER|QUER|LENKW|^LWS|^DSC|^ABS")),
+        (CoreText.Key("Gearbox and clutch"), R(@"GETRIEBE|^GANG|^KUP|KUPPLUNG|WAHL|^EGS|WANDLER")),
+        (CoreText.Key("Lights and warning lamps"), R(@"LICHT|LAMPE|LEUCHTE|BLINK|SCHEINW|XENON|^LED|^MIL$|^EML$|^FGRL")),
+        (CoreText.Key("Climate, fans and comfort"), R(@"KLIMA|GEBLAESE|HEIZ|KOMPRESSOR|^KOREL|LUEFTER|^EBL|SITZ|FENSTER|SPIEGEL|TUER|^ZV_|VERRIEGEL")),
+        (CoreText.Key("Counters and identification"), R(@"ZAEHLER|STUNDEN|KM_|KILOMETER|IDENT|NUMMER|VERSION|CODIER")),
     ];
 
-    public const string OtherGroup = "Other readings";
+    public static string OtherGroup { get; } = CoreText.Key("Other readings");
 
     public static IReadOnlyList<string> GroupOrder { get; } = [.. Groups.Select(g => g.Group), OtherGroup];
 

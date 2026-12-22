@@ -108,7 +108,7 @@ vm.Faults.Purchase.ReadMileageCommand.Execute(null);
 WaitUntil(() => vm.Faults.Purchase.HasMileage, 5000);
 Pump(200);
 Shot("39-mileage-check");
-if (!vm.Faults.Purchase.Items.Any(i => i.Title == "Mileage doesn't add up")) problems.Add("39-mileage-check: the wound-back odometer wasn't flagged");
+if (!vm.Faults.Purchase.Items.Any(i => i.Title == Klemme15.Core.CoreText.T("Mileage doesn't add up"))) problems.Add("39-mileage-check: the wound-back odometer wasn't flagged");
 vm.Faults.Purchase.IsOpen = false;
 // What a cut-off job looks like: the banner that says what happened and what to do.
 vm.Session.Journal.Begin(new Klemme15.Core.RunningOperation

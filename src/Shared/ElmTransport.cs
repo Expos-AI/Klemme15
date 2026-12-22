@@ -48,14 +48,14 @@ public sealed class ElmTransport(string portName, int baudRate = 38400) : ITrans
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or InvalidOperationException)
         {
             Close();
-            throw new DiagnosticException($"Klemme15 couldn't open {portName} ({e.Message}). Check it's the adapter's port (for Bluetooth, the outgoing one) and that no other program has it open.");
+            throw new DiagnosticException(CoreText.F($"Klemme15 couldn't open {portName} ({e.Message}). Check it's the adapter's port (for Bluetooth, the outgoing one) and that no other program has it open."));
         }
         _stream = new PortStream(_port);
         _elm = new EdElmInterface(null, _stream, _stream);
         if (!_elm.Elm327Init())
         {
             Close();
-            throw new DiagnosticException($"The adapter on {portName} didn't answer like an ELM327. Check it's switched on and paired, and try again; some cheap clones can't do BMW's D-CAN, and another adapter often works.");
+            throw new DiagnosticException(CoreText.F($"The adapter on {portName} didn't answer like an ELM327. Check it's switched on and paired, and try again; some cheap clones can't do BMW's D-CAN, and another adapter often works."));
         }
     }
 
@@ -79,7 +79,7 @@ public sealed class ElmTransport(string portName, int baudRate = 38400) : ITrans
 
     public void Write(ReadOnlySpan<byte> data)
     {
-        if (_elm is not { } elm) throw new DiagnosticException("The ELM327 adapter isn't connected.");
+        if (_elm is not { } elm) throw new DiagnosticException(CoreText.T("The ELM327 adapter isn't connected."));
         var telegram = data.ToArray();
         // The adapter takes one request at a time; wait briefly if it's still busy with the last.
         for (var i = 0; i < 50 && !elm.InterfaceSendData(telegram, telegram.Length, false, 0); i++) Thread.Sleep(20);

@@ -25,9 +25,9 @@ public sealed record PurchaseReport(IReadOnlyList<PurchaseItem> Items, IReadOnly
 {
     public int Warnings => Items.Count(i => i.Level == CheckLevel.Warn);
     public int Questions => Items.Count(i => i.Level == CheckLevel.Ask);
-    public string Headline => Warnings > 0 ? $"{Warnings} thing{(Warnings == 1 ? "" : "s")} to have checked before buying"
-        : Questions > 0 ? $"Nothing alarming; {Questions} question{(Questions == 1 ? "" : "s")} for the seller"
-        : "Nothing alarming in what Klemme15 could read";
+    public string Headline => Warnings > 0 ? Warnings == 1 ? CoreText.T("1 thing to have checked before buying") : CoreText.F($"{Warnings} things to have checked before buying")
+        : Questions > 0 ? Questions == 1 ? CoreText.T("Nothing alarming; 1 question for the seller") : CoreText.F($"Nothing alarming; {Questions} questions for the seller")
+        : CoreText.T("Nothing alarming in what Klemme15 could read");
 }
 
 /// <summary>
@@ -43,7 +43,7 @@ public static class PurchaseCheck
         IReadOnlyList<MileageRecord>? stored = null, bool miles = false)
     {
         var items = new List<PurchaseItem>();
-        var notChecked = new List<string> { "Rust, leaks, tyres, brakes and suspension wear: look at the car, or have a workshop inspect it." };
+        var notChecked = new List<string> { CoreText.T("Rust, leaks, tyres, brakes and suspension wear: look at the car, or have a workshop inspect it.") };
         var answered = scan.Ecus.Where(e => e.Status is EcuScanStatus.Ok or EcuScanStatus.Faults).ToList();
         var faults = answered.SelectMany(e => e.Faults.Select(f => (e.Ecu, Fault: f, Verdict: FaultTriage.Assess(f)))).ToList();
 
@@ -60,51 +60,51 @@ public static class PurchaseCheck
         {
             var safety = group.Key is "Safety" or "Chassis";
             items.Add(new(safety ? CheckLevel.Warn : CheckLevel.Ask,
-                $"{group.Count()} active fault{(group.Count() == 1 ? "" : "s")} in {group.Key.ToLowerInvariant()} modules",
-                string.Join("; ", group.Take(4).Select(x => $"{ShortName(x.Ecu)} {x.Fault.Code}: {x.Fault.DisplayDescription.TrimEnd('.', ' ')}")) +
-                (safety ? ". Airbag, brake and stability faults are safety items: have them fixed or priced before buying." : ". Ask the seller about them, or price the repair in.")));
+                group.Count() == 1 ? CoreText.F($"1 active fault in {CoreText.T(group.Key.ToLowerInvariant())} modules") : CoreText.F($"{group.Count()} active faults in {CoreText.T(group.Key.ToLowerInvariant())} modules"),
+                string.Join("; ", group.Take(4).Select(x => $"{ShortName(x.Ecu)} {x.Fault.Code}: {x.Fault.ShownDescription.TrimEnd('.', ' ')}")) +
+                (safety ? CoreText.T(". Airbag, brake and stability faults are safety items: have them fixed or priced before buying.") : CoreText.T(". Ask the seller about them, or price the repair in."))));
         }
         if (active.Count == 0)
-            items.Add(new(CheckLevel.Good, "No active faults", faults.Count == 0 ? "No module has any fault stored." : "Nothing is wrong right now; stored entries are history."));
+            items.Add(new(CheckLevel.Good, CoreText.T("No active faults"), faults.Count == 0 ? CoreText.T("No module has any fault stored.") : CoreText.T("Nothing is wrong right now; stored entries are history.")));
 
         // 3. Memories that look freshly cleared: every module empty and almost no dash history.
         var history = scan.CheckControl.Count(m => !m.Active);
         if (answered.Count >= 5 && faults.Count == 0 && history <= 1)
-            items.Add(new(CheckLevel.Ask, "Fault memories look recently cleared",
-                "Every module is empty and the cluster remembers almost no warnings. That's normal right after a service or a battery change, but sellers sometimes clear codes to hide a problem. Ask when and why, and check again after a long test drive."));
+            items.Add(new(CheckLevel.Ask, CoreText.T("Fault memories look recently cleared"),
+                CoreText.T("Every module is empty and the cluster remembers almost no warnings. That's normal right after a service or a battery change, but sellers sometimes clear codes to hide a problem. Ask when and why, and check again after a long test drive.")));
 
         // 4. Modules the model should have that didn't answer: failed, unplugged, or removed.
         if (model is { ModuleIds.Count: > 0 })
         {
             var expected = scan.Ecus.Where(e => model.ModuleIds.Contains(e.Ecu.Id) && e.Status is EcuScanStatus.NoResponse).Select(e => e.Ecu.Name).ToList();
             if (expected.Count > 0)
-                items.Add(new(CheckLevel.Ask, $"{expected.Count} module{(expected.Count == 1 ? "" : "s")} this model usually has didn't answer",
-                    string.Join(", ", expected.Take(6)) + (expected.Count > 6 ? "…" : "") + ". The car may not have that option, or the module is dead or unplugged. Check those features work."));
+                items.Add(new(CheckLevel.Ask, expected.Count == 1 ? CoreText.T("1 module this model usually has didn't answer") : CoreText.F($"{expected.Count} modules this model usually has didn't answer"),
+                    string.Join(", ", expected.Take(6)) + (expected.Count > 6 ? "…" : "") + CoreText.T(". The car may not have that option, or the module is dead or unplugged. Check those features work.")));
         }
 
         // 5. The footwell module: FRM3 is the expensive one that corrupts itself.
         if (answered.FirstOrDefault(e => ShortName(e.Ecu) == "FRM") is { } frm && FrmGuard.Assess(frm.Identity) is { Generation: FrmGeneration.Frm3 })
-            items.Add(new(CheckLevel.Info, "Has the FRM3 footwell module",
-                "Fine when it works, but it's known to corrupt itself after a voltage dip (lights, windows and mirrors stop). Check every light, window and mirror works, and keep the battery healthy."));
+            items.Add(new(CheckLevel.Info, CoreText.T("Has the FRM3 footwell module"),
+                CoreText.T("Fine when it works, but it's known to corrupt itself after a voltage dip (lights, windows and mirrors stop). Check every light, window and mirror works, and keep the battery healthy.")));
 
         // 6. Battery.
         if (scan.BatteryVoltage is { } volts)
             items.Add(volts < 12.2
-                ? new(CheckLevel.Ask, $"Battery at {volts:0.0} V", "Low for a resting battery. It may just need a drive, or it's worn. A battery for these cars is expensive, and a weak one causes odd faults.")
-                : new(CheckLevel.Good, $"Battery at {volts:0.0} V", "A healthy reading."));
-        else notChecked.Add("Battery voltage: the engine computer didn't report it.");
+                ? new(CheckLevel.Ask, CoreText.F($"Battery at {volts:0.0} V"), CoreText.T("Low for a resting battery. It may just need a drive, or it's worn. A battery for these cars is expensive, and a weak one causes odd faults."))
+                : new(CheckLevel.Good, CoreText.F($"Battery at {volts:0.0} V"), CoreText.T("A healthy reading.")));
+        else notChecked.Add(CoreText.T("Battery voltage: the engine computer didn't report it."));
 
         // 7. Dash messages showing now.
         foreach (var m in scan.CheckControl.Where(m => m.Active && m.Severity == CcSeverity.Critical))
-            items.Add(new(CheckLevel.Warn, $"Red warning on the dash: {m.Title}", m.Description ?? "Have it checked before buying."));
+            items.Add(new(CheckLevel.Warn, CoreText.F($"Red warning on the dash: {m.Title}"), m.Description ?? CoreText.T("Have it checked before buying.")));
 
         // 8. What the car's story says about its life.
         if (scan.Story is { Events.Count: > 0 } story)
         {
             var dips = story.Events.Count(e => e.Kind == StoryKind.LowVoltage);
-            if (dips >= 3) items.Add(new(CheckLevel.Ask, $"The battery ran low {dips} times", "The cluster remembers several voltage dips. Ask whether the battery was replaced, and whether the car stood for long periods."));
+            if (dips >= 3) items.Add(new(CheckLevel.Ask, CoreText.F($"The battery ran low {dips} times"), CoreText.T("The cluster remembers several voltage dips. Ask whether the battery was replaced, and whether the car stood for long periods.")));
         }
-        else notChecked.Add("The car's story: the cluster gave no warning history on this connection.");
+        else notChecked.Add(CoreText.T("The car's story: the cluster gave no warning history on this connection."));
 
         return new(items.OrderByDescending(i => i.Level).ToList(), notChecked, mileage);
     }

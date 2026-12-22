@@ -137,15 +137,15 @@ public static class VerifiedWriter
     public static async Task<CodingResult> ApplyAsync(IRawRequests raw, EcuDefinition ecu, EcuIdentity? identity, VerifiedCoding entry,
         IReadOnlyList<string> toggleIds, bool on, CodingBackup backup, IProgress<string>? progress = null, CancellationToken ct = default)
     {
-        if (!CodingProtocol.IsCodable(ecu)) return new(false, $"Klemme15 doesn't code {ecu.Name}.", [], false);
-        if (!entry.WellFormed) return new(false, "This verified-coding entry is malformed.", [], false);
+        if (!CodingProtocol.IsCodable(ecu)) return new(false, CoreText.F($"Klemme15 doesn't code {ecu.Name}."), [], false);
+        if (!entry.WellFormed) return new(false, CoreText.T("This verified-coding entry is malformed."), [], false);
         if (!entry.Matches(ecu, identity))
-            return new(false, "This verified entry is for a different module (part number or coding index don't match this car's).", [], false);
-        if (toggleIds.Count == 0) return new(false, "Nothing to change.", [], false);
+            return new(false, CoreText.T("This verified entry is for a different module (part number or coding index don't match this car's)."), [], false);
+        if (toggleIds.Count == 0) return new(false, CoreText.T("Nothing to change."), [], false);
         var ops = new List<CodingOp>();
         foreach (var id in toggleIds)
         {
-            if (!entry.Toggles.TryGetValue(id, out var o)) return new(false, "That option isn't in the verified entry for this module.", [], false);
+            if (!entry.Toggles.TryGetValue(id, out var o)) return new(false, CoreText.T("That option isn't in the verified entry for this module."), [], false);
             ops.AddRange(o);
         }
         // Two options must never want different bits in the same place.
@@ -159,13 +159,13 @@ public static class VerifiedWriter
                     var a = on ? list[i].OnByte : list[i].OffByte;
                     var b = on ? list[j].OnByte : list[j].OffByte;
                     if (overlap != 0 && (a & overlap) != (b & overlap))
-                        return new(false, "These options disagree about the same bits, so Klemme15 won't write them together. Nothing was written.", [], false);
+                        return new(false, CoreText.T("These options disagree about the same bits, so Klemme15 won't write them together. Nothing was written."), [], false);
                 }
         }
         if (ops.Any(o => backup.Blocks.All(b => b.Id != o.Block)))
-            return new(false, "The backup doesn't cover the blocks this change writes. Take a fresh backup first.", [], false);
+            return new(false, CoreText.T("The backup doesn't cover the blocks this change writes. Take a fresh backup first."), [], false);
 
-        progress?.Report("Reading the current coding...");
+        progress?.Report(CoreText.T("Reading the current coding..."));
         var blocks = await CodingProtocol.ReadBlocksAsync(raw, ecu, ops.Select(o => o.Block).Distinct(), null, ct);
         var current = blocks.ToDictionary(b => b.Id);
 
@@ -173,14 +173,14 @@ public static class VerifiedWriter
         foreach (var op in ops)
         {
             if (!current.TryGetValue(op.Block, out var b) || op.Offset >= b.Data.Length)
-                return new(false, $"The module's coding doesn't have block {op.Block:X4} byte {op.Offset}: the entry doesn't fit this module.", [], false);
+                return new(false, CoreText.F($"The module's coding doesn't have block {op.Block:X4} byte {op.Offset}: the entry doesn't fit this module."), [], false);
             var data = targets.TryGetValue(op.Block, out var d) ? d : (byte[])b.Data.Clone();
             data[op.Offset] = (byte)(data[op.Offset] & ~op.Mask | (on ? op.OnByte : op.OffByte));
             targets[op.Block] = data;
         }
 
         var changed = targets.Where(kv => !current[kv.Key].Data.AsSpan().SequenceEqual(kv.Value)).ToList();
-        if (changed.Count == 0) return new(true, "Already set that way: nothing to write.", [], false);
+        if (changed.Count == 0) return new(true, CoreText.T("Already set that way: nothing to write."), [], false);
 
         // Only the ops' own mask bits anywhere, as a final guard.
         foreach (var (id, data) in changed)
@@ -190,7 +190,7 @@ public static class VerifiedWriter
             foreach (var op in ops.Where(o => o.Block == id)) allowed[op.Offset] |= op.Mask;
             for (var i = 0; i < data.Length; i++)
                 if (((before[i] ^ data[i]) & ~allowed[i]) != 0)
-                    return new(false, $"Safety stop: writing block {id:X4} would change bits outside the option. Nothing was written.", [], false);
+                    return new(false, CoreText.F($"Safety stop: writing block {id:X4} would change bits outside the option. Nothing was written."), [], false);
         }
 
         var diffs = changed.SelectMany(c => CodingProtocol.Compare([current[c.Key]], [new CodingBlock(c.Key, c.Value)])).ToList();
@@ -200,29 +200,29 @@ public static class VerifiedWriter
             foreach (var (id, data) in changed)
             {
                 ct.ThrowIfCancellationRequested();
-                progress?.Report($"Writing block {id:X4}...");
+                progress?.Report(CoreText.F($"Writing block {id:X4}..."));
                 written.Add(current[id]);
                 await CodingProtocol.WriteBlockAsync(raw, ecu, new CodingBlock(id, data), CancellationToken.None);
             }
-            progress?.Report("Checking...");
+            progress?.Report(CoreText.T("Checking..."));
             var after = (await CodingProtocol.ReadBlocksAsync(raw, ecu, ops.Select(o => o.Block).Distinct(), null, CancellationToken.None)).ToDictionary(b => b.Id);
             foreach (var op in ops)
                 if (!after.TryGetValue(op.Block, out var b) || (byte)(b.Data[op.Offset] & op.Mask) != (on ? op.OnByte : op.OffByte))
-                    throw new DiagnosticException($"After writing, block {op.Block:X4} didn't read back as expected.");
-            return new(true, "Coded and checked: read back as expected. Switch the ignition off, wait 10 seconds and switch it on again.", diffs, false);
+                    throw new DiagnosticException(CoreText.F($"After writing, block {op.Block:X4} didn't read back as expected."));
+            return new(true, CoreText.T("Coded and checked: read back as expected. Switch the ignition off, wait 10 seconds and switch it on again."), diffs, false);
         }
         catch (Exception e)
         {
             if (written.Count == 0)
             {
-                if (e is DiagnosticException or TimeoutException or OperationCanceledException) return new(false, $"Nothing was written: {e.Message}", [], false);
+                if (e is DiagnosticException or TimeoutException or OperationCanceledException) return new(false, CoreText.F($"Nothing was written: {e.Message}"), [], false);
                 throw;
             }
-            progress?.Report("Putting the original coding back...");
+            progress?.Report(CoreText.T("Putting the original coding back..."));
             var failed = await CodingProtocol.WriteAllAsync(raw, ecu, written);
             return failed.Count == 0
-                ? new(false, $"{e.Message} The original coding was put back.", [], true)
-                : new(false, $"{e.Message} Putting back block(s) {string.Join(", ", failed)} also failed. Restore your backup.", diffs, false);
+                ? new(false, CoreText.F($"{e.Message} The original coding was put back."), [], true)
+                : new(false, CoreText.F($"{e.Message} Putting back block(s) {string.Join(", ", failed)} also failed. Restore your backup."), diffs, false);
         }
     }
 }
@@ -288,20 +288,20 @@ public static class CodingLearner
     public static Learned Learn(EcuDefinition ecu, EcuIdentity? identity, string chassis, CodingToggle toggle, bool turnedOn,
         IReadOnlyList<CodingBlock> before, IReadOnlyList<CodingBlock> after)
     {
-        if (!CodingProtocol.IsCodable(ecu)) return new(null, $"Klemme15 doesn't code {ecu.Name}.", []);
+        if (!CodingProtocol.IsCodable(ecu)) return new(null, CoreText.F($"Klemme15 doesn't code {ecu.Name}."), []);
         if (!toggle.Module.Equals(CodingProtocol.ShortName(ecu), StringComparison.OrdinalIgnoreCase))
-            return new(null, $"{toggle.Title} isn't an option of {ecu.Name}.", []);
+            return new(null, CoreText.F($"{CoreText.T(toggle.Title)} isn't an option of {ecu.Name}."), []);
         if (identity?.PartNumber is not { } part || identity.CodingIndex is not { } index)
-            return new(null, "The module's part number or coding index is unknown, so a map couldn't be matched to it later.", []);
+            return new(null, CoreText.T("The module's part number or coding index is unknown, so a map couldn't be matched to it later."), []);
         if (before.Select(b => b.Id).Order().SequenceEqual(after.Select(b => b.Id).Order()) == false)
-            return new(null, "The two readings don't cover the same blocks. Read again.", []);
+            return new(null, CoreText.T("The two readings don't cover the same blocks. Read again."), []);
 
         var changes = CodingProtocol.Compare(before, after);
-        if (changes.Count == 0) return new(null, "Nothing changed between the two readings. Change the option with your tool, then read again.", changes);
+        if (changes.Count == 0) return new(null, CoreText.T("Nothing changed between the two readings. Change the option with your tool, then read again."), changes);
         if (changes.Any(c => !CodingProtocol.IsCodingBlock(c.Block)))
-            return new(null, "Something outside the coding blocks changed. Klemme15 won't learn from this.", changes);
+            return new(null, CoreText.T("Something outside the coding blocks changed. Klemme15 won't learn from this."), changes);
         if (changes.Count > MaxBytes)
-            return new(null, $"{changes.Count} bytes changed. That's more than one option (or the tool recoded the whole module), so Klemme15 won't learn from it. Change only this option and try again.", changes);
+            return new(null, CoreText.F($"{changes.Count} bytes changed. That's more than one option (or the tool recoded the whole module), so Klemme15 won't learn from it. Change only this option and try again."), changes);
 
         var ops = changes.Select(c =>
         {
@@ -310,7 +310,7 @@ public static class CodingLearner
             var now = (byte)(c.After & mask);
             return turnedOn ? new CodingOp(c.Block, c.Offset, mask, now, was) : new CodingOp(c.Block, c.Offset, mask, was, now);
         }).ToList();
-        if (ops.Any(o => !o.Valid)) return new(null, "The change couldn't be stored as a clean on/off. Nothing learned.", changes);
+        if (ops.Any(o => !o.Valid)) return new(null, CoreText.T("The change couldn't be stored as a clean on/off. Nothing learned."), changes);
 
         var entry = new VerifiedCoding
         {
@@ -318,8 +318,10 @@ public static class CodingLearner
             Source = "learned from another coding tool", Verified = DateTimeOffset.Now,
             Toggles = new Dictionary<string, IReadOnlyList<CodingOp>> { [toggle.Id] = ops },
         };
-        return new(entry, $"Learned {toggle.Title}: {changes.Count} byte{(changes.Count == 1 ? "" : "s")} in block{(changes.Select(c => c.Block).Distinct().Count() == 1 ? "" : "s")} " +
-            string.Join(", ", changes.Select(c => $"{c.Block:X4}").Distinct()) + ".", changes);
+        var blocks = changes.Select(c => $"{c.Block:X4}").Distinct().ToList();
+        return new(entry, changes.Count == 1 ? CoreText.F($"Learned {CoreText.T(toggle.Title)}: 1 byte in block {blocks[0]}.")
+            : blocks.Count == 1 ? CoreText.F($"Learned {CoreText.T(toggle.Title)}: {changes.Count} bytes in block {blocks[0]}.")
+            : CoreText.F($"Learned {CoreText.T(toggle.Title)}: {changes.Count} bytes in blocks {string.Join(", ", blocks)}."), changes);
     }
 
     /// <summary>Adds or replaces options in a list of entries (the user's own file), merging by module.</summary>

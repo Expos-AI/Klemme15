@@ -111,16 +111,16 @@ public static class Ds2FaultMemory
     {
         var airbag = ecu.Address == Airbag;
         var first = request([Ds2.ReadFaultMemory, 0x00]);
-        if (first is null || first.Data.FirstOrDefault() == Ds2Frame.StatusBusy) Ds2Channel.EnsureOk(first, $"Reading the faults in {ecu.Name}");
+        if (first is null || first.Data.FirstOrDefault() == Ds2Frame.StatusBusy) Ds2Channel.EnsureOk(first, CoreText.F($"Reading the faults in {ecu.Name}"));
         if (!IsOk(first))
         {
             if (!airbag) return null;
-            throw new NotSupportedException(AirbagUnreadable($"refused Klemme15's fault request (it answered {first!.Data.FirstOrDefault():X2})"));
+            throw new NotSupportedException(AirbagUnreadable(CoreText.F($"refused Klemme15's fault request (it answered {first!.Data.FirstOrDefault():X2})")));
         }
         if (first!.Data.Length < 2)
         {
             if (!airbag) return null;
-            throw new NotSupportedException(AirbagUnreadable("didn't say how many faults it has"));
+            throw new NotSupportedException(AirbagUnreadable(CoreText.T("didn't say how many faults it has")));
         }
 
         var count = first.Data[1];
@@ -128,7 +128,7 @@ public static class Ds2FaultMemory
         if (count > MaxFaults)
         {
             if (!airbag) return null;
-            throw new NotSupportedException(AirbagUnreadable($"answered with a count Klemme15 doesn't understand ({count})"));
+            throw new NotSupportedException(AirbagUnreadable(CoreText.F($"answered with a count Klemme15 doesn't understand ({count})")));
         }
 
         // Data after the status and the count byte.
@@ -168,11 +168,11 @@ public static class Ds2FaultMemory
 
         if (entries.Count == 0)
         {
-            var what = $"says it has {count} stored {(count == 1 ? "fault" : "faults")}, but Klemme15 couldn't decode {(count == 1 ? "it" : "them")}";
-            throw new NotSupportedException(airbag ? AirbagUnreadable(what) : $"{ecu.Name} {what}. The raw answer is in the traffic log; EDIABAS mode reads it in full.");
+            var what = count == 1 ? CoreText.T("says it has 1 stored fault, but Klemme15 couldn't decode it") : CoreText.F($"says it has {count} stored faults, but Klemme15 couldn't decode them");
+            throw new NotSupportedException(airbag ? AirbagUnreadable(what) : CoreText.F($"{ecu.Name} {what}. The raw answer is in the traffic log; EDIABAS mode reads it in full."));
         }
 
-        var partial = entries.Count < count ? $"The module says it has {count} faults; Klemme15 decoded {entries.Count}." : null;
+        var partial = entries.Count < count ? CoreText.F($"The module says it has {count} faults; Klemme15 decoded {entries.Count}.") : null;
         // The layouts were checked on an E46; other cars have other modules at the same addresses.
         // The MS42's was seen on the E46 in issue #40: one fault, ten bytes, as DS2PlusPlus has it.
         var confirmed = ConfirmedLayouts.ContainsKey(ecu.Address) && ecu.Id.StartsWith("E46.", StringComparison.Ordinal)
@@ -195,13 +195,13 @@ public static class Ds2FaultMemory
         return IsOk(reply) && reply!.Data.Length >= 3 ? reply.Data[1..3] : null;
     }
 
-    public const string CircuitStateNote =
-        "Whether this circuit has a fault right now comes from the airbag module's circuit status, read the way DS2PlusPlus describes it for the MRS3. That isn't confirmed on a car yet.";
+    public static readonly string CircuitStateNote =
+        CoreText.Key("Whether this circuit has a fault right now comes from the airbag module's circuit status, read the way DS2PlusPlus describes it for the MRS3. That isn't confirmed on a car yet.");
 
     private static bool IsOk(Ds2Frame? f) => f is { Data.Length: > 0 } && f.Data[0] == Ds2Frame.StatusOk;
 
     private static string AirbagUnreadable(string what) =>
-        $"The airbag module {what}. The raw answer is in the traffic log. Have the airbag faults read with a tool that supports this module before trusting the airbag light.";
+        CoreText.F($"The airbag module {what}. The raw answer is in the traffic log. Have the airbag faults read with a tool that supports this module before trusting the airbag light.");
 
     /// <summary>
     /// Splits page data into <paramref name="count"/> equal entries. Trailing zeros are padding on some modules, so they

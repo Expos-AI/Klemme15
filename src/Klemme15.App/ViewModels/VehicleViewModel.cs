@@ -535,7 +535,7 @@ public sealed class VehicleViewModel : PageViewModel
             if (!scan.Cancelled && !_session.IsDemo && backend is IJobRunner
                 && CableCheck.EdiabasPartialHelp(scan.RespondingEcus,
                        scan.Ecus.Any(r => r.Ecu.IsEngine && r.Status is EcuScanStatus.Ok or EcuScanStatus.Faults),
-                       scan.Ecus.Count(r => r.Error?.StartsWith(CableCheck.EdiabasNoFile, StringComparison.Ordinal) == true)) is { } partial)
+                       scan.Ecus.Count(r => CableCheck.IsNoFile(r.Error))) is { } partial)
                 Warning = partial;
             else if (!scan.Cancelled && !_session.IsDemo && scan.RespondingEcus == 0)
                 Warning = CableCheck.NoAnswerHelp(dcan: vehicle.Cable != "KLine");

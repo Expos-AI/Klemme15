@@ -172,8 +172,8 @@ public sealed partial class CodingViewModel
             _learnBefore = await CodingProtocol.DiscoverAsync(Raw, m.Ecu, new Progress<string>(x => LearnStatus = x));
             _learned = null;
             LearnChanges = "";
-            LearnStatus = LearnTurnedOn ? Tr.F("coding.learn.nowTurnOn", _learnBefore.Count, _learnOption.Title)
-                : Tr.F("coding.learn.nowTurnOff", _learnBefore.Count, _learnOption.Title);
+            LearnStatus = LearnTurnedOn ? Tr.F("coding.learn.nowTurnOn", _learnBefore.Count, _learnOption.ShownTitle)
+                : Tr.F("coding.learn.nowTurnOff", _learnBefore.Count, _learnOption.ShownTitle);
             _session.Log.Note($"Coding learn ({m.Name}): before reading, {_learnBefore.Count} blocks");
             return 0;
         });

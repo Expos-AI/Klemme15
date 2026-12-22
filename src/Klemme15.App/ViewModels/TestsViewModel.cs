@@ -322,7 +322,7 @@ public sealed class TestsViewModel : PageViewModel, IChainPrompt
         foreach (var e in _session.LastScan?.Ecus ?? [])
             foreach (var f in e.Faults.Where(f => !f.IsInfo && !f.IsShadow))
                 if (_session.Database.Guides.For(f, e.Ecu) is { } g && ids.Contains(g.Id) || _session.Database.ChainsFor(f.Code, _session.Model).Any(c => ids.Contains(c.Info.Id)))
-                    list.Add($"{e.Ecu.Name} {f.Code}: {f.DisplayDescription}");
+                    list.Add($"{e.Ecu.Name} {f.Code}: {f.ShownDescription}");
         return list.Distinct().Take(8).ToList();
     }
 
