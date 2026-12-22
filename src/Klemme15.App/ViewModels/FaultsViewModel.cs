@@ -112,7 +112,7 @@ public sealed class FaultGroupViewModel : ViewModelBase
             }
             if (_session.Database.Guides.For(f, Ecu) is { } guide) item.Guide = BuildGuide(guide);
             if (_session.Database.Checks.For(f, Ecu) is { } check) item.Check = BuildGuide(check);
-            if (_session.Database.ChainsFor(f.Code).FirstOrDefault() is { } chain && _guideActions?.OpenTest is { } openTest)
+            if (_session.Database.ChainsFor(f.Code, _session.Model).FirstOrDefault() is { } chain && _guideActions?.OpenTest is { } openTest)
             {
                 item.ChainTitle = chain.Title;
                 item.RunChainCommand = new RelayCommand(() => openTest(chain.Id));

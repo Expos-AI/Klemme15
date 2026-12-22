@@ -74,7 +74,9 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
     }
 
     /// <summary>The chains offered for a fault code (BMW or OBD-II).</summary>
-    public IEnumerable<DiagnosticChain> ChainsFor(string code) => Chains.Where(c => c.Faults.Contains(code, StringComparer.OrdinalIgnoreCase));
+    /// <param name="model">The car, when known: chains for other engines are left out.</param>
+    public IEnumerable<DiagnosticChain> ChainsFor(string code, VehicleModel? model = null) =>
+        Chains.Where(c => c.Faults.Contains(code, StringComparer.OrdinalIgnoreCase) && c.NotForEngine(model) is null);
 
     private IReadOnlyList<RetrofitGuide>? _retrofits;
 

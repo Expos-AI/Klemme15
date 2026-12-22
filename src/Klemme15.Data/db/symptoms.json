@@ -101,6 +101,11 @@
      "why": "For camshaft timing codes: target against actual position."
     },
     {
+     "kind": "chain",
+     "id": "catalyst-check",
+     "why": "If the fault is P0420: rules out the cheaper causes before you buy a catalytic converter."
+    },
+    {
      "kind": "guide",
      "id": "o2-heater",
      "why": "For oxygen sensor heater codes."
@@ -121,6 +126,11 @@
      "kind": "test",
      "id": "roughness",
      "why": "Shows which cylinder is weak, even before a misfire fault is stored."
+    },
+    {
+     "kind": "chain",
+     "id": "misfire-triage",
+     "why": "Asks what you've swapped so far, checks the mixture, and says what to do next."
     },
     {
      "kind": "guide",
@@ -148,6 +158,11 @@
      "kind": "page",
      "id": "quick-test",
      "why": "Read the faults first: limp mode always leaves one."
+    },
+    {
+     "kind": "chain",
+     "id": "boost-check",
+     "why": "N54 and N55: measures the boost during one hard pull and says what to check first."
     },
     {
      "kind": "guide",
@@ -386,6 +401,28 @@
      "kind": "guide",
      "id": "fuses-and-power",
      "why": "Power supplies and fuses shared by several modules."
+    }
+   ]
+  },
+  {
+   "id": "oil-smoke",
+   "title": "Blue smoke, oil use, or a whistle from the engine",
+   "summary": "The crankcase vent valve causes all three on many of these engines, and it's cheaper than what people fear.",
+   "steps": [
+    {
+     "kind": "chain",
+     "id": "crankcase-vent-check",
+     "why": "M52, M54, N51 and N52: tells a failed vent valve from a healthy one, by hand or with a gauge."
+    },
+    {
+     "kind": "chain",
+     "id": "vacuum-leak-hunter",
+     "why": "A failed vent valve lets in extra air, which shows in the fuel trims at idle."
+    },
+    {
+     "kind": "page",
+     "id": "quick-test",
+     "why": "Read the faults: mixture and misfire faults often come with it."
     }
    ]
   }

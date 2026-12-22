@@ -380,5 +380,11 @@
  "High": "Hohe Drehzahl",
  "Held": "Gehalten",
  "Rest": "Ruhe",
- "Loaded": "Belastet"
+ "Loaded": "Belastet",
+ "Not for diesels: this chain is for petrol engines.": "Nicht für Diesel: Dieser Test ist für Benzinmotoren.",
+ "Not for the {0}: this chain is for the {1}.": "Nicht für den {0}: Dieser Test ist für {1}.",
+ "Outside air pressure": "Luftdruck draußen",
+ "Pull": "Beschleunigung",
+ "Warmup": "Aufheizen",
+ "Rear": "Hintere Sonde"
 }

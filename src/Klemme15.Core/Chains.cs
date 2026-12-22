@@ -93,6 +93,12 @@ public sealed record DiagnosticChain
     /// <summary>Fault codes (BMW or OBD-II) this chain is offered for.</summary>
     public IReadOnlyList<string> Faults { get; init; } = [];
     public IReadOnlyList<string> Sources { get; init; } = [];
+
+    /// <summary>Only for these engines, e.g. "N54" (also matches longer codes like "N52K"); empty for all.</summary>
+    public IReadOnlyList<string> Engines { get; init; } = [];
+
+    /// <summary>Not for diesels: the chain relies on petrol mixture correction, ignition or a petrol catalytic converter.</summary>
+    public bool PetrolOnly { get; init; }
     public required IReadOnlyList<ChainStep> Steps { get; init; }
     public required IReadOnlyList<ChainVerdict> Verdicts { get; init; }
 
@@ -103,6 +109,16 @@ public sealed record DiagnosticChain
     public int MaxVerdicts { get; init; } = 2;
 
     public GuidedTestInfo Info => new(Id, Title, Summary, Requirements, Duration);
+
+    /// <summary>Why this chain doesn't fit the car's engine, or null when it does (or when the engine isn't known).</summary>
+    public string? NotForEngine(VehicleModel? model)
+    {
+        if (model is null) return null;
+        if (PetrolOnly && model.IsDiesel) return CoreText.T("Not for diesels: this chain is for petrol engines.");
+        if (Engines.Count > 0 && model.EngineCode is { } engine && !Engines.Any(e => engine.StartsWith(e, StringComparison.OrdinalIgnoreCase)))
+            return CoreText.F($"Not for the {engine}: this chain is for the {string.Join(", ", Engines)}.");
+        return null;
+    }
 
     /// <summary>Problems a contributor should fix before a chain ships (empty when it's fine).</summary>
     public IReadOnlyList<string> Validate()
@@ -118,6 +134,7 @@ public sealed record DiagnosticChain
                 catch (ChainExpressionException x) { problems.Add($"step {i} {what}: {x.Message}"); }
             }
             Expr(s.When, "when");
+            if (s.Type == "suggest") foreach (var name in Unknown(s.Say, s.Test)) problems.Add($"step {i}: the text uses '{name}', which isn't measured");
             switch (s.Type)
             {
                 case "require" when s.Signal is null: problems.Add($"step {i}: require needs a signal"); break;
@@ -138,7 +155,14 @@ public sealed record DiagnosticChain
         foreach (var v in Verdicts.Append(Otherwise).OfType<ChainVerdict>())
             try { ChainExpression.Parse(v.When).CheckNames(known); }
             catch (ChainExpressionException x) { problems.Add($"verdict '{v.Title}': {x.Message}"); }
+        foreach (var v in Verdicts.Append(Otherwise).OfType<ChainVerdict>())
+            foreach (var name in Unknown(v.Title, v.Text)) problems.Add($"verdict '{v.Title}': the text uses '{name}', which isn't measured");
+        foreach (var e in Engines)
+            if (!System.Text.RegularExpressions.Regex.IsMatch(e, @"^[NMS]\d{2}[A-Z]{0,2}$")) problems.Add($"'{e}' isn't an engine code like N52");
         return problems;
+
+        IEnumerable<string> Unknown(params string?[] texts) => texts.OfType<string>()
+            .SelectMany(t => ChainRunner.Placeholder.Matches(t)).Select(m => m.Groups[1].Value).Where(n => !known.Contains(n)).Distinct();
     }
 
     /// <summary>"stft1+ltft1" → "stft1_ltft1": the name a measured sum is stored under.</summary>
@@ -154,6 +178,7 @@ public interface IChainPrompt
 public static class ChainRunner
 {
     private static readonly TimeSpan Tick = TimeSpan.FromMilliseconds(500);
+    internal static readonly System.Text.RegularExpressions.Regex Placeholder = new(@"\{([A-Za-z0-9_.]+)(?::([^}]+))?\}");
 
     /// <param name="displacement">Engine size in litres, for chains that compare airflow with engine size (0 when unknown).</param>
     public static async Task<TestReport> RunAsync(DiagnosticChain chain, ISignalSource signals, IChainPrompt? prompt, IProgress<TestProgress>? progress,
@@ -275,7 +300,7 @@ public static class ChainRunner
     private static string Label(string signal) => signal switch
     {
         "rpm" => CoreText.T("Engine speed"), "coolant" => CoreText.T("Coolant"), "voltage" => CoreText.T("Battery voltage"), "maf" => CoreText.T("Air mass"), "load" => CoreText.T("Engine load"),
-        "iat" => CoreText.T("Intake air"), "throttle" => CoreText.T("Throttle"), "map" => CoreText.T("Manifold pressure"),
+        "iat" => CoreText.T("Intake air"), "throttle" => CoreText.T("Throttle"), "map" => CoreText.T("Manifold pressure"), "baro" => CoreText.T("Outside air pressure"),
         "stft1+ltft1" => CoreText.T("Bank 1 total trim"), "stft2+ltft2" => CoreText.T("Bank 2 total trim"),
         "o2b1s1" => CoreText.T("Oxygen sensor B1S1"), "o2b1s2" => CoreText.T("Oxygen sensor B1S2"),
         _ => signal,
@@ -283,14 +308,14 @@ public static class ChainRunner
 
     private static string Unit(string signal) => signal switch
     {
-        "rpm" => "rpm", "coolant" or "iat" => "°C", "voltage" or "o2b1s1" or "o2b1s2" => "V", "maf" => "g/s", "map" => "kPa",
+        "rpm" => "rpm", "coolant" or "iat" => "°C", "voltage" or "o2b1s1" or "o2b1s2" => "V", "maf" => "g/s", "map" or "baro" => "kPa",
         _ when signal.Contains("ft") => "%", "load" or "throttle" => "%",
         _ => "",
     };
 
     /// <summary>"{idle.trim1:+0.0} %" → "+12.3 %".</summary>
     public static string Fill(string text, IReadOnlyDictionary<string, double> vars) =>
-        System.Text.RegularExpressions.Regex.Replace(text, @"\{([A-Za-z0-9_.]+)(?::([^}]+))?\}", m =>
+        Placeholder.Replace(text, m =>
             vars.TryGetValue(m.Groups[1].Value, out var v) ? v.ToString(m.Groups[2].Success ? m.Groups[2].Value : "0.#", CultureInfo.InvariantCulture) : m.Value);
 }
 

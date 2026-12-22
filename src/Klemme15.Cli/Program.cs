@@ -981,6 +981,7 @@ internal static class Cli
         var chain = db.Chains.FirstOrDefault(c => c.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
         var info = chain?.Info ?? GuidedTests.All.FirstOrDefault(t => t.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
         if (info is null) { Console.Error.WriteLine($"Unknown test '{id}'. See 'klemme15 test'."); return 2; }
+        if (chain?.NotForEngine(model) is { } notFor) { Console.Error.WriteLine(notFor); return 2; }
         var engine = vehicle.Modules.First(m => m.IsEngine);
         var measurements = demo ? new Klemme15.Protocols.Simulation.DemoReadings(model) : await MeasurementsFor(backend, db, vehicle, model, log, ct);
         ISignalSource signals = demo ? new Klemme15.Protocols.Simulation.DemoSignals(measurements!, engine) { IdleCheck = info.Id == "idle-ac" } : new EngineSignals(backend, engine, measurements);
