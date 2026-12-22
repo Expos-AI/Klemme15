@@ -28,7 +28,7 @@ public sealed class RecordingAutosave : IDisposable
     private int _lines;
 
     public static string DefaultFolder =>
-        System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.Create), "Klemme15", "recordings");
+        AppFolder.In("recordings");
 
     public string Path { get; }
 

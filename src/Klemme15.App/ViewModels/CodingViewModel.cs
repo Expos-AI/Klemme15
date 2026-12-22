@@ -225,7 +225,7 @@ public sealed partial class CodingViewModel : PageViewModel
     }
 
     private static string BackupFolder =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.Create), "Klemme15", "coding-backups");
+        AppFolder.In("coding-backups");
 
     /// <summary>The comfort modules that answered the last quick test.</summary>
     private void Refresh()

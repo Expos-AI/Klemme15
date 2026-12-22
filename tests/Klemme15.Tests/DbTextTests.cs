@@ -114,8 +114,12 @@ public partial class DbTextTests
             .Concat(new[] { "X", "P0", "P1", "P3", "C0", "C1", "B0", "B1", "U0", "U1" }
                 .SelectMany(p => "0123456789ABC".Select(c => ObdCodes.Fallback(p + c + "00"))))
             .Concat(TriageAdvice().Matches(File.ReadAllText(Path.Combine(Root(), "src", "Klemme15.Core", "FaultTriage.cs"))).Select(m => m.Groups[1].Value))
+            // The E46 airbag module's meanings and the notes on faults read over DS2.
+            .Concat(Regex.Matches(File.ReadAllText(Path.Combine(Root(), "src", "Klemme15.Protocols", "Ds2FaultMemory.cs")),
+                @"=> \(""([^""]+)"", \[|(?:AirbagSafety|UnconfirmedNote) =\s+""([^""]+)""").Select(m => m.Groups[1].Value + m.Groups[2].Value))
             .Distinct().ToList();
         Assert.True(texts.Count > 40);
+        Assert.Contains(texts, t => t.StartsWith("Airbag module reports", StringComparison.Ordinal));
         var missing = texts.Where(t => !code.ContainsKey(t)).ToList();
         Assert.True(missing.Count == 0, $"Add to db/{language}/{DbText.CodeFile}:\n" + string.Join("\n", missing));
     }
@@ -142,6 +146,11 @@ public partial class DbTextTests
             var known = db.Describe(new Fault { EcuId = "E9x.ACSM", Code = "93A9", Source = FaultSource.Bmw }, db.Modules.First(m => m.Id == "E9x.ACSM"), null);
             Assert.NotNull(known.EnglishDescription);
             Assert.NotEqual(known.EnglishDescription, known.Description);
+
+            // The E46 airbag module's faults, named by the DS2 reader.
+            var airbag = db.Describe(new Fault { EcuId = "E46.MRS", Code = "06", Source = FaultSource.Bmw,
+                Description = "Airbag module reports a fault in the circuit of the front right side airbag (in the front right door)." }, db.Modules.First(m => m.Id == "E46.MRS"), null);
+            Assert.StartsWith("Das Airbag-Steuergerät", airbag.Description);
 
             // BMW's own German wording beats a translation.
             var official = db.Describe(new Fault { EcuId = dme.Id, Code = "2A2E", Source = FaultSource.Bmw, Confidence = "official", Description = "Kurbelgehäuseentlüftung" }, dme, null);

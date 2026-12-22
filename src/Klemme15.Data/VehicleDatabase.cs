@@ -282,7 +282,15 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
     private readonly Dictionary<string, List<BmwCodeEntry>> _bmw = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>One researched meaning of a BMW code; <see cref="Engines"/> limits it to certain engines.</summary>
-    private sealed record BmwCodeEntry(string Text, string? Hint, string? Component, string? Confidence, IReadOnlyList<string> Sources, IReadOnlyList<string>? Engines, bool Harmless = false);
+    private sealed record BmwCodeEntry(string Text, string? Hint, string? Component, string? Confidence, IReadOnlyList<string> Sources, IReadOnlyList<string>? Engines, bool Harmless = false,
+        IReadOnlyList<string>? Variants = null)
+    {
+        /// <summary>
+        /// A meaning written for certain module versions is only for a module known to be one of them. The E46's engine
+        /// computers reuse every number: the MS42's A8 is a stuck thermostat, the MS43's isn't.
+        /// </summary>
+        public bool IsFor(string? variant) => Variants is null || variant is not null && Variants.Contains(variant, StringComparer.OrdinalIgnoreCase);
+    }
     private readonly Dictionary<string, CarComponent> _components = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<(Regex Match, string Component)> _rules = [];
     private readonly List<VehicleFamily> _vehicles = [];
@@ -298,7 +306,7 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
     {
         get
         {
-            var appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.Create);
+            var appData = AppFolder.Parent;
             var current = Path.Combine(appData, "Klemme15", "db");
             var legacy = Path.Combine(appData, "OpenHood", "db");   // before the rename
             return !Directory.Exists(current) && Directory.Exists(legacy) ? legacy : current;
@@ -357,12 +365,14 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
     /// Looks up a BMW code, preferring the meaning recorded for this engine. If the only meaning on file
     /// is for a different engine, it is returned with a warning, because engine computers reuse numbers.
     /// </summary>
-    public CodeInfo? LookupBmw(string ecuId, string code, string? engine) => LookupBmw(ecuId, code, engine, false);
+    public CodeInfo? LookupBmw(string ecuId, string code, string? engine) => LookupBmw(ecuId, code, engine, false, null);
 
-    private CodeInfo? LookupBmw(string ecuId, string code, string? engine, bool local)
+    private CodeInfo? LookupBmw(string ecuId, string code, string? engine, bool local, string? variant)
     {
         string? Tx(string? s) => local ? DbText.T(s) : s;
-        if (!_bmw.TryGetValue($"{ecuId}/{code}", out var list) || list.Count == 0) return null;
+        if (!_bmw.TryGetValue($"{ecuId}/{code}", out var all)) return null;
+        var list = all.Where(e => e.IsFor(variant)).ToList();
+        if (list.Count == 0) return null;
         static bool Matches(BmwCodeEntry e, string eng) => e.Engines!.Any(x => eng.StartsWith(x, StringComparison.OrdinalIgnoreCase) || x.StartsWith(eng, StringComparison.OrdinalIgnoreCase));
         var pick = engine is not null ? list.FirstOrDefault(e => e.Engines is not null && Matches(e, engine)) : null;
         pick ??= list.FirstOrDefault(e => e.Engines is null);
@@ -400,7 +410,9 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
         }
 
         var match = OfficialLookup.Find(_official, ecu, identity, engine, fault.Code);
-        var community = LookupBmw(ecu.Id, fault.Code, engine)
+        // The version the module proved to be: from its part number (DS2), its own answer (EDIABAS), or the fault database.
+        var proven = fault.Details.GetValueOrDefault("variant") ?? identity?.Variant ?? (match is { VariantConfirmed: true } ? match.Variant : null);
+        var community = LookupBmw(ecu.Id, fault.Code, engine, false, proven)
                         ?? LookupShared(ecu, identity?.Variant ?? match?.Variant, fault.Code, engine);
 
         // EDIABAS mode already read BMW's text live from the car's own SGBD.
@@ -436,7 +448,7 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
         {
             english = description;
             var local = community is null ? null
-                : LookupBmw(ecu.Id, fault.Code, engine, true) ?? LookupShared(ecu, identity?.Variant ?? match?.Variant, fault.Code, engine, true);
+                : LookupBmw(ecu.Id, fault.Code, engine, true, proven) ?? LookupShared(ecu, identity?.Variant ?? match?.Variant, fault.Code, engine, true);
             if (officialText is not null) { description = officialText; origin = "bmw-de"; }
             else description = local?.Text ?? DbText.T(description);
             hint = fault.Hint is { } own ? DbText.T(own) : local?.Hint ?? generalHint;
@@ -486,7 +498,7 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
         // An engine code only when the meaning was researched for this engine: no "may differ" guesses across families.
         if (ecu.IsEngine && (engine is null || !_bmw[$"{sourceId}/{code}"].Any(e => e.Engines is null || e.Engines.Any(x => engine.StartsWith(x, StringComparison.OrdinalIgnoreCase) || x.StartsWith(engine, StringComparison.OrdinalIgnoreCase))))) return null;
         var note = local ? DbText.T(SharedNote) : SharedNote;
-        return LookupBmw(sourceId, code, engine, local) is { } info
+        return LookupBmw(sourceId, code, engine, local, variant) is { } info
             ? info with { Hint = string.IsNullOrWhiteSpace(info.Hint) ? note : $"{info.Hint.TrimEnd()} {note}" }
             : null;
     }
@@ -513,7 +525,7 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
         if (demoModel is not null)
             componentId = demoModel.DemoFaults.FirstOrDefault(d => d.ModuleId == ecu.Id && d.Code.Equals(fault.Code, StringComparison.OrdinalIgnoreCase))?.Component;
         if (componentId is null && fault.Source == FaultSource.Bmw && _bmw.TryGetValue($"{ecu.Id}/{fault.Code}", out var known))
-            componentId = known.Select(k => k.Component).FirstOrDefault(c => c is not null);
+            componentId = known.Where(k => k.IsFor(fault.ProvenVariant)).Select(k => k.Component).FirstOrDefault(c => c is not null);
         if (componentId is null && fault.Source == FaultSource.Obd2)
         {
             foreach (var (match, component) in _rules)
@@ -703,7 +715,7 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
         List<string>? List(string p) => e.TryGetProperty(p, out var v) && v.ValueKind == JsonValueKind.Array
             ? v.EnumerateArray().Select(x => x.GetString()!).ToList() : null;
         return new BmwCodeEntry(Str("text") ?? "", Str("hint"), Str("component"), Str("confidence"), List("sources") ?? [], List("engines"),
-            e.TryGetProperty("usually_harmless", out var h) && h.ValueKind == JsonValueKind.True);
+            e.TryGetProperty("usually_harmless", out var h) && h.ValueKind == JsonValueKind.True, List("variants"));
     }
 
     private static SchematicPoint ParsePoint(JsonElement e)

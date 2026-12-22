@@ -169,6 +169,9 @@ public sealed record Fault
     /// </summary>
     public string? DescriptionOrigin { get; init; }
 
+    /// <summary>The module version this fault was read from, when the module itself settled it (its part number or its own answer); else null.</summary>
+    public string? ProvenVariant => Details.TryGetValue("variant", out var v) ? v : VariantConfirmed ? ModuleVariant : null;
+
     /// <summary>BMW's own wording for this code (often German), from the user's BMW files or the optional fault database.</summary>
     public string? OfficialText { get; init; }
 

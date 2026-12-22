@@ -98,5 +98,12 @@
  "Klemme15 couldn't read the {0}'s faults ({1}). Run the quick test and look at this module on the Faults page.": "Klemme15 konnte die Fehler von {0} nicht lesen ({1}). Führen Sie den Kurztest aus und sehen Sie sich dieses Steuergerät auf der Seite Fehler an.",
  " (active)": " (aktiv)",
  "  ...and {0} more on the Faults page.": "  ... und {0} weitere auf der Seite Fehler.",
- "{0} (The module's answer: {1})": "{0} (Antwort des Steuergeräts: {1})"
+ "{0} (The module's answer: {1})": "{0} (Antwort des Steuergeräts: {1})",
+ "Reading and clearing the fault is safe. Repairs on airbag wiring belong with a qualified mechanic: an airbag can fire during work on its wiring.": "Den Fehler auszulesen und zu löschen ist sicher. Reparaturen an der Airbag-Verkabelung gehören in die Hände einer Fachwerkstatt: Ein Airbag kann bei Arbeiten an seiner Verkabelung auslösen.",
+ "The number of faults is certain, but this module's record layout isn't confirmed yet, so the code may be wrong. The raw bytes are kept; EDIABAS mode reads it in full.": "Die Anzahl der Fehler ist sicher, aber das Speicherformat dieses Steuergeräts ist noch nicht bestätigt, der Code kann also falsch sein. Die Rohdaten bleiben erhalten; der EDIABAS-Modus liest es vollständig aus.",
+ "Airbag module reports a fault in the circuit of the front left side airbag (in the front left door).": "Das Airbag-Steuergerät meldet einen Fehler im Stromkreis des Seitenairbags vorne links (in der vorderen linken Tür).",
+ "Airbag module reports a fault in the circuit of the front right side airbag (in the front right door).": "Das Airbag-Steuergerät meldet einen Fehler im Stromkreis des Seitenairbags vorne rechts (in der vorderen rechten Tür).",
+ "Airbag module reports a problem with its own supply voltage. Check the battery and charging first, then the module's power and ground.": "Das Airbag-Steuergerät meldet ein Problem mit seiner eigenen Versorgungsspannung. Prüfen Sie zuerst Batterie und Ladung, dann Versorgung und Masse des Steuergeräts.",
+ "Airbag module reports a fault in the circuit of the airbag warning light in the instrument cluster.": "Das Airbag-Steuergerät meldet einen Fehler im Stromkreis der Airbagleuchte im Kombiinstrument.",
+ "Airbag module reports a fault with seat occupancy detection, sensor 1 (SBE 1, the seat's occupancy mat).": "Das Airbag-Steuergerät meldet einen Fehler der Sitzbelegungserkennung, Sensor 1 (SBE 1, die Sitzbelegungsmatte)."
 }

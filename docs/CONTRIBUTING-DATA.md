@@ -40,13 +40,16 @@ Each family lists its models with engine, years, drive, the modules its demo car
 - at least one source URL that discusses that exact code on that chassis,
 - `confidence`: `high` when two or more independent sources agree, `medium` for one specific source,
 - `engines` when the meaning is engine-specific (engine computers reuse numbers),
+- `variants` when it only fits certain module versions (`["ms420ds0"]`). It then shows only when the module's part
+  number or its own answer proves the version, which older engine computers need: an MS42 and an MS43 share almost no
+  meanings,
 - optional `hint` and `component`.
 
 Add or fix entries in those files (or a new one listed in `merge_codes.py`), then run `python3 tools/research/merge_codes.py` and commit both. If you read a code on your own car, mention it in your pull request (no VINs or other personal details, please).
 
 ## Describing a BMW fault code (`bmw-codes.json`)
 
-Key by module id, then the 4-digit hex code as Klemme15 displays it:
+Key by module id, then the hex code as Klemme15 displays it (4 digits, or 2 on the E46's older modules):
 
 ```json
 {

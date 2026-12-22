@@ -1,0 +1,2644 @@
+[
+ {
+  "module": "E46.GM5",
+  "code": "00",
+  "text": "Body module reports a fault inside itself (internal voltage).",
+  "hint": "Check its supply first: a weak battery or a poor ground can set this. If it returns with a good supply, have the module tested.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "20",
+  "text": "Body module reports a fault inside itself (processor watchdog).",
+  "hint": "Check its supply first: a weak battery or a poor ground can set this. If it returns with a good supply, have the module tested.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "21",
+  "text": "Body module reports a fault inside itself (program memory).",
+  "hint": "Check its supply first: a weak battery or a poor ground can set this. If it returns with a good supply, have the module tested.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "22",
+  "text": "Body module reports a fault inside itself (clock).",
+  "hint": "Check its supply first: a weak battery or a poor ground can set this. If it returns with a good supply, have the module tested.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "23",
+  "text": "Body module reports a fault inside itself (data memory).",
+  "hint": "Check its supply first: a weak battery or a poor ground can set this. If it returns with a good supply, have the module tested.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "47",
+  "text": "Body module reports a fault inside itself (processor interrupt).",
+  "hint": "Check its supply first: a weak battery or a poor ground can set this. If it returns with a good supply, have the module tested.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "4B",
+  "text": "Body module reports a fault inside itself (program memory checksum).",
+  "hint": "Check its supply first: a weak battery or a poor ground can set this. If it returns with a good supply, have the module tested.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "01",
+  "text": "The fused supply for the washer pump, interior lights and automatic light cut-off is missing.",
+  "hint": "On the E46, fuse 52 (30 A) feeds the trunk release and the interior and trunk lights. Check your car's own fuse card, because the layout changed over the years.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db",
+   "https://www.bmwgm5.com/GM5_Connections.htm"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "02",
+  "text": "The fused supply for the central locking is missing.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db",
+   "https://www.bmwgm5.com/GM5_Connections.htm"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "03",
+  "text": "The crash signal from the airbag module is active all the time.",
+  "hint": "Read the airbag module's faults next, and leave work on its wiring to a specialist.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "04",
+  "text": "Energy-saving mode is set, so some comfort functions are switched off.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "06",
+  "text": "The alarm's siren, interior sensor or tilt sensor, or their wiring, is shorted to plus.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "07",
+  "text": "The alarm's siren, interior sensor or tilt sensor, or their wiring, is open or shorted to ground.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "08",
+  "text": "The fused supply for the power windows is missing.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db",
+   "https://www.bmwgm5.com/GM5_Connections.htm"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "09",
+  "text": "Power window, driver's door: the circuit to the motor is open (motor, wiring or the relay in the body module).",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "0D",
+  "text": "Power window, driver's door: the anti-trap strip in the window frame is open circuit.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "2C",
+  "text": "Power window, driver's door: a relay in the body module is stuck.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "6D",
+  "text": "Power window switch, front left: the signal isn't valid.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "0A",
+  "text": "Power window, front passenger's door: the circuit to the motor is open (motor, wiring or the relay in the body module).",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "0E",
+  "text": "Power window, front passenger's door: the anti-trap strip in the window frame is open circuit.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "2D",
+  "text": "Power window, front passenger's door: a relay in the body module is stuck.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "6E",
+  "text": "Power window switch, front right: the signal isn't valid.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "0B",
+  "text": "Power window, rear door on the driver's side: the circuit to the motor is open (motor, wiring or the relay in the body module).",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "0F",
+  "text": "Power window, rear door on the driver's side: the anti-trap strip in the window frame is open circuit.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "2E",
+  "text": "Power window, rear door on the driver's side: a relay in the body module is stuck.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "6F",
+  "text": "Power window switch, rear left: the signal isn't valid.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "0C",
+  "text": "Power window, rear door on the passenger's side: the circuit to the motor is open (motor, wiring or the relay in the body module).",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "10",
+  "text": "Power window, rear door on the passenger's side: the anti-trap strip in the window frame is open circuit.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "2F",
+  "text": "Power window, rear door on the passenger's side: a relay in the body module is stuck.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "70",
+  "text": "Power window switch, rear right: the signal isn't valid.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "24",
+  "text": "Central locking: the lock relay in the body module has a contact that sticks or doesn't close.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "28",
+  "text": "Central locking: the lock relay in the body module doesn't pull in.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "25",
+  "text": "Central locking: the unlock relay in the body module has a contact that sticks or doesn't close.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "29",
+  "text": "Central locking: the unlock relay in the body module doesn't pull in.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "26",
+  "text": "Central locking: the double lock relay in the body module has a contact that sticks or doesn't close.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "2A",
+  "text": "Central locking: the double lock relay in the body module doesn't pull in.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "27",
+  "text": "Central locking: the driver's door lock relay in the body module has a contact that sticks or doesn't close.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "2B",
+  "text": "Central locking: the driver's door lock relay in the body module doesn't pull in.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "30",
+  "text": "The body module had a problem with the K-bus or with the instrument cluster, which passes data between the car's networks.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "31",
+  "text": "Wiper switch: the signal from its interval wheel is open or shorted to plus.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "32",
+  "text": "Wiper switch: the signal from its interval wheel is shorted to ground.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "33",
+  "text": "The wipers are blocked, or their park contact doesn't report back.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "36",
+  "text": "Wipers: the relay that switches them on, or its wiring, has a fault.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "37",
+  "text": "Wipers: the relay for the fast speed is missing, or it or its wiring has a fault.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "38",
+  "text": "The windshield washer pump's circuit has a fault, or the washer bottle is empty.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "3A",
+  "text": "Headlight washer: the pump's relay or its wiring has a fault.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "3B",
+  "text": "The interior light circuit has a short.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "48",
+  "text": "The interior light circuit is open.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "4A",
+  "text": "Automatic light cut-off, circuit 1: short to ground.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "3C",
+  "text": "Automatic light cut-off, circuit 2: short to ground.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "49",
+  "text": "Automatic light cut-off, circuit 2: short to plus.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "3D",
+  "text": "The trunk lid release motor's circuit is open or shorted.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db",
+   "https://www.bmwgm5.com/E46_Trunk_Wiring.htm"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "3F",
+  "text": "The rear window release motor's circuit (Touring) is open or shorted to ground.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "41",
+  "text": "The alarm's tilt sensor reports a fault.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "42",
+  "text": "The alarm's interior sensor reports a fault.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "43",
+  "text": "The alarm's rear or glovebox interior sensor reports a fault.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "44",
+  "text": "The body module isn't coded, or has lost its coding.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "45",
+  "text": "The door lock contact in the driver's door reports a fault.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "46",
+  "text": "The door lock contact in the front passenger's door reports a fault.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "4C",
+  "text": "Passenger's mirror: a fault inside its control unit.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "4D",
+  "text": "Passenger's mirror: the heater's circuit is open.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "4E",
+  "text": "Passenger's mirror: the heater has a short.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "4F",
+  "text": "Passenger's mirror: the position sensor for the first axis reports a fault.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "50",
+  "text": "Passenger's mirror: the position sensor for the second axis reports a fault.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "51",
+  "text": "Passenger's mirror: the first adjustment motor's circuit is open.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "52",
+  "text": "Passenger's mirror: the first adjustment motor has a short.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "53",
+  "text": "Passenger's mirror: the second adjustment motor's circuit is open.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "54",
+  "text": "Passenger's mirror: the second adjustment motor has a short.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "55",
+  "text": "Passenger's mirror: the folding motor's circuit is open.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "56",
+  "text": "Passenger's mirror: the folding motor has a short.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "5B",
+  "text": "Driver's mirror: a fault inside its control unit.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "5C",
+  "text": "Driver's mirror: the heater's circuit is open.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "5D",
+  "text": "Driver's mirror: the heater has a short.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "5E",
+  "text": "Driver's mirror: the position sensor for the first axis reports a fault.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "5F",
+  "text": "Driver's mirror: the position sensor for the second axis reports a fault.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "60",
+  "text": "Driver's mirror: the first adjustment motor's circuit is open.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "61",
+  "text": "Driver's mirror: the first adjustment motor has a short.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "62",
+  "text": "Driver's mirror: the second adjustment motor's circuit is open.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "63",
+  "text": "Driver's mirror: the second adjustment motor has a short.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "64",
+  "text": "Driver's mirror: the folding motor's circuit is open.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "65",
+  "text": "Driver's mirror: the folding motor has a short.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "6A",
+  "text": "The switch block for the windows and mirrors didn't answer the body module.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "6B",
+  "text": "The passenger's mirror didn't answer the body module.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.GM5",
+  "code": "6C",
+  "text": "The driver's mirror didn't answer the body module.",
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/zke/zke3-gm5",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "1D",
+  "text": "Ignition coil circuit of cylinder 1 has a fault.",
+  "hint": "Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad.",
+  "component": "cyl1",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "01",
+  "text": "Ignition coil circuit of cylinder 2 has a fault.",
+  "hint": "Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad.",
+  "component": "cyl2",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "1E",
+  "text": "Ignition coil circuit of cylinder 3 has a fault.",
+  "hint": "Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad.",
+  "component": "cyl3",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "02",
+  "text": "Ignition coil circuit of cylinder 4 has a fault.",
+  "hint": "Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad.",
+  "component": "cyl4",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "1F",
+  "text": "Ignition coil circuit of cylinder 5 has a fault.",
+  "hint": "Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad.",
+  "component": "cyl5",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "03",
+  "text": "Ignition coil circuit of cylinder 6 has a fault.",
+  "hint": "Swap the coil with the one next to it and clear the faults. If the fault moves to the other cylinder, the coil is bad.",
+  "component": "cyl6",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "06",
+  "text": "Fuel injector circuit of cylinder 1 has a fault.",
+  "hint": "Check the injector's plug and wiring first.",
+  "component": "cyl1",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "05",
+  "text": "Fuel injector circuit of cylinder 2 has a fault.",
+  "hint": "Check the injector's plug and wiring first.",
+  "component": "cyl2",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "16",
+  "text": "Fuel injector circuit of cylinder 3 has a fault.",
+  "hint": "Check the injector's plug and wiring first.",
+  "component": "cyl3",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "18",
+  "text": "Fuel injector circuit of cylinder 4 has a fault.",
+  "hint": "Check the injector's plug and wiring first.",
+  "component": "cyl4",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "21",
+  "text": "Fuel injector circuit of cylinder 5 has a fault.",
+  "hint": "Check the injector's plug and wiring first.",
+  "component": "cyl5",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "17",
+  "text": "Fuel injector circuit of cylinder 6 has a fault.",
+  "hint": "Check the injector's plug and wiring first.",
+  "component": "cyl6",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "EE",
+  "text": "Misfires on cylinder 1.",
+  "component": "cyl1",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "EF",
+  "text": "Misfires on cylinder 2.",
+  "component": "cyl2",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "F0",
+  "text": "Misfires on cylinder 3.",
+  "component": "cyl3",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "F1",
+  "text": "Misfires on cylinder 4.",
+  "component": "cyl4",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "F2",
+  "text": "Misfires on cylinder 5.",
+  "component": "cyl5",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "F3",
+  "text": "Misfires on cylinder 6.",
+  "component": "cyl6",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "F4",
+  "text": "The engine isn't running evenly: misfires can't be pinned to one cylinder.",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "08",
+  "text": "Air mass meter: no usable signal.",
+  "component": "intake",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "0A",
+  "text": "Engine coolant temperature sensor: no usable signal.",
+  "component": "coolant_sensor",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "0B",
+  "text": "Coolant temperature sensor at the radiator outlet: no usable signal.",
+  "component": "coolant_sensor",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "0C",
+  "text": "The coolant temperature reading is higher than is plausible.",
+  "component": "coolant_sensor",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "DE",
+  "text": "The coolant temperature reading doesn't fit how the engine is running.",
+  "component": "coolant_sensor",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "0E",
+  "text": "Intake air temperature sensor: no usable signal.",
+  "component": "intake",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "12",
+  "text": "Exhaust camshaft position sensor: no usable signal.",
+  "component": "cam_sensor",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "41",
+  "text": "Intake camshaft position sensor: no usable signal.",
+  "component": "cam_sensor",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "53",
+  "text": "Crankshaft sensor: no usable signal.",
+  "component": "crank_sensor",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "13",
+  "text": "Exhaust VANOS solenoid valve: electrical fault.",
+  "component": "vanos",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "15",
+  "text": "Intake VANOS solenoid valve: electrical fault.",
+  "component": "vanos",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "67",
+  "text": "The intake VANOS doesn't reach its end position.",
+  "component": "vanos",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "68",
+  "text": "The exhaust VANOS doesn't reach its end position.",
+  "component": "vanos",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "69",
+  "text": "The intake VANOS doesn't reach the position the engine computer asks for.",
+  "component": "vanos",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "6A",
+  "text": "The exhaust VANOS doesn't reach the position the engine computer asks for.",
+  "component": "vanos",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "19",
+  "text": "Oxygen sensor heater before the catalytic converter, bank 1: electrical fault.",
+  "component": "o2_b1s1",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "4F",
+  "text": "Oxygen sensor heater after the catalytic converter, bank 1: electrical fault.",
+  "component": "o2_b1s2",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "BC",
+  "text": "Oxygen sensor heater before the catalytic converter, bank 1: too little heat.",
+  "component": "o2_b1s1",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "BE",
+  "text": "Oxygen sensor heater after the catalytic converter, bank 1: too little heat.",
+  "component": "o2_b1s2",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "96",
+  "text": "Oxygen sensor before the catalytic converter, bank 1: signal too high.",
+  "component": "o2_b1s1",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "97",
+  "text": "Oxygen sensor before the catalytic converter, bank 1: signal too low.",
+  "component": "o2_b1s1",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "98",
+  "text": "Oxygen sensor before the catalytic converter, bank 1: no signal.",
+  "component": "o2_b1s1",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "9C",
+  "text": "Oxygen sensor after the catalytic converter, bank 1: signal too high.",
+  "component": "o2_b1s2",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "9D",
+  "text": "Oxygen sensor after the catalytic converter, bank 1: signal too low.",
+  "component": "o2_b1s2",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "D7",
+  "text": "Oxygen sensor after the catalytic converter, bank 1: no signal.",
+  "component": "o2_b1s2",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "BA",
+  "text": "Oxygen sensor before the catalytic converter, bank 1: its signal swings too little.",
+  "component": "o2_b1s1",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "E5",
+  "text": "Oxygen sensor before the catalytic converter, bank 1: its signal switches at the wrong rate.",
+  "component": "o2_b1s1",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "E7",
+  "text": "Oxygen sensor before the catalytic converter, bank 1: it reacts too slowly.",
+  "component": "o2_b1s1",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "CA",
+  "text": "Fuel mixture, bank 1: the correction has reached its limit.",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "E3",
+  "text": "Fuel mixture, bank 1: the engine computer has to correct too much.",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "E9",
+  "text": "Catalytic converter, bank 1: it cleans the exhaust less well than it should.",
+  "hint": "Fix misfire, mixture and oxygen sensor faults first: they can set this one.",
+  "component": "cat",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "F5",
+  "text": "Secondary air system, bank 1: too little air.",
+  "component": "secondary_air",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "39",
+  "text": "Knock sensor 1: no usable signal.",
+  "component": "knock",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "37",
+  "text": "Oxygen sensor heater before the catalytic converter, bank 2: electrical fault.",
+  "component": "o2_b2s1",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "3D",
+  "text": "Oxygen sensor heater after the catalytic converter, bank 2: electrical fault.",
+  "component": "o2_b2s2",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "BD",
+  "text": "Oxygen sensor heater before the catalytic converter, bank 2: too little heat.",
+  "component": "o2_b2s1",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "BF",
+  "text": "Oxygen sensor heater after the catalytic converter, bank 2: too little heat.",
+  "component": "o2_b2s2",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "99",
+  "text": "Oxygen sensor before the catalytic converter, bank 2: signal too high.",
+  "component": "o2_b2s1",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "9A",
+  "text": "Oxygen sensor before the catalytic converter, bank 2: signal too low.",
+  "component": "o2_b2s1",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "9B",
+  "text": "Oxygen sensor before the catalytic converter, bank 2: no signal.",
+  "component": "o2_b2s1",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "9F",
+  "text": "Oxygen sensor after the catalytic converter, bank 2: signal too high.",
+  "component": "o2_b2s2",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "A0",
+  "text": "Oxygen sensor after the catalytic converter, bank 2: signal too low.",
+  "component": "o2_b2s2",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "D8",
+  "text": "Oxygen sensor after the catalytic converter, bank 2: no signal.",
+  "component": "o2_b2s2",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "BB",
+  "text": "Oxygen sensor before the catalytic converter, bank 2: its signal swings too little.",
+  "component": "o2_b2s1",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "E6",
+  "text": "Oxygen sensor before the catalytic converter, bank 2: its signal switches at the wrong rate.",
+  "component": "o2_b2s1",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "E8",
+  "text": "Oxygen sensor before the catalytic converter, bank 2: it reacts too slowly.",
+  "component": "o2_b2s1",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "CB",
+  "text": "Fuel mixture, bank 2: the correction has reached its limit.",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "E4",
+  "text": "Fuel mixture, bank 2: the engine computer has to correct too much.",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "EA",
+  "text": "Catalytic converter, bank 2: it cleans the exhaust less well than it should.",
+  "hint": "Fix misfire, mixture and oxygen sensor faults first: they can set this one.",
+  "component": "cat",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "F6",
+  "text": "Secondary air system, bank 2: too little air.",
+  "component": "secondary_air",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "3B",
+  "text": "Knock sensor 2: no usable signal.",
+  "component": "knock",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "23",
+  "text": "Secondary air pump relay: electrical fault.",
+  "component": "secondary_air",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "3E",
+  "text": "Secondary air valve: electrical fault.",
+  "component": "secondary_air",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "F7",
+  "text": "Secondary air valve: stuck open.",
+  "component": "secondary_air",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "1B",
+  "text": "Idle control valve: electrical fault in its closing coil.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "35",
+  "text": "Idle control valve: electrical fault in its opening coil.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "D3",
+  "text": "Idle control valve: mechanical fault, it's sticking or blocked.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "CC",
+  "text": "The idle speed doesn't fit the measured air: probably a vacuum leak.",
+  "component": "intake",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "95",
+  "text": "The measured air mass doesn't fit the accelerator position.",
+  "component": "intake",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "6D",
+  "text": "Electric throttle: its control signal isn't plausible.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "70",
+  "text": "Electric throttle: position sensor 1 has a fault.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "71",
+  "text": "Electric throttle: position sensor 2 has a fault.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "72",
+  "text": "Electric throttle: electrical fault at its motor.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "76",
+  "text": "Electric throttle: its two position sensors disagree.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "77",
+  "text": "Electric throttle: it moves stiffly or jams.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "A9",
+  "text": "Electric throttle: switched off by the engine computer after a fault.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "AB",
+  "text": "Electric throttle: the system's self-check found something implausible.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "AD",
+  "text": "Electric throttle: position sensors 1 and 2 are shorted together.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "AE",
+  "text": "Electric throttle: one of its position sensors has a fault.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "6E",
+  "text": "Accelerator position: sensor 1 has a fault.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "6F",
+  "text": "Accelerator position: sensor 2 has a fault.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "75",
+  "text": "Accelerator position: its two sensors disagree.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "AC",
+  "text": "Accelerator position: sensors 1 and 2 are shorted together.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "AF",
+  "text": "Accelerator position: the learned rest position of sensor 1 is off.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "B0",
+  "text": "Accelerator position: the learned rest position of sensor 2 is off.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "73",
+  "text": "Supply voltage 1 for the accelerator and throttle position sensors is off.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "74",
+  "text": "Supply voltage 2 for the accelerator and throttle position sensors is off.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "78",
+  "text": "The accelerator position and the throttle position don't fit together.",
+  "component": "throttle",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "7A",
+  "text": "Engine oil temperature sensor: signal fault.",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "7B",
+  "text": "Heated thermostat: electrical fault in its heater circuit.",
+  "component": "thermostat",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "A8",
+  "text": "Thermostat stuck open: the engine doesn't get properly warm.",
+  "component": "thermostat",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "7C",
+  "text": "Intake resonance flap (DISA) valve: electrical fault.",
+  "component": "intake",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "7D",
+  "text": "Electric radiator fan: electrical fault in its control.",
+  "component": "fan",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "44",
+  "text": "Tank vent valve: electrical fault.",
+  "component": "evap",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "FA",
+  "text": "The tank vent system failed its self-test.",
+  "component": "evap",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "45",
+  "text": "Fuel pump relay: electrical fault.",
+  "component": "fuel_tank",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "32",
+  "text": "Fuel circuit changeover valve (3/2-way valve): electrical fault.",
+  "component": "fuel_tank",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "7E",
+  "text": "Tank leak test pump: electrical fault at its valve.",
+  "component": "evap",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "8C",
+  "text": "Tank leak test pump: its contact doesn't close.",
+  "component": "evap",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "8D",
+  "text": "Tank leak test pump: its contact doesn't open.",
+  "component": "evap",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "8E",
+  "text": "Tank leak test pump: its contact no longer closes.",
+  "component": "evap",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "8F",
+  "text": "The line between the fuel tank and the charcoal canister is blocked.",
+  "component": "evap",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "90",
+  "text": "Large leak found in the fuel vapour system.",
+  "hint": "Check the filler cap and its seal first.",
+  "component": "evap",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "91",
+  "text": "Small leak found in the fuel vapour system.",
+  "hint": "Check the filler cap and its seal first.",
+  "component": "evap",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "92",
+  "text": "Very small leak (0.5 mm) found in the fuel vapour system.",
+  "hint": "Check the filler cap and its seal first.",
+  "component": "evap",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "4A",
+  "text": "Air conditioning compressor: electrical fault in its control.",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "38",
+  "text": "The resistor the engine computer uses to watch the ignition has a fault.",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "26",
+  "text": "Clutch switch: signal fault.",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "27",
+  "text": "The brake light switch's two signals don't fit together.",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "28",
+  "text": "The brake light switch and the accelerator position don't fit together.",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "D6",
+  "text": "No vehicle speed signal.",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "64",
+  "text": "The engine computer failed its self-test.",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "AA",
+  "text": "The engine computer reports a fault inside itself.",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "82",
+  "text": "Message 1 from the stability control didn't arrive on the CAN bus.",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "85",
+  "text": "Message 3 from the stability control didn't arrive on the CAN bus.",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "83",
+  "text": "Message 2 from the instrument cluster didn't arrive on the CAN bus.",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "84",
+  "text": "Message 3 from the instrument cluster didn't arrive on the CAN bus.",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "D9",
+  "text": "No messages from the automatic gearbox on the CAN bus.",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ },
+ {
+  "module": "E46.DME",
+  "code": "DB",
+  "text": "The engine computer found a fault on the CAN bus.",
+  "variants": [
+   "ms420ds0"
+  ],
+  "confidence": "medium",
+  "sources": [
+   "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dme/ms-42.0",
+   "https://github.com/gediz/bmw-unified-db"
+  ]
+ }
+]

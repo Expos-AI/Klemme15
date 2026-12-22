@@ -35,6 +35,14 @@ var only = args.Length > 1 && args[1].Split(',', StringSplitOptions.RemoveEmptyE
     ? picked.ToHashSet() : null;
 Directory.CreateDirectory(outDir);
 
+// The demo settings, rules and backups go to a throwaway folder, never over the ones of whoever runs this.
+var home = Directory.CreateTempSubdirectory("klemme15-reel-").FullName;
+Klemme15.Core.AppFolder.Use(home);
+AppDomain.CurrentDomain.ProcessExit += (_, _) =>
+{
+    try { Directory.Delete(home, recursive: true); } catch (Exception) { /* left in the temp folder */ }
+};
+
 AppBuilder.Configure<App>()
     .UseSkia()
     .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false })
@@ -88,6 +96,8 @@ foreach (var (id, title, note, play) in scenes)
     catch (Exception e) { failed.Add($"{id}: {e.Message}"); Console.WriteLine($"  {id} failed: {e}"); }
     finally { reel.End(); }
 }
+NoDialogs.Saves = true;
+vm.Live.SaveRecordingCommand.Execute(null);
 File.WriteAllLines(Path.Combine(outDir, "failed.txt"), failed);
 Console.WriteLine(failed.Count == 0 ? "All scenes recorded." : $"{failed.Count} scene(s) failed:\n  " + string.Join("\n  ", failed));
 return failed.Count == 0 ? 0 : 1;
@@ -805,7 +815,9 @@ sealed class Reel(Window window, string dir)
 sealed class NoDialogs : IDialogService
 {
     public Task<bool> CopyTextAsync(string text) => Task.FromResult(false);
-    public Task<bool> SaveTextAsync(string title, string suggestedName, string extension, string content) => Task.FromResult(false);
+    public Task<bool> SaveTextAsync(string title, string suggestedName, string extension, string content) => Task.FromResult(Saves);
+    /// <summary>Set at the end, so "saving" the demo recording closes its safety copy and the throwaway folder can go.</summary>
+    public static bool Saves { get; set; }
     public Task<string?> PickFolderAsync(string title) => Task.FromResult<string?>(null);
     // A scene can hand the next "open file" a recording, so the compare button has something to open.
     public string? NextText { get; set; }

@@ -24,7 +24,7 @@ public static class CrashReport
     public const string FilePrefix = "crash-";
 
     public static string DefaultFolder =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.Create), "Klemme15");
+        AppFolder.In();
 
     /// <summary>Writes the report. Never throws: it runs while the app is going down.</summary>
     public static string? Write(Exception e, string folder, string version, string? context = null)

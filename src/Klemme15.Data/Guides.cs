@@ -47,7 +47,7 @@ public sealed record Guide(
     /// <summary>True when this guide names this exact fault.</summary>
     public bool IsFor(Fault fault)
     {
-        var variant = fault.Details.TryGetValue("variant", out var v) ? v : null;
+        var variant = fault.ProvenVariant;
         return FaultList.Any(f => f.Split('/') switch
         {
             [var ecu, var code] => ecu.Equals(fault.EcuId, StringComparison.OrdinalIgnoreCase) && code.Equals(fault.Code, StringComparison.OrdinalIgnoreCase),

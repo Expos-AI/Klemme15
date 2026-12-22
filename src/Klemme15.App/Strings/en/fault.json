@@ -35,6 +35,7 @@
   "fault.intermittent": "Intermittent",
   "fault.stored": "Stored",
   "fault.stateUnknown": "Stored or active (clear it and read again to find out)",
+  "fault.stateUnknownShort": "Stored or active",
   "fault.reportedBy": "Reported by {0}",
   "fault.noPart": "{0} (no specific part known for this code)",
   "fault.verdictFixNow": "Fix now",

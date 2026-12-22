@@ -455,6 +455,10 @@ public class NativeBackendTests
         // OBD-II gets no answer, so the engine's own fault memory is read over DS2 instead of failing.
         var fault = Assert.Single(await backend.ReadFaultsAsync(dme));
         Assert.Equal("27", fault.Code);
+        // Its part number says it's an MS42, so the MS42's meaning applies.
+        Assert.Equal("MS420DS0", fault.ProvenVariant);
+        var db = Klemme15.Data.VehicleDatabase.Load(Path.Combine(Path.GetTempPath(), "k15-none"));
+        Assert.Contains("brake light switch", db.Describe(fault, dme, null).Description);
         Assert.Equal(FaultSource.Bmw, fault.Source);
 
         Assert.NotNull(await backend.IdentifyAsync(dme));

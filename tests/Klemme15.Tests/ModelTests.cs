@@ -177,7 +177,7 @@ public class ModelTests
             foreach (var code in module.Value.EnumerateObject())
             {
                 count++;
-                Assert.Matches("^[0-9A-F]{4}$", code.Name);
+                Assert.Matches("^([0-9A-F]{2}|[0-9A-F]{4})$", code.Name);   // the older DS2 modules use one byte
                 Assert.True(code.Value.GetProperty("sources").GetArrayLength() > 0, $"{module.Name} {code.Name} has no source");
                 Assert.Contains(code.Value.GetProperty("confidence").GetString(), new[] { "high", "medium" });
             }

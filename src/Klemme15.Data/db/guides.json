@@ -730,6 +730,418 @@
    ]
   },
   {
+   "id": "e46-windows",
+   "title": "E46 power window doesn't move",
+   "summary": "The body module switches the window motors through its own relays. The fault says which door; the cause is a fuse, the motor and its wiring, or a relay inside the body module.",
+   "faults": [
+    "E46.GM5/08",
+    "E46.GM5/09",
+    "E46.GM5/0A",
+    "E46.GM5/0B",
+    "E46.GM5/0C",
+    "E46.GM5/2C",
+    "E46.GM5/2D",
+    "E46.GM5/2E",
+    "E46.GM5/2F"
+   ],
+   "keywords": [],
+   "modules": [
+    "GM5"
+   ],
+   "safety": [
+    "Some E46s have a side airbag in the door. Before taking a door panel off, switch the ignition off and disconnect the battery, and never measure the airbag's wiring."
+   ],
+   "steps": [
+    {
+     "text": "Did the windows go up and down a lot just before they stopped? After about a minute of running in a short time the body module switches them off to protect the motors. Wait a few minutes and try again."
+    },
+    {
+     "text": "If both front or both rear windows are dead, check the fuses: 48 (30 A) for the front and 71 for the rear on most E46s. Use the fuse card in your own car, because the layout changed over the years."
+    },
+    {
+     "text": "If only the switches in the rear doors do nothing, check the child lock button in the driver's switch block. It blocks them on purpose."
+    },
+    {
+     "text": "Press the switch and listen at the door. A motor that runs while the glass stays put means a broken window regulator (it's a cable type). Silence points to the motor, its plug or the wiring."
+    },
+    {
+     "text": "Measure at the motor's plug while someone holds the switch: the body module puts 12 V across the motor's two wires, and swaps them for the other direction. Voltage there but no movement means the motor is worn."
+    },
+    {
+     "text": "No voltage at the motor: check the wires in the rubber sleeve between door and body, then the body module. A fault that names a stuck relay is inside the module, because its relays aren't separate parts."
+    }
+   ],
+   "sources": [
+    "https://ia800902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST034%20E46%20Complete%20Vehicle/4%20Central%20Body%20Electronics%20Internet.pdf",
+    "https://www.bmwgm5.com/GM5_Connections.htm"
+   ]
+  },
+  {
+   "id": "e46-window-strip",
+   "title": "E46 window only closes while you hold the switch",
+   "summary": "Sedans, Tourings and coupes have a pressure strip in the top of the window frame that stops a closing window. When its circuit is open, one-touch closing is switched off.",
+   "faults": [
+    "E46.GM5/0D",
+    "E46.GM5/0E",
+    "E46.GM5/0F",
+    "E46.GM5/10"
+   ],
+   "keywords": [],
+   "modules": [
+    "GM5"
+   ],
+   "safety": [
+    "Some E46s have a side airbag in the door. Before taking a door panel off, switch the ignition off and disconnect the battery, and never measure the airbag's wiring."
+   ],
+   "steps": [
+    {
+     "text": "You can still close the window by holding the switch. Keep hands clear: the strip doesn't protect while the switch is held."
+    },
+    {
+     "text": "Look at the strip along the top of the frame for damage, or for a spot where it has come loose."
+    },
+    {
+     "text": "Unplug the strip and measure across it: about 3 kΩ at rest, and under 1 kΩ while you press it. No reading at rest means the strip or its lead is broken."
+    },
+    {
+     "text": "Strip in order: check its wire through the rubber sleeve between door and body."
+    },
+    {
+     "text": "Convertibles have no strip, and neither do Compacts built before 9/2003. Convertibles and Compacts from 9/2003 on have the protection in the motor and need it taught after work on a window: open the window fully, then close it with the switch held at the second stage and keep holding for a second at the top."
+    }
+   ],
+   "sources": [
+    "https://ia800902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST034%20E46%20Complete%20Vehicle/4%20Central%20Body%20Electronics%20Internet.pdf",
+    "https://www.bmwgm5.com/E46_Window_Anti-Trap.htm",
+    "https://www.bmwgm5.com/GM5_Connections.htm"
+   ]
+  },
+  {
+   "id": "e46-door-locks",
+   "title": "E46 central locking",
+   "summary": "The body module drives the lock motors through its own relays and hears from each door lock whether the door is open. The cause is a fuse, a lock and its wiring, or a relay inside the body module.",
+   "faults": [
+    "E46.GM5/02",
+    "E46.GM5/24",
+    "E46.GM5/25",
+    "E46.GM5/26",
+    "E46.GM5/27",
+    "E46.GM5/28",
+    "E46.GM5/29",
+    "E46.GM5/2A",
+    "E46.GM5/2B",
+    "E46.GM5/45",
+    "E46.GM5/46"
+   ],
+   "keywords": [],
+   "modules": [
+    "GM5"
+   ],
+   "safety": [
+    "Some E46s have a side airbag in the door. Before taking a door panel off, switch the ignition off and disconnect the battery, and never measure the airbag's wiring."
+   ],
+   "steps": [
+    {
+     "text": "Did you lock and unlock many times in a row? After about 12 times the body module pauses the locks and allows one more every 8 seconds. That isn't a fault."
+    },
+    {
+     "text": "If no door locks or unlocks, check fuse 60 (25 A on most E46s). Use the fuse card in your own car, because the layout changed over the years."
+    },
+    {
+     "text": "If one door is different from the others, the fault is in that door: its lock, plug or wiring. If all doors fail in the same direction, suspect the relay in the body module that the fault names."
+    },
+    {
+     "text": "For a door's lock contact, check the lock's plug and wiring first. The contacts are sensors inside the sealed lock, so a bad one means a new lock."
+    },
+    {
+     "text": "Before buying a lock, check the wires in the rubber sleeve between door and body for a break."
+    }
+   ],
+   "sources": [
+    "https://ia800902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST034%20E46%20Complete%20Vehicle/4%20Central%20Body%20Electronics%20Internet.pdf",
+    "https://www.bmwgm5.com/GM5_Connections.htm"
+   ]
+  },
+  {
+   "id": "e46-wipers",
+   "title": "E46 wipers and washer",
+   "summary": "The body module runs the wipers through a double relay and watches a contact in the motor that says when the wipers are parked.",
+   "faults": [
+    "E46.GM5/31",
+    "E46.GM5/32",
+    "E46.GM5/33",
+    "E46.GM5/36",
+    "E46.GM5/37",
+    "E46.GM5/38"
+   ],
+   "keywords": [],
+   "modules": [
+    "GM5"
+   ],
+   "safety": [
+    "Keep fingers and tools out of the wiper linkage while the ignition is on: the wipers can start by themselves."
+   ],
+   "steps": [
+    {
+     "text": "Wipers that stop and start again after a few minutes: if the park contact doesn't report within 16 seconds, the body module switches the motor off for 3 minutes. Look for ice, leaves or a stiff linkage first."
+    },
+    {
+     "text": "With the ignition off, check that the arms and the linkage move freely and that the nuts holding the arms are tight."
+    },
+    {
+     "text": "If only one speed works, suspect the wiper relay. Check that it's fully seated, then try a known good one."
+    },
+    {
+     "text": "If intermittent wiping always has the same pause, the signal from the wheel on the wiper stalk is missing, and the body module falls back to setting 3. The stalk switch or its plug is the place to look."
+    },
+    {
+     "text": "For the washer pump: fill the bottle first, because an empty one can set the same fault. Then listen for the pump and check its plug."
+    }
+   ],
+   "sources": [
+    "https://ia800902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST034%20E46%20Complete%20Vehicle/4%20Central%20Body%20Electronics%20Internet.pdf",
+    "https://www.bmwgm5.com/GM5_Connections.htm"
+   ]
+  },
+  {
+   "id": "e46-ms42-throttle",
+   "title": "E46 with the MS42: electric throttle and limp mode",
+   "summary": "The MS42 engine computer checks the accelerator and the throttle with two sensors each. When they disagree or the throttle sticks, it limits the engine to keep the car safe.",
+   "faults": [
+    "E46.DME/MS420DS0/6D",
+    "E46.DME/MS420DS0/6E",
+    "E46.DME/MS420DS0/6F",
+    "E46.DME/MS420DS0/70",
+    "E46.DME/MS420DS0/71",
+    "E46.DME/MS420DS0/72",
+    "E46.DME/MS420DS0/73",
+    "E46.DME/MS420DS0/74",
+    "E46.DME/MS420DS0/75",
+    "E46.DME/MS420DS0/76",
+    "E46.DME/MS420DS0/77",
+    "E46.DME/MS420DS0/78",
+    "E46.DME/MS420DS0/A9",
+    "E46.DME/MS420DS0/AB",
+    "E46.DME/MS420DS0/AC",
+    "E46.DME/MS420DS0/AD",
+    "E46.DME/MS420DS0/AE",
+    "E46.DME/MS420DS0/AF",
+    "E46.DME/MS420DS0/B0"
+   ],
+   "keywords": [],
+   "modules": [
+    "DME"
+   ],
+   "safety": [
+    "In the stronger limp mode the engine stays at or below about 1,300 rpm and the car does only 20 to 25 mph (30 to 40 km/h). Don't join fast traffic like that.",
+    "Keep fingers out of the throttle while the ignition is on: the motor can close it without warning."
+   ],
+   "steps": [
+    {
+     "text": "Check the brake light switch too. A fault there, or pressing the brake and accelerator together, can also start this limp mode."
+    },
+    {
+     "text": "With the ignition off, take the intake boot off and look at the throttle plate. Clean off dirt and check that it moves smoothly and springs back."
+    },
+    {
+     "text": "On the MS42 the accelerator sensors sit on the throttle housing, where the cable arrives. Check that the cable moves freely and returns fully."
+    },
+    {
+     "text": "Check the plug on the throttle housing for oil, corrosion and loose pins. Several of these faults at once point to the plug or a shared supply rather than to several bad sensors."
+    },
+    {
+     "text": "The sensors can't be adjusted. If the throttle housing is replaced, the old learned values have to be cleared and the new ones taught with a workshop tool, or the car may not start or may stay in limp mode. Plan that before you buy one."
+    }
+   ],
+   "sources": [
+    "https://ia800902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST055%20Engine%20Electronics%20(Archive%202)/01_MS42%20MS43.pdf"
+   ]
+  },
+  {
+   "id": "e46-ms42-idle",
+   "title": "E46 with the MS42: idle control and vacuum leaks",
+   "summary": "At idle nearly all the engine's air goes through the idle control valve, not the throttle. A sticking valve or air leaking in behind the air mass meter makes the idle hunt or stall.",
+   "faults": [
+    "E46.DME/MS420DS0/1B",
+    "E46.DME/MS420DS0/35",
+    "E46.DME/MS420DS0/D3",
+    "E46.DME/MS420DS0/CC",
+    "E46.DME/MS420DS0/95"
+   ],
+   "keywords": [],
+   "modules": [
+    "DME"
+   ],
+   "safety": [],
+   "steps": [
+    {
+     "text": "Run the fuel trim test on the Tests page. Lean at idle and better at 2,500 rpm points to a vacuum leak.",
+     "live": true
+    },
+    {
+     "text": "Check the intake boot between air mass meter and throttle for cracks, especially in the folds, and the hoses and clamps at the idle control valve."
+    },
+    {
+     "text": "Check the crankcase ventilation. When it fails it can whistle, make the engine run badly and set mixture and misfire faults."
+    },
+    {
+     "text": "Take the idle control valve out and look for dirt and a damaged seal. Clean it, and check that it turns freely when you twist it quickly by hand."
+    },
+    {
+     "text": "A blocked idle valve can also set an air mass meter fault, so fix the valve before you buy a meter."
+    },
+    {
+     "text": "For an electrical fault, check the valve's plug and wiring. It has two coils, one that opens and one that closes; the fault says which."
+    }
+   ],
+   "sources": [
+    "https://ia800902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST055%20Engine%20Electronics%20(Archive%202)/01_MS42%20MS43.pdf"
+   ]
+  },
+  {
+   "id": "e46-ms42-air-mass",
+   "title": "E46 with the MS42: air mass meter",
+   "summary": "The engine computer measures the incoming air with a heated film, and the intake air's temperature separately. A bad meter makes the engine hard to restart hot, or lets it start and then stall.",
+   "faults": [
+    "E46.DME/MS420DS0/08",
+    "E46.DME/MS420DS0/0E"
+   ],
+   "keywords": [],
+   "modules": [
+    "DME"
+   ],
+   "safety": [],
+   "steps": [
+    {
+     "text": "Check the plug and the wiring first, then the intake boot behind the meter for cracks."
+    },
+    {
+     "text": "Watch air flow in Live data and raise the engine speed: the value should climb smoothly, without dropouts.",
+     "live": true
+    },
+    {
+     "text": "Does the engine only keep running with your foot on the accelerator? That's typical of a failed meter, but check the idle control valve too: a blocked one can set the same fault."
+    },
+    {
+     "text": "For the intake air temperature fault, unplug the sensor and measure it: 2.2 to 2.7 kΩ at 20 °C (68 °F), falling as it warms."
+    },
+    {
+     "text": "The meter can't be adjusted or repaired. Replace it only when the wiring, the boot and the idle valve are sound."
+    }
+   ],
+   "sources": [
+    "https://ia800902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST055%20Engine%20Electronics%20(Archive%202)/01_MS42%20MS43.pdf"
+   ]
+  },
+  {
+   "id": "e46-ms42-coolant-sensor",
+   "title": "E46 with the MS42: coolant temperature sensor",
+   "summary": "The sensor at the back left of the cylinder head holds two sensors in one: one for the engine computer and one for the gauge. The radiator outlet has its own.",
+   "faults": [
+    "E46.DME/MS420DS0/0A",
+    "E46.DME/MS420DS0/0B",
+    "E46.DME/MS420DS0/0C",
+    "E46.DME/MS420DS0/DE"
+   ],
+   "keywords": [],
+   "modules": [
+    "DME"
+   ],
+   "safety": [
+    "Work on the cooling system only with a cold engine. Never open the cap while it's hot."
+   ],
+   "steps": [
+    {
+     "text": "Look at the coolant temperature in Live data with a cold engine: it should be close to the outside temperature. A value that sits at 80 °C (176 °F) can be the substitute the engine computer uses when the sensor's signal is missing.",
+     "live": true
+    },
+    {
+     "text": "Don't rely on the gauge in the dash: it has its own sensor and can look normal while the engine computer's half is broken."
+    },
+    {
+     "text": "Check the plug for coolant, corrosion and loose pins."
+    },
+    {
+     "text": "Unplug the sensor and measure it at about 20 °C (68 °F): around 2.25 kΩ on the engine computer's pair of pins and around 6.7 kΩ on the gauge's pair. Both fall as it warms."
+    },
+    {
+     "text": "If the reading is truly too high, the engine is overheating: stop, let it cool, and check the coolant level, the fan and the water pump before driving on."
+    }
+   ],
+   "sources": [
+    "https://ia800902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST055%20Engine%20Electronics%20(Archive%202)/01_MS42%20MS43.pdf"
+   ]
+  },
+  {
+   "id": "e46-ms42-thermostat",
+   "title": "E46 with the MS42: heated thermostat",
+   "summary": "This thermostat has a heater inside, so the engine computer can open it early. When it sticks open the engine runs too cool and uses more fuel.",
+   "faults": [
+    "E46.DME/MS420DS0/A8",
+    "E46.DME/MS420DS0/7B"
+   ],
+   "keywords": [],
+   "modules": [
+    "DME"
+   ],
+   "safety": [
+    "Work on the cooling system only with a cold engine. Never open the cap while it's hot."
+   ],
+   "steps": [
+    {
+     "text": "Watch the coolant temperature in Live data on a drive with a passenger. At steady, light load it should settle at about 110 °C (230 °F). If it stays far below that, or drops when you drive faster in cold weather, the thermostat is stuck open.",
+     "live": true
+    },
+    {
+     "text": "About 103 °C (217 °F) under high load is normal: that's the engine computer heating the thermostat open."
+    },
+    {
+     "text": "For the electrical fault, check the thermostat's plug for coolant and corrosion. The heater is part of the thermostat, so if the wiring is sound, the thermostat is replaced."
+    },
+    {
+     "text": "After replacing it, refill and bleed the cooling system, check for leaks, and check the level again once the engine is cold."
+    }
+   ],
+   "sources": [
+    "https://ia800902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST055%20Engine%20Electronics%20(Archive%202)/01_MS42%20MS43.pdf"
+   ]
+  },
+  {
+   "id": "e46-ms42-cam-crank",
+   "title": "E46 with the MS42: crankshaft and camshaft sensors",
+   "summary": "The crankshaft sensor times fuel and spark. The two camshaft sensors time the injectors and guide the VANOS.",
+   "faults": [
+    "E46.DME/MS420DS0/53",
+    "E46.DME/MS420DS0/41",
+    "E46.DME/MS420DS0/12"
+   ],
+   "keywords": [],
+   "modules": [
+    "DME"
+   ],
+   "safety": [],
+   "steps": [
+    {
+     "text": "Long cranking, stalling or misfires fit a bad crankshaft sensor. The engine can still run on the intake camshaft sensor's signal, but poorly."
+    },
+    {
+     "text": "Less power without other symptoms fits a camshaft sensor: the engine computer then switches the VANOS off."
+    },
+    {
+     "text": "The crankshaft sensor sits on the left side of the engine block, at the back. Check its plug and cable for oil and chafing before you replace it."
+    },
+    {
+     "text": "Oil in a camshaft sensor's plug or a worn seal is reason enough to replace that sensor and its O-ring."
+    },
+    {
+     "text": "Take care not to bend the toothed wheels the sensors read. A bent one gives the same fault with a new sensor."
+    }
+   ],
+   "sources": [
+    "https://ia800902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST055%20Engine%20Electronics%20(Archive%202)/01_MS42%20MS43.pdf"
+   ]
+  },
+  {
    "id": "airbag",
    "title": "Airbag system",
    "summary": "The airbag control module has found a problem in a seat, belt or airbag circuit. The airbag light stays on until it is fixed.",

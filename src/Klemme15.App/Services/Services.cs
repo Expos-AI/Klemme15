@@ -236,11 +236,11 @@ public sealed class AppSettings
     }
 
     private static string FilePath =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.Create), "Klemme15", "settings.json");
+        AppFolder.In("settings.json");
 
     /// <summary>Folder used before the project was renamed from OpenHood.</summary>
     private static string LegacyFolder =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.Create), "OpenHood");
+        Path.Combine(AppFolder.Parent, "OpenHood");
 
     public static AppSettings Load()
     {

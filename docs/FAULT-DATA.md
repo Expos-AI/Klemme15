@@ -1,6 +1,6 @@
 # Where Klemme15's fault meanings come from
 
-A BMW module reports a fault as a 4-digit hex code (`2A82`, `5E1A`). On its own the number means nothing: the
+A BMW module reports a fault as a 4-digit hex code (`2A82`, `5E1A`), or two digits on the older DS2 modules of an E46 (`3D`). On its own the number means nothing: the
 same code means different things on different modules, and even on different **versions** of the same module.
 On an E90, `5E1A` is "CAN signal error from the engine computer" on the earlier DSC (`DSC_87`) but an internal
 SPI fault on the later one (`DXC_90`). Getting the module version right is half the job.

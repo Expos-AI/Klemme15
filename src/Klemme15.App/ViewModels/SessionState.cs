@@ -164,7 +164,7 @@ public sealed class SessionState : ViewModelBase
     }
 
     public static string DefaultHistoryFolder =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.Create), "Klemme15", "history");
+        AppFolder.In("history");
 
     public VehicleDatabase Database { get; }
 

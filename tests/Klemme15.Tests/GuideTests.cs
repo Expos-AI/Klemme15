@@ -70,6 +70,51 @@ public class GuideTests
         Assert.All(Db.Guides.All.Where(g => g.FaultList.Count > 0), g => Assert.NotEmpty(g.SourceList));
     }
 
+    [Theory]
+    [InlineData("E46.GM5", "09", null, "e46-windows")]
+    [InlineData("E46.GM5", "0D", null, "e46-window-strip")]
+    [InlineData("E46.GM5", "28", null, "e46-door-locks")]
+    [InlineData("E46.GM5", "33", null, "e46-wipers")]
+    [InlineData("E46.DME", "77", "MS420DS0", "e46-ms42-throttle")]
+    [InlineData("E46.DME", "CC", "MS420DS0", "e46-ms42-idle")]
+    [InlineData("E46.DME", "08", "MS420DS0", "e46-ms42-air-mass")]
+    [InlineData("E46.DME", "0A", "MS420DS0", "e46-ms42-coolant-sensor")]
+    [InlineData("E46.DME", "A8", "MS420DS0", "e46-ms42-thermostat")]
+    [InlineData("E46.DME", "53", "MS420DS0", "e46-ms42-cam-crank")]
+    [InlineData("E46.DME", "EE", "MS420DS0", "misfire")]        // the general guides fit the rest, from the meaning's words
+    [InlineData("E46.DME", "69", "MS420DS0", "vanos")]
+    [InlineData("E46.DME", "F5", "MS420DS0", "secondary-air")]
+    [InlineData("E46.DME", "19", "MS420DS0", "o2-heater")]
+    [InlineData("E46.DME", "CA", "MS420DS0", "mixture")]
+    public void Common_E46_faults_get_a_meaning_and_a_guide(string ecu, string code, string? variant, string expected)
+    {
+        var fault = new Fault
+        {
+            EcuId = ecu, Code = code, Source = FaultSource.Bmw,
+            Details = variant is null ? new Dictionary<string, string>() : new Dictionary<string, string> { ["variant"] = variant },
+        };
+        var described = Db.Describe(fault, M(ecu), null);
+        Assert.Equal("community", described.DescriptionOrigin);
+        Assert.Equal(expected, Db.Guides.For(described, M(ecu))?.Id);
+    }
+
+    [Fact]
+    public void An_MS42_meaning_is_never_shown_for_another_engine_computer()
+    {
+        // The MS43 (M54) numbers its faults differently, and so may an engine computer whose part number isn't known.
+        foreach (var details in new[] { new Dictionary<string, string>(), new Dictionary<string, string> { ["variant"] = "MS430DS0" } })
+        {
+            var fault = Db.ForEngine("M54") is IFaultDescriber d
+                ? d.Describe(new Fault { EcuId = "E46.DME", Code = "A8", Source = FaultSource.Bmw, Details = details }, M("E46.DME"), null) : null;
+            Assert.NotNull(fault);
+            Assert.DoesNotContain("Thermostat", fault.Description);
+            Assert.Null(Db.Guides.For(fault, M("E46.DME")));
+            Assert.False(Db.Locate(fault, M("E46.DME"))!.IsComponent);
+        }
+        Assert.Null(Db.LookupBmw("E46.DME", "A8", "M52TU"));   // the engine alone doesn't prove it: a 320i can have either
+        Assert.Equal("ms420ds0", M("E46.DME").VariantOfPart("7500255"));
+    }
+
     [Fact]
     public void Reference_guides_have_sources_and_never_attach_to_faults()
     {

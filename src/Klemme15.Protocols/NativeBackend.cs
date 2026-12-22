@@ -270,7 +270,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                     }
                 }
                 UseDs2();
-                faults.AddRange(Ds2FaultMemory.Read(ecu, request => _ds2.Request(ecu.Address, request, ct: ct))
+                faults.AddRange(Ds2FaultMemory.Read(ecu, request => _ds2.Request(ecu.Address, request, ct: ct), Ds2Part(ecu, ct))
                     ?? throw new DiagnosticException($"{ecu.Name} answered neither OBD-II on the K-line nor Klemme15's DS2 fault request. If the car has the round 20-pin plug and the 16-pin socket, try the other one."));
                 break;
             }
@@ -418,7 +418,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
         }, ct);
 
     /// <summary>
-    /// The part number of a DS2 module whose fault meanings depend on it (the airbag module), asking its ident when the
+    /// The part number of a DS2 module whose fault meanings depend on it (the airbag module, the engine computer), asking its ident when the
     /// quick test hasn't. Null for other modules, so no extra request is sent to them.
     /// </summary>
     private string? Ds2Part(EcuDefinition ecu, CancellationToken ct)

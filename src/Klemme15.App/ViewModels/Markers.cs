@@ -372,6 +372,9 @@ public sealed class FaultItemViewModel(Fault fault, EcuDefinition ecu, string? o
         _ => Tr.Get("fault.stateUnknown"),
     };
 
+    /// <summary>The state for the narrow list next to the car drawing; the full sentence is its tooltip.</summary>
+    public string StateShort => StateText == Tr.Get("fault.stateUnknown") ? Tr.Get("fault.stateUnknownShort") : StateText;
+
     public string SourceText => Fault.Source == FaultSource.Obd2 ? "OBD-II" : "BMW";
 
     /// <summary>"Check here" text: the component the code points at, or the module itself.</summary>
@@ -383,7 +386,7 @@ public sealed class FaultItemViewModel(Fault fault, EcuDefinition ecu, string? o
     private IEnumerable<KeyValuePair<string, string>> StoredDetails =>
         Fault.Details.Where(kv => kv.Key is not (ClearCheck.CameBack or "state"));
 
-    public string Details => string.Join("   ", StoredDetails.Select(kv => $"{kv.Key}: {kv.Value}"));
+    public string Details => string.Join("   ", StoredDetails.Select(kv => $"{kv.Key}: {Klemme15.Data.DbText.T(kv.Value)}"));
     public bool HasDetails => StoredDetails.Any();
 
     public MarkerViewModel? Marker { get; set; }

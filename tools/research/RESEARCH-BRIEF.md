@@ -23,6 +23,7 @@ Write a JSON array to the output file named in your task, one object per code:
   "hint": "Optional practical next step or common cause, own words, mark guesses as 'common cause'.",
   "component": "optional id from the component list below, only if the code clearly concerns that part",
   "engines": ["optional, e.g. N52, N54 when the code is engine-specific"],
+  "variants": ["optional, e.g. ms420ds0 when only that module version uses the number this way"],
   "confidence": "high",
   "sources": ["https://...", "https://..."]
 }

@@ -51,7 +51,7 @@ public static class FaultDataDownload
 
     /// <summary>Default folder: %APPDATA%/Klemme15/bmw-unified-db.</summary>
     public static string DefaultFolder =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.Create), "Klemme15", "bmw-unified-db");
+        AppFolder.In("bmw-unified-db");
 
     public sealed record Manifest(string Source, string? Release, string Sha256, DateTimeOffset Downloaded, int Variants);
 

@@ -233,10 +233,10 @@ public sealed class TriggerViewModel : PageViewModel
     public override Geometry Icon => Icons.GhostHunter;
 
     public static string CapturesFolder =>
-        System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.Create), "Klemme15", "captures");
+        AppFolder.In("captures");
 
     private static string RulesFile =>
-        System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.Create), "Klemme15", "ghost-hunter-rules.json");
+        AppFolder.In("ghost-hunter-rules.json");
 
     public ObservableCollection<RuleItem> Rules { get; } = [];
     public ObservableCollection<ConditionRow> NewConditions { get; } = [];

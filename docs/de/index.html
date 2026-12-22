@@ -273,12 +273,12 @@
           <p class="small" data-on-phone hidden>Klemme15 läuft auf einem Laptop (Windows, Mac oder Linux), nicht auf dem Handy. Öffnen Sie diese Seite zum Herunterladen am Computer.</p>
         </div>
 
-        <div class="news" data-news="0.99.73">
+        <div class="news" data-news="0.99.74">
           <p class="small">Neu in letzter Zeit:</p>
           <ul class="small">
+            <li>Häufige E46-Fehler haben jetzt ohne Download eine Bedeutung und eine Anleitung: Fenster, Schlösser, Wischer sowie Drosselklappe, Leerlauf, Sensoren und Thermostat am Motorsteuergerät MS42 (0.99.74).</li>
             <li>Die geführten Tests mit ihren Ergebnissen, die Erklärungen im Kurztest und die Sicherheitshinweise sind jetzt auch auf Deutsch (0.99.73).</li>
             <li>Ein neues Befehlszeilenwerkzeug findet ohne BMW-Dateien, wo ein Steuergerät einen Wert ablegt: Es zeichnet das Steuergerät beim Warmlaufen auf und listet die Bytes, die der Temperatur folgen. Am Auto bestätigt, werden sie zu einer Lesekarte für alle (0.99.72).</li>
-            <li>Klemme15 nutzt jetzt den Variantenindex, den jedes Steuergerät meldet und nach dem auch BMWs eigene Werkzeuge die Version wählen. So ist das genaue Motorsteuergerät bekannt, wo die Teilenummer allein es nicht verrät (0.99.71).</li>
           </ul>
           <p class="small"><a href="https://github.com/Expos-AI/Klemme15/blob/main/CHANGELOG.md">Alle Änderungen</a> (auf Englisch)</p>
         </div>
@@ -371,7 +371,7 @@
             <tr><th scope="row">E70/E71<span>X5, X6</span></th><td class="years">2007-2014</td><td class="models">X5 3.0si-xDrive50i, xDrive30d-40d, X5 M, X6 35i-50i, 30d-40d, X6 M</td><td><span class="switch">D-CAN</span></td><td class="status">Wie die E90-Familie, Bestätigung läuft</td></tr>
             <tr><th scope="row">E84<span>X1</span></th><td class="years">2009-2015</td><td class="models">sDrive18i-xDrive35i, 20i, 18d-23d</td><td><span class="switch">D-CAN</span></td><td class="status">Wie die E90-Familie, Bestätigung läuft</td></tr>
             <tr><th scope="row">E89<span>Z4</span></th><td class="years">2009-2016</td><td class="models">sDrive18i-35is</td><td><span class="switch">D-CAN</span></td><td class="status">Wie die E90-Familie, Bestätigung läuft</td></tr>
-            <tr><th scope="row">E46<span>3er</span></th><td class="years">1999-2006</td><td class="models">316i-330xi, 323Ci-330Ci, Compact, M3, 318d-330d</td><td><span class="switch">K-line</span></td><td class="status">Fehler aller Steuergeräte, Airbag-Bedeutungen und Anleitungen; wird mit Fahrern bestätigt</td></tr>
+            <tr><th scope="row">E46<span>3er</span></th><td class="years">1999-2006</td><td class="models">316i-330xi, 323Ci-330Ci, Compact, M3, 318d-330d</td><td><span class="switch">K-line</span></td><td class="status">Fehler aller Steuergeräte, mit Bedeutungen und Anleitungen für Airbag, Grundmodul und MS42; wird mit Fahrern bestätigt</td></tr>
             <tr><th scope="row">E39<span>5er</span></th><td class="years">1997-2003</td><td class="models">520i-540i, M5, 520d-530d</td><td><span class="switch">K-line</span></td><td class="status">Motor und Fehler aller Steuergeräte wie beim E46, noch nicht an einem Auto ausprobiert</td></tr>
             <tr><th scope="row">E53<span>X5</span></th><td class="years">2000-2006</td><td class="models">3.0i-4.8is, 3.0d</td><td><span class="switch">K-line</span></td><td class="status">Motor und Fehler aller Steuergeräte wie beim E46, noch nicht an einem Auto ausprobiert</td></tr>
             <tr><th scope="row">E85/E86<span>Z4</span></th><td class="years">2003-2008</td><td class="models">2.0i-3.0si, Z4 M</td><td><span class="switch">K-line</span></td><td class="status">Motor und Fehler aller Steuergeräte wie beim E46, noch nicht an einem Auto ausprobiert</td></tr>
@@ -395,7 +395,7 @@
           <dl class="legend">
             <dt>Jedes Steuergerät</dt><dd>Airbag, Kombiinstrument, Grundmodul, Lichtmodul, Klima, Wegfahrsperre und die übrigen, ausgelesen ohne BMW-Dateien. Das Format des Fehlerspeichers ist bisher bei sechs Steuergeräten bestätigt.</dd>
             <dt>Airbag-Fehler mit Namen</dt><dd>Klemme15 unterscheidet das frühe und das späte Airbag-Steuergerät und benennt ihre Fehler, abgeglichen mit dem Prüfbericht einer Werkstatt an einem echten Auto.</dd>
-            <dt>Anleitungen</dt><dd>Für Sitzbelegungsmatte, Versorgungsspannung des Airbag-Steuergeräts, Seitenairbags in den Türen und Heckklappenentriegelung: die übliche Ursache, was zuerst zu prüfen ist und wie man am Airbag sicher arbeitet.</dd>
+            <dt>Anleitungen</dt><dd>Für Airbag, Fenster, Zentralverriegelung, Wischer und Heckklappenentriegelung sowie für Drosselklappe, Leerlauf, Sensoren und Thermostat am MS42: die übliche Ursache, was zuerst zu prüfen ist und die Werte zum Nachmessen.</dd>
             <dt>Frühe Motoren</dt><dd>Ein MS42-Motorsteuergerät, das auf OBD-II nicht antwortet, liefert seine Fehler und acht Live-Werte trotzdem, über BMWs eigenes Protokoll.</dd>
             <dt>Auf dem Mac</dt><dd>Die K-Line-Geschwindigkeit, die der E46 braucht, funktioniert unter macOS, bestätigt an einem echten Auto.</dd>
           </dl>

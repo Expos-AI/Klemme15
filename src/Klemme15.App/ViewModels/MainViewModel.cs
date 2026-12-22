@@ -72,8 +72,7 @@ public sealed class MainViewModel : ViewModelBase
             EngineCode = () => Session.Model?.FullEngineCode,
             ChassisName = () => Session.Vehicle?.Id,
             ModelName = () => Session.Model?.Name,
-            Store = new BaselineStore(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData,
-                Environment.SpecialFolderOption.Create), "Klemme15", "baselines")),
+            Store = new BaselineStore(AppFolder.In("baselines")),
         };
         Live.AnalyseRecording = csv =>
         {

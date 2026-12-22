@@ -24,6 +24,13 @@ using Klemme15.App.Views;
 // Drives the real app against demo cars and saves what it looks like. No display needed.
 var outDir = Path.GetFullPath(args.Length > 0 ? args[0] : "screenshots");
 Directory.CreateDirectory(outDir);
+// The demo settings, rules and backups go to a throwaway folder, never over the ones of whoever runs this.
+var home = Directory.CreateTempSubdirectory("klemme15-screenshots-").FullName;
+Klemme15.Core.AppFolder.Use(home);
+AppDomain.CurrentDomain.ProcessExit += (_, _) =>
+{
+    try { Directory.Delete(home, recursive: true); } catch (Exception) { /* left in the temp folder */ }
+};
 var problems = new List<string>();
 var layout = new List<string>();   // clipped or overlapping text, found by walking the visual tree
 Logger.Sink = new CollectingSink(problems);
@@ -361,6 +368,10 @@ Pump(200);
 Shot("m-garage-e46");
 
 File.WriteAllLines(Path.Combine(outDir, "ui-layout.txt"), layout.Distinct());
+NoDialogs.Saves = true;
+vm.Live.SaveRecordingCommand.Execute(null);
+Pump(100);
+
 problems.AddRange(layout.Distinct().Select(l => "[Layout] " + l));
 File.WriteAllLines(Path.Combine(outDir, "ui-warnings.txt"), problems.Distinct());
 Console.WriteLine($"Saved screenshots to {outDir}; {problems.Distinct().Count()} distinct UI warnings.");
@@ -415,7 +426,9 @@ static void WaitUntil(Func<bool> condition, int timeoutMs = 20000)
 sealed class NoDialogs : IDialogService
 {
     public Task<bool> CopyTextAsync(string text) => Task.FromResult(false);
-    public Task<bool> SaveTextAsync(string title, string suggestedName, string extension, string content) => Task.FromResult(false);
+    public Task<bool> SaveTextAsync(string title, string suggestedName, string extension, string content) => Task.FromResult(Saves);
+    /// <summary>Set at the end, so "saving" the demo recording closes its safety copy and the throwaway folder can go.</summary>
+    public static bool Saves { get; set; }
     public Task<string?> PickFolderAsync(string title) => Task.FromResult<string?>(null);
     public Task<Klemme15.App.Services.OpenedText?> OpenTextFileAsync(string title, string description, IReadOnlyList<string> patterns) => Task.FromResult<Klemme15.App.Services.OpenedText?>(null);
     public Task<string?> OpenTextAsync(string title, string description, IReadOnlyList<string> patterns) => Task.FromResult<string?>(null);
