@@ -82,6 +82,11 @@ public class ClearCheckTests
         Assert.Empty(NormalValues.For(P("ds2:timing"), "M52TU"));
         Assert.Empty(NormalValues.For(P("ds2:oil"), "M52TU"));
         // The M52TU's coolant range isn't another engine's.
-        Assert.Empty(NormalValues.For(P("obd:05"), "N52"));
+        Assert.Empty(NormalValues.For(P("obd:05"), "N54"));
+        Assert.Equal((80, 112), Range("N52"));
+        Assert.Equal((90, 108), Range("N55"));
+        Assert.Equal((103, 113), Range("M54"));   // the MS43 has the same heated thermostat
+
+        (double, double?) Range(string engine) { var v = Assert.Single(NormalValues.For(P("obd:05"), engine)); return (v.Low, v.High); }
     }
 }

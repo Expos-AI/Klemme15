@@ -84,5 +84,13 @@
  "The Faults page groups faults that share a cause: look for \"Likely one cause, not many\".": "Die Seite Fehler fasst Fehler mit gemeinsamer Ursache zusammen: Achten Sie auf „Wahrscheinlich eine Ursache, nicht mehrere“.",
  "A weak battery or charging fault is the most common cause.": "Eine schwache Batterie oder ein Ladefehler ist die häufigste Ursache.",
  "When modules report missing messages from each other.": "Wenn Steuergeräte fehlende Botschaften voneinander melden.",
- "Power supplies and fuses shared by several modules.": "Stromversorgungen und Sicherungen, die sich mehrere Steuergeräte teilen."
+ "Power supplies and fuses shared by several modules.": "Stromversorgungen und Sicherungen, die sich mehrere Steuergeräte teilen.",
+ "Asks what you've swapped so far, checks the mixture, and says what to do next.": "Fragt, was Sie schon getauscht haben, prüft das Gemisch und sagt, was als Nächstes zu tun ist.",
+ "N54 and N55: measures the boost during one hard pull and says what to check first.": "N54 und N55: misst den Ladedruck bei einer kräftigen Beschleunigung und sagt, was zuerst zu prüfen ist.",
+ "If the fault is P0420: rules out the cheaper causes before you buy a catalytic converter.": "Wenn der Fehler P0420 ist: schließt die billigeren Ursachen aus, bevor Sie einen Katalysator kaufen.",
+ "Blue smoke, oil use, or a whistle from the engine": "Blauer Rauch, Ölverbrauch oder ein Pfeifen vom Motor",
+ "The crankcase vent valve causes all three on many of these engines, and it's cheaper than what people fear.": "Das Kurbelgehäuseentlüftungsventil verursacht bei vielen dieser Motoren alle drei und ist billiger als das, was viele befürchten.",
+ "M52, M54, N51 and N52: tells a failed vent valve from a healthy one, by hand or with a gauge.": "M52, M54, N51 und N52: unterscheidet ein defektes Entlüftungsventil von einem gesunden, von Hand oder mit einem Messgerät.",
+ "A failed vent valve lets in extra air, which shows in the fuel trims at idle.": "Ein defektes Entlüftungsventil lässt zusätzliche Luft herein, das zeigt sich im Leerlauf in der Gemischkorrektur.",
+ "Read the faults: mixture and misfire faults often come with it.": "Lesen Sie die Fehler: Gemisch- und Aussetzerfehler kommen oft dazu."
 }

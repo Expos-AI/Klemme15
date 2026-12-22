@@ -88,7 +88,10 @@
         <ItemsControl.ItemTemplate>
           <DataTemplate x:DataType="vm:GuidedTestViewModel">
             <Button Classes="test" Classes.selected="{Binding IsSelected}" Command="{Binding SelectCommand}">
-              <TextBlock Text="{Binding Title}" TextWrapping="Wrap" />
+              <StackPanel Spacing="2">
+                <TextBlock Text="{Binding Title}" TextWrapping="Wrap" />
+                <TextBlock Classes="muted small" TextWrapping="Wrap" Text="{l:T tests.notForEngine}" IsVisible="{Binding HasNotForEngine}" ToolTip.Tip="{Binding NotForEngine}" />
+              </StackPanel>
             </Button>
           </DataTemplate>
         </ItemsControl.ItemTemplate>

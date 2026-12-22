@@ -176,8 +176,9 @@ public sealed class TestsViewModel : PageViewModel, IChainPrompt
         foreach (var t in Tests)
         {
             t.NeedsEdiabas = obdOnly && t.Info.NeedsBmwValues;
-            t.NotForEngine = t.IsChain ? null : t.Info.NotForEngine(_session.Model);
+            t.NotForEngine = t.Info.NotForEngine(_session.Model);
         }
+        foreach (var t in Chains) t.NotForEngine = t.Chain?.NotForEngine(_session.Model);
     }
 
     public override string Title => Tr.Get("main.page.tests");
@@ -306,7 +307,7 @@ public sealed class TestsViewModel : PageViewModel, IChainPrompt
         var list = new List<string>();
         foreach (var e in _session.LastScan?.Ecus ?? [])
             foreach (var f in e.Faults.Where(f => !f.IsInfo && !f.IsShadow))
-                if (_session.Database.Guides.For(f, e.Ecu) is { } g && ids.Contains(g.Id) || _session.Database.ChainsFor(f.Code).Any(c => ids.Contains(c.Info.Id)))
+                if (_session.Database.Guides.For(f, e.Ecu) is { } g && ids.Contains(g.Id) || _session.Database.ChainsFor(f.Code, _session.Model).Any(c => ids.Contains(c.Info.Id)))
                     list.Add($"{e.Ecu.Name} {f.Code}: {f.DisplayDescription}");
         return list.Distinct().Take(8).ToList();
     }

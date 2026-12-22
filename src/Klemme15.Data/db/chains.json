@@ -7,6 +7,7 @@
    "summary": "For lean mixture faults. Compares the fuel trims at idle and at 2,500 rpm, checks the air mass reading against the engine's size, and asks one quick question about the crankcase vent valve. A vacuum leak shows as lean at idle that improves with rpm; an under-reading air mass meter or weak fuel delivery stays lean everywhere.",
    "requirements": "Warm engine (coolant above 70 °C), idling, in P or neutral, handbrake on. You'll be asked to hold 2,500 rpm for about 15 seconds, and to lift the oil filler cap once.",
    "duration": "About 2 minutes",
+   "petrolOnly": true,
    "faults": [
     "29E0",
     "29E1",
@@ -104,13 +105,13 @@
      "when": "lean_idle and high.stft1_ltft1 < idle.stft1_ltft1 - 6 and cap.suction == 1",
      "severity": "problem",
      "title": "Points to the crankcase vent valve",
-     "text": "Lean at idle ({idle.stft1_ltft1:+0.0;-0.0} %), much better at 2,500 rpm ({high.stft1_ltft1:+0.0;-0.0} %), and the oil filler cap is sucked down. That's the classic sign of a failed crankcase vent valve (its diaphragm lets unmetered air in). On the N52 it's built into the valve cover; on others it's a separate valve."
+     "text": "Lean at idle ({idle.stft1_ltft1:+0.0;-0.0} %), much better at 2,500 rpm ({high.stft1_ltft1:+0.0;-0.0} %), and the oil filler cap is sucked down. That's the classic sign of a failed crankcase vent valve (its diaphragm lets unmetered air in). On the N51 and later N52 it's built into the valve cover; on others it's a separate valve."
     },
     {
      "when": "lean_idle and high.stft2_ltft2 < idle.stft2_ltft2 - 6 and cap.suction == 1",
      "severity": "problem",
      "title": "Points to the crankcase vent valve",
-     "text": "Bank 2 (on a straight six, cylinders 4 to 6) is lean at idle ({idle.stft2_ltft2:+0.0;-0.0} %), much better at 2,500 rpm ({high.stft2_ltft2:+0.0;-0.0} %), and the oil filler cap is sucked down. That's the classic sign of a failed crankcase vent valve (its diaphragm lets unmetered air in). On the N52 it's built into the valve cover; on others it's a separate valve."
+     "text": "Bank 2 (on a straight six, cylinders 4 to 6) is lean at idle ({idle.stft2_ltft2:+0.0;-0.0} %), much better at 2,500 rpm ({high.stft2_ltft2:+0.0;-0.0} %), and the oil filler cap is sucked down. That's the classic sign of a failed crankcase vent valve (its diaphragm lets unmetered air in). On the N51 and later N52 it's built into the valve cover; on others it's a separate valve."
     },
     {
      "when": "lean_idle and high.stft1_ltft1 < idle.stft1_ltft1 - 6 and not (cap.suction == 1)",
@@ -377,6 +378,800 @@
     "severity": "watch",
     "title": "Too early to tell",
     "text": "{held.coolant.max:0} °C, but the engine hasn't been driven for 15 minutes yet. Drive it properly and run this check again: a healthy engine passes about 71 to 77 °C within roughly 15 minutes and settles around 90 to 105 °C."
+   }
+  },
+  {
+   "id": "misfire-triage",
+   "title": "Misfire triage (coil, plug, injector, mixture or compression)",
+   "summary": "For misfire faults. Asks which cylinders the faults name and what you've already swapped, reads the fuel trims at idle and at 2,500 rpm, and says what to check next. One cylinder on its own points to its own parts; several at once point to something they share.",
+   "requirements": "Run the quick test first, so you know which cylinders the faults name. Warm engine, idling, in P or neutral, handbrake on. You'll be asked to hold 2,500 rpm for about 10 seconds.",
+   "duration": "About 2 minutes",
+   "petrolOnly": true,
+   "faults": [
+    "P0300",
+    "P0301",
+    "P0302",
+    "P0303",
+    "P0304",
+    "P0305",
+    "P0306",
+    "P0307",
+    "P0308",
+    "29CC",
+    "29CD",
+    "29CE",
+    "29CF",
+    "29D0",
+    "29D1",
+    "29D2"
+   ],
+   "sources": [
+    "https://ia600902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST501%20New%20Engine%20Technology%20%28Archive%201%29/02_Engine%20Diagnosis.pdf",
+    "https://ia600902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST055%20Engine%20Electronics%20%28Archive%202%29/07_Emissions%20Overview.pdf",
+    "https://www.identifix.com/blogs/p0300-code-the-guide-to-diagnostics-and-repair/",
+    "https://uk.haynes.com/blogs/tips-tutorials/how-to-fix-fault-code-p0300"
+   ],
+   "steps": [
+    {
+     "type": "require",
+     "signal": "rpm",
+     "min": 400,
+     "stop": "Start the engine and let it idle, then run the chain again."
+    },
+    {
+     "type": "ask",
+     "id": "flashing",
+     "say": "Is the engine light flashing right now?",
+     "choices": [
+      {
+       "value": "yes",
+       "label": "Yes"
+      },
+      {
+       "value": "no",
+       "label": "No"
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "id": "which",
+     "when": "flashing.no == 1",
+     "say": "Which cylinders do the misfire faults name?",
+     "choices": [
+      {
+       "value": "one",
+       "label": "One cylinder"
+      },
+      {
+       "value": "pair",
+       "label": "Two next to each other, like 2 and 3"
+      },
+      {
+       "value": "many",
+       "label": "Several, or no particular one"
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "id": "coil",
+     "when": "which.one == 1",
+     "say": "Have you swapped that cylinder's ignition coil with a neighbour, cleared the faults and driven again?",
+     "choices": [
+      {
+       "value": "moved",
+       "label": "Yes, the misfire moved with the coil"
+      },
+      {
+       "value": "stayed",
+       "label": "Yes, it stayed on the same cylinder"
+      },
+      {
+       "value": "notyet",
+       "label": "Not yet"
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "id": "plug",
+     "when": "coil.stayed == 1",
+     "say": "And the spark plug: have you swapped it with a neighbour, or fitted a new one?",
+     "choices": [
+      {
+       "value": "fixed",
+       "label": "Yes, the misfire moved or went away"
+      },
+      {
+       "value": "stayed",
+       "label": "Yes, no difference"
+      },
+      {
+       "value": "notyet",
+       "label": "Not yet"
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "id": "comp",
+     "when": "plug.stayed == 1 or which.pair == 1",
+     "say": "Has the compression been measured on all cylinders?",
+     "choices": [
+      {
+       "value": "low",
+       "label": "Yes, one or two are clearly lower"
+      },
+      {
+       "value": "even",
+       "label": "Yes, all about the same"
+      },
+      {
+       "value": "notyet",
+       "label": "Not yet"
+      }
+     ]
+    },
+    {
+     "type": "measure",
+     "id": "idle",
+     "say": "Let the engine idle. Don't touch the pedal.",
+     "signals": [
+      "rpm"
+     ],
+     "optional": [
+      "stft1+ltft1",
+      "stft2+ltft2"
+     ],
+     "while": "rpm",
+     "min": 500,
+     "max": 1100,
+     "samples": 16,
+     "timeoutSeconds": 60,
+     "when": "flashing.no == 1"
+    },
+    {
+     "type": "measure",
+     "id": "high",
+     "say": "Now hold the engine at about 2,500 rpm with the pedal, steady.",
+     "signals": [
+      "rpm"
+     ],
+     "optional": [
+      "stft1+ltft1",
+      "stft2+ltft2"
+     ],
+     "while": "rpm",
+     "min": 2200,
+     "max": 2900,
+     "samples": 16,
+     "timeoutSeconds": 120,
+     "when": "flashing.no == 1"
+    },
+    {
+     "type": "compute",
+     "id": "trim_idle",
+     "expr": "max(idle.stft1_ltft1, idle.stft2_ltft2)"
+    },
+    {
+     "type": "compute",
+     "id": "trim_high",
+     "expr": "max(high.stft1_ltft1, high.stft2_ltft2)"
+    },
+    {
+     "type": "compute",
+     "id": "trim_low",
+     "expr": "max(min(idle.stft1_ltft1, idle.stft2_ltft2), min(high.stft1_ltft1, high.stft2_ltft2))"
+    },
+    {
+     "type": "suggest",
+     "when": "which.one == 1",
+     "say": "Next: compare the cylinders",
+     "test": "The Cylinder roughness comparison test reads how evenly each cylinder runs. Run it before and after a swap to see whether the uneven cylinder moves."
+    },
+    {
+     "type": "suggest",
+     "when": "trim_idle > 10 and trim_high < trim_idle - 6",
+     "say": "Next: find the leak",
+     "test": "Run the Vacuum leak hunter chain. It asks about the crankcase vent valve and tells you where to look first."
+    }
+   ],
+   "maxVerdicts": 2,
+   "verdicts": [
+    {
+     "when": "flashing.yes == 1",
+     "severity": "problem",
+     "title": "Stop driving until this is fixed",
+     "text": "A flashing engine light means misfires bad enough to damage the catalytic converter, because unburned fuel reaches it. Switch the engine off, then start with the coil and plug of the cylinder the fault names. Run this chain again once the light has stopped flashing."
+    },
+    {
+     "when": "coil.moved == 1",
+     "severity": "problem",
+     "title": "Points to the ignition coil",
+     "text": "The misfire moved to the other cylinder with the coil, so the coil you moved is the likely fault. Replace it. While you're there, look at the plug it came from: a worn plug is a common partner."
+    },
+    {
+     "when": "plug.fixed == 1",
+     "severity": "problem",
+     "title": "Points to the spark plug",
+     "text": "The misfire followed the plug, not the coil. Fit the plug type BMW lists for your engine, and do the whole set if the others have the same mileage. If the old plug was wet with oil or fuel, find out why before it happens to the new one."
+    },
+    {
+     "when": "comp.low == 1",
+     "severity": "problem",
+     "title": "Points to a mechanical fault",
+     "text": "Compression is low, so new coils, plugs or injectors won't cure it. A leak-down test shows where the air goes: hissing at the exhaust points to an exhaust valve, at the throttle to an intake valve, at the oil filler to the piston rings, and bubbles in the coolant to the head gasket or a crack. Two low cylinders side by side also point to the head gasket."
+    },
+    {
+     "when": "which.one == 1 and plug.stayed == 1 and comp.even == 1",
+     "severity": "problem",
+     "title": "Points to that cylinder's injector",
+     "text": "Coil, plug and compression are ruled out, so the fuel side is next: the injector itself, then its plug and wiring. Engines with Valvetronic or VANOS faults stored as well should have those sorted first, because wrong valve timing also causes misfires. On the N53 and N54 don't just swap injectors between cylinders: each one's calibration is stored in the engine computer."
+    },
+    {
+     "when": "which.one == 1 and plug.stayed == 1 and comp.notyet == 1",
+     "severity": "watch",
+     "title": "Coil and plug ruled out: measure the compression",
+     "text": "The misfire stays with the cylinder. What's left is its injector or a mechanical fault. A compression test on all cylinders tells the two apart, and it's cheaper than an injector bought on a guess."
+    },
+    {
+     "when": "coil.stayed == 1 and plug.notyet == 1",
+     "severity": "watch",
+     "title": "Coil ruled out: the plug is next",
+     "text": "The misfire stayed when the coil moved, so the coil is fine. Take the spark plug out, look for a worn or closed gap, cracked porcelain, or oil and fuel on it, and swap it with a neighbour."
+    },
+    {
+     "when": "coil.notyet == 1",
+     "severity": "watch",
+     "title": "One cylinder: swap its coil first",
+     "text": "When one cylinder misfires, its own coil, plug, injector or compression is the likely cause. Swapping the coil with a neighbour costs nothing: ignition off, swap, clear the faults, drive, and read the faults again. If the misfire moves, it's the coil. If not, do the same with the plug."
+    },
+    {
+     "when": "which.pair == 1 and comp.notyet == 1",
+     "severity": "watch",
+     "title": "Two neighbours: measure the compression",
+     "text": "Two cylinders side by side can share a leaking head gasket. Measure the compression on all cylinders before buying ignition parts. If it's even, swap both coils to other cylinders and see whether the misfires follow."
+    },
+    {
+     "when": "which.pair == 1 and comp.even == 1",
+     "severity": "watch",
+     "title": "Compression is even: treat them one at a time",
+     "text": "Even compression makes a head gasket leak between them unlikely. Swap both coils to other cylinders, then the plugs, and see what the misfires follow."
+    },
+    {
+     "when": "trim_idle > 10 and trim_high < trim_idle - 6",
+     "severity": "problem",
+     "title": "The mixture points to a vacuum leak",
+     "text": "The engine adds {trim_idle:+0.0;-0.0} % fuel at idle but only {trim_high:+0.0;-0.0} % at 2,500 rpm. That pattern points to air leaking in after the air mass meter, and it can make several cylinders misfire. Check the crankcase vent valve and its hoses, the intake boot and the intake manifold gaskets."
+    },
+    {
+     "when": "trim_high > 10 and not (trim_high < trim_idle - 6)",
+     "severity": "problem",
+     "title": "Lean at 2,500 rpm: check the fuel supply",
+     "text": "The engine adds {trim_idle:+0.0;-0.0} % fuel at idle and {trim_high:+0.0;-0.0} % at 2,500 rpm. A shortage of fuel or an air mass meter that reads low affects every cylinder. Measure the fuel pressure (filter, pump, regulator) before buying ignition parts."
+    },
+    {
+     "when": "trim_low < -10",
+     "severity": "problem",
+     "title": "Rich: too much fuel",
+     "text": "The engine is taking fuel away at idle and at 2,500 rpm. Too much fuel fouls plugs and causes misfires. Look for a leaking injector, fuel pressure that's too high, a blocked air filter, or a purge valve that's stuck open."
+    },
+    {
+     "when": "which.many == 1 and not (trim_idle > -100 and trim_high > -100)",
+     "severity": "watch",
+     "title": "Several cylinders, and this engine didn't report its fuel trims",
+     "text": "Without the fuel trims this chain can't rule out the mixture. Several cylinders usually share a cause: old plugs as a set, low fuel pressure, a vacuum leak, bad or nearly empty fuel, or the crankshaft sensor's signal. Check the plugs and the fuel pressure first."
+    },
+    {
+     "when": "which.many == 1 and trim_idle <= 10 and trim_high <= 10 and trim_low >= -10",
+     "severity": "watch",
+     "title": "Several cylinders, and the mixture looks fine",
+     "text": "Trims are {trim_idle:+0.0;-0.0} % at idle and {trim_high:+0.0;-0.0} % at 2,500 rpm, so a big vacuum leak or fuel shortage is unlikely at these speeds. Check what the cylinders share: the age of the plugs, fuel pressure under load, fuel quality, VANOS or Valvetronic faults, the crankshaft sensor, and a blocked catalytic converter."
+    }
+   ],
+   "otherwise": {
+    "when": "true",
+    "severity": "watch",
+    "title": "The mixture is off, without a clear pattern",
+    "text": "The largest correction is {trim_idle:+0.0;-0.0} % at idle and {trim_high:+0.0;-0.0} % at 2,500 rpm. That's enough to be worth chasing with several cylinders misfiring. Run the Vacuum leak hunter chain, and check the age of the plugs."
+   }
+  },
+  {
+   "id": "boost-check",
+   "title": "Low boost check (N54 and N55)",
+   "summary": "For a turbo engine that feels flat or stores a low-boost fault. Compares the pressure in the intake manifold with the outside air during one hard pull, asks about noises and hoses, and says what to check first. Boost faults often come from a hose or a pipe, not the turbochargers.",
+   "requirements": "You need a passenger to hold the computer. Warm engine, parked near a clear, dry road. Start with the engine OFF and the ignition on. You'll accelerate hard once, within the speed limit.",
+   "duration": "About 10 minutes, with a short drive",
+   "engines": [
+    "N54",
+    "N55"
+   ],
+   "faults": [
+    "30FC",
+    "30FF",
+    "3100",
+    "P0299"
+   ],
+   "sources": [
+    "https://ia600902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST055%20Engine%20Electronics/08_Turbocharging%20Technology.pdf",
+    "https://ia600902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST501%20New%20Engine%20Technology/05_NG%20Engine%20Technology.pdf",
+    "https://automotivetechinfo.com/wp-content/uploads/2021/08/Curing-the-BMW-N54-30FF-Fault-Code.pdf",
+    "https://static.nhtsa.gov/odi/tsbs/2013/SB-10052615-8081.pdf",
+    "https://bmwtuning.co/bmw-n55-stock-turbo-max-boost/"
+   ],
+   "steps": [
+    {
+     "type": "require",
+     "signal": "coolant",
+     "min": 70,
+     "stop": "Warm the engine up first: it needs to be warm before you accelerate hard.",
+     "ifAvailable": true
+    },
+    {
+     "type": "measure",
+     "id": "rest",
+     "say": "Engine off, ignition on. Don't start it yet.",
+     "signals": [
+      "rpm"
+     ],
+     "optional": [
+      "map",
+      "baro"
+     ],
+     "while": "rpm",
+     "max": 100,
+     "samples": 6,
+     "timeoutSeconds": 60
+    },
+    {
+     "type": "ask",
+     "id": "others",
+     "say": "Did the quick test also show faults for fuel pressure, VANOS, the crankshaft or camshaft sensors, the knock sensors, or the boost or intake temperature sensor?",
+     "choices": [
+      {
+       "value": "yes",
+       "label": "Yes"
+      },
+      {
+       "value": "no",
+       "label": "No"
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "id": "hoses",
+     "say": "With the engine off, look at the pipes from the turbochargers to the intercooler and on to the throttle, and at the thin vacuum hoses. Is anything loose, split or off?",
+     "choices": [
+      {
+       "value": "yes",
+       "label": "Yes"
+      },
+      {
+       "value": "no",
+       "label": "No"
+      },
+      {
+       "value": "skip",
+       "label": "Didn't check"
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "id": "noise",
+     "say": "What do you hear when driving?",
+     "choices": [
+      {
+       "value": "hiss",
+       "label": "A hiss or rush of air when it should be boosting"
+      },
+      {
+       "value": "clank",
+       "label": "Several clanks in a row when lifting off from about 3,500 rpm"
+      },
+      {
+       "value": "none",
+       "label": "Neither, or just a slight rattle"
+      }
+     ]
+    },
+    {
+     "type": "measure",
+     "id": "pull",
+     "say": "Start the engine and drive to a clear road, staying below 3,000 rpm. Then, in second or third gear, press the pedal fully from about 2,000 rpm and hold it to about 5,000 rpm. The passenger watches the screen.",
+     "signals": [
+      "rpm"
+     ],
+     "optional": [
+      "map"
+     ],
+     "while": "rpm",
+     "min": 3000,
+     "max": 6000,
+     "samples": 6,
+     "timeoutSeconds": 900
+    },
+    {
+     "type": "compute",
+     "id": "outside",
+     "expr": "max(rest.map, rest.baro)"
+    },
+    {
+     "type": "compute",
+     "id": "boost",
+     "expr": "pull.map.max - outside"
+    },
+    {
+     "type": "suggest",
+     "when": "boost < 50 and not (hoses.yes == 1)",
+     "say": "Next: pressure-test the intake side",
+     "test": "A workshop closes off the intake and fills it with low-pressure air or smoke. Small leaks hiss, bigger ones stop the pressure building at all. Do this before anyone quotes for turbochargers."
+    },
+    {
+     "type": "suggest",
+     "say": "Next: compare target and actual boost",
+     "test": "If you've added the engine readings, search the Readings page for boost. BMW's own values show what the engine asked for next to what it got, which the standard values used here can't."
+    }
+   ],
+   "maxVerdicts": 2,
+   "verdicts": [
+    {
+     "when": "others.yes == 1",
+     "severity": "problem",
+     "title": "Fix those other faults first",
+     "text": "With a fault in the fuel pressure, the VANOS or one of those sensors, the engine computer switches boost off on purpose to protect the engine. The low boost is then a result, not the cause. Repair those faults, clear them, and run this chain again."
+    },
+    {
+     "when": "hoses.yes == 1",
+     "severity": "problem",
+     "title": "Points to the loose or split hose you found",
+     "text": "Boost escapes through a loose pipe, and the wastegates can't close without vacuum from the thin hoses. Refit or replace what you found, clear the faults and run this chain again before looking any further."
+    },
+    {
+     "when": "not (boost > -200)",
+     "severity": "watch",
+     "title": "This engine computer didn't report its manifold pressure",
+     "text": "So this chain can't measure boost on your car. Use the target and actual boost values on the Readings page instead, or have the intake side pressure-tested. Your answers above still count."
+    },
+    {
+     "when": "boost < 50 and noise.clank == 1",
+     "severity": "problem",
+     "title": "Points to worn wastegates",
+     "text": "Boost peaked at {boost:0} kPa above the outside air, and you hear repeated clanking when lifting off. BMW calls a slight rattle normal, but separates it from several clanks in a row, which needs a closer look. Worn wastegates that don't close fully let exhaust past the turbine. Have their travel checked with a vacuum pump, and check the thin vacuum hoses first: they fail more cheaply."
+    },
+    {
+     "when": "boost < 50 and noise.hiss == 1",
+     "severity": "problem",
+     "title": "Points to a boost leak",
+     "text": "Boost peaked at {boost:0} kPa above the outside air, and you hear air escaping. Check the charge pipe, the clamps and seals at the intercooler and throttle, and the diverter valves."
+    },
+    {
+     "when": "boost < 10",
+     "severity": "problem",
+     "title": "The engine isn't making boost",
+     "text": "The manifold only reached {boost:0} kPa above the outside air. Either the engine computer has switched boost off, a pipe has come right off, or the wastegates are staying open. On these engines vacuum closes them, so a cracked vacuum hose or a failed boost solenoid is enough. Check pipes and vacuum hoses before the turbochargers. If the car pulls strongly and stores no fault, this value may not show boost on your engine computer: compare it on the Readings page."
+    },
+    {
+     "when": "boost >= 10 and boost < 50 and noise.none == 1",
+     "severity": "watch",
+     "title": "Boost is lower than expected",
+     "text": "The highest reading was {boost:0} kPa above the outside air. BMW gives up to about 80 kPa for the N54 at full load, and a standard N55 is reported to peak at about 48 to 69 kPa. A short or gentle pull reads low, so repeat it once. If it stays low, check in this order: charge pipe and clamps, diverter valves, vacuum hoses, boost solenoids, wastegates."
+    },
+    {
+     "when": "boost >= 50",
+     "severity": "ok",
+     "title": "Boost built up this time",
+     "text": "The manifold reached {boost:0} kPa above the outside air, in the range a standard engine makes at full load. If the fault keeps coming back, the leak may only open when hot or at higher rpm. Compare target and actual boost during a longer pull."
+    }
+   ]
+  },
+  {
+   "id": "catalyst-check",
+   "title": "Before you buy a catalytic converter (P0420)",
+   "summary": "For the \"catalyst efficiency\" fault on bank 1. Rules out the cheaper causes first (misfires, exhaust leaks, a mixture that's off), then watches the oxygen sensor behind the converter. A working converter keeps that signal high and steady; a worn one lets it swing.",
+   "requirements": "Straight after at least 15 minutes of driving, so the converter is hot. Engine idling, in P or neutral, handbrake on, outdoors. You'll be asked to hold 2,500 rpm for about a minute and a half.",
+   "duration": "About 3 minutes",
+   "petrolOnly": true,
+   "faults": [
+    "P0420"
+   ],
+   "sources": [
+    "https://ia600902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST055%20Engine%20Electronics%20%28Archive%202%29/02_MS45.pdf",
+    "https://www.walkerexhaust.com/support/tech-tips/diagnosing-catalytic-converter-p0420-code.html",
+    "https://www.identifix.com/blogs/p0420-code-the-guide-to-diagnosis-and-fast-fixes/"
+   ],
+   "steps": [
+    {
+     "type": "require",
+     "signal": "rpm",
+     "min": 400,
+     "stop": "Start the engine and let it idle, then run the chain again."
+    },
+    {
+     "type": "require",
+     "signal": "coolant",
+     "min": 70,
+     "stop": "Drive the car for about 15 minutes first: a cold converter doesn't work yet.",
+     "ifAvailable": true
+    },
+    {
+     "type": "ask",
+     "id": "misfire",
+     "say": "Are misfire faults stored too, or does the engine shake at idle?",
+     "choices": [
+      {
+       "value": "yes",
+       "label": "Yes"
+      },
+      {
+       "value": "no",
+       "label": "No"
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "id": "leak",
+     "say": "Do you hear ticking or blowing from the exhaust, or smell exhaust under the bonnet?",
+     "choices": [
+      {
+       "value": "yes",
+       "label": "Yes"
+      },
+      {
+       "value": "no",
+       "label": "No"
+      }
+     ]
+    },
+    {
+     "type": "measure",
+     "id": "warmup",
+     "say": "Hold about 2,500 rpm to heat the converter. Keep it there until this step finishes.",
+     "signals": [
+      "rpm"
+     ],
+     "optional": [],
+     "while": "rpm",
+     "min": 2200,
+     "max": 2900,
+     "samples": 120,
+     "timeoutSeconds": 240
+    },
+    {
+     "type": "measure",
+     "id": "rear",
+     "say": "Keep holding 2,500 rpm, as steady as you can.",
+     "signals": [
+      "rpm"
+     ],
+     "optional": [
+      "o2b1s2",
+      "stft1+ltft1"
+     ],
+     "while": "rpm",
+     "min": 2200,
+     "max": 2900,
+     "samples": 40,
+     "timeoutSeconds": 120
+    },
+    {
+     "type": "compute",
+     "id": "swing",
+     "expr": "rear.o2b1s2.max - rear.o2b1s2.min"
+    }
+   ],
+   "maxVerdicts": 2,
+   "verdicts": [
+    {
+     "when": "misfire.yes == 1",
+     "severity": "problem",
+     "title": "Fix the misfire first",
+     "text": "Unburned fuel from a misfire upsets the converter's readings and can ruin a new one as well. Run the Misfire triage chain, repair what it points to, clear the faults and check again."
+    },
+    {
+     "when": "leak.yes == 1",
+     "severity": "problem",
+     "title": "Fix the exhaust leak first",
+     "text": "Even a small leak changes the oxygen the rear sensor sees, and can make a good converter look worn. Check the manifold, flanges, gaskets and the sensor threads, repair the leak, clear the fault and check again."
+    },
+    {
+     "when": "abs(rear.stft1_ltft1) > 10",
+     "severity": "problem",
+     "title": "Sort the mixture out first",
+     "text": "The engine is correcting the mixture by {rear.stft1_ltft1:+0.0;-0.0} %. A converter can't be judged fairly while it's fed the wrong mixture. Run the Vacuum leak hunter chain first."
+    },
+    {
+     "when": "not (rear.o2b1s2 >= 0)",
+     "severity": "watch",
+     "title": "This engine computer didn't report the rear sensor",
+     "text": "So this chain can't judge the converter on your car. Look for the rear oxygen sensor on the Readings page if you've added the engine readings. BMW's description of a good signal is 0.7 to 0.8 V with very little movement."
+    },
+    {
+     "when": "swing >= 0.3",
+     "severity": "problem",
+     "title": "Points to a worn converter",
+     "text": "The sensor behind the converter swung between {rear.o2b1s2.min:0.00} and {rear.o2b1s2.max:0.00} V at steady rpm. A converter that no longer stores oxygen lets the changes in front of it through. Before you buy one, make sure no exhaust leak or misfire is behind it, repeat this once after a longer drive, and look for a cause: a new converter fails the same way if the engine burns oil or misfires."
+    },
+    {
+     "when": "rear.o2b1s2.max < 0.45",
+     "severity": "watch",
+     "title": "The rear sensor stays low",
+     "text": "It never rose above {rear.o2b1s2.max:0.00} V. That points to extra oxygen at the sensor (an exhaust leak or a lean mixture) or to the sensor and its wiring, more than to the converter. Check for a leak near the sensor, then the sensor itself."
+    },
+    {
+     "when": "rear.o2b1s2.min >= 0.45 and swing <= 0.2",
+     "severity": "ok",
+     "title": "The rear sensor is steady: don't buy a converter yet",
+     "text": "It held between {rear.o2b1s2.min:0.00} and {rear.o2b1s2.max:0.00} V, which is how a working converter looks. The engine computer judges it over longer stretches of driving than this, so clear the fault and see whether it returns. If it does, repeat this and have the exhaust checked for small leaks."
+    }
+   ],
+   "otherwise": {
+    "when": "true",
+    "severity": "watch",
+    "title": "In between: no clear answer",
+    "text": "The rear sensor moved between {rear.o2b1s2.min:0.00} and {rear.o2b1s2.max:0.00} V. That's neither steady nor swinging widely. Repeat it after a longer drive, holding the rpm as steady as you can. Don't buy a converter on this result."
+   }
+  },
+  {
+   "id": "crankcase-vent-check",
+   "title": "Crankcase vent check (M52, M54, N51 and N52)",
+   "summary": "For blue smoke, oil use, a whistle or howl from the engine, or a mixture fault. The crankcase should sit at a slight vacuum. This checks whether yours has too much, too little or about the right amount, by hand or with a gauge against BMW's own figures.",
+   "requirements": "Warm engine, idling, in P or neutral, handbrake on. You'll lift the oil filler cap once: keep hair and sleeves clear of the belts and fans, and mind the hot oil.",
+   "duration": "About 2 minutes",
+   "engines": [
+    "M52",
+    "M54",
+    "N51",
+    "N52"
+   ],
+   "faults": [
+    "P0172",
+    "P0175"
+   ],
+   "sources": [
+    "https://static.nhtsa.gov/odi/tsbs/2018/MC-10145282-9999.pdf",
+    "https://ia600902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST501%20New%20Engine%20Technology%20%28Archive%201%29/02_Engine%20Diagnosis.pdf"
+   ],
+   "steps": [
+    {
+     "type": "require",
+     "signal": "rpm",
+     "min": 400,
+     "stop": "Start the engine and let it idle, then run the chain again."
+    },
+    {
+     "type": "require",
+     "signal": "coolant",
+     "min": 70,
+     "stop": "Warm the engine up first (drive about 10 minutes): mixture readings on a cold engine mislead.",
+     "ifAvailable": true
+    },
+    {
+     "type": "measure",
+     "id": "idle",
+     "say": "Let the engine idle. Don't touch the pedal.",
+     "signals": [
+      "rpm"
+     ],
+     "optional": [
+      "stft1+ltft1",
+      "stft2+ltft2"
+     ],
+     "while": "rpm",
+     "min": 500,
+     "max": 1100,
+     "samples": 16,
+     "timeoutSeconds": 60
+    },
+    {
+     "type": "ask",
+     "id": "cap",
+     "say": "Loosen the oil filler cap and lift it slowly, just enough to feel it. What happens?",
+     "choices": [
+      {
+       "value": "hard",
+       "label": "It's sucked down hard, or a whistle stops when I lift it"
+      },
+      {
+       "value": "slight",
+       "label": "A light pull"
+      },
+      {
+       "value": "push",
+       "label": "No pull, or air puffs out"
+      },
+      {
+       "value": "skip",
+       "label": "Didn't check"
+      }
+     ]
+    },
+    {
+     "type": "ask",
+     "id": "gauge",
+     "say": "If you have a low-pressure gauge for the oil filler opening: BMW's vacuum figures are 16 mbar for the M52 and M54, 30 for the N52, and 33 for the N51 and the later N52K, give or take 10 %. What does yours show?",
+     "choices": [
+      {
+       "value": "near",
+       "label": "About that"
+      },
+      {
+       "value": "high",
+       "label": "Clearly more vacuum"
+      },
+      {
+       "value": "low",
+       "label": "Clearly less, or pressure"
+      },
+      {
+       "value": "none",
+       "label": "I don't have one"
+      }
+     ]
+    },
+    {
+     "type": "compute",
+     "id": "trim_idle",
+     "expr": "max(idle.stft1_ltft1, idle.stft2_ltft2)"
+    },
+    {
+     "type": "compute",
+     "id": "too_much",
+     "expr": "gauge.high == 1 or (gauge.none == 1 and cap.hard == 1)"
+    },
+    {
+     "type": "compute",
+     "id": "too_little",
+     "expr": "gauge.low == 1 or (gauge.none == 1 and cap.push == 1)"
+    },
+    {
+     "type": "suggest",
+     "when": "gauge.none == 1 and (cap.hard == 1 or cap.push == 1)",
+     "say": "Next: confirm it with a gauge",
+     "test": "The cap only gives a rough idea. A low-pressure gauge on the oil filler opening settles it before you buy parts."
+    }
+   ],
+   "maxVerdicts": 2,
+   "verdicts": [
+    {
+     "when": "too_much",
+     "severity": "problem",
+     "title": "Too much vacuum: points to the crankcase vent valve",
+     "text": "The valve is meant to hold a slight vacuum. When it fails open, the intake pulls hard on the crankcase: that draws oil into the engine, strains the oil seals, whistles, and can cause a rough idle or misfires. On the N51 and later N52 the valve is part of the valve cover; on the others it's a separate valve with hoses."
+    },
+    {
+     "when": "too_little",
+     "severity": "problem",
+     "title": "Pressure in the crankcase: points to a blocked vent or a worn engine",
+     "text": "The gases aren't being drawn off. Check the vent hoses and valve first: a blocked one costs far less than an engine. If they're clear, a leak-down test shows whether the piston rings let too much past. Don't leave it: pressure pushes oil out past the seals."
+    },
+    {
+     "when": "trim_idle > 10",
+     "severity": "watch",
+     "title": "The mixture is lean at idle",
+     "text": "The engine adds {trim_idle:+0.0;-0.0} % fuel at idle. A failed vent valve does that, and so does any other air leak. Run the Vacuum leak hunter chain to compare idle with 2,500 rpm."
+    },
+    {
+     "when": "gauge.near == 1",
+     "severity": "ok",
+     "title": "The crankcase vacuum matches BMW's figure",
+     "text": "The vent valve is doing its job right now. If the engine still smokes or uses oil, look elsewhere before replacing it."
+    },
+    {
+     "when": "gauge.none == 1 and cap.slight == 1",
+     "severity": "ok",
+     "title": "No sign of a vent fault right now",
+     "text": "A light pull at the cap is what a working vent valve gives. It's only a rough check, and a valve can stick when it's cold, so repeat it if the smoke or whistle comes back."
+    }
+   ],
+   "otherwise": {
+    "when": "true",
+    "severity": "watch",
+    "title": "Not enough to judge the vent valve",
+    "text": "Lift the oil filler cap at idle, or measure the vacuum with a gauge, and run this again."
    }
   }
  ]
