@@ -29,11 +29,13 @@ internal static class BusReader
     /// or the deadline passes. Polls in short slices so a slow ECU never stalls the caller.
     /// Bytes are collected in one pooled buffer: nothing is copied or allocated per read, only the result at the end.
     /// </summary>
-    public static byte[] ReadUntil(ITransport transport, TimeSpan timeout, BufferCheck complete, CancellationToken ct = default)
+    /// <param name="already">Bytes received earlier that belong in front, for a caller that waits a second time.</param>
+    public static byte[] ReadUntil(ITransport transport, TimeSpan timeout, BufferCheck complete, CancellationToken ct = default, byte[]? already = null)
     {
         var sw = Stopwatch.StartNew();
-        var buffer = ArrayPool<byte>.Shared.Rent(1024);
-        var count = 0;
+        var buffer = ArrayPool<byte>.Shared.Rent(Math.Max(1024, already?.Length ?? 0));
+        var count = already?.Length ?? 0;
+        already?.CopyTo(buffer, 0);
         try
         {
             while (sw.Elapsed < timeout && count < MaxBytes)

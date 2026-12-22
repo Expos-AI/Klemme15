@@ -60,7 +60,7 @@ On K-line cars like the E46, the engine (DME) and gearbox (EGS) use OBD pin 7 an
 2. If that changes nothing and your car has a round 20-pin plug under the bonnet, try that plug with a 20-pin adapter. On some early cars it's the only way to reach every module.
 3. Still only the two: save the traffic log (Log page) and [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose) with your car's build date.
 
-On a Mac, K-line cars read the engine over generic OBD-II at 10,400 baud, a speed macOS only allows through its own serial call. Klemme15 uses that call, and it's confirmed working on a Mac with an FTDI cable (#40). If your Mac still refuses the speed, the app says so, and the traffic log helps us fix it. Some early E46 engine computers (the MS42) don't answer OBD-II at all; Klemme15 then reads their faults, and the MS42's live values, over BMW's DS2 protocol at 9,600 baud instead. EDIABAS mode (your own BMW files) on a Mac now sets 10,400 baud the same way; that still needs confirming with a cable on a Mac.
+On a Mac, K-line cars read the engine over generic OBD-II at 10,400 baud, a speed macOS only allows through its own serial call. Klemme15 uses that call, and it's confirmed working on a Mac with an FTDI cable (#40). If your Mac still refuses the speed, the app says so, and the traffic log helps us fix it. The engine computer also has to be woken with a 25 ms pulse. Up to 0.99.75 that pulse came out far too long on Macs and Linux computers, so an engine computer could stay silent there that answers on Windows. Klemme15 now times it itself; that still needs confirming on a car. Some early E46 engine computers (the MS42) don't answer OBD-II at all; Klemme15 then reads their faults, and the MS42's live values, over BMW's DS2 protocol at 9,600 baud instead. EDIABAS mode (your own BMW files) on a Mac now sets 10,400 baud the same way; that still needs confirming with a cable on a Mac.
 
 ## ELM327 adapters
 
@@ -78,4 +78,4 @@ If the car stops answering during live data, Klemme15 says so after about four s
 
 ## Wi-Fi cables
 
-A cable behind a Wi-Fi bridge (ser2net on a Raspberry Pi, or an ESP32) works too: type `rfc2217://address:port` or `tcp://address:port` in the Garage instead of picking a port. It's best on D-CAN cars; K-line timing over Wi-Fi is less dependable.
+A cable behind a Wi-Fi bridge (ser2net on a Raspberry Pi, or an ESP32) works too: type `rfc2217://address:port` or `tcp://address:port` in the Garage instead of picking a port. It's best on D-CAN cars; K-line timing over Wi-Fi is less dependable. K-line cars need `rfc2217://`, because the bridge has to change speed and parity (up to 0.99.75 Klemme15 asked the bridge for the wrong parity, so E46-era modules couldn't answer over Wi-Fi).

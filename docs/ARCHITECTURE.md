@@ -24,9 +24,9 @@ Klemme15 is split so that each layer can be tested without the one below it, and
 
 **Channels** speak one protocol each:
 
-- `BmwFastChannel`: KWP2000 over D-CAN at 115200 baud. The K+DCAN cable turns these serial frames into CAN. Handles "response pending" (7F xx 78) and echo.
-- `Ds2Channel`: BMW DS2 on the K-line, 9600 baud 8E1, with busy-retry and echo filtering.
-- `KLineObdChannel`: generic OBD-II at 10400 baud. ISO 14230 fast init first, then ISO 9141-2 5-baud init. Keeps the session alive and re-initialises after DS2 has used the line.
+- `BmwFastChannel`: KWP2000 over D-CAN at 115200 baud. The K+DCAN cable turns these serial frames into CAN. Handles "response pending" (7F xx 78), "busy, repeat the request" (7F xx 21) and echo, and only accepts an answer to the request it sent.
+- `Ds2Channel`: BMW DS2 on the K-line, 9600 baud 8E1, with busy-retry and echo filtering. Like `BmwFastChannel`, it uses `RequestPacer`: a read that got lost right after another answer is asked once more, and a car that keeps losing them gets a short pause between requests. Writes and commands are never repeated on silence.
+- `KLineObdChannel`: generic OBD-II at 10400 baud. ISO 14230 fast init first, then ISO 9141-2 5-baud init. Keeps the session alive, and re-initialises after DS2 has used the line or when the engine computer has dropped the session (starting the engine can do that).
 
 **Backends** (`IDiagnosticBackend`) turn "identify / read faults / clear / live data" into channel calls. Each backend serialises access with a semaphore because there is one physical bus.
 

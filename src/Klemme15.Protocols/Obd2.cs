@@ -101,8 +101,8 @@ public static class Obd2
         var chars = new List<char>();
         foreach (var p in payloads.Where(p => p.Length >= 3 && p[0] == 0x49 && p[1] == 0x02).OrderBy(p => p[2]))
             foreach (var c in p.Skip(3))
-                if (c is >= (byte)'0' and <= (byte)'Z') chars.Add((char)c);
+                if (char.IsAsciiDigit((char)c) || char.IsAsciiLetterUpper((char)c)) chars.Add((char)c);
         var vin = new string(chars.ToArray());
-        return vin.Length >= 17 ? vin[^17..] : vin.Length > 0 ? vin : null;
+        return vin.Length >= 17 ? vin[^17..] : null;   // part of one (an answer got lost) would name another car
     }
 }

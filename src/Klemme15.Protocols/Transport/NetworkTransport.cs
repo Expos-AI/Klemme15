@@ -85,11 +85,15 @@ public sealed class NetworkTransport : ITransport
 
     public void Open()
     {
+        Close();
         var client = new TcpClient { NoDelay = true };
         try
         {
             if (!client.ConnectAsync(_host, _port).Wait(TimeSpan.FromSeconds(10)))
+            {
+                client.Dispose();
                 throw new IOException($"No answer from {_host}:{_port}. Check the adapter's Wi-Fi and address.");
+            }
         }
         catch (AggregateException e) when (e.InnerException is SocketException se)
         {
@@ -112,6 +116,15 @@ public sealed class NetworkTransport : ITransport
         _client?.Dispose();
         _stream = null;
         _client = null;
+        // The next connection starts clean: not in the middle of a command, and not with the old ignition state.
+        lock (_lock)
+        {
+            _rx.Clear();
+            _sub.Clear();
+            _replies.Clear();
+            _state = Rx.Data;
+            _dsr = null;
+        }
     }
 
     public void Dispose() => Close();
@@ -121,7 +134,7 @@ public sealed class NetworkTransport : ITransport
         if (!_rfc2217) return;
         SendSub(SetBaudrate, [(byte)(baudRate >> 24), (byte)(baudRate >> 16), (byte)(baudRate >> 8), (byte)baudRate]);
         SendSub(SetDatasize, [8]);
-        SendSub(SetParity, [parity switch { SerialParity.Even => (byte)4, SerialParity.Odd => (byte)3, _ => (byte)1 }]);
+        SendSub(SetParity, [parity switch { SerialParity.Even => (byte)3, SerialParity.Odd => (byte)2, _ => (byte)1 }]);
         SendSub(SetStopsize, [1]);
     }
 

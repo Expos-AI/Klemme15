@@ -69,13 +69,19 @@ public sealed record KwpFrame(byte Target, byte Source, byte[] Data)
         return frames;
     }
 
-    /// <summary>
-    /// The data of the first valid frame from <paramref name="source"/> to <paramref name="target"/>, without building
-    /// a list of every frame: this runs each time more bytes arrive.
-    /// </summary>
+    /// <summary>The data of the first valid frame from <paramref name="source"/> to <paramref name="target"/>.</summary>
     public static bool TryFind(ReadOnlySpan<byte> buf, byte source, byte target, out byte[] data)
     {
         var i = 0;
+        return TryFind(buf, source, target, ref i, out data);
+    }
+
+    /// <summary>
+    /// The data of the next valid frame from <paramref name="source"/> to <paramref name="target"/> at or after
+    /// <paramref name="i"/>, which moves past it. Doesn't build a list of every frame: this runs each time more bytes arrive.
+    /// </summary>
+    public static bool TryFind(ReadOnlySpan<byte> buf, byte source, byte target, ref int i, out byte[] data)
+    {
         while (i < buf.Length)
         {
             if (TryFrameAt(buf, i, out var header, out var dataLen, out var length))
@@ -83,6 +89,7 @@ public sealed record KwpFrame(byte Target, byte Source, byte[] Data)
                 if (buf[i + 1] == target && buf[i + 2] == source)
                 {
                     data = buf.Slice(i + header, dataLen).ToArray();
+                    i += length;
                     return true;
                 }
                 i += length;
@@ -151,15 +158,25 @@ public sealed record Ds2Frame(byte Address, byte[] Data)
         var i = 0;
         while (i + 3 <= buf.Length)
         {
-            var len = buf[i + 1];
-            if (len >= 3 && i + len <= buf.Length && Checksum.Xor(buf.Slice(i, len - 1)) == buf[i + len - 1])
+            if (TryParseAt(buf, i, out var frame))
             {
-                frames.Add(new Ds2Frame(buf[i], buf.Slice(i + 2, len - 3).ToArray()));
-                i += len;
+                frames.Add(frame);
+                i += buf[i + 1];
             }
             else i++;
         }
         return frames;
+    }
+
+    /// <summary>Whether a whole frame with a correct checksum starts at <paramref name="i"/>.</summary>
+    internal static bool TryParseAt(ReadOnlySpan<byte> buf, int i, out Ds2Frame frame)
+    {
+        frame = null!;
+        if (i + 3 > buf.Length) return false;
+        var len = buf[i + 1];
+        if (len < 3 || i + len > buf.Length || Checksum.Xor(buf.Slice(i, len - 1)) != buf[i + len - 1]) return false;
+        frame = new Ds2Frame(buf[i], buf.Slice(i + 2, len - 3).ToArray());
+        return true;
     }
 }
 

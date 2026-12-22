@@ -32,8 +32,18 @@ public sealed class KLineObdChannel(ITransport transport)
 
     private readonly Stopwatch _sinceLastTx = new();
 
+    private readonly Stopwatch _sinceAnswer = new();
+    private int _unanswered;
+    private bool _fastWorks;
+
     public KLineObdProtocol Protocol { get; private set; }
-    public bool IsConnected => Protocol != KLineObdProtocol.None && _sinceLastTx.Elapsed < TimeSpan.FromSeconds(4.5);
+    public bool IsConnected => Protocol != KLineObdProtocol.None && _sinceLastTx.Elapsed < TimeSpan.FromSeconds(4.5) && !Dropped;
+
+    /// <summary>
+    /// Several requests in a row went unanswered: the engine computer was reset (starting the engine does that) and forgot
+    /// the session, so it needs a new wake-up. Without one it would stay silent for as long as it's asked.
+    /// </summary>
+    private bool Dropped => _unanswered >= 3 && _sinceAnswer.Elapsed > TimeSpan.FromSeconds(2);
 
     /// <summary>Call when another protocol used the K-line; the OBD session is gone.</summary>
     public void Invalidate() => Protocol = KLineObdProtocol.None;
@@ -44,9 +54,18 @@ public sealed class KLineObdChannel(ITransport transport)
         transport.Configure(BaudRate, SerialParity.None);
         transport.SetDtr(false);
         transport.SetRts(false);
-        if (FastInit(ct)) return true;
+        Protocol = KLineObdProtocol.None;
+        var connected = FastInit(ct);
         ct.ThrowIfCancellationRequested();
-        return SlowInit(ct);
+        // One that took the fast wake-up before will again; the slow one costs six seconds.
+        if (connected) _fastWorks = true;
+        else connected = !_fastWorks && SlowInit(ct);
+        if (connected)
+        {
+            _unanswered = 0;
+            _sinceAnswer.Restart();
+        }
+        return connected;
     }
 
     private bool FastInit(CancellationToken ct)
@@ -77,17 +96,20 @@ public sealed class KLineObdChannel(ITransport transport)
     private bool SlowInit(CancellationToken ct)
     {
         transport.SetBreak(false);
-        PreciseTime.Delay(2600);                // let ECUs drop any half-started session
+        if (ct.WaitHandle.WaitOne(2600)) ct.ThrowIfCancellationRequested();   // let ECUs drop any half-started session
         // 0x33 at 5 baud: start bit (0), 8 data bits LSB first, stop bit (1). 200 ms per bit.
-        transport.SetBreak(true);
-        PreciseTime.Delay(200);
-        for (var bit = 0; bit < 8; bit++)
+        try
         {
-            ct.ThrowIfCancellationRequested();
-            transport.SetBreak(((Functional >> bit) & 1) == 0);
+            transport.SetBreak(true);
             PreciseTime.Delay(200);
+            for (var bit = 0; bit < 8; bit++)
+            {
+                ct.ThrowIfCancellationRequested();
+                transport.SetBreak(((Functional >> bit) & 1) == 0);
+                PreciseTime.Delay(200);
+            }
         }
-        transport.SetBreak(false);
+        finally { transport.SetBreak(false); }   // stopped halfway: don't leave the line held low
         transport.DiscardInput();
 
         var sync = BusReader.ReadUntil(transport, TimeSpan.FromMilliseconds(1500), b => b.Length >= 3 && b[^3] == 0x55, ct);
@@ -100,7 +122,8 @@ public sealed class KLineObdChannel(ITransport transport)
         const byte invertedAddress = unchecked((byte)~Functional);   // 0xCC
         var ack = BusReader.ReadUntil(transport, TimeSpan.FromMilliseconds(500), b => b.Contains(invertedAddress), ct);
         if (!ack.Contains(invertedAddress)) return false;
-        Protocol = KLineObdProtocol.Iso9141;
+        // The second key byte says what the engine computer speaks: 8F is KWP2000 (ISO 14230), 08 or 94 is ISO 9141-2.
+        Protocol = kb2 == 0x8F ? KLineObdProtocol.Iso14230 : KLineObdProtocol.Iso9141;
         _sinceLastTx.Restart();
         PreciseTime.Delay(60);
         return true;
@@ -124,9 +147,28 @@ public sealed class KLineObdChannel(ITransport transport)
         // Wait for the first answer, then keep listening briefly: the gearbox ECU may answer too.
         var raw = BusReader.ReadUntil(transport, TimeSpan.FromMilliseconds(300),
             buf => Parse(proto, Echo.Strip(request, buf)).Count > 0, ct);
-        var more = transport.ReadUntilIdle(TimeSpan.FromMilliseconds(50), TimeSpan.FromMilliseconds(30));
+        // Fault codes and the VIN take several answers, and the standard allows 50 ms between them; the cable can hold
+        // the bytes back for another 16. A single value doesn't wait that long.
+        var several = data[0] is 0x03 or 0x07 or 0x09;
+        byte[] Rest() => transport.ReadUntilIdle(TimeSpan.FromMilliseconds(several ? 70 : 50), TimeSpan.FromMilliseconds(several ? 70 : 30));
+        byte[] all = [.. raw, .. Rest()];
+        // "Still working" (7F xx 78): the real answer follows, up to five seconds later.
+        static bool Working(byte[] p) => BmwFastChannel.IsResponsePending(p);
+        var answers = Parse(proto, Echo.Strip(request, all));
+        if (answers.Count > 0 && answers.All(Working))
+        {
+            all = [.. BusReader.ReadUntil(transport, TimeSpan.FromSeconds(5), buf => Parse(proto, Echo.Strip(request, buf)).Any(p => !Working(p)), ct, all), .. Rest()];
+            answers = Parse(proto, Echo.Strip(request, all));
+            if (answers.Any(p => !Working(p))) answers.RemoveAll(Working);
+        }
         _sinceLastTx.Restart();
-        return Parse(proto, Echo.Strip(request, [.. raw, .. more]));
+        if (answers.Count == 0) _unanswered++;
+        else
+        {
+            _unanswered = 0;
+            _sinceAnswer.Restart();
+        }
+        return answers;
     }
 
     private static List<byte[]> Parse(KLineObdProtocol proto, ReadOnlySpan<byte> body) =>
