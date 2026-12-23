@@ -89,6 +89,8 @@ internal static class Cli
                                         Find where a module keeps a value, without BMW files: reads every local
                                         identifier it answers during a warm-up and lists the bytes that follow
                                         coolant temperature or engine speed (read-only; D-CAN modules)
+          mcp [--lang en|de|bg] [--demo | --port COMx]
+                                        Run as a Model Context Protocol (MCP) server over stdio for AI agents
 
         Options
           --vehicle <id>     E46, E39, E53, E38, E85, E83 beta, E36 beta (K-line) or E9x, E8x, E60, E70, E84, E89 (D-CAN); default E9x
@@ -110,6 +112,7 @@ internal static class Cli
           --record <file>    Record the whole session to a .k15log file, to play back later without the car
           --replay <file>    Play a .k15log recording back instead of using a cable (nothing is sent anywhere)
           --speed <n>        With --replay: play n times faster (default 1, the original timing)
+          --lang <code>      Output language for database texts: en, de, or bg
 
         Exit codes
           0 done   1 it didn't work (or the car needs attention)   2 the command was typed wrong or needs an option
@@ -424,7 +427,7 @@ internal static class Cli
     private static readonly HashSet<string> Commands = new(StringComparer.Ordinal)
     {
         "ports", "vehicles", "scan", "open", "diff", "faults", "readings", "clear", "test", "service", "live", "serve", "coding", "mileage",
-        "discover", "jobs", "job", "db", "guides", "code", "sgbd", "recording", "capture", "decode", "mapped", "explore", "dismiss",
+        "discover", "jobs", "job", "db", "guides", "code", "sgbd", "recording", "capture", "decode", "mapped", "explore", "dismiss", "mcp",
     };
 
     /// <summary>Runs a command and turns anything that goes wrong into one line and an exit code, never a stack trace for a typo.</summary>
@@ -462,6 +465,32 @@ internal static class Cli
             return 0;
         }
         if (!Commands.Contains(a.Command)) throw new UsageException($"Unknown command '{a.Command}'. Run 'klemme15 help'.");
+
+        if (a.Get("lang") is { } lang)
+        {
+            if (lang.Trim().ToLowerInvariant() is not ("en" or "de" or "bg"))
+                throw new UsageException($"Unknown language '{lang}'. Use en, de, or bg.");
+            DbText.Use(lang.Trim().ToLowerInvariant());
+        }
+
+        if (a.Command == "mcp")
+        {
+            var probe = VehicleDatabase.Load();
+            a.Check(probe.Service.All.SelectMany(f => f.Inputs).Select(i => i.Id));
+            using var mcpCts = new CancellationTokenSource();
+            Console.CancelKeyPress += (_, e) => { e.Cancel = true; mcpCts.Cancel(); };
+            return await Klemme15.CliTools.McpServer.RunStdioAsync(new Klemme15.CliTools.McpDefaults(
+                Language: a.Get("lang"),
+                Vehicle: a.Get("vehicle"),
+                Model: a.Get("model"),
+                Port: a.Get("port"),
+                Demo: a.Has("demo"),
+                EdiabasPath: a.Get("ediabas"),
+                Elm327: a.Has("elm327"),
+                TrustDsr: a.Has("trust-dsr"),
+                EcuFolder: a.Get("ecu"),
+                ReplayPath: a.Get("replay")), mcpCts.Token);
+        }
 
         var db = VehicleDatabase.Load();
         foreach (var w in db.LoadWarnings) Console.Error.WriteLine($"warning: {w}");
@@ -1653,7 +1682,7 @@ internal sealed class Args
     {
         "vehicle", "model", "port", "ediabas", "ecu", "report", "snapshot", "note", "csv", "log", "record", "replay", "speed", "module", "filter", "job",
         "pids", "http", "mqtt", "interval", "mqtt-topic", "mqtt-user", "mqtt-pass", "host", "out", "ncs", "trc", "by", "odometer", "minutes", "map",
-        "reply", "recording", "variant", "engine",
+        "reply", "recording", "variant", "engine", "lang",
     };
 
     public static Args Parse(string[] argv)
