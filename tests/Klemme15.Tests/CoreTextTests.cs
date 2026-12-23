@@ -91,18 +91,20 @@ public class CoreTextTests
         Assert.Equal(["Press \"Stop\""], TextsIn("CoreText.T(\"Press \\\"Stop\\\"\")"));
     }
 
-    [Fact]
-    public void Every_sentence_is_translated_and_none_is_left_over()
+    [Theory]
+    [InlineData("de")]
+    [InlineData("bg")]
+    public void Every_sentence_is_translated_and_none_is_left_over(string language)
     {
         var texts = Texts();
         Assert.True(texts.Count > 300);
-        var german = DbText.FilesFor("de").Single(f => f.File == DbText.CoreFile).Texts;
-        var missing = texts.Where(t => !german.TryGetValue(t, out var g) || string.IsNullOrWhiteSpace(g)).ToList();
-        Assert.True(missing.Count == 0, $"Add to db/de/{DbText.CoreFile}:\n" + string.Join("\n", missing));
-        var stale = german.Keys.Where(k => !texts.Contains(k)).ToList();
-        Assert.True(stale.Count == 0, $"No longer in the code, delete from db/de/{DbText.CoreFile}:\n" + string.Join("\n", stale));
+        var translated = DbText.FilesFor(language).Single(f => f.File == DbText.CoreFile).Texts;
+        var missing = texts.Where(t => !translated.TryGetValue(t, out var g) || string.IsNullOrWhiteSpace(g)).ToList();
+        Assert.True(missing.Count == 0 || StringTableTests.Unfinished.Contains(language), $"Add to db/{language}/{DbText.CoreFile}:\n" + string.Join("\n", missing));
+        var stale = translated.Keys.Where(k => !texts.Contains(k)).ToList();
+        Assert.True(stale.Count == 0, $"No longer in the code, delete from db/{language}/{DbText.CoreFile}:\n" + string.Join("\n", stale));
         // Fragments joined into a sentence keep the space they start or end with.
-        Assert.All(german, p => Assert.Equal((p.Key[0] == ' ', p.Key[^1] == ' '), (p.Value[0] == ' ', p.Value[^1] == ' ')));
+        Assert.All(translated, p => Assert.Equal((p.Key[0] == ' ', p.Key[^1] == ' '), (p.Value[0] == ' ', p.Value[^1] == ' ')));
     }
 
     [Fact]

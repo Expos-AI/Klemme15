@@ -44,19 +44,21 @@ public class DocsTests
         Assert.Contains("LEGAL.md", Read(Path.Combine("src", "Klemme15.App", "Klemme15.App.csproj")));
     }
 
-    [Fact]
-    public void The_German_notice_says_everything_the_English_one_does()
+    [Theory]
+    [InlineData("de", "## Kurz gesagt")]
+    [InlineData("bg", "## Накратко")]
+    public void The_translated_notice_says_everything_the_English_one_does(string language, string summary)
     {
         string[] Lines(params string[] path) => Read(Path.Combine(path)).Replace("\r\n", "\n").Split('\n', StringSplitOptions.RemoveEmptyEntries);
         var english = Lines("docs", "LEGAL.md");
-        // The German has one line more: that it's a translation and the English version is the one that counts.
-        var german = Lines("docs", "de", "LEGAL.md").Where(l => !l.Contains("(../LEGAL.md)", StringComparison.Ordinal)).ToArray();
-        Assert.Equal(Lines("docs", "de", "LEGAL.md").Length - 1, german.Length);
-        Assert.Contains("## Kurz gesagt", german);   // the app builds the German "Before you start" screen from it
+        // A translation has one line more: that it's a translation and the English version is the one that counts.
+        var translated = Lines("docs", language, "LEGAL.md").Where(l => !l.Contains("(../LEGAL.md)", StringComparison.Ordinal)).ToArray();
+        Assert.Equal(Lines("docs", language, "LEGAL.md").Length - 1, translated.Length);
+        Assert.Contains(summary, translated);   // the app builds its "Before you start" screen from it
         static string Kind(string line) => line.StartsWith("## ", StringComparison.Ordinal) ? "heading" : line.StartsWith("- ", StringComparison.Ordinal) ? "bullet" : "text";
-        Assert.Equal(english.Select(Kind), german.Select(Kind));
+        Assert.Equal(english.Select(Kind), translated.Select(Kind));
         static IEnumerable<string> Links(IEnumerable<string> lines) => lines.SelectMany(l => Regex.Matches(l, @"\]\((https?://[^)]+)\)").Select(m => m.Groups[1].Value));
-        Assert.Equal(Links(english), Links(german));
+        Assert.Equal(Links(english), Links(translated));
     }
 
     [Fact]

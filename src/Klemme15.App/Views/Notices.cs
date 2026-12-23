@@ -20,7 +20,7 @@ using Avalonia.Media;
 namespace Klemme15.App.Views;
 
 /// <summary>
-/// "Safety, legal and transparency": docs/LEGAL.md (docs/de/LEGAL.md in German), built into the app so the app and the website say the same thing.
+/// "Safety, legal and transparency": docs/LEGAL.md (docs/de and docs/bg in German and Bulgarian), built into the app so the app and the website say the same thing.
 /// The "In short" section is what people acknowledge once before they start.
 /// </summary>
 public static partial class NoticeText
@@ -30,10 +30,8 @@ public static partial class NoticeText
     /// </summary>
     public const int Version = 1;
 
-    /// <summary>The notice in German (docs/de/LEGAL.md) when the app is; it says itself that the English is what counts.</summary>
-    private static bool German => Tr.Language == "de";
-
-    public static string SummaryHeading => German ? "Kurz gesagt" : "In short";
+    /// <summary>The heading of the short version in the app's language. A translation says itself that the English is what counts.</summary>
+    public static string SummaryHeading => Tr.Language switch { "de" => "Kurz gesagt", "bg" => "Накратко", _ => "In short" };
 
     private static string Load(string resource)
     {
@@ -43,7 +41,7 @@ public static partial class NoticeText
         return reader.ReadToEnd();
     }
 
-    public static string Markdown => Load(German ? "Klemme15.LEGAL.de.md" : "Klemme15.LEGAL.md");
+    public static string Markdown => Load(Tr.Language is "de" or "bg" ? $"Klemme15.LEGAL.{Tr.Language}.md" : "Klemme15.LEGAL.md");
 
     /// <summary>One line of the notice: a heading, a paragraph or a bullet, with Markdown's markers and links removed.</summary>
     public sealed record Block(char Kind, string Text);

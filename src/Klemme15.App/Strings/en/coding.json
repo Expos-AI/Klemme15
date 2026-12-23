@@ -121,7 +121,7 @@
   "coding.needsExperimental": "Switch on experimental functions on the Service page first.",
   "coding.export.nothing": "Nothing verified to export yet.",
   "coding.export.dialogTitle": "Save a verified coding map to contribute",
-  "coding.export.saved": "Saved. Please open a pull request adding it to db/coding-verified.json so others with this module can use it.",
+  "coding.export.saved": "Saved. Please open an issue on GitHub and attach the file, so others with this module can use it.",
   "coding.setup.readyShared": "Quick codes are ready: a verified map for your exact module is on this computer.",
   "coding.setup.sharedNeedsRead": "A verified map for your module is here. Read the coding to use it.",
   "coding.setup.ready": "Quick codes are ready.",

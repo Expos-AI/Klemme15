@@ -44,6 +44,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - The app in German: every page, button and message, following the computer's language with a switch in the Garage that works without a restart, and every text kept in string tables ([how](TRANSLATING.md)). Asked for in #40.
 - The module database in German: every fault meaning and tip, module name, Check Control message, guide, check, symptom, guided test text and service description, kept next to the sourced English, with BMW's own German wording first where your files have it.
 - The guided tests, their results, the quick test's explanations, the health history, the safety notice, the buying check, the battery drain finder and the reports in German.
+- All of that in Bulgarian too, as a beta.
 
 ## Next
 
@@ -62,7 +63,8 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - The new checks (misfires, low boost, catalytic converter, crankcase vent valve) confirmed on real cars.
 - More normal values next to live data, each from a published source: idle speed, ignition timing and oil temperature where BMW gives them, and other engines.
 - German for the command-line tool, and a German-speaking mechanic reading through the texts.
-- More languages, Bulgarian and Russian first. The app already has a typeface with the letters both need.
+- Bulgarian out of beta, once someone who speaks it and knows cars has read it through.
+- More languages, Russian first. The app already has a typeface with the letters it needs.
 
 ## Later
 

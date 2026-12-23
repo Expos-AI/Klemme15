@@ -1,10 +1,10 @@
 # Translating Klemme15
 
-Klemme15 is in English and German. This page says where the app's words live, how the app picks a language, what
+Klemme15 is in English, German and Bulgarian (a beta: no Bulgarian-speaking mechanic has read it yet). This page says where the app's words live, how the app picks a language, what
 stays English for now, and how a language is added.
 
-More languages are planned, Bulgarian and Russian first. They're made as part of the project, so finished translations
-from outside aren't taken ([why](../CONTRIBUTING.md)). If a German wording sounds wrong, [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose) with the text and a better one.
+More languages are planned, Russian first. They're made as part of the project, so finished translations
+from outside aren't taken ([why](../CONTRIBUTING.md)). If a wording sounds wrong, [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose) with the text and a better one.
 
 ## Where the texts live
 
@@ -52,7 +52,7 @@ key. The tests make sure that doesn't happen in a release.
 ## Choosing the language
 
 Klemme15 follows the computer's language: on a computer set to German it starts in German, on anything it doesn't
-have it starts in English. In the Garage, next to Units, "Language" lets you choose English or Deutsch instead, or go
+have it starts in English. In the Garage, next to Units, "Language" lets you choose English, Deutsch or Български instead, or go
 back to "Like the computer". The choice is saved as `Language` in the settings file (see [PRIVACY.md](../PRIVACY.md))
 and used straight away: Klemme15 loads its database again and builds a new window in the place of the old one. If a car
 is connected, a recording isn't saved or a log is open, it asks first, because those are closed. If you say no, or a job
@@ -63,7 +63,7 @@ have their own setting next to the language.
 
 ## The module database
 
-The module database is in German too: fault code meanings and tips, module names and notes, Check Control
+The module database is in German and Bulgarian too: fault code meanings and tips, module names and notes, Check Control
 messages, troubleshooting guides and hands-on checks, symptoms, guided test texts, service-function descriptions
 and confirmations, retrofit notes, car names and engine descriptions. It's written in English with sources, and each translation sits
 next to it:
@@ -111,8 +111,9 @@ are; outside them, write decimals the German way (12,45 V).
 
 ## What stays English for now
 
-- The original of the safety, legal and privacy notice, `docs/LEGAL.md`. `docs/de/LEGAL.md` is its translation, shown
-  in the app in German, and says that the English version counts. Change both together; a test compares their
+- The original of the safety, legal and privacy notice, `docs/LEGAL.md`. `docs/de/LEGAL.md` and
+  `docs/bg/LEGAL.md` are its translations, shown in the app in that language, and say that the English version counts.
+  Change them together; a test compares their
   sections, bullets and links.
 - Names inside files other people or programs read: the column names of a recording (CSV), the labels in the JSON
   report, and the saved Ghost Hunter rules. A file saved in German opens in English and the other way round. HTML and
@@ -150,9 +151,9 @@ language.
 
 ## Adding or changing a text
 
-When you add or change a text in the module database, add its German to `db/de/<file>` in the same change; the tests
+When you add or change a text in the module database, add its German to `db/de/<file>` and its Bulgarian to `db/bg/<file>` in the same change; the tests
 fail until every text has one.
 
-When you add a text to the app, put the English in `Strings/en/<page>.json` and the German in
-`Strings/de/<page>.json` in the same change. If you can't write the German, copy the English into the German file
+When you add a text to the app, put the English in `Strings/en/<page>.json` and the translations in
+`Strings/de/<page>.json` and `Strings/bg/<page>.json` in the same change. If you can't write one, copy the English into its file
 and note it in the commit; it can be put right later, and the tests still pass.

@@ -1,6 +1,6 @@
 # Safety, legal and transparency
 
-Klemme15 talks to the computers in your car. Most of what it does only reads, but some functions switch parts on or write to a module. This page says plainly what that means for you, what Klemme15 will and won't do, whose work it builds on, and how it's made. The app shows the same text under **Safety, legal and privacy**, and asks you to read the short version once before you start. There is a [German translation](de/LEGAL.md); this English version is the one that counts.
+Klemme15 talks to the computers in your car. Most of what it does only reads, but some functions switch parts on or write to a module. This page says plainly what that means for you, what Klemme15 will and won't do, whose work it builds on, and how it's made. The app shows the same text under **Safety, legal and privacy**, and asks you to read the short version once before you start. There are [German](de/LEGAL.md) and [Bulgarian](bg/LEGAL.md) translations; this English version is the one that counts.
 
 ## In short
 

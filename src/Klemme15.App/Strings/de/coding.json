@@ -121,7 +121,7 @@
   "coding.needsExperimental": "Schalten Sie zuerst auf der Seite „Service“ die experimentellen Funktionen ein.",
   "coding.export.nothing": "Noch nichts Geprüftes zum Exportieren.",
   "coding.export.dialogTitle": "Geprüfte Codier-Map zum Beitragen speichern",
-  "coding.export.saved": "Gespeichert. Bitte öffnen Sie einen Pull Request, der sie zu db/coding-verified.json hinzufügt, damit andere mit diesem Steuergerät sie nutzen können.",
+  "coding.export.saved": "Gespeichert. Bitte eröffnen Sie ein Issue auf GitHub und hängen Sie die Datei an, damit andere mit diesem Steuergerät sie nutzen können.",
   "coding.setup.readyShared": "Schnellcodierungen sind bereit: Eine geprüfte Map für genau Ihr Steuergerät liegt auf diesem Computer.",
   "coding.setup.sharedNeedsRead": "Eine geprüfte Map für Ihr Steuergerät ist vorhanden. Lesen Sie die Codierung, um sie zu nutzen.",
   "coding.setup.ready": "Schnellcodierungen sind bereit.",

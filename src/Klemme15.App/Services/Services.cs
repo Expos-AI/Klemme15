@@ -198,7 +198,7 @@ public sealed class AppSettings
     /// <summary>"Metric" (km, °C) or "US" (miles, °F). Null: follow the computer's region.</summary>
     public string? Units { get; set; }
 
-    /// <summary>The app's language ("en", "de"). Null: follow the computer's language, English if Klemme15 doesn't have it.</summary>
+    /// <summary>The app's language ("en", "de", "bg"). Null: follow the computer's language, English if Klemme15 doesn't have it.</summary>
     public string? Language { get; set; }
 
     /// <summary>Check for a newer version when Klemme15 starts (null: not asked yet). Off until the person says yes.</summary>

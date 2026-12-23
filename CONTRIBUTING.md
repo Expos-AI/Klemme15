@@ -29,7 +29,7 @@ Field validation on owners' cars is the most valuable contribution right now. Th
 
 ## Languages
 
-The app is in English and German. If a German text sounds wrong, open an issue with the text, the page it's on and what a mechanic would say instead. More languages are planned, Bulgarian and Russian first. They're made as part of the project, so please don't send a finished translation. If you speak one of them and know cars, you can help by reading it through once it's in the app.
+The app is in English, German and Bulgarian. Bulgarian is a beta: no Bulgarian-speaking mechanic has read it yet. If a text sounds wrong, open an issue with the text, the page it's on and what a mechanic would say instead. More languages are planned, Russian first. They're made as part of the project, so please don't send a finished translation. If you speak one of them and know cars, you can help by reading it through once it's in the app.
 
 ## Build it yourself
 

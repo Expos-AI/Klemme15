@@ -27,6 +27,7 @@
     <!-- Safety, legal and transparency: the same text as docs/LEGAL.md, shown in the app. -->
     <EmbeddedResource Include="..\..\docs\LEGAL.md" LogicalName="Klemme15.LEGAL.md" />
     <EmbeddedResource Include="..\..\docs\de\LEGAL.md" LogicalName="Klemme15.LEGAL.de.md" />
+    <EmbeddedResource Include="..\..\docs\bg\LEGAL.md" LogicalName="Klemme15.LEGAL.bg.md" />
     <!-- The app's words, one folder per language (docs/TRANSLATING.md). -->
     <EmbeddedResource Include="Strings\**\*.json" LogicalName="Klemme15.Strings.%(RecursiveDir)%(Filename).json" />
   </ItemGroup>

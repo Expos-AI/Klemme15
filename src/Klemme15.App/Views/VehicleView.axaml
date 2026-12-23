@@ -30,10 +30,8 @@
               <Border DockPanel.Dock="Right" Classes="statechip" Classes.active="{Binding IsActive}" VerticalAlignment="Center">
                 <TextBlock Text="{Binding StateShort}" ToolTip.Tip="{Binding StateText}" />
               </Border>
-              <StackPanel Orientation="Horizontal" Spacing="8">
-                <TextBlock Classes="code" Text="{Binding Code}" FontSize="19" />
-                <TextBlock Classes="muted small" Text="{Binding ModuleName}" VerticalAlignment="Center" />
-              </StackPanel>
+              <TextBlock DockPanel.Dock="Left" Classes="code" Text="{Binding Code}" FontSize="19" />
+              <TextBlock Classes="muted small" Text="{Binding ModuleName}" ToolTip.Tip="{Binding ModuleName}" Margin="8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
             </DockPanel>
             <!-- The side panel is a summary next to the drawing: the tip and sources are on the Faults page -->
             <TextBlock Text="{Binding Description}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />

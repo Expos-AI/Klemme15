@@ -25,12 +25,12 @@ namespace Klemme15.App.Services;
 public static class Tr
 {
     /// <summary>Languages the app ships, as (code, name in that language). English first.</summary>
-    public static readonly IReadOnlyList<(string Code, string Name)> Languages = [("en", "English"), ("de", "Deutsch")];
+    public static readonly IReadOnlyList<(string Code, string Name)> Languages = [("en", "English"), ("de", "Deutsch"), ("bg", "Български, бета")];
 
     private static Dictionary<string, string> _english = Load("en");
     private static Dictionary<string, string> _current = _english;
 
-    /// <summary>The language in use: "en" or "de".</summary>
+    /// <summary>The language in use: "en", "de" or "bg".</summary>
     public static string Language { get; private set; } = "en";
 
     /// <summary>The language the computer asks for, if Klemme15 has it; English otherwise.</summary>
