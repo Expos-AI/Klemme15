@@ -73,7 +73,7 @@ Only download Klemme15 from [the GitHub releases page](https://github.com/Expos-
 - The car is untrusted input too. The code that reads the K-line and D-CAN is tested with randomized, damaged and truncated answers (`tests/Klemme15.Tests/FuzzTests.cs`: the three frame parsers, the reply decoders, and a simulated car that answers every request wrongly). A damaged answer ends in a clear message, never a crash or a read past the end of a buffer. The random numbers are seeded, so a failure can be repeated.
 - Workflows run with read-only permissions unless a job needs more.
 - Shared baselines are untrusted input: the intake workflow only follows GitHub attachment links, caps the download size, accepts plain numbers in known columns and never runs anything from the file.
-- Contributions require a [Developer Certificate of Origin](CONTRIBUTING.md#sign-off-your-commits-dco) sign-off, and every change is reviewed by the maintainer (`.github/CODEOWNERS`).
+- The maintainer makes or approves every change. Pull requests from other people aren't taken for now ([how to help instead](CONTRIBUTING.md)).
 - Links from other people's data open only if they're web addresses (`https:`/`http:`), in the app and in saved reports, so a crafted snapshot can't launch a program or a script.
 - GitHub secret scanning and push protection are on, and security problems can be reported privately (above).
 - [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/Expos-AI/Klemme15) checks how the project is run every week and publishes the result; it's the badge at the top of the README.

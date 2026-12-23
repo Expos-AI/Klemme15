@@ -1,0 +1,35 @@
+name: Suggest an idea
+description: Something you'd like Klemme15 to do, or do better.
+title: "Idea: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Changes to Klemme15 come from its maintainer for now, so describe the idea in words and please don't paste
+        code or a finished translation. If it gets built, you're thanked by name. There's no promise that it will be,
+        or when.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What were you trying to do?
+      description: e.g. "Find out which window switch is stuck without taking the door apart".
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: In your own words. A sketch or a screenshot is fine.
+    validations:
+      required: true
+  - type: input
+    id: car
+    attributes:
+      label: Your car, if it matters
+      description: Model, engine and year, e.g. "E90 325i N52 2006". Leave the VIN out.
+  - type: input
+    id: credit
+    attributes:
+      label: How should you be thanked?
+      description: Your GitHub name is used if you leave this empty. Write "no thanks" to stay out of the list.

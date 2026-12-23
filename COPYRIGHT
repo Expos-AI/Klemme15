@@ -13,8 +13,8 @@ warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Gen
 You should have received a copy of the GNU General Public License along with this program (the LICENSE file). If not,
 see <https://www.gnu.org/licenses/>.
 
-Contributions are made under the same license. Each contributor keeps the copyright in their own contribution and
-certifies its origin with a Developer Certificate of Origin sign-off (see CONTRIBUTING.md).
+What owners share for the project (coding maps, baselines, captures, checks) goes out under the same license. Each
+person keeps the copyright in what they wrote (see CONTRIBUTING.md).
 
 Third-party components keep their own copyright and licenses, listed in the README's Credits section, including:
 - EdiabasLib, Copyright (C) Ulrich Holeschak, GPL-3.0 (fetched at build time for EDIABAS mode; not stored here).

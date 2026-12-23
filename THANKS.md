@@ -1,0 +1,12 @@
+# Thanks
+
+These people's reports and ideas made Klemme15 better. They're listed by GitHub name. If you'd like yours changed or removed, [say so in Discussions](https://github.com/Expos-AI/Klemme15/discussions).
+
+| Who | What they helped with |
+|---|---|
+| [jakobleander-glitch](https://github.com/jakobleander-glitch) | Tested an early E46 on a Mac and sent logs and a shop report, which is how Klemme15 learned to read that car's modules and airbag faults ([#40](https://github.com/Expos-AI/Klemme15/issues/40)) |
+| [idearis](https://github.com/idearis) | Tested an E91 318i and reported that its engine computer was taken for another one ([#41](https://github.com/Expos-AI/Klemme15/issues/41)) |
+| [OskarZambrzycki](https://github.com/OskarZambrzycki) | Reported that the app crashed at every start on Linux ([#39](https://github.com/Expos-AI/Klemme15/issues/39)) |
+| [siriusdiekatze](https://github.com/siriusdiekatze) | Found that the vacuum leak check left out the second cylinder bank ([#33](https://github.com/Expos-AI/Klemme15/issues/33)) |
+
+Shops and people who support the project are in the [README](README.md#supporters). Have an idea of your own? [CONTRIBUTING.md](CONTRIBUTING.md) says how to send it.

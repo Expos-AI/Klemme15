@@ -1,7 +1,10 @@
 # Translating Klemme15
 
 Klemme15 is in English and German. This page says where the app's words live, how the app picks a language, what
-stays English for now, and how to add a language.
+stays English for now, and how a language is added.
+
+New languages aren't being taken for now, because every later text would need translating too. If a German wording
+sounds wrong, [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose) with the text and a better one.
 
 ## Where the texts live
 
@@ -23,7 +26,7 @@ Each file is a flat list of keys and texts. A key starts with its file's name (`
 extra is installed or downloaded.
 
 We chose JSON over .resx because it's one plain file per page that anyone can edit in a text editor or on GitHub,
-it diffs cleanly in a pull request, and it needs no Visual Studio designer.
+changes to it are easy to review, and it needs no Visual Studio designer.
 
 ## How the app looks them up
 
@@ -136,9 +139,9 @@ language.
 
 ## Adding or changing a text
 
-When you add or change a text in the module database, add its German to `db/de/<file>` in the same change, or ask
-in the pull request for someone to translate it; the tests fail until every text has one.
+When you add or change a text in the module database, add its German to `db/de/<file>` in the same change; the tests
+fail until every text has one.
 
 When you add a text to the app, put the English in `Strings/en/<page>.json` and the German in
 `Strings/de/<page>.json` in the same change. If you can't write the German, copy the English into the German file
-and say so in the pull request; a German speaker can then fix it, and the tests still pass.
+and note it in the commit; it can be put right later, and the tests still pass.

@@ -68,7 +68,7 @@ Drop a `check-control.json` into your override folder (`%APPDATA%/Klemme15/db` o
 ] }
 ```
 
-To share a message with everyone, open a pull request against `src/Klemme15.Data/db/check-control.json`. Write it in your own words and include a source. Please don't paste BMW's text.
+To share a message with everyone, [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose) with its number and the text your dash showed. Write it in your own words and include a source. Please don't paste BMW's text.
 
 ## Shadow / Info memory
 

@@ -202,6 +202,8 @@ For cable or connection problems, start with the [cable guide](docs/CABLE.md). A
 
 ## Contributing
 
+Klemme15 is open source, but for now code changes only come from me, so it doesn't take pull requests. Ideas are welcome: [describe yours](https://github.com/Expos-AI/Klemme15/issues/new?template=idea.yml), and if I build it you're thanked by name in the release notes and in [THANKS.md](THANKS.md).
+
 Testing on your car helps most, and the [tester guide](docs/BETA.md) says what to try. You can also share a coding map, a check for a part you've tested, a healthy baseline from your car's log, or a fault meaning with sources ([how](CONTRIBUTING.md)). Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md). Building from source is covered in [CONTRIBUTING.md](CONTRIBUTING.md) and the code's layout in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Legal
@@ -218,7 +220,7 @@ Klemme15 is an independent project, not affiliated with or endorsed by BMW AG. B
 
 Copyright (C) 2026 Kindric Castro. Created and led by Kindric Castro.
 
-GPL-3.0-or-later; see [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT). Contributions are accepted under the same license with a [Developer Certificate of Origin](CONTRIBUTING.md#sign-off-your-commits-dco) sign-off.
+GPL-3.0-or-later; see [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT). What owners share for the project, such as coding maps and baselines, goes out under the same license ([details](CONTRIBUTING.md#licensing)).
 
 ## Support Klemme15
 

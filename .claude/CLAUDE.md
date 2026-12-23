@@ -26,6 +26,8 @@ Klemme15 must never look or read like generated content. The rules are in [docs/
 
 ## How changes land
 
+- Kindric Castro is the only contributor for now. Don't merge outside pull requests, and never copy code or translations someone submitted. People send ideas and facts through issues and Discussions; what gets built is written from scratch and they're thanked by GitHub name in the release notes and `THANKS.md`.
+- Klemme15 stays an offline app: no AI assistants built in or connected to the car.
 - `main` takes direct pushes (no force pushes, no deletion). Run the tests before pushing and watch CI afterwards.
 - Commits are authored as Kindric Castro <175667204+Expos-AI@users.noreply.github.com> (set with `git config user.name` / `user.email` in the clone). No co-author trailers, session links, AI or bot attribution of any kind in commit messages, pull requests, release notes or files.
 - New `.cs` and `.axaml` files need the license header: `python3 scripts/license-headers.py`.

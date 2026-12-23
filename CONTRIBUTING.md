@@ -1,6 +1,14 @@
 # Contributing
 
-Klemme15 gets better with every car it's tried on. Here's how to help, from easiest to most involved. Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md).
+Klemme15 is open source: anyone can read the code, use it, and change their own copy under the [license](LICENSE). For now all changes to the project come from me, so it doesn't take pull requests with code or translations. What helps is what you know: how it went on your car, what broke, and what you'd like it to do. Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md).
+
+## Suggest something
+
+1. [Open an idea](https://github.com/Expos-AI/Klemme15/issues/new?template=idea.yml), or talk it over in [Discussions](https://github.com/Expos-AI/Klemme15/discussions) first. Say what you were trying to do and what would have helped.
+2. Describe it in words. Please don't paste code or a finished translation: it would still be your work, so I'd have to leave it out.
+3. If it fits, I build it from scratch and thank you by your GitHub name in the release notes and in [THANKS.md](THANKS.md). Tell me if you'd rather not be named, or want another name used.
+
+I work on Klemme15 in my own time, so I can't promise that an idea gets built, or when. Some things are left out on purpose ([the list](docs/ROADMAP.md#not-planned-on-purpose)).
 
 ## Test it on your car
 
@@ -19,11 +27,11 @@ Field validation on owners' cars is the most valuable contribution right now. Th
 - Dash messages: if Klemme15 shows a dash message as unknown, tell us the text your dash showed.
 - Fault meanings: see [docs/CONTRIBUTING-DATA.md](docs/CONTRIBUTING-DATA.md). Never paste text from BMW software or documents.
 
-## Translate it
+## German wording
 
-The app is in English and German. Every text on its screens is in a small JSON file per page under `src/Klemme15.App/Strings`, so you can fix a German wording or add a language without touching the code. The module database's German is in `src/Klemme15.Data/db/de`, one file per database file. [docs/TRANSLATING.md](docs/TRANSLATING.md) says how.
+The app is in English and German. If a German text sounds wrong, open an issue with the text, the page it's on and what a mechanic would say instead. New languages aren't being added for now: every later text would need someone to translate it too.
 
-## Code
+## Build it yourself
 
 Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
@@ -37,10 +45,7 @@ dotnet run --project src/Klemme15.Cli -- scan --demo
 
 For EDIABAS mode on Windows, run `scripts\get-ediabaslib.ps1` once (it downloads EdiabasLib into `external/ediabaslib`); the next build includes EDIABAS mode. On macOS and Linux, build `Klemme15.CrossPlatform.slnf` rather than `Klemme15.sln`, which includes the Windows-only EDIABAS project.
 
-- Keep the layering in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): Core and Protocols must not reference the UI or BMW files.
-- Protocol changes need a test against `VirtualCar`, ideally replaying traffic captured from a real car.
-- Anything that writes to a module (coding, adaptations) needs an issue and a design discussion first. Flashing, keys, the immobiliser and mileage are out of scope ([why](docs/ROADMAP.md#not-planned-on-purpose)).
-- New `.cs` and `.axaml` files start with the license header: `python3 scripts/license-headers.py` adds it (CI checks).
+You're free to keep and share a changed copy under the GPL-3.0. Please give it its own name, so nobody mistakes it for this project. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the code is laid out.
 
 ### Where things are
 
@@ -58,16 +63,6 @@ For EDIABAS mode on Windows, run `scripts\get-ediabaslib.ps1` once (it downloads
 | `build/` | MSBuild settings for the optional EDIABAS mode |
 | `external/` | Not committed: EdiabasLib, downloaded by `scripts/get-ediabaslib.*` |
 
-## Sign off your commits (DCO)
-
-Every commit in a pull request needs a `Signed-off-by:` line with your real name and email, certifying the [Developer Certificate of Origin 1.1](https://developercertificate.org/): that you wrote the change or have the right to submit it under this project's license, and that you understand the contribution is public. It keeps code from places it shouldn't come from (BMW software, a closed tool, a project with an incompatible license) out of Klemme15.
-
-```sh
-git commit -s -m "Add a check for the DISA valve"
-```
-
-Forgot? `git commit --amend -s` for the last commit, or `git rebase --signoff main` for all of them, then force-push your branch. A check on every pull request lists the commits missing it.
-
 ## Licensing
 
-By contributing you agree your work is released under GPL-3.0-or-later. You keep the copyright in what you wrote; the project as a whole is Copyright (C) 2026 Kindric Castro and contributors (see [COPYRIGHT](COPYRIGHT)).
+What you share for the project, such as a coding map, a healthy baseline, a service capture or a check, goes out with Klemme15 under GPL-3.0-or-later, and you keep the copyright in what you wrote. Only share what's yours: nothing copied from BMW software, BMW documents or a paid manual. The project is Copyright (C) 2026 Kindric Castro (see [COPYRIGHT](COPYRIGHT)).

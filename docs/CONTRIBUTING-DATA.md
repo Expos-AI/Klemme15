@@ -1,5 +1,7 @@
 # Contributing to the open database
 
+Klemme15 doesn't take pull requests for now. Try your change on your own copy as described here, then [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose) with what you found and your sources. The maintainer adds it and thanks you by name ([how it works](../CONTRIBUTING.md)).
+
 The database lives in `src/Klemme15.Data/db/` as plain JSON. You can also drop files with the same names into your user folder (`%APPDATA%\Klemme15\db` on Windows, `~/.config/Klemme15/db` on Linux and macOS) to try changes without rebuilding. Entries there override the built-in ones.
 
 ## Ground rules
@@ -7,11 +9,11 @@ The database lives in `src/Klemme15.Data/db/` as plain JSON. You can also drop f
 1. Write everything in your own words. Never copy text from BMW software, SGBD files, ISTA, TIS/WDS or repair manuals.
 2. Confirm on a real car where you can, and say which car (chassis, engine, year). Researched meanings need sources instead (below).
 3. Include evidence. A snapshot with the traffic log from the session where you confirmed it, or the sources you used.
-4. Write in English, then add the German for every text an owner sees to `db/de/<file>` (keyed by the English text), or ask in the pull request for someone to translate it. The tests list any text without one. [TRANSLATING.md](TRANSLATING.md#the-module-database) explains the files.
+4. Write in English. The German for every text an owner sees goes in `db/de/<file>` (keyed by the English text); the maintainer adds it, and the tests list any text without one. [TRANSLATING.md](TRANSLATING.md#the-module-database) explains the files.
 
 ## Verifying a module (`modules.json`)
 
-Run a quick test on your car. For every module that answers, set `"verified": true` and note the car in the PR. If a module answers at a different address, or a module you have is missing, add or fix the entry.
+Run a quick test on your car. For every module that answers, set `"verified": true` and tell us which car in the issue. If a module answers at a different address, or a module you have is missing, add or fix the entry.
 
 ```json
 { "id": "E9x.CAS", "name": "Car access system (CAS)", "address": "40", "protocol": "BmwFast",
@@ -45,7 +47,7 @@ Each family lists its models with engine, years, drive, the modules its demo car
   mean one thing on an MS42 and another on an MS43. The part numbers go in `variantParts` in `modules.json`,
 - optional `hint` and `component`.
 
-Add or fix entries in those files (or a new one listed in `merge_codes.py`), then run `python3 tools/research/merge_codes.py` and commit both. If you read a code on your own car, mention it in your pull request (no VINs or other personal details, please).
+Add or fix entries in those files (or a new one listed in `merge_codes.py`), then run `python3 tools/research/merge_codes.py` to see the result. If you read a code on your own car, mention it in your issue (no VINs or other personal details, please).
 
 ## Describing a BMW fault code (`bmw-codes.json`)
 

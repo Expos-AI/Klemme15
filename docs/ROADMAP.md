@@ -12,7 +12,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - Coding: backup, compare, restore; quick codes verified against NCS Expert, learned from another tool, or from shared coding maps; FRM3 protection.
 - Share: reports, forum posts without the VIN, snapshots (.k15) others open read-only, headless mode with a phone dashboard and MQTT, network cables.
 - Reasoning: community diagnostic chains (vacuum leaks, misfires, low boost on the N54 and N55, the catalytic converter, the crankcase vent valve, charging, warm-up), retrofit checker, pre-purchase check.
-- Trust: CodeQL on every change, Dependabot, release checksums and signed build provenance, a protected main branch, DCO sign-off for contributions.
+- Trust: CodeQL on every change, Dependabot, release checksums and signed build provenance, a protected main branch.
 - Safety, legal and transparency: the whole page in the app and in docs/LEGAL.md, and a short "Before you start" notice confirmed once.
 - Polish for testers: a real Mac app with its icon, first-launch steps for Windows and Mac, the fault database offered on the Faults page when codes only have a general meaning.
 - Ready for testers: cable check before connecting (FTDI or clone, latency, port in use), recovery when a job is cut off (a note on disk, the water pump test's pump switched off on reconnect, the computer kept awake), and the community baseline pipeline (share from the app, checked and built on GitHub).
@@ -41,7 +41,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - E46-era engine computers' own faults over DS2, and the MS42's live values, which behave as they should in a log from a running engine (still to be compared with the gauges); a reminder to switch the engine off before clearing its faults; baselines from your own DS2 logs (ignition timing and voltage).
 - K-line modules' faults without BMW files: every E46-era module's fault memory read page by page, the airbag included; layouts checked on six modules, the rest marked unconfirmed (pending confirmation on a car); the airbag module's two versions (MRS3 and MRS4) told apart by part number, with the MRS3's codes checked against a shop report, and whether its circuit faults are active now (unconfirmed).
 - Fewer dead ends: on K-line cars the quick test says when only the engine and gearbox answered (the cable's pins 7 and 8); Check cable says when it ran; troubleshooting guides open the service function they mention; every build opens the app on Linux, Windows and macOS to catch a crash at startup.
-- The app in German: every page, button and message, following the computer's language with a switch in the Garage, and string tables any contributor can extend to another language ([how](TRANSLATING.md)). Asked for in #40.
+- The app in German: every page, button and message, following the computer's language with a switch in the Garage, and every text kept in string tables ([how](TRANSLATING.md)). Asked for in #40.
 - The module database in German: every fault meaning and tip, module name, Check Control message, guide, check, symptom, guided test text and service description, kept next to the sourced English, with BMW's own German wording first where your files have it.
 - The guided tests, their results, the quick test's explanations, the health history, the safety notice, the buying check, the battery drain finder and the reports in German.
 
@@ -61,7 +61,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - Wheel speeds on the car drawing, from the stability control module, once the value names are validated on vehicles.
 - The new checks (misfires, low boost, catalytic converter, crankcase vent valve) confirmed on real cars.
 - More normal values next to live data, each from a published source: idle speed, ignition timing and oil temperature where BMW gives them, and other engines.
-- German for the command-line tool, and a German-speaking mechanic reading through the texts. Then more languages from contributors.
+- German for the command-line tool, and a German-speaking mechanic reading through the texts.
 
 ## Later
 
@@ -71,6 +71,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 
 ## Not planned, on purpose
 
+- AI assistants built into Klemme15 or connected to the car. It has to work anywhere, without internet or an account, and what it reads (your VIN included) stays on your computer. Clearing a fault or running a job is always a person's decision.
 - Immobiliser work of any kind (DME/CAS alignment, key programming, ISN): it is what makes a stolen car start.
 - Flashing module software, and coding the vehicle order or VIN (for example a battery type change): the riskiest writes there are. Comfort coding stays limited to comfort modules, with an automatic backup, a map known for the exact module and read-back.
 - Coding the key module (CAS): comfort closing with the remote, auto-lock and key settings live there, next to the immobiliser data. Its only service job in Klemme15 is the steering lock counter reset, which clears event counters and never touches keys or immobiliser data.

@@ -83,4 +83,4 @@ That example is made up to show the format; it isn't a real module or request.
 
 ## Sharing
 
-Open a pull request or an issue with the map and the evidence: what you changed on the car and what the value did. See [CONTRIBUTING-DATA.md](CONTRIBUTING-DATA.md).
+Open an issue with the map and the evidence: what you changed on the car and what the value did. See [CONTRIBUTING-DATA.md](CONTRIBUTING-DATA.md).
