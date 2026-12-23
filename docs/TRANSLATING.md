@@ -139,6 +139,11 @@ A language can be added before it's complete: put its code in `Unfinished` in `S
 show in English and don't fail the tests, while everything that is translated is still checked. Take it off that list
 once every text is there.
 
+The app's typeface, Barlow, has no Cyrillic, so Cyrillic letters come from Sofia Sans in the same weights. Bulgarian and
+Russian draw some letters differently (д, л, в). Sofia Sans has both and picks by the culture the app runs in, so adding
+Russian also means setting that culture from the app's language, without changing number and date formats. A language in
+another script needs a typeface of its own first.
+
 Write the way someone who works on these cars would say it in that language, not word for word. Keep the car terms
 owners in that country use. The style rules in [RELEASING.md](RELEASING.md#how-klemme15-writes) apply to every
 language.

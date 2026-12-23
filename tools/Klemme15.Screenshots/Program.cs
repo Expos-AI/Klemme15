@@ -38,7 +38,7 @@ Logger.Sink = new CollectingSink(problems);
 AppBuilder.Configure<App>()
     .UseSkia()
     .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false })
-    .With(new FontManagerOptions { DefaultFamilyName = "avares://Klemme15/Assets/Fonts#Barlow" })
+    .With(Klemme15.App.Services.AppFonts.Options)
     .SetupWithoutStarting();
 AvaloniaSynchronizationContext.InstallIfNeeded();
 

@@ -214,7 +214,7 @@ Klemme15 is an independent project, not affiliated with or endorsed by BMW AG. B
 
 ## Credits
 
-[EdiabasLib](https://github.com/uholeschak/ediabaslib) by Ulrich Holeschak (GPLv3) powers EDIABAS mode. [bmw-unified-db](https://github.com/gediz/bmw-unified-db) provides the optional BMW fault texts, downloaded by you and not bundled. The interface is built with [Avalonia UI](https://avaloniaui.net). The standard OBD-II code titles come from [python-OBD](https://github.com/brendan-w/python-OBD) (GPL-2.0-or-later), and the app uses the [Barlow](https://github.com/jpt/barlow) typeface by Jeremy Tribby (SIL Open Font License 1.1).
+[EdiabasLib](https://github.com/uholeschak/ediabaslib) by Ulrich Holeschak (GPLv3) powers EDIABAS mode. [bmw-unified-db](https://github.com/gediz/bmw-unified-db) provides the optional BMW fault texts, downloaded by you and not bundled. The interface is built with [Avalonia UI](https://avaloniaui.net). The standard OBD-II code titles come from [python-OBD](https://github.com/brendan-w/python-OBD) (GPL-2.0-or-later), and the app uses the [Barlow](https://github.com/jpt/barlow) typeface by Jeremy Tribby, with [Sofia Sans](https://github.com/lettersoup/Sofia-Sans) by Lettersoup for Cyrillic letters (both SIL Open Font License 1.1).
 
 ## License
 

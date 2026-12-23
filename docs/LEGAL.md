@@ -50,7 +50,7 @@ Klemme15 is written from scratch and contains **no BMW software and no BMW data 
 - The fault database. The optional download of BMW's fault texts and engine values comes from [bmw-unified-db](https://github.com/gediz/bmw-unified-db), an independent community project. That project describes this data as derived from BMW's own and copyrighted by BMW, published for interoperability and right to repair. Klemme15 doesn't include or host it: it fetches it from that project only when you ask, after showing you this notice once, and checks its checksum. Whether you may use it where you live, and on what terms, is your responsibility. Klemme15 works without it.
 - Names and numbers. To talk to a module, Klemme15 has to use that module's address and the names of its jobs and values. Those are facts about how the car works. Klemme15 lists only the ones it uses, looked up in public documentation and in bmw-unified-db, and it doesn't copy BMW's texts or tables. An automatic check confirms on every change that the repository contains no BMW program or data files.
 - EdiabasLib. EDIABAS mode uses [EdiabasLib](https://github.com/uholeschak/ediabaslib), an open-source re-implementation of EDIABAS, under its own licence.
-- Fonts and libraries. The Barlow fonts are used under the SIL Open Font License; the user interface is built with Avalonia (MIT licence). Each component keeps its own licence.
+- Fonts and libraries. The Barlow and Sofia Sans fonts are used under the SIL Open Font License; the user interface is built with Avalonia (MIT licence). Each component keeps its own licence.
 
 ## The law, briefly
 

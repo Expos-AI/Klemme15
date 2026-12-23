@@ -67,7 +67,7 @@ public sealed class BinMap : Control
                     if (small)
                     {
                         var text = new FormattedText(bin.Average.ToString("0.#", CultureInfo.CurrentCulture),
-                            CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface("Barlow"), 11, TextBrush ?? Brushes.White);
+                            CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(Services.AppFonts.Ui), 11, TextBrush ?? Brushes.White);
                         context.DrawText(text, new Point(rect.X + (cw - text.Width) / 2, rect.Y + (ch - text.Height) / 2));
                     }
                 }

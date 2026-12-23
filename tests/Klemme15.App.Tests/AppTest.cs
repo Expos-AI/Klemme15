@@ -31,7 +31,7 @@ public abstract class AppTest
 
     public static AppBuilder BuildAvaloniaApp() =>
         AppBuilder.Configure<App>().UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false })
-            .With(new Avalonia.Media.FontManagerOptions { DefaultFamilyName = "avares://Klemme15/Assets/Fonts#Barlow" });
+            .With(Klemme15.App.Services.AppFonts.Options);
 
     /// <summary>Before anything else runs: no test may ever write in the real settings folder.</summary>
     [ModuleInitializer]

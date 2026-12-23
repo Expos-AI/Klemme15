@@ -51,7 +51,7 @@ public sealed class TraceChart : Control
     }
 
     private FormattedText Text(string s, IBrush? brush) =>
-        new(s, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(FontFamily.Default), 11, brush);
+        new(s, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(Services.AppFonts.Ui), 11, brush);
 
     public override void Render(DrawingContext context)
     {

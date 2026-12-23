@@ -92,7 +92,7 @@ public sealed class TimeChart : Control
     private IBrush? ColourOf(int i) => (i % 4) switch { 0 => Colour0, 1 => Colour1, 2 => Colour2, _ => Colour3 };
 
     private FormattedText Text(string s, IBrush? brush) =>
-        new(s, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(FontFamily.Default), 11, brush);
+        new(s, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(Services.AppFonts.Ui), 11, brush);
 
     protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
     {

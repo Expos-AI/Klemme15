@@ -62,7 +62,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - The new checks (misfires, low boost, catalytic converter, crankcase vent valve) confirmed on real cars.
 - More normal values next to live data, each from a published source: idle speed, ignition timing and oil temperature where BMW gives them, and other engines.
 - German for the command-line tool, and a German-speaking mechanic reading through the texts.
-- More languages, Bulgarian and Russian first. Before that: a typeface with Cyrillic letters.
+- More languages, Bulgarian and Russian first. The app already has a typeface with the letters both need.
 
 ## Later
 
