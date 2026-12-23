@@ -1,0 +1,9 @@
+{
+ "Example baseline (demo car)": "Примерна референция (демо автомобил)",
+ "N52 physics model (not measured)": "Физичен модел N52 (не е измерен)",
+ "Warm engine (coolant above 70 °C), idling and steady part-throttle. Made-up numbers for the demo car, to show how overlays work.": "Загрят двигател (охладителна течност над 70 °C), празен ход и равномерно частично натоварване. Измислени стойности за демо автомобила, за да се покаже как работят наслагванията.",
+ "Worked out from the engine's size and how full its cylinders get, at sea level and 25 °C. Warm engine only. Air mass is split into idle / no load and full throttle, so it needs engine load in your log. Real cars differ, so the bands are wide: being outside them is worth a look, being inside them doesn't prove the engine is healthy.": "Изчислено от работния обем на двигателя и пълненето на цилиндрите му, на морско равнище и при 25 °C. Само за загрят двигател. Въздушната маса е разделена на празен ход / без натоварване и пълна газ, така че в записа ви трябва да има натоварване на двигателя. Реалните автомобили се различават, затова диапазоните са широки: стойности извън тях си струва да се проверят, а стойности в тях не доказват, че двигателят е изправен.",
+ "Total trim bank 1 across engine speed": "Обща корекция на сместа, банка 1, спрямо оборотите",
+ "Air mass at idle and no load": "Въздушна маса на празен ход и без натоварване",
+ "Air mass at full throttle": "Въздушна маса при пълна газ"
+}

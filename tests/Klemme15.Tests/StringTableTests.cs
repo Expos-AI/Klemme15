@@ -27,7 +27,7 @@ public class StringTableTests
     private static string App([CallerFilePath] string here = "") =>
         Path.GetFullPath(Path.Combine(Path.GetDirectoryName(here)!, "..", "..", "src", "Klemme15.App"));
 
-    private static readonly string[] Translations = ["de"];
+    private static readonly string[] Translations = ["de", "bg"];
 
     private static Dictionary<string, string> Table(string language)
     {

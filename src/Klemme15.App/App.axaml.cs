@@ -138,6 +138,20 @@ public partial class App : Application
         }
         main.ApplyTheme();
         main.ShowNotices = () => new NoticesWindow().ShowDialog(window);
+        main.RequestLanguageReload = code =>
+        {
+            Dispatcher.UIThread.Post(() =>
+            {
+                main.Shutdown();
+                Tr.Use(code);
+                Klemme15.Data.DbText.Use(Tr.Language);
+                var reloading = true;
+                var oldWindow = window;
+                OpenMainWindow(desktop, settings, database: null, show: true, startup: null);
+                oldWindow.Close();
+                _ = reloading;
+            });
+        };
         window.DataContext = main;
         // A job still changing or driving something on the car is never cut off without asking.
         var closeConfirmed = false;

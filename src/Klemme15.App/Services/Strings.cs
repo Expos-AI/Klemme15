@@ -25,7 +25,7 @@ namespace Klemme15.App.Services;
 public static class Tr
 {
     /// <summary>Languages the app ships, as (code, name in that language). English first.</summary>
-    public static readonly IReadOnlyList<(string Code, string Name)> Languages = [("en", "English"), ("de", "Deutsch")];
+    public static readonly IReadOnlyList<(string Code, string Name)> Languages = [("en", "English"), ("de", "Deutsch"), ("bg", "Български")];
 
     private static Dictionary<string, string> _english = Load("en");
     private static Dictionary<string, string> _current = _english;

@@ -349,6 +349,37 @@ public sealed class MainViewModel : ViewModelBase
     };
 
     public RelayCommand ToggleThemeCommand { get; }
+    public RelayCommand CycleLanguageCommand => _cycleLanguage ??= new(() =>
+    {
+        var codes = Services.Tr.Languages.Select(l => l.Code).ToList();
+        var i = codes.IndexOf(Services.Tr.Language);
+        var next = codes[(i + 1) % codes.Count];
+        SwitchLanguage(next);
+    });
+    private RelayCommand? _cycleLanguage;
+
+    /// <summary>Short badge shown on the header language switcher button (EN / DE / BG).</summary>
+    public string LanguageBadge => Services.Tr.Language.ToUpperInvariant();
+
+    /// <summary>Tooltip for the header language switcher button.</summary>
+    public string LanguageTip => $"{Tr.Get("garage.language")}: {Services.Tr.Languages.FirstOrDefault(l => l.Code == Services.Tr.Language).Name}";
+
+    /// <summary>Callback set by App to rebuild the main window immediately when the language changes.</summary>
+    public Action<string>? RequestLanguageReload { get; set; }
+
+    public void SwitchLanguage(string code)
+    {
+        if (code == Services.Tr.Language) return;
+        Settings.Language = code;
+        Settings.Save();
+        if (Session.JobRunning)
+        {
+            ShowNotice(Tr.Get("garage.languageRestart"));
+            return;
+        }
+        RequestLanguageReload?.Invoke(code);
+    }
+
     public RelayCommand AboutCommand { get; }
     public RelayCommand SupportCommand { get; }
     public RelayCommand PrivacyCommand { get; }
