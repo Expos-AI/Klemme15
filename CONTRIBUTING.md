@@ -27,9 +27,9 @@ Field validation on owners' cars is the most valuable contribution right now. Th
 - Dash messages: if Klemme15 shows a dash message as unknown, tell us the text your dash showed.
 - Fault meanings: see [docs/CONTRIBUTING-DATA.md](docs/CONTRIBUTING-DATA.md). Never paste text from BMW software or documents.
 
-## German wording
+## Languages
 
-The app is in English and German. If a German text sounds wrong, open an issue with the text, the page it's on and what a mechanic would say instead. New languages aren't being added for now: every later text would need someone to translate it too.
+The app is in English and German. If a German text sounds wrong, open an issue with the text, the page it's on and what a mechanic would say instead. More languages are planned, Bulgarian and Russian first. They're made as part of the project, so please don't send a finished translation. If you speak one of them and know cars, you can help by reading it through once it's in the app.
 
 ## Build it yourself
 

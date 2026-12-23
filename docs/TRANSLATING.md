@@ -3,8 +3,8 @@
 Klemme15 is in English and German. This page says where the app's words live, how the app picks a language, what
 stays English for now, and how a language is added.
 
-New languages aren't being taken for now, because every later text would need translating too. If a German wording
-sounds wrong, [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose) with the text and a better one.
+More languages are planned, Bulgarian and Russian first. They're made as part of the project, so finished translations
+from outside aren't taken ([why](../CONTRIBUTING.md)). If a German wording sounds wrong, [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose) with the text and a better one.
 
 ## Where the texts live
 
