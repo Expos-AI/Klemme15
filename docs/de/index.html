@@ -128,6 +128,25 @@
     .scoop button:hover { background: var(--wire15); }
     .get-it .small { margin: 0; max-width: 92ch; }
 
+    .video { max-width: 760px; }
+    .video .screen { display: block; }
+
+    /* Phones: less space around things, no install command for a computer, and the details of each section folded
+       behind a button (the script adds it, so without scripts everything shows). */
+    .fold-button { display: none; }
+    @media (max-width: 760px) {
+      section { padding: 44px 0; }
+      .lede { font-size: 19px; }
+      .scoop, .diagram { display: none; }
+      .shot { margin-top: 28px; }
+      .split, .split.reverse { gap: 22px; }
+      .split > .clip { max-width: 300px; }
+      .cars tr { padding: 10px 0; }
+      .cars td { font-size: 15px; }
+      .fold-button { display: inline-block; margin-top: 14px; font: inherit; font-size: 16px; font-weight: 700; color: var(--ink); background: none; border: 2px solid var(--ink); border-radius: 3px; padding: 9px 16px; cursor: pointer; }
+      .folded { display: none !important; }
+    }
+
     /* Fault code lookup */
     .lookup { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin: 26px 0 18px; }
     .lookup label { font-weight: 700; }
@@ -315,6 +334,11 @@
           <figcaption>Nach einem Kurztest an einem E90 325i: jedes Steuergerät auf einer Draufsicht des Autos, mit seinen Fehlern und Check-Control-Meldungen. Die App ist hier auf Englisch.</figcaption>
         </figure>
 
+        <figure class="shot video">
+          <a class="screen" href="https://www.youtube.com/watch?v=C7myIZwjTcg"><img src="../media/video.jpg" alt="Video: Klemme15 an einem echten E90" width="1280" height="720" loading="lazy"></a>
+          <figcaption><a href="https://www.youtube.com/watch?v=C7myIZwjTcg">Klemme15 am E90 des Entwicklers, neben einem billigen Lesegerät. Auf YouTube ansehen (3:34, auf Englisch).</a></figcaption>
+        </figure>
+
         <figure class="diagram off" id="diagram">
           <svg class="wide" viewBox="0 0 1100 190" role="img" aria-labelledby="diagram-title">
             <title id="diagram-title">Klemme 30, die Batterie, versorgt das Zündschloss. Mit Zündung an bekommt Klemme 15 Strom, die Steuergeräte wachen auf, und Klemme15 kann über das Kabel mit ihnen sprechen.</title>
@@ -444,7 +468,7 @@
             <dt>Airbag-Fehler mit Namen</dt><dd>Klemme15 unterscheidet das frühe und das späte Airbag-Steuergerät und benennt ihre Fehler, abgeglichen mit dem Prüfbericht einer Werkstatt an einem echten Auto.</dd>
             <dt>Anleitungen</dt><dd>Für Airbag, Fenster, Zentralverriegelung, Wischer und Heckklappenentriegelung sowie für Drosselklappe, Leerlauf, Sensoren und Thermostat am MS42: die übliche Ursache, was zuerst zu prüfen ist und die Werte zum Nachmessen.</dd>
             <dt>Frühe Motoren</dt><dd>MS42- und MS43-Motorsteuergeräte liefern auch BMWs eigene Fehlercodes, das MS42 dazu acht weitere Live-Werte.</dd>
-            <dt>Auf dem Mac</dt><dd>Die K-Line-Geschwindigkeit, die der E46 braucht, funktioniert unter macOS, bestätigt an einem echten Auto.</dd>
+            <dt>Auf dem Mac</dt><dd>Die K-Line-Geschwindigkeit, die der E46 braucht, funktioniert unter macOS, bestätigt an einem echten Auto. <a href="e46-mac.html">E46 am Mac, Schritt für Schritt</a>.</dd>
           </dl>
           <p class="small more">Schon an Ihrem E46 ausprobiert? Ein <a href="https://github.com/Expos-AI/Klemme15/issues/new?template=beta-report.yml">Testbericht</a> bestätigt es für alle mit dem gleichen Auto.</p>
         </div>
@@ -620,7 +644,7 @@
         <h2>Häufige Fragen</h2>
         <div class="points">
           <div><h3>Brauche ich INPA, ISTA oder EDIABAS?</h3><p>Nein. Klemme15 spricht selbst mit dem Auto. Wenn Sie BMWs Dateien schon haben, kann es sie für die Messwerte aller Steuergeräte, weitere Servicefunktionen und BMWs eigene Fehlertexte nutzen.</p></div>
-          <div><h3>Läuft es auf einem Mac?</h3><p>Ja, auf Macs mit Apple-Chip oder Intel-Prozessor, und auch unter Linux. Sie brauchen weder Windows noch eine virtuelle Maschine.</p></div>
+          <div><h3>Läuft es auf einem Mac?</h3><p>Ja, auf Macs mit Apple-Chip oder Intel-Prozessor, und auch unter Linux. Sie brauchen weder Windows noch eine virtuelle Maschine. <a href="e46-mac.html">Einen E46 am Mac auslesen</a>.</p></div>
           <div><h3>Geht mein Bluetooth-OBD-Adapter?</h3><p>Ein ELM327-Adapter funktioniert grundsätzlich mit D-CAN-Autos (E90-Familie und neuer). Das ist neu, und noch niemand hat von einem echten Auto berichtet. Mit einem E46 oder älter kann er nicht sprechen, dafür brauchen Sie ein K+DCAN-Kabel. <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/CABLE.md#elm327-adapters">So richten Sie ihn ein</a> (auf Englisch).</p></div>
           <div><h3>Gibt es eine Handy-App?</h3><p>Nein, Klemme15 läuft auf einem Laptop. Ein Modus ohne Fenster kann Live-Werte auf Ihrem Handy zeigen, während der Laptop oder ein kleiner Computer angeschlossen bleibt.</p></div>
           <div><h3>Kann es meinem Auto schaden?</h3><p>Ein Kurztest stellt nur Fragen. Vor dem Löschen von Fehlern werden Sie gefragt, und alles, was in ein Steuergerät schreibt oder ein Bauteil bewegt, ist als experimentell markiert und prüft vorher das Auto. Es gibt keine Garantie, lesen Sie deshalb <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/de/LEGAL.md">die Sicherheitshinweise</a>.</p></div>
@@ -777,6 +801,14 @@
       e.preventDefault();
       var code = document.getElementById("code").value.trim().replace(/^0x/i, "");
       location.href = "fault-codes/" + (/^[0-9a-f]{2}$/i.test(code) ? "e46.html" : "") + (code ? "#" + encodeURIComponent(code) : "");
+    });
+
+    // On a phone, each section's details wait behind a button. The button only shows at that width.
+    document.querySelectorAll("section dl.legend, #why .points, #compare .table-scroll").forEach(function (el) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "fold-button"; b.textContent = "Details anzeigen";
+      b.addEventListener("click", function () { el.classList.remove("folded"); b.remove(); });
+      el.classList.add("folded"); el.before(b);
     });
 
     // Copy the install command.

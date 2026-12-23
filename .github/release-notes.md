@@ -1,4 +1,4 @@
-Beta candidate. Quick test, faults, readings, live data, guided tests and experimental service functions.
+This is a beta. Quick test, faults, readings, live data, guided tests and experimental service functions.
 
 **New in 0.99.76:**
 - E46-era cars on a Mac or Linux computer: the pulse that wakes the engine computer for standard OBD-II was sent wrong there, so engine codes and live data probably never worked over it. It's now sent the way it is on Windows. If your older car gave no engine data on a Mac or Linux, please try again and tell us ([#40](https://github.com/Expos-AI/Klemme15/issues/40)).
@@ -15,6 +15,6 @@ Beta candidate. Quick test, faults, readings, live data, guided tests and experi
 - In German, the rest of the app is German too: the buying check, the battery drain finder, reports, the snapshot comparison, the cable check, coding results and error messages. Only the command-line tool is still English.
 - The new connection fixes, fault meanings and checks were tested on simulated cars and against published sources, not yet on real cars.
 
-**Downloads:** unzip and run Klemme15 (Klemme15.exe on Windows). The command-line tool is in the cli folder. EDIABAS mode (your own BMW files) is included in every build.
+**First start:** unzip and run Klemme15 (Klemme15.exe on Windows). Windows and macOS ask once whether you trust it ([what to click](https://github.com/Expos-AI/Klemme15#the-first-time-you-open-it)). The command-line tool is in the cli folder. EDIABAS mode (your own BMW files) is included in every build.
 
 Earlier versions: [CHANGELOG.md](https://github.com/Expos-AI/Klemme15/blob/main/CHANGELOG.md).

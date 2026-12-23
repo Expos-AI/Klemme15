@@ -393,18 +393,22 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          # vX.Y.Z or vX.Y.Z-label only. 0.x versions and any -beta / -rc label are published as pre-releases;
-          # from 1.0.0 on, a plain version becomes the "Latest" release.
+          # vX.Y.Z or vX.Y.Z-label only. A plain version becomes the "Latest" release, which GitHub shows on the
+          # repository's front page; one with a -beta / -rc label is published as a pre-release.
           if ! [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then echo "::error::Bad version: $RELEASE_TAG"; exit 1; fi
           pre=()
-          if [[ "$RELEASE_TAG" == v0.* || "$RELEASE_TAG" == *-* ]]; then pre=(--prerelease); fi
+          if [[ "$RELEASE_TAG" == *-* ]]; then pre=(--prerelease); fi
+          # The downloads come first in the notes: GitHub folds the file list away under them.
+          files="https://github.com/$GITHUB_REPOSITORY/releases/download/$RELEASE_TAG/Klemme15-$RELEASE_TAG"
+          { echo "**Download for [Windows]($files-win-x64.zip), [Mac with an Apple chip]($files-osx-arm64.zip), [Mac with an Intel chip]($files-osx-x64.zip) or [Linux]($files-linux-x64.zip)**"
+            echo; cat .github/release-notes.md; } > notes.md
           ls -la dist
           shopt -s nullglob
           gh release create "$RELEASE_TAG" dist/*.zip dist/coding-verified.json dist/SHA256SUMS.txt dist/*.intoto.jsonl dist/*.spdx.json --target "$GITHUB_SHA" \
             --repo "$GITHUB_REPOSITORY" \
             --title "Klemme15 $RELEASE_TAG" \
             "${pre[@]}" \
-            --notes-file .github/release-notes.md
+            --notes-file notes.md
 
   packaging:
     name: Update install recipes (Scoop + winget)

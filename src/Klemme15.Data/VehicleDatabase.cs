@@ -144,7 +144,7 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
 
     public const string CommunityMapsFile = "coding-community.json";
 
-    /// <summary>The project's releases, newest first (all of them are pre-releases before 1.0, so "latest" doesn't work).</summary>
+    /// <summary>The project's releases, newest first.</summary>
     public const string ReleasesApi = "https://api.github.com/repos/Expos-AI/Klemme15/releases?per_page=5";
     public const string CommunityMapsAsset = "coding-verified.json";
 

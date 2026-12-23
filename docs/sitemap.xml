@@ -30,4 +30,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://expos-ai.github.io/Klemme15/fault-codes/e46.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://expos-ai.github.io/Klemme15/de/fault-codes/e46.html"/>
   </url>
+  <url>
+    <loc>https://expos-ai.github.io/Klemme15/e46-mac.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://expos-ai.github.io/Klemme15/e46-mac.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://expos-ai.github.io/Klemme15/de/e46-mac.html"/>
+  </url>
+  <url>
+    <loc>https://expos-ai.github.io/Klemme15/de/e46-mac.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://expos-ai.github.io/Klemme15/e46-mac.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://expos-ai.github.io/Klemme15/de/e46-mac.html"/>
+  </url>
 </urlset>

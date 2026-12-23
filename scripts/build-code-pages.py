@@ -299,7 +299,7 @@ urls = "".join(
     <xhtml:link rel="alternate" hreflang="en" href="{SITE}{path}"/>
     <xhtml:link rel="alternate" hreflang="de" href="{SITE}de/{path}"/>
   </url>
-""" for path in ("", "fault-codes/", "fault-codes/e46.html") for home in ("", "de/"))
+""" for path in ("", "fault-codes/", "fault-codes/e46.html", "e46-mac.html") for home in ("", "de/"))
 (DOCS / "sitemap.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {urls}</urlset>

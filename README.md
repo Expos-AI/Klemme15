@@ -28,6 +28,10 @@ The name comes from terminal 15 (Klemme 15 in BMW's wiring diagrams), the wire t
 
 ## What it looks like
 
+[![Video: Klemme15 on the maintainer's own E90, 3 and a half minutes](docs/media/video.jpg)](https://www.youtube.com/watch?v=C7myIZwjTcg)
+
+Klemme15 on my own E90, next to a cheap scanner ([3:34 on YouTube](https://www.youtube.com/watch?v=C7myIZwjTcg)).
+
 <table>
   <tr>
     <td width="50%"><img src="https://github.com/Expos-AI/Klemme15/raw/screenshots/17-faults-guide.png" alt="A fault explained in plain words, with troubleshooting steps"><br>Each fault in plain words, with what to check, in order.</td>
@@ -116,7 +120,7 @@ scoop bucket add klemme15 https://github.com/Expos-AI/Klemme15
 scoop install klemme15
 ```
 
-On any system you can download the zip for your computer from [Releases](https://github.com/Expos-AI/Klemme15/releases) and unzip it. There's no installer. On Windows and Linux, run `Klemme15`; on a Mac, drag `Klemme15.app` to Applications and open it. The command-line tool is in the `cli` folder.
+On any system you can download the zip for your computer from [Releases](https://github.com/Expos-AI/Klemme15/releases) and unzip it. There's no installer. On Windows and Linux, run `Klemme15`; on a Mac, drag `Klemme15.app` to Applications and open it ([an E46 on a Mac, step by step](https://expos-ai.github.io/Klemme15/e46-mac.html)). The command-line tool is in the `cli` folder.
 
 | Your computer | Download |
 |---|---|
