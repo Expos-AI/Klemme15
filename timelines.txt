@@ -1,0 +1,108 @@
+What each clip shows from which second (the same in captioned/, labeled/ and clean/).
+
+01-quick-test  (14.0 s)  Every module, one button
+    0.1 s  The Garage, E90 335i picked
+    2.0 s  The car's page, before the test
+    3.7 s  Quick test running: the modules light up one by one
+    7.4 s  Done: every module's result
+   11.2 s  A module with a fault clicked: its fault shows
+  clicks at: 1.7, 3.4, 10.9 s
+
+02-plain-english  (11.3 s)  Codes in plain English
+    1.8 s  The Faults page
+    3.8 s  One fault card: what it means, how urgent
+    6.8 s  Troubleshoot: the checks, step by step
+  clicks at: 1.0 s
+
+03-car-story  (7.9 s)  The car's own history
+    3.3 s  Every dash message the cluster has shown
+  clicks at: 1.0 s
+
+04-buying-check  (9.8 s)  Check before you buy
+    2.7 s  Buying this car? opens
+    4.1 s  The odometer reading is typed
+    4.7 s  The verdict and what it checked
+  clicks at: 1.0, 2.5, 3.9 s
+
+05-live-data  (15.0 s)  Live data, right on the car
+    2.9 s  Live values on the car drawing
+    8.8 s  The Live data page: values moving
+  clicks at: 1.0, 2.5, 7.0, 8.6 s
+
+06-tests  (19.9 s)  Tests that find the part
+    2.4 s  The idle and AC test picked
+    3.3 s  Test running: idle graph, AC off
+    4.1 s  The test says: "Let the engine idle with the air conditioning OFF. Don't touch the pedal."
+    8.0 s  The test says: "Now switch the air conditioning ON: coldest setting, fan on. Don't touch the pedal."
+    8.5 s  The test says: "Air conditioning on. Don't touch the pedal."
+    9.6 s  The test says: "Keep idling with the air conditioning ON. Don't touch the pedal."
+   13.8 s  The test says: "Done. You can switch the air conditioning back as you like it."
+   13.8 s  Test done
+   15.3 s  The verdict: what it found and where to look
+  clicks at: 1.0, 3.1 s
+
+07-ghost-hunter  (20.6 s)  Catches problems that come and go
+    1.8 s  The Ghost Hunter page: ready-made rules
+    4.2 s  Making a rule: engine speed above 2,000 rpm
+   10.3 s  Start watching clicked
+   11.8 s  Right now: what each rule is waiting for
+   16.1 s  Caught: the moment is saved
+  clicks at: 1.0, 8.4, 10.0 s
+
+08-battery-drain  (10.9 s)  Battery drain finder
+    3.2 s  Battery drain finder: clues from this car
+    6.9 s  85 mA typed: too much, and how long until it won't start
+    9.4 s  The hunt, step by step
+  clicks at: 1.0, 2.5, 6.5 s
+
+09-service-coding  (18.3 s)  Service resets and comfort coding
+    1.8 s  Service functions: the list
+    8.9 s  The Coding page
+   11.8 s  Footwell module's coding read: the comfort options
+  clicks at: 1.0, 8.1, 9.9, 11.5 s
+
+10-share  (10.9 s)  One file for the forum
+    2.7 s  Share snapshot opens
+    4.2 s  A note for the forum is typed
+  clicks at: 1.0, 2.4, 3.9 s
+
+11-older-cars  (15.3 s)  Older E-series too
+    0.2 s  The Garage
+    0.8 s  Every E-series family it knows
+    4.0 s  E46 picked: its models
+    5.9 s  E46 330i picked
+    7.8 s  The E46's page
+    9.3 s  Quick test on the E46
+   11.8 s  Done: the E46's result
+  clicks at: 3.7, 5.6, 7.5, 9.1 s
+
+12-step-by-step  (17.5 s)  Diagnosis that asks you questions
+    2.4 s  Vacuum leak hunter picked: what it needs and how long
+    5.9 s  The test says: "Let the engine idle. Don't touch the pedal."
+    6.3 s  The test says: "Now hold the engine at about 2,500 rpm with the pedal, steady."
+    7.2 s  The test says: "Answer the question below."
+    7.2 s  It asks: "Let it idle and lift the oil filler cap slowly. Is it hard to lift (sucked down), or do you hear a whistle or squeal near the cap or the vent valve on the cylinder head?"
+   11.7 s  Answer picked: "Hard to lift, or whistling"
+   11.7 s  The test says: "Done."
+   13.0 s  The verdict
+  clicks at: 1.0, 5.1, 11.4 s
+
+13-compare-healthy  (20.7 s)  Compare with healthy engines
+    4.3 s  Live data, recording
+   10.0 s  The recording as graphs, played back
+   15.3 s  A demo drive against the healthy baseline
+   15.7 s  The band is healthy engines; it says: "56 % of your readings sit inside the healthy range. Your total trim bank 1 reads above the healthy range around 750 rpm: 14.1 % where healthy engines read 0.5 %. Sustained drift: your total trim bank 1 stayed above the healthy range from 0:00 into the log (drift score 45.6; 1.0 is where drift counts as sustained)."
+  clicks at: 1.0, 2.5, 4.0, 8.5, 9.7, 10.7, 15.0 s
+
+14-find-any-value  (14.5 s)  Add any value to live data
+    1.9 s  Live data: the search for any value the engine computer has
+    4.3 s  What the engine computer offers for VANOS
+    7.1 s  Added: it joins the live values
+   10.2 s  Values moving, the new ones with them
+  clicks at: 0.7, 3.3, 6.8, 8.4 s
+
+15-over-time  (11.4 s)  Graphs over time, two drives compared
+    1.5 s  Over time: up to four values on one timeline
+    5.3 s  The cursor reads every line at that moment
+    6.9 s  A second drive laid over it, dashed
+  clicks at: 6.6 s
