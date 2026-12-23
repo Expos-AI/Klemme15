@@ -80,6 +80,9 @@
   "main.closeJobTitle": "Am Auto läuft noch ein Vorgang",
   "main.closeJobText": "\"{0}\" läuft noch. Wenn Sie Klemme15 jetzt schließen, wird der Vorgang abgebrochen: Ein Steuergerät kann halb beschrieben bleiben, oder ein Bauteil, das der Test eingeschaltet hat, kann weiterlaufen. Warten Sie, bis er fertig ist, oder stoppen Sie ihn zuerst auf seiner Seite.",
   "main.closeJobConfirm": "Trotzdem schließen",
+  "main.languageTitle": "Sprache jetzt wechseln?",
+  "main.languageText": "Klemme15 baut seine Seiten in der neuen Sprache neu auf. Dabei wird das Auto getrennt, und nicht gespeicherte Ergebnisse, Aufzeichnungen und Logs werden geschlossen. Mit Abbrechen arbeiten Sie weiter: Die neue Sprache gilt dann ab dem nächsten Start.",
+  "main.languageConfirm": "Jetzt wechseln",
   "main.analyseRecording": "Diese Aufzeichnung",
   "main.analyseSnapshotLive": "Live-Daten der Momentaufnahme",
   "main.fileType": "{0}-Datei"

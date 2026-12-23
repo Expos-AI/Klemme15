@@ -376,6 +376,20 @@ public sealed class MainViewModel : ViewModelBase
         return await _dialogs.ConfirmAsync(Tr.Get("main.closeJobTitle"), Tr.F("main.closeJobText", Session.BusyName ?? ""), Tr.Get("main.closeJobConfirm"));
     }
 
+    /// <summary>
+    /// True when the app can change language now. Everything on screen is built again in the new language, so a running
+    /// job is never cut off for it, and a connected car, a recording or an open log is only closed after asking.
+    /// </summary>
+    public async Task<bool> ConfirmLanguageSwitchAsync()
+    {
+        if (CableInUse) return false;
+        if (!Session.IsConnected && !Live.IsRecording && !Analyse.HasData) return true;
+        // Something can start using the cable while the question is open, so look again after the answer.
+        return await _dialogs.ConfirmAsync(Tr.Get("main.languageTitle"), Tr.Get("main.languageText"), Tr.Get("main.languageConfirm")) && !CableInUse;
+    }
+
+    private bool CableInUse => Session.JobRunning || Session.IsWatching || Session.BusyWith is not null;
+
     public void Shutdown()
     {
         Ghost.StopWatching();

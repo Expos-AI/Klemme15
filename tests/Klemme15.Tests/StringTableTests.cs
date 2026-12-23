@@ -29,6 +29,12 @@ public class StringTableTests
 
     private static readonly string[] Translations = ["de"];
 
+    /// <summary>
+    /// Languages still being translated: a missing text shows in English and doesn't fail the tests. Everything that is
+    /// translated is checked like any other language. Take a language off this list once it's complete.
+    /// </summary>
+    internal static readonly string[] Unfinished = [];
+
     private static Dictionary<string, string> Table(string language)
     {
         var table = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -122,7 +128,7 @@ public class StringTableTests
         var other = Table(language);
         var missing = english.Keys.Where(k => !other.ContainsKey(k)).ToList();
         var extra = other.Keys.Where(k => !english.ContainsKey(k)).ToList();
-        Assert.True(missing.Count == 0, $"{language} is missing: " + string.Join(", ", missing));
+        Assert.True(missing.Count == 0 || Unfinished.Contains(language), $"{language} is missing: " + string.Join(", ", missing));
         Assert.True(extra.Count == 0, $"{language} has keys English doesn't: " + string.Join(", ", extra));
     }
 

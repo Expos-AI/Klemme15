@@ -31,7 +31,8 @@ public sealed record NormalValue(string Kind, double Low, double? High, string U
 /// </summary>
 public static class NormalValues
 {
-    private static readonly Lazy<IReadOnlyList<(string[] Engines, NormalValue Value)>> All = new(Load);
+    // Kept per language: the app can change language while it runs.
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, IReadOnlyList<(string[] Engines, NormalValue Value)>> All = new();
 
     /// <summary>The kind of reading a live value is ("coolant", "rpm", "voltage"...), from where it's read.</summary>
     public static string? KindOf(LiveParameter p) => p.Source switch
@@ -50,7 +51,7 @@ public static class NormalValues
     public static IReadOnlyList<NormalValue> For(LiveParameter p, string? engineCode)
     {
         if (KindOf(p) is not { } kind) return [];
-        return All.Value
+        return All.GetOrAdd(DbText.Language, _ => Load())
             .Where(e => e.Value.Kind == kind && (e.Engines.Length == 0 || (engineCode is not null && e.Engines.Contains(engineCode, StringComparer.OrdinalIgnoreCase))))
             .OrderBy(e => e.Engines.Length == 0)
             .Select(e => e.Value)

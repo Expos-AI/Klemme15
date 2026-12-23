@@ -36,8 +36,7 @@ public partial class App : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             var settings = AppSettings.Load();
-            Tr.Use(settings.Language);
-            Klemme15.Data.DbText.Use(Tr.Language);
+            Use(settings.Language);
             var splash = TryShowSplash();
             if (splash is null)
             {
@@ -123,13 +122,75 @@ public partial class App : Application
         }
     }
 
-    private static void OpenMainWindow(IClassicDesktopStyleApplicationLifetime desktop, AppSettings settings, VehicleDatabase? database, bool show = true, StartupInfo? startup = null)
+    private static MainViewModel? _shown;
+
+    /// <summary>Unexpected errors go to the banner of the window that's open. Hooked up once, however often the window is built.</summary>
+    private static void ReportErrorsTo(MainViewModel main)
+    {
+        if (_shown is null) Dispatcher.UIThread.UnhandledException += (_, e) => { e.Handled = true; _shown?.ShowProblem(e.Exception); };
+        _shown = main;
+    }
+
+    /// <summary>
+    /// Changes the language without a restart: the database is loaded again in the new language and a new window takes
+    /// the old one's place, at the same size and position. False when nothing changed (see ConfirmLanguageSwitchAsync).
+    /// </summary>
+    internal static async Task<bool> SwitchLanguageAsync(IClassicDesktopStyleApplicationLifetime desktop, Window old, MainViewModel main, AppSettings settings)
+    {
+        if (!await main.ConfirmLanguageSwitchAsync()) return false;
+        var before = Tr.Language;
+        old.IsEnabled = false;
+        try
+        {
+            main.Garage.RememberCar();
+            await main.Session.DisconnectAsync();
+            Use(settings.Language);
+            var folder = settings.EcuFolder ?? settings.EdiabasPath;
+            var (database, official, ports) = await Task.Run(() =>
+            {
+                var db = VehicleDatabase.Load();
+                OfficialStatus? status = null;
+                try { status = OfficialSetup.Apply(db, folder, autoDetect: true); }
+                catch (Exception e) { Trace.TraceError($"Fault text setup failed: {e}"); }
+                IReadOnlyList<Klemme15.Serial.PortInfo>? found = null;
+                try { found = Klemme15.Serial.PortDiscovery.List(); }
+                catch (Exception e) { Trace.TraceError($"Port listing failed: {e}"); }
+                return (db, status, found);
+            });
+            OpenMainWindow(desktop, settings, database, show: false, new StartupInfo { Official = official, Ports = ports }, openFile: false);
+        }
+        catch (Exception)
+        {
+            // The old window is still there and still works, so it goes on in its own language.
+            Use(before);
+            AsyncCommand.DefaultError = main.ShowProblem;
+            ReportErrorsTo(main);
+            old.IsEnabled = true;
+            throw;
+        }
+        var window = desktop.MainWindow!;
+        window.WindowStartupLocation = WindowStartupLocation.Manual;
+        window.Position = old.Position;
+        if (old.WindowState == WindowState.Normal) (window.Width, window.Height) = (old.ClientSize.Width, old.ClientSize.Height);
+        else window.WindowState = old.WindowState;
+        window.Show();
+        old.Close();
+        return true;
+    }
+
+    private static void Use(string? language)
+    {
+        Tr.Use(language);
+        Klemme15.Data.DbText.Use(Tr.Language);
+    }
+
+    internal static void OpenMainWindow(IClassicDesktopStyleApplicationLifetime desktop, AppSettings settings, VehicleDatabase? database, bool show = true, StartupInfo? startup = null, bool openFile = true)
     {
         var window = new MainWindow();
         var main = new MainViewModel(new DialogService(window), settings, database, startup);
         // No error may close the app: commands and the UI thread report to a banner instead.
         AsyncCommand.DefaultError = main.ShowProblem;
-        Dispatcher.UIThread.UnhandledException += (_, e) => { e.Handled = true; main.ShowProblem(e.Exception); };
+        ReportErrorsTo(main);
         // Klemme15 closed because of an error last time: say where the details are, once.
         if (Klemme15.Core.CrashReport.Unseen(Klemme15.Core.CrashReport.DefaultFolder) is { } crash)
         {
@@ -138,6 +199,7 @@ public partial class App : Application
         }
         main.ApplyTheme();
         main.ShowNotices = () => new NoticesWindow().ShowDialog(window);
+        main.Garage.SwitchLanguage = () => SwitchLanguageAsync(desktop, window, main, settings);
         window.DataContext = main;
         // A job still changing or driving something on the car is never cut off without asking.
         var closeConfirmed = false;
@@ -170,7 +232,9 @@ public partial class App : Application
             else desktop.Shutdown();
         };
         if (show) window.Show();
-        // Started with a .k15 file (double-clicked, or "Open with Klemme15"): open it straight away.
+        // Started with a .k15 file (double-clicked, or "Open with Klemme15"): open it straight away. Only at the start,
+        // not when the window is built again for another language.
+        if (!openFile) return;
         if (desktop.Args?.FirstOrDefault(a => a.EndsWith(Klemme15.Core.SnapshotFile.Extension, StringComparison.OrdinalIgnoreCase) && File.Exists(a)) is { } path)
             Dispatcher.UIThread.Post(async () =>
             {

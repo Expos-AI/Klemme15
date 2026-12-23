@@ -56,7 +56,7 @@ public partial class DbTextTests
                 if (texts is null || !texts.TryGetValue(text, out var t) || string.IsNullOrWhiteSpace(t))
                     missing.Add($"{file}: {text}");
         }
-        Assert.True(missing.Count == 0, $"{missing.Count} texts have no {language} translation; run tools/translations/db_texts.py export {language}:\n" + string.Join("\n", missing.Take(30)));
+        Assert.True(missing.Count == 0 || StringTableTests.Unfinished.Contains(language), $"{missing.Count} texts have no {language} translation; run tools/translations/db_texts.py export {language}:\n" + string.Join("\n", missing.Take(30)));
     }
 
     [Theory]
@@ -121,7 +121,7 @@ public partial class DbTextTests
         Assert.True(texts.Count > 40);
         Assert.Contains(texts, t => t.StartsWith("Airbag module reports", StringComparison.Ordinal));
         var missing = texts.Where(t => !code.ContainsKey(t)).ToList();
-        Assert.True(missing.Count == 0, $"Add to db/{language}/{DbText.CodeFile}:\n" + string.Join("\n", missing));
+        Assert.True(missing.Count == 0 || StringTableTests.Unfinished.Contains(language), $"Add to db/{language}/{DbText.CodeFile}:\n" + string.Join("\n", missing));
     }
 
     [Fact]

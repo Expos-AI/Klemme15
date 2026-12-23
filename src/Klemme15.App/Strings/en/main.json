@@ -80,6 +80,9 @@
   "main.closeJobTitle": "A job is still running on the car",
   "main.closeJobText": "\"{0}\" is still running. Closing Klemme15 now cuts it off: a module can be left half-written, or a part the test switched on can keep running. Wait for it to finish, or stop it on its page first.",
   "main.closeJobConfirm": "Close anyway",
+  "main.languageTitle": "Change the language now?",
+  "main.languageText": "Klemme15 builds its pages again in the new language. That disconnects the car and closes results, recordings and logs you haven't saved. Choose Cancel to keep working: the new language is then used the next time Klemme15 starts.",
+  "main.languageConfirm": "Change now",
   "main.analyseRecording": "This recording",
   "main.analyseSnapshotLive": "The snapshot's live data",
   "main.fileType": "{0} file"

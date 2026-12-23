@@ -54,7 +54,9 @@ key. The tests make sure that doesn't happen in a release.
 Klemme15 follows the computer's language: on a computer set to German it starts in German, on anything it doesn't
 have it starts in English. In the Garage, next to Units, "Language" lets you choose English or Deutsch instead, or go
 back to "Like the computer". The choice is saved as `Language` in the settings file (see [PRIVACY.md](../PRIVACY.md))
-and used from the next start.
+and used straight away: Klemme15 loads its database again and builds a new window in the place of the old one. If a car
+is connected, a recording isn't saved or a log is open, it asks first, because those are closed. If you say no, or a job
+is using the cable, the new language is used from the next start.
 
 Only the words change. Number and date formats already follow the computer's region, and the units (km or miles)
 have their own setting next to the language.
@@ -130,8 +132,12 @@ are; outside them, write decimals the German way (12,45 V).
    `db_texts.py export <code> out`) and add the code to `Translations` in `tests/Klemme15.Tests/DbTextTests.cs`.
    The app uses them as soon as the files are there.
 5. Run `dotnet test`. The string table tests fail if a key is missing, left over, or has different placeholders.
-6. Start the app, pick the language in the Garage, restart, and go through every page: longer words can crowd a
+6. Start the app, pick the language in the Garage, and go through every page: longer words can crowd a
    button or the sidebar.
+
+A language can be added before it's complete: put its code in `Unfinished` in `StringTableTests.cs`. Missing texts then
+show in English and don't fail the tests, while everything that is translated is still checked. Take it off that list
+once every text is there.
 
 Write the way someone who works on these cars would say it in that language, not word for word. Keep the car terms
 owners in that country use. The style rules in [RELEASING.md](RELEASING.md#how-klemme15-writes) apply to every

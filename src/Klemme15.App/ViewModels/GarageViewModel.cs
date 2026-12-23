@@ -361,11 +361,42 @@ public sealed class GarageViewModel : PageViewModel
             _settings.Save();
             Raise(nameof(Language));
             var next = value.Code == "auto" ? Tr.SystemLanguage : value.Code;
-            LanguageNote = next == Tr.Language ? "" : Tr.Get("garage.languageRestart");
-            Raise(nameof(LanguageNote));
-            Raise(nameof(HasLanguageNote));
+            ShowLanguageNote(next != Tr.Language);
+            if (next != Tr.Language && SwitchLanguage is { } change) _ = SwitchNowAsync(change);
         }
     }
+    /// <summary>
+    /// Changes the running app to the saved language (set by the desktop app). False when it stays as it is, because a
+    /// job is using the cable or the owner said not now: the choice is then used from the next start.
+    /// </summary>
+    public Func<Task<bool>>? SwitchLanguage { get; set; }
+
+    private bool _switchingLanguage;
+
+    private async Task SwitchNowAsync(Func<Task<bool>> change)
+    {
+        if (_switchingLanguage) return;
+        _switchingLanguage = true;
+        try { if (await change()) ShowLanguageNote(false); }
+        catch (Exception e) { Error = Problems.Describe(e); }
+        finally { _switchingLanguage = false; }
+    }
+
+    private void ShowLanguageNote(bool atNextStart)
+    {
+        LanguageNote = atNextStart ? Tr.Get("garage.languageRestart") : "";
+        Raise(nameof(LanguageNote));
+        Raise(nameof(HasLanguageNote));
+    }
+
+    /// <summary>Remembers the car picked on this page, so it's still picked when the page is built again.</summary>
+    public void RememberCar()
+    {
+        _settings.VehicleId = _family.Family.Id;
+        _settings.ModelId = _model?.Id ?? _settings.ModelId;
+        _settings.Save();
+    }
+
     public string LanguageNote { get; private set; } = "";
     public bool HasLanguageNote => LanguageNote.Length > 0;
 

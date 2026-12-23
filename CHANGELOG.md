@@ -2,6 +2,11 @@
 
 Every Klemme15 release, newest first. The downloads are on the [Releases page](https://github.com/Expos-AI/Klemme15/releases).
 
+## 0.99.77
+
+- Change the language without restarting. Pick English or Deutsch in the Garage and Klemme15 switches straight away, with the window where it was. If a car is connected or you have an unsaved recording or an open log, it asks first. While a test or another job is using the cable, it waits until the next start instead. Thanks to danihristov06 for the idea ([#47](https://github.com/Expos-AI/Klemme15/pull/47)).
+- More languages are planned, Bulgarian and Russian first. A text that isn't translated yet will show in English.
+
 ## 0.99.76
 
 - E46-era cars on a Mac or Linux computer: the pulse that wakes the engine computer for standard OBD-II was sent wrong there, so engine codes and live data probably never worked over it. It's now sent the way it is on Windows. If your older car gave no engine data on a Mac or Linux, please try again and tell us ([#40](https://github.com/Expos-AI/Klemme15/issues/40)).

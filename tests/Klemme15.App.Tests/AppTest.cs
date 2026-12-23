@@ -130,7 +130,9 @@ public sealed class FakeDialogs : IDialogService
     public Task<OpenedText?> OpenTextFileAsync(string title, string description, IReadOnlyList<string> patterns) => Task.FromResult(Opens);
     public Task OpenUrlAsync(string url) => Task.CompletedTask;
     public Task ShowAboutAsync(string version) => Task.CompletedTask;
-    public Task<bool> ConfirmAsync(string title, string message, string confirm) => Task.FromResult(true);
+    public bool Answer { get; set; } = true;
+    public int Questions { get; private set; }
+    public Task<bool> ConfirmAsync(string title, string message, string confirm) { Questions++; return Task.FromResult(Answer); }
     public Task<bool> CopyTextAsync(string text) => Task.FromResult(true);
     public Task<string?> SaveBytesAsync(string title, string suggestedName, string extension, string description, byte[] content) => Task.FromResult<string?>(suggestedName);
     public Task<(byte[] Data, string Name)?> OpenBytesAsync(string title, string description, IReadOnlyList<string> patterns) => Task.FromResult<(byte[] Data, string Name)?>(null);

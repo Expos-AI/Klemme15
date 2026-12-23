@@ -70,7 +70,7 @@
           <RadioButton GroupName="units" Content="km, °C" IsChecked="{Binding MetricUnits}" />
           <RadioButton GroupName="units" Content="{l:T garage.unitsUs}" IsChecked="{Binding UsUnits}" />
         </StackPanel>
-        <!-- The app's language; saved, and used from the next start -->
+        <!-- The app's language; saved, and used straight away unless something is running or the owner says not now -->
         <StackPanel DockPanel.Dock="Bottom" Spacing="4" Margin="0,8,0,0">
           <StackPanel Orientation="Horizontal" Spacing="12">
             <TextBlock Classes="muted small" Text="{l:T garage.language}" VerticalAlignment="Center" />
