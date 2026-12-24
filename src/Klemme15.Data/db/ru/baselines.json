@@ -1,0 +1,9 @@
+{
+ "Example baseline (demo car)": "Пример эталона (демо-автомобиль)",
+ "N52 physics model (not measured)": "Физическая модель N52 (не измерено)",
+ "Warm engine (coolant above 70 °C), idling and steady part-throttle. Made-up numbers for the demo car, to show how overlays work.": "Прогретый двигатель (охлаждающая жидкость выше 70 °C), холостой ход и ровная езда с частично открытым дросселем. Числа вымышлены для демо-автомобиля, чтобы показать, как работает наложение.",
+ "Worked out from the engine's size and how full its cylinders get, at sea level and 25 °C. Warm engine only. Air mass is split into idle / no load and full throttle, so it needs engine load in your log. Real cars differ, so the bands are wide: being outside them is worth a look, being inside them doesn't prove the engine is healthy.": "Рассчитано по объему двигателя и наполнению цилиндров, на уровне моря и при 25 °C. Только для прогретого двигателя. Расход воздуха разделен на холостой ход / без нагрузки и полностью открытый дроссель, поэтому в вашей записи нужна нагрузка двигателя. Реальные машины отличаются, поэтому диапазоны широкие: если показания вне диапазона, это стоит проверить, а если внутри, это не доказывает, что двигатель исправен.",
+ "Total trim bank 1 across engine speed": "Общая топливная коррекция банка 1 в зависимости от оборотов",
+ "Air mass at idle and no load": "Расход воздуха на холостом ходу и без нагрузки",
+ "Air mass at full throttle": "Расход воздуха при полностью открытом дросселе"
+}

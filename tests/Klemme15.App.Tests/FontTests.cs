@@ -10,6 +10,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
@@ -50,6 +51,30 @@ public class FontTests : AppTest
             foreach (var c in Enumerable.Range(0x410, 64).Append('Ё').Append('ё').Append('№'))
                 Assert.True(glyphs.TryGetGlyph((uint)c, out _), $"{font} {weight} has no {(char)c}");
         }
+        return Task.CompletedTask;
+    });
+
+    [Fact]
+    public Task RussianAndBulgarianGetTheirOwnLetterShapesWithoutChangingNumbers() => OnUi(() =>
+    {
+        try
+        {
+            var number = 1234.5.ToString("N1", CultureInfo.CurrentCulture);
+            var date = new DateTime(2026, 12, 24).ToString("d", CultureInfo.CurrentCulture);
+            var shapes = new Dictionary<string, ushort[]>();
+            foreach (var language in new[] { "bg", "ru" })
+            {
+                Tr.Use(language);
+                Assert.Equal(language, CultureInfo.CurrentCulture.TwoLetterISOLanguageName);
+                Assert.Equal(number, 1234.5.ToString("N1", CultureInfo.CurrentCulture));
+                Assert.Equal(date, new DateTime(2026, 12, 24).ToString("d", CultureInfo.CurrentCulture));
+                using var layout = new TextLayout("длтв", new Typeface(AppFonts.Ui), 14, Brushes.White);
+                shapes[language] = layout.TextLines[0].TextRuns.OfType<ShapedTextRun>().SelectMany(r => r.ShapedBuffer.Select(g => g.GlyphIndex)).ToArray();
+            }
+            Assert.Equal(4, shapes["ru"].Length);
+            Assert.All(shapes["ru"].Zip(shapes["bg"]), p => Assert.NotEqual(p.First, p.Second));
+        }
+        finally { Tr.Use("en"); }
         return Task.CompletedTask;
     });
 

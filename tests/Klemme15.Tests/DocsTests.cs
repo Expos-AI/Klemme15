@@ -47,6 +47,7 @@ public class DocsTests
     [Theory]
     [InlineData("de", "## Kurz gesagt")]
     [InlineData("bg", "## Накратко")]
+    [InlineData("ru", "## Коротко")]
     public void The_translated_notice_says_everything_the_English_one_does(string language, string summary)
     {
         string[] Lines(params string[] path) => Read(Path.Combine(path)).Replace("\r\n", "\n").Split('\n', StringSplitOptions.RemoveEmptyEntries);

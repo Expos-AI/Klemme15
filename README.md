@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center">Free, open-source diagnostics for older BMWs.<br>Every module's faults, explained in plain words and what to check first, on your own laptop. In English, German or Bulgarian.</p>
+<p align="center">Free, open-source diagnostics for older BMWs.<br>Every module's faults, explained in plain words and what to check first, on your own laptop. In English, German, Bulgarian or Russian.</p>
 
 <p align="center">
   <a href="https://github.com/Expos-AI/Klemme15/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/Expos-AI/Klemme15?include_prereleases&style=flat-square&label=release&labelColor=121A23&color=8CCBEA"></a>
@@ -56,7 +56,7 @@ Every screenshot is from the demo cars, rendered on each change. More are on the
   <tr><td width="120">Runs on</td><td>Windows 10 and 11, macOS (Apple chip or Intel) and Linux. Nothing else to install.</td></tr>
   <tr><td width="120">Cars</td><td>E-series BMWs from 1996 on: E46, the E90 family, E60, E70, X1, Z4 and more (<a href="#will-it-work-on-my-car">the full list</a>).</td></tr>
   <tr><td width="120">You need</td><td>A K+DCAN USB cable with a switch (<a href="#what-you-need">which one</a>). BMW's own software is optional.</td></tr>
-  <tr><td width="120">Language</td><td>English, German or Bulgarian, including every fault meaning, guide, guided test, Check Control message and service description. It follows your computer, and you can switch in the Garage without restarting (<a href="docs/TRANSLATING.md">details</a>). Bulgarian is new and a beta: no Bulgarian-speaking mechanic has read it yet.</td></tr>
+  <tr><td width="120">Language</td><td>English, German, Bulgarian or Russian, including every fault meaning, guide, guided test, Check Control message and service description. It follows your computer, and you can switch in the Garage without restarting (<a href="docs/TRANSLATING.md">details</a>). Bulgarian and Russian are new and in beta: no mechanic who speaks them has read them yet.</td></tr>
   <tr><td width="120">Your data</td><td>Stays on your computer. No telemetry, no server, and it only goes online when you ask.</td></tr>
   <tr><td width="120">Status</td><td>Beta. The core is confirmed on a real E90; anything that writes to the car stays experimental until it's confirmed too (<a href="#status">details</a>).</td></tr>
 </table>

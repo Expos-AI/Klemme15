@@ -219,7 +219,7 @@ public class GermanTextTests
                 var c = SnapshotDiff.Compare(SnapshotFile.Read(german), SnapshotFile.Read(english));
                 Assert.All(c.Items, i => Assert.Equal(DiffKind.Same, i.Kind));
                 Assert.Contains(c.Items, i => i.Area == "Fault");
-                Assert.Contains(language == "de" ? "noch da" : "still there", c.Headline);
+                Assert.EndsWith(language == "de" ? " Fehler noch da." : " faults still there.", c.Headline);
                 Assert.Contains(language == "de" ? "Unverändert" : "Unchanged", SnapshotDiff.ToText(c));
                 Assert.Contains(language == "de" ? "Mär" : "Mar", c.BeforeLabel);
             }

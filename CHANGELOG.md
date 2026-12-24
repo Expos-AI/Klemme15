@@ -2,6 +2,13 @@
 
 Every Klemme15 release, newest first. The downloads are on the [Releases page](https://github.com/Expos-AI/Klemme15/releases).
 
+## 0.99.79
+
+- Klemme15 speaks Russian: every page, fault meaning, guide, guided test, dash message, service description and safety warning. On a computer set to Russian it starts in Russian; otherwise pick it in the Garage. It's marked as a beta because no Russian-speaking mechanic has read it yet. If a wording sounds wrong, please [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose) with the text and a better one.
+- Russian and Bulgarian each get their own letter shapes, whatever language the computer is in. Numbers, dates and km or miles still follow your computer's settings.
+- On the Vehicle page, a long module name in the fault list no longer runs into the label next to it.
+- Comparing two snapshots: the number of faults was still in English in the other languages.
+
 ## 0.99.78
 
 - Klemme15 speaks Bulgarian: every page, fault meaning, guide, guided test, dash message, service description and safety warning. On a computer set to Bulgarian it starts in Bulgarian; otherwise pick it in the Garage. It's marked as a beta because no Bulgarian-speaking mechanic has read it yet. If a wording sounds wrong, please [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose) with the text and a better one.

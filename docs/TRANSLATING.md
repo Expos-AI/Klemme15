@@ -1,9 +1,9 @@
 # Translating Klemme15
 
-Klemme15 is in English, German and Bulgarian (a beta: no Bulgarian-speaking mechanic has read it yet). This page says where the app's words live, how the app picks a language, what
+Klemme15 is in English, German, Bulgarian and Russian (the last two in beta: no mechanic who speaks them has read them yet). This page says where the app's words live, how the app picks a language, what
 stays English for now, and how a language is added.
 
-More languages are planned, Russian first. They're made as part of the project, so finished translations
+More languages may follow. They're made as part of the project, so finished translations
 from outside aren't taken ([why](../CONTRIBUTING.md)). If a wording sounds wrong, [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose) with the text and a better one.
 
 ## Where the texts live
@@ -52,7 +52,7 @@ key. The tests make sure that doesn't happen in a release.
 ## Choosing the language
 
 Klemme15 follows the computer's language: on a computer set to German it starts in German, on anything it doesn't
-have it starts in English. In the Garage, next to Units, "Language" lets you choose English, Deutsch or Български instead, or go
+have it starts in English. In the Garage, next to Units, "Language" lets you choose English, Deutsch, Български or Русский instead, or go
 back to "Like the computer". The choice is saved as `Language` in the settings file (see [PRIVACY.md](../PRIVACY.md))
 and used straight away: Klemme15 loads its database again and builds a new window in the place of the old one. If a car
 is connected, a recording isn't saved or a log is open, it asks first, because those are closed. If you say no, or a job
@@ -63,7 +63,7 @@ have their own setting next to the language.
 
 ## The module database
 
-The module database is in German and Bulgarian too: fault code meanings and tips, module names and notes, Check Control
+The module database is in German, Bulgarian and Russian too: fault code meanings and tips, module names and notes, Check Control
 messages, troubleshooting guides and hands-on checks, symptoms, guided test texts, service-function descriptions
 and confirmations, retrofit notes, car names and engine descriptions. It's written in English with sources, and each translation sits
 next to it:
@@ -111,8 +111,8 @@ are; outside them, write decimals the German way (12,45 V).
 
 ## What stays English for now
 
-- The original of the safety, legal and privacy notice, `docs/LEGAL.md`. `docs/de/LEGAL.md` and
-  `docs/bg/LEGAL.md` are its translations, shown in the app in that language, and say that the English version counts.
+- The original of the safety, legal and privacy notice, `docs/LEGAL.md`. `docs/de/LEGAL.md`,
+  `docs/bg/LEGAL.md` and `docs/ru/LEGAL.md` are its translations, shown in the app in that language, and say that the English version counts.
   Change them together; a test compares their
   sections, bullets and links.
 - Names inside files other people or programs read: the column names of a recording (CSV), the labels in the JSON
@@ -141,8 +141,8 @@ show in English and don't fail the tests, while everything that is translated is
 once every text is there.
 
 The app's typeface, Barlow, has no Cyrillic, so Cyrillic letters come from Sofia Sans in the same weights. Bulgarian and
-Russian draw some letters differently (д, л, в). Sofia Sans has both and picks by the culture the app runs in, so adding
-Russian also means setting that culture from the app's language, without changing number and date formats. A language in
+Russian draw some letters differently (д, л, в). Sofia Sans has both and picks by the culture the app runs in, so `Tr.Use`
+sets that culture from the app's language for those two and keeps the computer's own number and date formats. A language in
 another script needs a typeface of its own first.
 
 Write the way someone who works on these cars would say it in that language, not word for word. Keep the car terms
@@ -151,9 +151,9 @@ language.
 
 ## Adding or changing a text
 
-When you add or change a text in the module database, add its German to `db/de/<file>` and its Bulgarian to `db/bg/<file>` in the same change; the tests
+When you add or change a text in the module database, add its translations to `db/de/<file>`, `db/bg/<file>` and `db/ru/<file>` in the same change; the tests
 fail until every text has one.
 
 When you add a text to the app, put the English in `Strings/en/<page>.json` and the translations in
-`Strings/de/<page>.json` and `Strings/bg/<page>.json` in the same change. If you can't write one, copy the English into its file
+`Strings/de`, `Strings/bg` and `Strings/ru` in the same change. If you can't write one, copy the English into its file
 and note it in the commit; it can be put right later, and the tests still pass.

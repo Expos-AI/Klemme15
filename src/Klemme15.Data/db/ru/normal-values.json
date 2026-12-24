@@ -1,0 +1,6 @@
+{
+ "engine warm (about 110 °C at light load, down to about 103 °C under high load, when the engine computer heats the thermostat open)": "двигатель прогрет (около 110 °C при малой нагрузке, до примерно 103 °C при большой нагрузке, когда блок управления двигателем подогревает термостат, чтобы он открылся)",
+ "engine off, after the car has rested 2 to 3 hours (12.65 V or more is fully charged; below 12.45 V the battery needs charging)": "двигатель заглушен, машина простояла от 2 до 3 часов (12,65 V и больше: полностью заряжен; ниже 12,45 V аккумулятор нужно зарядить)",
+ "engine warm. BMW's targets: about 112 °C at light load, 105 °C in normal driving, 95 °C under high load, down to 80 °C at full power": "двигатель прогрет. Целевые значения BMW: около 112 °C при малой нагрузке, 105 °C при обычной езде, 95 °C при большой нагрузке, до 80 °C на полной мощности",
+ "engine warm. BMW's targets: about 108 °C at light load, 104 °C in normal driving, 95 °C under high load, down to 90 °C at full power": "двигатель прогрет. Целевые значения BMW: около 108 °C при малой нагрузке, 104 °C при обычной езде, 95 °C при большой нагрузке, до 90 °C на полной мощности"
+}

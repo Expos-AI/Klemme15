@@ -94,6 +94,7 @@ public class CoreTextTests
     [Theory]
     [InlineData("de")]
     [InlineData("bg")]
+    [InlineData("ru")]
     public void Every_sentence_is_translated_and_none_is_left_over(string language)
     {
         var texts = Texts();

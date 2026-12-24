@@ -42,7 +42,7 @@ public sealed class MainViewModel : ViewModelBase
         {
             "US" => UnitSystem.US,
             "Metric" => UnitSystem.Metric,
-            _ => DisplayUnits.ForRegion(System.Globalization.RegionInfo.CurrentRegion.TwoLetterISORegionName),
+            _ => DisplayUnits.ForRegion(Tr.ComputerRegion),
         };
         Readings = new ReadingsViewModel(Session, settings);
         Faults.FaultData = Garage;

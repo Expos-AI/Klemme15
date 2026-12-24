@@ -44,7 +44,7 @@ public sealed record SnapshotComparison(string BeforeLabel, string AfterLabel, I
             Add(added, CoreText.T("new"));
             Add(same, CoreText.T("still there"));
             return string.Join(", ", parts) + ".";
-            static string Count(int n) => n == 1 ? CoreText.T("1 fault") : $"{n} faults";
+            static string Count(int n) => n == 1 ? CoreText.T("1 fault") : CoreText.F($"{n} faults");
         }
     }
 }

@@ -27,7 +27,7 @@ public class DbLanguageCollection;
 public partial class DbTextTests
 {
     /// <summary>Languages the module database is translated into (English is the original).</summary>
-    private static readonly string[] Translations = ["de", "bg"];
+    private static readonly string[] Translations = ["de", "bg", "ru"];
 
     private static string Root([System.Runtime.CompilerServices.CallerFilePath] string here = "") =>
         Path.GetFullPath(Path.Combine(Path.GetDirectoryName(here)!, "..", ".."));

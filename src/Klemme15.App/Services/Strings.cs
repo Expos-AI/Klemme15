@@ -25,12 +25,12 @@ namespace Klemme15.App.Services;
 public static class Tr
 {
     /// <summary>Languages the app ships, as (code, name in that language). English first.</summary>
-    public static readonly IReadOnlyList<(string Code, string Name)> Languages = [("en", "English"), ("de", "Deutsch"), ("bg", "Български, бета")];
+    public static readonly IReadOnlyList<(string Code, string Name)> Languages = [("en", "English"), ("de", "Deutsch"), ("bg", "Български, бета"), ("ru", "Русский, бета")];
 
     private static Dictionary<string, string> _english = Load("en");
     private static Dictionary<string, string> _current = _english;
 
-    /// <summary>The language in use: "en", "de" or "bg".</summary>
+    /// <summary>The language in use: "en", "de", "bg" or "ru".</summary>
     public static string Language { get; private set; } = "en";
 
     /// <summary>The language the computer asks for, if Klemme15 has it; English otherwise.</summary>
@@ -41,6 +41,27 @@ public static class Tr
     {
         Language = language is null or "" or "auto" ? SystemLanguage : Pick(language);
         _current = Language == "en" ? _english : Load(Language);
+        CultureInfo.DefaultThreadCurrentCulture = CultureFor(Language);
+    }
+
+    // Read before Use changes anything: these stay the computer's own, whatever language the app is in.
+    private static readonly CultureInfo ComputerCulture = CultureInfo.CurrentCulture;
+
+    /// <summary>The country the computer is set to ("US"), which decides between km and miles.</summary>
+    public static string ComputerRegion { get; } = RegionInfo.CurrentRegion.TwoLetterISORegionName;
+
+    /// <summary>
+    /// Bulgarian and Russian draw some letters differently (д, л, т, в), and the text engine picks the shapes by the
+    /// current culture. So the culture follows the app's language there, with the computer's own number and date formats.
+    /// Null leaves the computer's culture as it is.
+    /// </summary>
+    private static CultureInfo? CultureFor(string language)
+    {
+        if (language is not ("bg" or "ru")) return null;
+        var culture = (CultureInfo)CultureInfo.GetCultureInfo(language == "bg" ? "bg-BG" : "ru-RU").Clone();
+        culture.NumberFormat = ComputerCulture.NumberFormat;
+        culture.DateTimeFormat = ComputerCulture.DateTimeFormat;
+        return culture;
     }
 
     private static string Pick(string code) => Languages.Any(l => l.Code == code) ? code : "en";

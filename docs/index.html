@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Klemme15: free diagnostics for older BMWs</title>
-  <meta name="description" content="Free, open-source, offline diagnostics for older BMWs (E46, E90 family and more) with a K+DCAN cable. Read every module's faults and dash warnings in plain words, in English, German or Bulgarian, run graphed tests, do service jobs and back up your coding.">
+  <meta name="description" content="Free, open-source, offline diagnostics for older BMWs (E46, E90 family and more) with a K+DCAN cable. Read every module's faults and dash warnings in plain words, in English, German, Bulgarian or Russian, run graphed tests, do service jobs and back up your coding.">
   <meta name="google-site-verification" content="DIeALKCdwNqp4hsY_ADudamED1yThSZLOuZDbcsgZ2A">
   <link rel="canonical" href="https://expos-ai.github.io/Klemme15/">
   <meta property="og:type" content="website">
@@ -324,7 +324,7 @@
               <button type="button" data-copy="scoop">Copy</button>
             </div>
           </div>
-          <p class="small">For Windows, macOS and Linux, in English, German or Bulgarian. Free and open source (GPL-3.0). Not affiliated with BMW AG. A beta, validated on a 2006 E90 325i: <a href="#cars">will it work on my car?</a></p>
+          <p class="small">For Windows, macOS and Linux, in English, German, Bulgarian or Russian. Free and open source (GPL-3.0). Not affiliated with BMW AG. A beta, validated on a 2006 E90 325i: <a href="#cars">will it work on my car?</a></p>
           <p class="small">No ads, kept going by owners and shops like <a href="#supporters">RPM Motorsport</a>. <a href="#support">Help keep it going</a>.</p>
           <p class="small" data-mac-only hidden>Intel Mac? <a data-intel-mac href="https://github.com/Expos-AI/Klemme15/releases">Download the Intel version</a>.</p>
           <p class="small" data-on-phone hidden>Klemme15 runs on a laptop (Windows, Mac or Linux), not on a phone. Open this page on your computer to download it.</p>
@@ -405,10 +405,10 @@
           <figcaption><b>Why the name.</b> Klemme 15 (terminal 15) is BMW's name for the wire that goes live when you turn the key. That's when the car's modules wake up and can be asked what's wrong, and that's when Klemme15 does its work.</figcaption>
         </figure>
 
-        <div class="news" data-news="0.99.78">
+        <div class="news" data-news="0.99.79">
           <p class="small">New lately:</p>
           <ul class="small">
-            <li>The whole app in Bulgarian, as a beta (0.99.78).</li>
+            <li>The whole app in Russian (0.99.79) and Bulgarian (0.99.78), both as a beta.</li>
             <li>Change the language in the Garage without restarting. If a car is connected, Klemme15 asks first (0.99.77).</li>
             <li>1,010 BMW fault codes explained without a download, four new guided checks, stricter safety checks before coding, and a fix for engine data from E46-era cars on Mac and Linux (0.99.76).</li>
             <li>D-CAN cars that lost some answers now get a short pause between requests, and the command-line tool no longer takes every E9x for a 325i (0.99.75).</li>
@@ -581,7 +581,7 @@
         <div class="points">
           <div><h3>Small and portable</h3><p>Unzip and run, or install with Scoop on Windows. No licence key, no virtual machine.</p></div>
           <div><h3>Careful with your modules</h3><p>Every write is backed up, read back and undone if anything is off. Nothing is written on a weak battery, and Klemme15 checks your cable before it talks to the car.</p></div>
-          <div><h3>In English, German or Bulgarian</h3><p>The app speaks your computer's language and you can switch in the Garage without restarting. Fault meanings, guides and dash warnings are translated too. Bulgarian is new and a beta: if a wording sounds wrong, tell us. Russian is next. <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/TRANSLATING.md">How it works</a>.</p></div>
+          <div><h3>In English, German, Bulgarian or Russian</h3><p>The app speaks your computer's language and you can switch in the Garage without restarting. Fault meanings, guides and dash warnings are translated too. Bulgarian and Russian are new and in beta: if a wording sounds wrong, tell us. <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/TRANSLATING.md">How it works</a>.</p></div>
           <div><h3>Private by design</h3><p>No account, no analytics, no ads. Nothing you read from your car leaves your computer unless you share it. <a href="https://github.com/Expos-AI/Klemme15/blob/main/PRIVACY.md">Privacy policy</a>.</p></div>
         </div>
       </div>
@@ -596,7 +596,7 @@
             <thead><tr><th scope="col"><span class="soft" style="font-size: 15px; font-weight: 600; font-stretch: 100%">For an owner at home</span></th><th scope="col">ISTA</th><th scope="col">Klemme15</th></tr></thead>
             <tbody>
               <tr><th scope="row">Read and clear faults in every module, including Shadow and Info memory</th><td>Yes</td><td class="us">Yes on D-CAN cars. K-line cars: every module's fault memory, and BMW's texts with your BMW files</td></tr>
-              <tr><th scope="row">Fault meanings</th><td>BMW's texts, written for workshops</td><td class="us">Plain words in English, German or Bulgarian, sorted by priority, with what to check next. BMW's own text needs your files or an optional third-party download</td></tr>
+              <tr><th scope="row">Fault meanings</th><td>BMW's texts, written for workshops</td><td class="us">Plain words in English, German, Bulgarian or Russian, sorted by priority, with what to check next. BMW's own text needs your files or an optional third-party download</td></tr>
               <tr><th scope="row">Live values and module status</th><td>Yes</td><td class="us">Engine values out of the box, every module with your BMW files. Graphs, recording and replay</td></tr>
               <tr><th scope="row">Guided fault finding and component tests</th><td>Yes, test plans for each fault</td><td class="us">A smaller set of graphed tests and diagnostic chains</td></tr>
               <tr><th scope="row">Service functions (battery registration, resets, calibrations)</th><td>Yes</td><td class="us">78. Most need your BMW files; all are experimental. Battery registration is validated on an E90 and stays behind the experimental switch for now</td></tr>
