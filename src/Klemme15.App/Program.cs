@@ -20,6 +20,12 @@ internal static class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        // Started from the update folder by the version it replaces: take its place, start from there, and that's all.
+        if (args is [Klemme15.Data.SelfUpdate.FinishArg, var old] && int.TryParse(old, out var process))
+        {
+            Klemme15.Data.SelfUpdate.Finish(Environment.ProcessPath, process);
+            return;
+        }
         // Errors the UI thread doesn't catch go to a banner (App). One on another thread ends the process: write it
         // down first, so the next start can offer it for a bug report instead of the app just vanishing.
         var version = typeof(Program).Assembly.GetName().Version?.ToString(3) ?? "";

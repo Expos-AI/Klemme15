@@ -73,7 +73,7 @@ Fehlerbedeutungen, Tipps, Anleitungen und Prüfketten stammen aus öffentlicher 
 
 ## Datenschutz
 
-Klemme15 läuft auf Ihrem Computer, ohne Konto, ohne Server und ohne Analyse. Es geht nur online, wenn Sie es verlangen (Fehlerdatenbank oder Codierkarten laden, einen Fehlertext übersetzen, nach einem Teil suchen, einen Link öffnen, nach einer neueren Version suchen, oder beim Start suchen, wenn Sie zugestimmt haben), und sendet nie von sich aus etwas über Ihr Auto. Was es auf Ihrem Computer speichert, wo, und was in Dateien steht, die Sie teilen, steht in der [Datenschutzerklärung](../../PRIVACY.md) (auf Englisch). Die Fahrgestellnummer wird in Forenbeiträgen, Momentaufnahmen, Mitschnitten und im Verlauf weggelassen (die Datenschutzerklärung nennt die eine Ausnahme, ein Verkehrsprotokoll, das Sie bewusst beilegen).
+Klemme15 läuft auf Ihrem Computer, ohne Konto, ohne Server und ohne Analyse. Es geht nur online, wenn Sie es verlangen (Fehlerdatenbank oder Codierkarten laden, einen Fehlertext übersetzen, nach einem Teil suchen, einen Link öffnen, nach einer neueren Version suchen, sie mit „Jetzt aktualisieren“ installieren, oder beim Start suchen, wenn Sie zugestimmt haben), und sendet nie von sich aus etwas über Ihr Auto. Was es auf Ihrem Computer speichert, wo, und was in Dateien steht, die Sie teilen, steht in der [Datenschutzerklärung](../../PRIVACY.md) (auf Englisch). Die Fahrgestellnummer wird in Forenbeiträgen, Momentaufnahmen, Mitschnitten und im Verlauf weggelassen (die Datenschutzerklärung nennt die eine Ausnahme, ein Verkehrsprotokoll, das Sie bewusst beilegen).
 
 ## Wie Klemme15 entsteht
 

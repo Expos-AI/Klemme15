@@ -32,7 +32,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - Meanings on more cars: researched fault meanings shared with other families wherever the module version is the same.
 - Easier to start: find your car by model and year, three start-here steps, and a checklist when the car doesn't answer.
 - Easier to read: miles and °F, a plain-word description of every module, and module names that no longer overlap on large cars.
-- Updates: a check-for-updates button and an optional check on start, from the website's version file; downloads open the right file for the computer.
+- Updates: a check-for-updates button and an optional check on start, from the website's version file; one click installs the new version on Windows and Linux, or opens the right download in the browser.
 - Mileage check: the engine computer's and cluster's own counts, every module's mileage at programming, and every record, compared with each other and the odometer; typed-in jobs that could change mileage, flash or touch the immobiliser are refused.
 - More cars: M cars and the missing diesel and later models as their own models; the X1 E84, Z4 E85/E86 and (beta) X3 E83; tests and meanings limited to the engines they fit.
 - Support: optional tips (PayPal or GitHub Sponsors) in the app, the website and the README, and a Supporters list with names only by permission; Klemme15 stays free with nothing locked.

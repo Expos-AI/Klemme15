@@ -85,5 +85,20 @@
   "main.languageConfirm": "Change now",
   "main.analyseRecording": "This recording",
   "main.analyseSnapshotLive": "The snapshot's live data",
-  "main.fileType": "{0} file"
+  "main.fileType": "{0} file",
+  "main.updateNow": "Update now",
+  "main.updateNowTip": "Downloads the new version from GitHub, checks it and puts it in place of this one when Klemme15 restarts. Your settings, cars and history are kept.",
+  "main.updateRestart": "Restart now",
+  "main.updateCancel": "Cancel",
+  "main.updateDownloading": "Downloading Klemme15 {0}: {1} %",
+  "main.updateReady": "Klemme15 {0} is downloaded and checked. Restart to use it; if you close this, the download is thrown away.",
+  "main.updateBusy": "Klemme15 is still working with the car. Let that finish or stop it, then restart to use {0}.",
+  "main.updateTitle": "Restart to update now?",
+  "main.updateText": "Klemme15 closes and starts again as the new version. That disconnects the car and closes results, recordings and logs you haven't saved.",
+  "main.updateNoDownload": "The download didn't finish. Check your internet connection and try again. Nothing was changed.",
+  "main.updateBadFile": "The downloaded file doesn't match the one the release lists, so it wasn't used. Nothing was changed.",
+  "main.updateNoFolder": "Klemme15 couldn't write to its own folder, or the disk is full. Nothing was changed; use Download to get the new version in your browser.",
+  "main.updateFailed": "The update couldn't be installed, so you still have the version you had. Close other Klemme15 windows and the command-line tool, then check for updates again with the arrow button.",
+  "main.updated": "Klemme15 is now version {0}. Your settings, cars and history are as you left them.",
+  "main.updateScoop": "You installed it with Scoop, so update it with: scoop update klemme15"
 }

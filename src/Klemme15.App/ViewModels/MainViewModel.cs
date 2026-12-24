@@ -113,13 +113,23 @@ public sealed class MainViewModel : ViewModelBase
         _settings = settings;
         CheckUpdatesCommand = new AsyncCommand(() => CheckForUpdateAsync(manual: true), () => !_checkingUpdate);
         DownloadUpdateCommand = new RelayCommand(() => { if (_update is { } u) _ = dialogs.OpenUrlAsync(u.DownloadUrl); });
-        UpdateNotesCommand = new RelayCommand(() => { if (_update is { } u) _ = dialogs.OpenUrlAsync(u.ReleaseUrl); });
+        UpdateNotesCommand = new RelayCommand(() => { if ((_update?.ReleaseUrl ?? _notesUrl) is { } url) _ = dialogs.OpenUrlAsync(url); });
+        InstallUpdateCommand = new AsyncCommand(InstallUpdateAsync);
+        CancelUpdateCommand = new RelayCommand(() => _updateDownload?.Cancel());
+        RestartForUpdateCommand = new AsyncCommand(RestartForUpdateAsync);
         SkipUpdateCommand = new RelayCommand(() =>
         {
             if (_update is { } u) { _settings.SkippedUpdate = u.Tag; _settings.Save(); }
             SetUpdate(null, "");
         });
-        DismissUpdateCommand = new RelayCommand(() => SetUpdate(null, ""));
+        DismissUpdateCommand = new RelayCommand(() =>
+        {
+            _updateDownload?.Cancel();
+            _staged?.Dispose();
+            _staged = null;
+            _notesUrl = null;
+            SetUpdate(null, "");
+        });
         AllowUpdateChecksCommand = new RelayCommand(() => AnswerUpdateQuestion(true));
         DeclineUpdateChecksCommand = new RelayCommand(() => AnswerUpdateQuestion(false));
         if (_settings.CheckUpdatesOnStart == true && (_settings.LastUpdateCheck is not { } last || DateTimeOffset.Now - last > TimeSpan.FromHours(20)))
@@ -198,8 +208,96 @@ public sealed class MainViewModel : ViewModelBase
     public RelayCommand AllowUpdateChecksCommand { get; }
     public RelayCommand DeclineUpdateChecksCommand { get; }
 
-    /// <summary>A newer version is available: the banner with Download, What's new and Skip.</summary>
-    public bool HasUpdate => _update is not null;
+    /// <summary>A newer version is available: the banner with Update now, Download, What's new and Skip.</summary>
+    public bool HasUpdate => _update is not null && !IsUpdating && !UpdateReady;
+
+    // ---- installing it (SelfUpdate does the work; nothing is downloaded before Update now is pressed)
+
+    private Klemme15.Data.StagedUpdate? _staged;
+    private CancellationTokenSource? _updateDownload;
+    private string? _notesUrl;
+
+    public AsyncCommand InstallUpdateCommand { get; }
+    public RelayCommand CancelUpdateCommand { get; }
+    public AsyncCommand RestartForUpdateCommand { get; }
+
+    /// <summary>Closes the window so the new version can take over (set by the desktop app).</summary>
+    public Action? CloseForUpdate { get; set; }
+
+    /// <summary>The program that would be replaced. A test sets its own.</summary>
+    internal string? ProgramPath { get; set; } = Environment.ProcessPath;
+    internal Func<Klemme15.Data.AvailableUpdate, string, IProgress<double>, CancellationToken, Task<Klemme15.Data.StagedUpdate>> DownloadUpdate { get; set; } =
+        (update, folder, progress, ct) => Klemme15.Data.SelfUpdate.DownloadAsync(update, folder, progress, ct: ct);
+
+    /// <summary>This Klemme15 can replace itself; if not, Download opens the browser as before.</summary>
+    public bool CanInstallUpdate => HasUpdate && _canReplace;
+    public bool OnlyDownload => HasUpdate && !_canReplace;
+    private bool _canReplace;
+    public bool IsUpdating => _updateDownload is not null;
+    public bool UpdateReady => _staged is not null;
+    public bool HasUpdateNotes => HasUpdate || UpdateReady || _notesUrl is not null;
+
+    private async Task InstallUpdateAsync()
+    {
+        if (_update is not { } update || IsUpdating || ProgramPath is not { } exe) return;
+        using var cancel = _updateDownload = new CancellationTokenSource();
+        var name = update.Tag;
+        SetUpdate(update, Tr.F("main.updateDownloading", name, 0));
+        // Late progress must not write over the result.
+        var progress = new Progress<double>(p => { if (_updateDownload == cancel) SetUpdate(update, Tr.F("main.updateDownloading", name, (int)(p * 100))); });
+        var message = "";
+        try
+        {
+            _staged = await Task.Run(() => DownloadUpdate(update, Path.GetDirectoryName(exe)!, progress, cancel.Token));
+            message = Tr.F("main.updateReady", name);
+        }
+        catch (OperationCanceledException) { message = Tr.F("main.updateAvailable", name, CurrentVersion.ToString(3)); }
+        catch (Klemme15.Data.UpdateException e)
+        {
+            message = e.Problem switch
+            {
+                Klemme15.Data.UpdateProblem.Download => Tr.Get("main.updateNoDownload"),
+                Klemme15.Data.UpdateProblem.Checksum => Tr.Get("main.updateBadFile"),
+                _ => Tr.Get("main.updateNoFolder"),
+            };
+            _canReplace &= e.Problem == Klemme15.Data.UpdateProblem.Download;   // trying again helps only there
+        }
+        finally
+        {
+            _updateDownload = null;
+            OnUi(() => SetUpdate(update, message));
+        }
+    }
+
+    private async Task RestartForUpdateAsync()
+    {
+        if (_staged is not { } staged || _update is not { } update) return;
+        if (CableInUse) { SetUpdate(update, Tr.F("main.updateBusy", update.Tag)); return; }
+        if ((Session.IsConnected || Live.IsRecording || Analyse.HasData)
+            && (!await _dialogs.ConfirmAsync(Tr.Get("main.updateTitle"), Tr.Get("main.updateText"), Tr.Get("main.updateRestart")) || CableInUse)) return;
+        try
+        {
+            await Session.DisconnectAsync();
+            staged.StartFinishing();
+        }
+        catch (Exception e) when (e is System.ComponentModel.Win32Exception or IOException or Klemme15.Data.UpdateException)
+        {
+            // Windows or a virus scanner wouldn't start the new version. This one goes on as it is.
+            _staged = null;
+            staged.Dispose();
+            _canReplace = false;
+            SetUpdate(update, Tr.Get("main.updateFailed"));
+            return;
+        }
+        CloseForUpdate?.Invoke();
+    }
+
+    /// <summary>The first start after an update: says that it worked, or that nothing was changed.</summary>
+    public void ShowUpdateResult(bool installed)
+    {
+        _notesUrl = installed ? $"{Klemme15.Data.UpdateCheck.Releases}/tag/v{CurrentVersion.ToString(3)}" : null;
+        SetUpdate(null, installed ? Tr.F("main.updated", CurrentVersion.ToString(3)) : Tr.Get("main.updateFailed"));
+    }
 
     /// <summary>"Klemme15 v0.99.24 is available (you have 0.99.23)." or the result of a manual check.</summary>
     public string UpdateMessage => _updateMessage;
@@ -212,7 +310,7 @@ public sealed class MainViewModel : ViewModelBase
     {
         _update = update;
         _updateMessage = message;
-        foreach (var p in new[] { nameof(HasUpdate), nameof(UpdateMessage), nameof(HasUpdateMessage) }) Raise(p);
+        foreach (var p in new[] { nameof(HasUpdate), nameof(UpdateMessage), nameof(HasUpdateMessage), nameof(CanInstallUpdate), nameof(OnlyDownload), nameof(IsUpdating), nameof(UpdateReady), nameof(HasUpdateNotes) }) Raise(p);
     }
 
     private void AnswerUpdateQuestion(bool yes)
@@ -224,15 +322,19 @@ public sealed class MainViewModel : ViewModelBase
     }
 
     /// <summary>Shows the "newer version" banner for an update found elsewhere (the screenshot tool uses it).</summary>
-    public void ShowAvailableUpdate(Klemme15.Data.AvailableUpdate update) =>
-        SetUpdate(update, Tr.F("main.updateAvailable", update.Tag, CurrentVersion.ToString(3)));
+    public void ShowAvailableUpdate(Klemme15.Data.AvailableUpdate update)
+    {
+        _canReplace = Klemme15.Data.SelfUpdate.CanReplace(ProgramPath);
+        var message = Tr.F("main.updateAvailable", update.Tag, CurrentVersion.ToString(3));
+        SetUpdate(update, Klemme15.Data.SelfUpdate.IsScoop(ProgramPath) ? $"{message} {Tr.Get("main.updateScoop")}" : message);
+    }
 
     /// <summary>Raised once the first-launch notice is accepted, so the update question can appear.</summary>
     public void NoticeAccepted() => Raise(nameof(AskUpdateChecks));
 
     private async Task CheckForUpdateAsync(bool manual)
     {
-        if (_checkingUpdate) return;
+        if (_checkingUpdate || IsUpdating || UpdateReady) return;
         _checkingUpdate = true;
         OnUi(CheckUpdatesCommand.RaiseCanExecuteChanged);
         if (manual) OnUi(() => SetUpdate(null, Tr.Get("main.checking")));
@@ -245,7 +347,7 @@ public sealed class MainViewModel : ViewModelBase
             OnUi(() =>
             {
                 if (update is not null && (manual || update.Tag != _settings.SkippedUpdate))
-                    SetUpdate(update, Tr.F("main.updateAvailable", update.Tag, current));
+                    ShowAvailableUpdate(update);
                 else
                     SetUpdate(null, manual ? Tr.F("main.upToDate", current) : "");
             });
@@ -392,6 +494,9 @@ public sealed class MainViewModel : ViewModelBase
 
     public void Shutdown()
     {
+        // A download that wasn't restarted into is thrown away; one that was started stays for the new version.
+        _updateDownload?.Cancel();
+        _staged?.Dispose();
         Ghost.StopWatching();
         Live.Stop();
         Readings.OnHidden();

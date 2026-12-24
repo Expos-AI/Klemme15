@@ -139,11 +139,17 @@
       <Border IsVisible="{Binding HasUpdateMessage}" Background="{DynamicResource RaisedBrush}" BorderBrush="{DynamicResource LitBrush}" BorderThickness="0,0,0,1" Padding="28,10">
         <DockPanel>
           <WrapPanel DockPanel.Dock="Right" VerticalAlignment="Center">
-            <Button Classes="primary" Content="{l:T main.download}" Command="{Binding DownloadUpdateCommand}" IsVisible="{Binding HasUpdate}" Margin="8,0,0,0"
+            <Button Classes="primary" Content="{l:T main.updateNow}" Command="{Binding InstallUpdateCommand}" IsVisible="{Binding CanInstallUpdate}" Margin="8,0,0,0"
+                    ToolTip.Tip="{l:T main.updateNowTip}" />
+            <Button Classes="primary" Content="{l:T main.updateRestart}" Command="{Binding RestartForUpdateCommand}" IsVisible="{Binding UpdateReady}" Margin="8,0,0,0" />
+            <Button Content="{l:T main.updateCancel}" Command="{Binding CancelUpdateCommand}" IsVisible="{Binding IsUpdating}" Margin="8,0,0,0" />
+            <Button Classes="primary" Content="{l:T main.download}" Command="{Binding DownloadUpdateCommand}" IsVisible="{Binding OnlyDownload}" Margin="8,0,0,0"
                     ToolTip.Tip="{l:T main.downloadTip}" />
-            <Button Classes="quiet" Content="{l:T main.whatsNew}" Command="{Binding UpdateNotesCommand}" IsVisible="{Binding HasUpdate}" Margin="8,0,0,0" />
+            <Button Classes="quiet" Content="{l:T main.download}" Command="{Binding DownloadUpdateCommand}" IsVisible="{Binding CanInstallUpdate}" Margin="8,0,0,0"
+                    ToolTip.Tip="{l:T main.downloadTip}" />
+            <Button Classes="quiet" Content="{l:T main.whatsNew}" Command="{Binding UpdateNotesCommand}" IsVisible="{Binding HasUpdateNotes}" Margin="8,0,0,0" />
             <Button Classes="quiet" Content="{l:T main.skipVersion}" Command="{Binding SkipUpdateCommand}" IsVisible="{Binding HasUpdate}" Margin="8,0,0,0" />
-            <Button Classes="quiet" Content="{l:T main.close}" Command="{Binding DismissUpdateCommand}" Margin="8,0,0,0" />
+            <Button Classes="quiet" Content="{l:T main.close}" Command="{Binding DismissUpdateCommand}" IsVisible="{Binding !IsUpdating}" Margin="8,0,0,0" />
           </WrapPanel>
           <TextBlock Text="{Binding UpdateMessage}" TextWrapping="Wrap" VerticalAlignment="Center" FontWeight="SemiBold" />
         </DockPanel>

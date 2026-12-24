@@ -137,7 +137,9 @@ Every release comes with `SHA256SUMS.txt` and a signed record of the code it was
 
 ### Updating
 
-The arrow button at the bottom of the sidebar checks for a newer version and downloads the file for your computer. Unzip it and use it in place of the old folder; your settings, cars and history live in your user folder and are kept. With Scoop, run `scoop update klemme15`.
+The arrow button at the bottom of the sidebar checks for a newer version. On Windows and Linux, press **Update now** and Klemme15 downloads it, checks it against the release's checksum and takes the old version's place when it restarts. The folder keeps its name. This works from 0.99.80 on.
+
+On a Mac, or if you'd rather do it yourself, **Download** opens the file for your computer in your browser: unzip it and use it in place of the old folder. Either way your settings, cars and history live in your user folder and are kept. With Scoop, run `scoop update klemme15`.
 
 ## Quick start
 

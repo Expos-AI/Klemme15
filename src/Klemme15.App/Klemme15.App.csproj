@@ -21,6 +21,7 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Klemme15.App.Tests" />
+    <InternalsVisibleTo Include="Klemme15.Screenshots" />
   </ItemGroup>
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />

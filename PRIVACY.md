@@ -21,6 +21,7 @@ Klemme15 also keeps these files by itself, in a `Klemme15` folder in your user's
 | `recordings/sessions/` | Session recordings (`.k15log`): everything Klemme15 asked and the car answered. **They contain the VIN** and module serial numbers, because the car sends them. The newest 20 are kept. Never sent anywhere | Only while **Record my sessions** is ticked in the Garage (off by default) |
 | `crash-*.txt` | Only when Klemme15 closes because of an error it couldn't catch: the error, where in Klemme15 it happened, the version and the operating system. No car data: a VIN or your user folder's name is taken out if the error mentions one. The next start tells you where it is, so you can attach it to a bug report; the newest five are kept. Never sent anywhere | Only after such an error |
 | `running-job.json` | The job that's changing the car right now (job, module, model, time; no VIN), so Klemme15 can tell you what to do if it's cut off. Deleted when the job ends | While a job runs |
+| `.klemme15-update/`, in the folder Klemme15 runs from, not in your user folder | The new version while it's being installed, and a copy of the files it replaces. Deleted after the update, or when you close Klemme15 without restarting into it. Nothing about you or your car | After you press **Update now** |
 | `db/` | Community coding maps you downloaded | When you press **Get the latest community maps** |
 | `bmw-unified-db/` | The optional BMW fault texts and engine readings you downloaded | When you download them |
 
@@ -40,6 +41,7 @@ Only when you ask, and only to these:
 | Open a snapshot on the website (viewer.html) | Nowhere: the file is read in your browser, on your own device. The page itself loads from expos-ai.github.io and its fonts from Google Fonts, like the rest of the website | Nothing from the file |
 | Look up a fault code on the website | Nowhere: the search runs in your browser. The page itself loads from expos-ai.github.io and its fonts from Google Fonts | Nothing: the code you type isn't sent |
 | **Check for updates** (the arrow button), or start Klemme15 after you said yes to checking on start (at most once a day) | expos-ai.github.io (this project's website), for one small file, `latest.json` | Nothing: not your version, not anything about you or your car. Klemme15 compares the version itself and never downloads or installs an update on its own |
+| **Update now** (Windows and Linux, when a newer version is offered) | github.com (this project's releases), for the new version and its list of checksums | Nothing about you or your car |
 | Connect a Wi-Fi cable, or run `klemme15 serve` | Only the devices and the MQTT broker you set up, on your own network | Your car's live data, to them |
 
 ## Things you choose to share

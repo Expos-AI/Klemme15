@@ -199,6 +199,7 @@ public partial class App : Application
         }
         main.ApplyTheme();
         main.ShowNotices = () => new NoticesWindow().ShowDialog(window);
+        main.CloseForUpdate = window.Close;
         main.Garage.SwitchLanguage = () => SwitchLanguageAsync(desktop, window, main, settings);
         window.DataContext = main;
         // A job still changing or driving something on the car is never cut off without asking.
@@ -235,6 +236,9 @@ public partial class App : Application
         // Started with a .k15 file (double-clicked, or "Open with Klemme15"): open it straight away. Only at the start,
         // not when the window is built again for another language.
         if (!openFile) return;
+        if (desktop.Args?.Contains(SelfUpdate.DoneArg) == true) main.ShowUpdateResult(installed: true);
+        if (desktop.Args?.Contains(SelfUpdate.FailedArg) == true) main.ShowUpdateResult(installed: false);
+        _ = Task.Run(() => SelfUpdate.CleanUpAsync(Environment.ProcessPath));
         if (desktop.Args?.FirstOrDefault(a => a.EndsWith(Klemme15.Core.SnapshotFile.Extension, StringComparison.OrdinalIgnoreCase) && File.Exists(a)) is { } path)
             Dispatcher.UIThread.Post(async () =>
             {

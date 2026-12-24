@@ -85,5 +85,20 @@
   "main.languageConfirm": "Jetzt wechseln",
   "main.analyseRecording": "Diese Aufzeichnung",
   "main.analyseSnapshotLive": "Live-Daten der Momentaufnahme",
-  "main.fileType": "{0}-Datei"
+  "main.fileType": "{0}-Datei",
+  "main.updateNow": "Jetzt aktualisieren",
+  "main.updateNowTip": "Lädt die neue Version von GitHub, prüft sie und ersetzt diese beim Neustart von Klemme15. Einstellungen, Autos und Verlauf bleiben erhalten.",
+  "main.updateRestart": "Jetzt neu starten",
+  "main.updateCancel": "Abbrechen",
+  "main.updateDownloading": "Klemme15 {0} wird heruntergeladen: {1} %",
+  "main.updateReady": "Klemme15 {0} ist heruntergeladen und geprüft. Zum Verwenden neu starten; wenn Sie dies schließen, wird der Download verworfen.",
+  "main.updateBusy": "Klemme15 arbeitet noch mit dem Auto. Lassen Sie das zu Ende laufen oder stoppen Sie es, und starten Sie dann neu, um {0} zu verwenden.",
+  "main.updateTitle": "Jetzt für das Update neu starten?",
+  "main.updateText": "Klemme15 wird geschlossen und startet als neue Version. Dabei wird das Auto getrennt, und nicht gespeicherte Ergebnisse, Aufzeichnungen und Logs werden geschlossen.",
+  "main.updateNoDownload": "Der Download wurde nicht fertig. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut. Es wurde nichts geändert.",
+  "main.updateBadFile": "Die heruntergeladene Datei stimmt nicht mit der im Release angegebenen überein und wurde nicht verwendet. Es wurde nichts geändert.",
+  "main.updateNoFolder": "Klemme15 konnte nicht in den eigenen Ordner schreiben, oder der Datenträger ist voll. Es wurde nichts geändert; mit Herunterladen holen Sie die neue Version im Browser.",
+  "main.updateFailed": "Das Update konnte nicht installiert werden, Sie haben weiterhin die bisherige Version. Schließen Sie andere Klemme15-Fenster und das Kommandozeilenprogramm und suchen Sie dann mit dem Pfeil-Knopf erneut nach Updates.",
+  "main.updated": "Klemme15 ist jetzt Version {0}. Einstellungen, Autos und Verlauf sind unverändert.",
+  "main.updateScoop": "Sie haben es mit Scoop installiert, aktualisieren Sie es also mit: scoop update klemme15"
 }
