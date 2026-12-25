@@ -514,7 +514,7 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
 
     // ------------------------------------------------------------------ IMeasurementReader
 
-    private readonly Dictionary<string, Dictionary<string, string>> _measurementArgs = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, Dictionary<string, MeasurementArgument>> _measurementArgs = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
     /// Reads BMW measurement values by result name with the module's STATUS_MESSWERTBLOCK_LESEN job. The argument for
@@ -523,11 +523,11 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
     public async Task<IReadOnlyDictionary<string, double>> ReadMeasurementsAsync(EcuDefinition ecu, IReadOnlyList<string> resultNames, CancellationToken ct = default)
     {
         var sgbd = ReadingSgbd(ecu);
-        Dictionary<string, string>? args;
+        Dictionary<string, MeasurementArgument>? args;
         lock (_measurementArgs) _measurementArgs.TryGetValue(sgbd, out args);
         if (args is null)
         {
-            args = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            args = new Dictionary<string, MeasurementArgument>(StringComparer.OrdinalIgnoreCase);
             try
             {
                 args = MeasurementNames.Arguments(await RunJobAsync(sgbd, "_TABLE", "MESSWERTETAB", ct));
@@ -539,11 +539,17 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
         var values = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
         var wanted = resultNames.Where(args.ContainsKey).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         if (wanted.Count == 0) return values;
-        var sets = await RunJobAsync(sgbd, "STATUS_MESSWERTBLOCK_LESEN", "JA;" + string.Join(';', wanted.Select(w => args[w])), ct);
+        var sets = await RunJobAsync(sgbd, "STATUS_MESSWERTBLOCK_LESEN", "JA;" + string.Join(';', wanted.Select(w => args[w].Arg)), ct);
         foreach (var (k, v) in sets.SelectMany(x => x))
             if (wanted.Contains(k, StringComparer.OrdinalIgnoreCase) && double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out var d))
-                values[k] = d;
+                values[k] = MeasurementNames.InPercent(k, args[k].Unit, d);
         return values;
+    }
+
+    public IReadOnlyCollection<string> DoubtfulNames(EcuDefinition ecu)
+    {
+        lock (_measurementArgs)
+            return _measurementArgs.TryGetValue(ReadingSgbd(ecu), out var args) ? [.. args.Where(a => a.Value.Doubtful).Select(a => a.Key)] : [];
     }
 
     // ------------------------------------------------------------------ IModuleReadings

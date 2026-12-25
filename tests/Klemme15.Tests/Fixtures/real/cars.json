@@ -1,0 +1,9 @@
+[
+  {
+    "file": "e90-n52-msv70-idle.csv",
+    "about": "2006 E90 325i (N52), idling with no faults. The coolant was at 58 °C, so it's set to 90 here to let the tests start.",
+    "engineComputer": "MSV70",
+    "set": { "coolant": 90 },
+    "expect": { "roughness": "Ok", "idle-ac": "Ok" }
+  }
+]

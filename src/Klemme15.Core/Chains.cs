@@ -184,6 +184,13 @@ public static class ChainRunner
     public static async Task<TestReport> RunAsync(DiagnosticChain chain, ISignalSource signals, IChainPrompt? prompt, IProgress<TestProgress>? progress,
         CancellationToken ct, double speed = 1, double displacement = 0)
     {
+        var watched = new CheckedSignals(signals);
+        return watched.Judge(await StepsAsync(chain, watched, prompt, progress, ct, speed, displacement));
+    }
+
+    private static async Task<TestReport> StepsAsync(DiagnosticChain chain, ISignalSource signals, IChainPrompt? prompt, IProgress<TestProgress>? progress,
+        CancellationToken ct, double speed, double displacement)
+    {
         var vars = new Dictionary<string, double>(StringComparer.Ordinal) { ["displacement"] = displacement };
         var graph = new TraceRecorder();
         var clock = 0;

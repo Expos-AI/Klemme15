@@ -162,7 +162,7 @@ The dash messages explain why the warning triangle is lit when no module has a c
 
 ### Testing before you buy parts
 
-Guided tests tell you what to do (idle, hold 2,500 rpm, blip the throttle), graph what the engine does and end with a verdict. There are tests for fuel trims, VANOS, cylinder roughness, a rough idle with the air conditioning on, a car that won't start, the electric water pump and bleeding the cooling system. If you don't have a code to start from, pick what the car does and Klemme15 shows what the car already reports about it and what to check, in order.
+Guided tests tell you what to do (idle, hold 2,500 rpm, blip the throttle), graph what the engine does and end with a verdict. There are tests for fuel trims, VANOS, cylinder roughness, a rough idle with the air conditioning on, a car that won't start, the electric water pump and bleeding the cooling system. Each one says whether it has been confirmed on a real car with your engine computer, and when the readings can't be real it says that instead of blaming a part. If you don't have a code to start from, pick what the car does and Klemme15 shows what the car already reports about it and what to check, in order.
 
 Diagnostic chains walk through a mechanic's reasoning step by step. There are seven: vacuum leaks, misfires, low boost on the N54 and N55, the catalytic converter, the crankcase vent valve, charging, and the warm-up (thermostat). They are offered under matching faults on engines they fit, and anyone can write a new one ([how](docs/CHAINS.md)). Under many faults there are multimeter and swap checks for the connector, ground, coil or solenoid involved.
 

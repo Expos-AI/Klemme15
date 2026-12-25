@@ -25,6 +25,12 @@ public static class PumpAnalysis
         if (active.Count < 5)
             return new(TestSeverity.Unknown, CoreText.T("The engine computer didn't ask the pump to run"),
                 CoreText.T("No pump request was seen. On a warm engine it normally runs the pump all the time; make sure the engine is warm and run the test again. If it never asks, check for water pump faults on the Faults page."));
+        // A pump never turns much faster than it's asked to: then one of the two is being read in the wrong unit.
+        var asked = active.Average(s => s.Target);
+        var got = active.Average(s => s.Actual);
+        if (got > 1.5 * asked && got > asked + 20)
+            return new(TestSeverity.Unknown, CoreText.T("The pump readings don't fit together"),
+                CoreText.F($"Requested {asked:0}, actual {got:0} on average. Klemme15 is probably reading one of them the wrong way on this engine computer. This says nothing about your pump: don't replace it because of this. Please open an issue on GitHub and attach a saved log."));
         var dead = active.Count(s => s.Actual < 0.1 * s.Target);
         if (dead >= active.Count / 2)
             return new(TestSeverity.Problem, CoreText.T("The water pump isn't turning"),

@@ -128,7 +128,7 @@ public class GuidedTestTests
     [Fact]
     public void Bmw_mixture_factors_become_percent()
     {
-        Assert.Equal(5.0, Math.Round(EngineSignals.TrimPercent(1.05), 3));
-        Assert.Equal(-3.0, EngineSignals.TrimPercent(-3));
+        Assert.Equal(5.0, Math.Round(MeasurementNames.InPercent("STAT_INTEGRATOR_BANK1_WERT", null, 1.05), 3));
+        Assert.Equal(-3.0, MeasurementNames.InPercent("STAT_INTEGRATOR_BANK1_WERT", "%", -3));
     }
 }

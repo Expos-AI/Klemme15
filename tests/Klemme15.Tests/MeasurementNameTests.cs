@@ -60,8 +60,8 @@ public class MeasurementNameTests
             Row("EX", "STAT_NW_AUSLASS_SOLL_WERT", "Nockenwelle Auslass Sollwert"),
             Row("-", "STAT_OHNE_WERT", "x"),
             Row("ONLY", "STAT_NW_EINLASS_X_WERT", "Auslass")]);
-        Assert.Equal("EX", args["stat_nw_auslass_soll_wert"]);
-        Assert.Equal("ONLY", args["STAT_NW_EINLASS_X_WERT"]);
+        Assert.Equal("EX", args["stat_nw_auslass_soll_wert"].Arg);
+        Assert.Equal("ONLY", args["STAT_NW_EINLASS_X_WERT"].Arg);
         Assert.False(args.ContainsKey("STAT_OHNE_WERT"));
     }
 

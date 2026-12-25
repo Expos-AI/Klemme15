@@ -20,7 +20,7 @@ Do as many as you can, in any order. Each is useful on its own.
 | 2 | **Faults** | Faults page | Do the meanings make sense for your car? Anything clearly wrong or missing? |
 | 3 | **Ghost Hunter on your commute** | Ghost Hunter → tick *Catch a voltage dip* (or anything that fits your car) → **Start watching**, then drive 30 to 45 minutes | Did the app stay responsive? Did the laptop stay awake? Did the *Right now* list make sense? Any captures, and do they look right? |
 | 4 | **Live data and Analyse** | Live data → record a few minutes → Analyse | Smooth, or stuttering? Do the values match the dash? |
-| 5 | **Guided tests** | Tests → fuel trim test, cylinder roughness, water pump health | Did each finish with a verdict that makes sense? |
+| 5 | **Guided tests** | Tests → fuel trim test, cylinder roughness, water pump health | Did each finish with a verdict that makes sense, and does it match what you know about the car? Each test shows whether it's been confirmed with your engine computer. |
 | 6 | **Battery drain finder** | Faults → Battery going flat? | Did it find your car's own clues? If you measured a drain, how did the hunt go? |
 | 7 | **Cable pulled on purpose** | During a long test, unplug the cable, wait 10 s, plug it back in and reconnect | Did Klemme15 say clearly what happened and what to do? During live data, did the note about the car going quiet appear? |
 | 8 | **ELM327 adapter** (D-CAN cars) | Garage → **Connect to my car** → tick **It's an ELM327 adapter** → quick test and live data, with and without EDIABAS mode | Which adapter? Did it connect, how long did the quick test take, and how many updates a second did live data get? |
@@ -32,6 +32,7 @@ Please **don't** run experimental service functions or coding on a car you depen
 1. On the Faults page, press **Share snapshot**, tick **the traffic log**, and save the `.k15` file. It contains your car's modules, faults, live data and the traffic between Klemme15 and the car. The VIN is removed; in the traffic log, a VIN split across two messages can slip through, so skim it if that matters to you.
 2. For a Ghost Hunter drive, the captures are in the Ghost Hunter page's list: open one and share it the same way, or attach the `.k15` files from the captures folder.
 3. Put the `.k15` files in a `.zip` (GitHub only accepts certain file types), open a [test report](https://github.com/Expos-AI/Klemme15/issues/new?template=beta-report.yml), fill it in and attach the zip. One report per car and session is perfect.
+4. If you'd let your readings become a permanent check on Klemme15, say so in the report. Only the engine's numbers are copied, with the time counted from zero: no VIN, no date, no name of yours. Every later version is then tested against your car before it goes out.
 
 Something serious (Klemme15 wrote something it shouldn't have, or a car misbehaved after using it)? Report it privately instead: [security policy](../SECURITY.md).
 

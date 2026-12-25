@@ -341,6 +341,9 @@ public sealed class TestsViewModel : PageViewModel, IChainPrompt
 
     public string TestTitle => _selected?.Title ?? "";
     public string Summary => _selected?.Info.Summary ?? "";
+
+    /// <summary>Whether this test has been confirmed on a real car with this engine computer.</summary>
+    public string Proof => _selected is null ? "" : GuidedTests.Proof(_selected.Info.Id, _session.IsDemo || Engine is not { } engine ? null : _session.Readings?.VariantOf(engine));
     public string Requirements => _selected?.Info.Requirements ?? "";
     public string Duration => _selected is null ? "" : Tr.F("tests.takes", _selected.Info.Duration);
 
@@ -407,7 +410,7 @@ public sealed class TestsViewModel : PageViewModel, IChainPrompt
         if (_session.Snapshot?.Tests.LastOrDefault(t => t.TestId == test.Info.Id) is { } recorded) ShowReport(recorded.Report, Tr.F("tests.fromSnapshot", recorded.Time.LocalDateTime.ToString("d MMM yyyy HH:mm")));
         else if (_session.IsSnapshot) Instruction = Tr.Get("tests.snapshotNoResult");
         else if (test.NotForEngine is { } why) Instruction = why;
-        foreach (var p in new[] { nameof(TestTitle), nameof(Summary), nameof(Requirements), nameof(Duration), nameof(HasResult), nameof(HasValues), nameof(HasCharts), nameof(DrivesParts) })
+        foreach (var p in new[] { nameof(TestTitle), nameof(Summary), nameof(Proof), nameof(Requirements), nameof(Duration), nameof(HasResult), nameof(HasValues), nameof(HasCharts), nameof(DrivesParts) })
             Raise(p);
         Changed();
     }

@@ -188,9 +188,11 @@ public sealed class DerivedSignals(ISignalSource inner, TimeProvider? clock = nu
     /// </summary>
     public bool ReportsRoughness { get; private set; }
 
+    public IReadOnlyCollection<string> Doubtful => inner.Doubtful;
+
     public const string RoughRatio = "roughratio", RoughCylinder = "roughcyl", StftMax = "stftmax", StftMin = "stftmin";
     public static readonly IReadOnlySet<string> Ids = new HashSet<string> { RoughRatio, RoughCylinder, StftMax, StftMin };
-    private static readonly string[] Rough = Enumerable.Range(1, 8).Select(n => $"rough{n}").ToArray();
+    private static readonly string[] Rough = Enumerable.Range(1, EngineSignals.MostCylinders).Select(n => $"rough{n}").ToArray();
 
     public async Task<IReadOnlyDictionary<string, double>> ReadAsync(IReadOnlyCollection<string> signals, CancellationToken ct = default)
     {
@@ -204,7 +206,8 @@ public sealed class DerivedSignals(ISignalSource inner, TimeProvider? clock = nu
         if (wantRough && Averaged(read) is { } avg && Roughest(avg) is { } r)
         {
             if (signals.Contains(RoughRatio)) result[RoughRatio] = r.Ratio;
-            if (signals.Contains(RoughCylinder)) result[RoughCylinder] = r.Cylinder;
+            // Left out when BMW's table contradicts itself about which cylinder this is.
+            if (signals.Contains(RoughCylinder) && !inner.Doubtful.Contains($"rough{r.Cylinder}")) result[RoughCylinder] = r.Cylinder;
         }
         if (wantTrim)
         {
@@ -224,7 +227,7 @@ public sealed class DerivedSignals(ISignalSource inner, TimeProvider? clock = nu
     /// </summary>
     private Dictionary<string, double>? Averaged(IReadOnlyDictionary<string, double> read)
     {
-        var abs = Enumerable.Range(1, 8).Select(n => read.TryGetValue($"rough{n}", out var v) ? Math.Abs(v) : double.NaN).ToArray();
+        var abs = Enumerable.Range(1, Rough.Length).Select(n => read.TryGetValue($"rough{n}", out var v) ? Math.Abs(v) : double.NaN).ToArray();
         if (abs.Count(v => !double.IsNaN(v)) < 3) return null;
         ReportsRoughness = true;
         var now = _clock.GetUtcNow();
@@ -232,10 +235,10 @@ public sealed class DerivedSignals(ISignalSource inner, TimeProvider? clock = nu
         while (_rough.Count > 0 && now - _rough.Peek().At > RoughWindow) _rough.Dequeue();
         if (_rough.Count < RoughMinReadings) return null;
         var result = new Dictionary<string, double>();
-        for (var i = 0; i < 8; i++)
+        for (var i = 0; i < Rough.Length; i++)
         {
             var seen = _rough.Select(r => r.Abs[i]).Where(v => !double.IsNaN(v)).ToList();
-            if (seen.Count > 0) result[$"rough{i + 1}"] = seen.Average();
+            if (seen.Sum() > 0) result[$"rough{i + 1}"] = seen.Average();   // always zero: a cylinder the engine doesn't have
         }
         return result;
     }
@@ -243,7 +246,7 @@ public sealed class DerivedSignals(ISignalSource inner, TimeProvider? clock = nu
     /// <summary>The roughest cylinder and how many times rougher it is than the others (needs 3 or more cylinders).</summary>
     public static (int Cylinder, double Ratio)? Roughest(IReadOnlyDictionary<string, double> values)
     {
-        var cyl = Enumerable.Range(1, 8).Where(n => values.ContainsKey($"rough{n}")).Select(n => (n, v: Math.Abs(values[$"rough{n}"]))).ToList();
+        var cyl = Enumerable.Range(1, Rough.Length).Where(n => values.ContainsKey($"rough{n}")).Select(n => (n, v: Math.Abs(values[$"rough{n}"]))).ToList();
         if (cyl.Count < 3) return null;
         var worst = cyl.MaxBy(c => c.v);
         return (worst.n, RoughnessRatio.Of(worst.v, cyl.Select(c => c.v).ToList()));

@@ -64,6 +64,9 @@ public sealed class NativeReadings(IRawRequests raw, IMeasurementTables tables, 
 
     public string PinSource(EcuDefinition ecu, string job, string result) => $"native:{ecu.Id}/{job}";
 
+    public IReadOnlyCollection<string> DoubtfulNames(EcuDefinition ecu) =>
+        variantOf(ecu) is { } v && tables.Has(v) ? [.. tables.MeasurementsOf(v).Where(m => MeasurementNames.NamesOtherCylinder(m.Result, m.Comment)).Select(m => m.Result)] : [];
+
     /// <summary>Reads the named values this module's table has, many per request; values it lacks or refuses are left out.</summary>
     public async Task<IReadOnlyDictionary<string, double>> ReadMeasurementsAsync(EcuDefinition ecu, IReadOnlyList<string> resultNames, CancellationToken ct = default)
     {
@@ -71,7 +74,7 @@ public sealed class NativeReadings(IRawRequests raw, IMeasurementTables tables, 
         if (variantOf(ecu) is not { } v || !tables.Has(v)) return values;
         var defs = resultNames
             .Select(n => tables.MeasurementsOf(v).FirstOrDefault(m => m.Result.Equals(n, StringComparison.OrdinalIgnoreCase)))
-            .OfType<MeasurementDef>().Where(d => SizeOf(d) > 0).ToList();
+            .OfType<MeasurementDef>().Where(d => SizeOf(d) > 0 && !MeasurementNames.IsSomethingElse(d.Result, d.Comment)).ToList();
         foreach (var chunk in defs.Chunk(MaxPerRecord))
         {
             ct.ThrowIfCancellationRequested();
@@ -79,7 +82,7 @@ public sealed class NativeReadings(IRawRequests raw, IMeasurementTables tables, 
             {
                 var raw = await ReadRawAsync(ecu, chunk, ct);
                 for (var i = 0; i < chunk.Length; i++)
-                    if (Decode(chunk[i], raw[i]) is { } d) values[chunk[i].Result] = d;
+                    if (Decode(chunk[i], raw[i]) is { } d) values[chunk[i].Result] = MeasurementNames.InPercent(chunk[i].Result, chunk[i].Unit, d);
             }
             catch (DiagnosticException)
             {
@@ -87,7 +90,7 @@ public sealed class NativeReadings(IRawRequests raw, IMeasurementTables tables, 
                 foreach (var def in chunk)
                     try
                     {
-                        if (Decode(def, (await ReadRawAsync(ecu, [def], ct))[0]) is { } d) values[def.Result] = d;
+                        if (Decode(def, (await ReadRawAsync(ecu, [def], ct))[0]) is { } d) values[def.Result] = MeasurementNames.InPercent(def.Result, def.Unit, d);
                     }
                     catch (DiagnosticException) { /* this value isn't available on this car */ }
             }

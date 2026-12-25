@@ -116,7 +116,9 @@ public static class GuidedAnalysis
     /// Roughness per cylinder (BMW's own units, the average size of each cylinder's readings): the cylinder that stands
     /// out from the others is the weak one.
     /// </summary>
-    public static IReadOnlyList<TestFinding> Roughness(IReadOnlyList<double> perCylinder)
+    /// <param name="cylinders">The cylinder number of each value (1, 2, 3... when left out).</param>
+    /// <param name="doubtful">Cylinders BMW's table may have mixed up with each other.</param>
+    public static IReadOnlyList<TestFinding> Roughness(IReadOnlyList<double> perCylinder, IReadOnlyList<int>? cylinders = null, IReadOnlyCollection<int>? doubtful = null)
     {
         if (perCylinder.Count < 3) return [new(TestSeverity.Unknown, CoreText.T("Not enough cylinders reported"), CoreText.T("The engine computer didn't report the per-cylinder values."))];
         var abs = perCylinder.Select(Math.Abs).ToList();
@@ -125,15 +127,17 @@ public static class GuidedAnalysis
         {
             var ratio = RoughnessRatio.Of(abs[i], abs);
             if (ratio >= 3 && abs[i] > 0)
-                findings.Add(new(TestSeverity.Problem, CoreText.F($"Cylinder {i + 1} runs much rougher than the others"),
-                    CoreText.F($"About {ratio:0}× the typical value. Swap its ignition coil with a neighbouring cylinder and test again: if the problem moves, it's the coil; if not, check the spark plug, then the injector and compression.")));
+                findings.Add(new(TestSeverity.Problem, CoreText.F($"Cylinder {RoughnessRatio.Which(Number(i), doubtful)} runs much rougher than the others"),
+                    CoreText.F($"About {ratio:0}× the typical value. Swap its ignition coil with a neighbouring cylinder and test again: if the problem moves, it's the coil; if not, check the spark plug, then the injector and compression.") + RoughnessRatio.Doubt(Number(i), doubtful)));
             else if (ratio >= 2)
-                findings.Add(new(TestSeverity.Watch, CoreText.F($"Cylinder {i + 1} is rougher than the others"),
-                    CoreText.F($"About {ratio:0.0}× the typical value. Worth watching: check its spark plug and coil at the next service, or run the cylinder cut-out test.")));
+                findings.Add(new(TestSeverity.Watch, CoreText.F($"Cylinder {RoughnessRatio.Which(Number(i), doubtful)} is rougher than the others"),
+                    CoreText.F($"About {ratio:0.0}× the typical value. Worth watching: check its spark plug and coil at the next service, or run the cylinder cut-out test.") + RoughnessRatio.Doubt(Number(i), doubtful)));
         }
         if (findings.Count == 0)
             findings.Add(new(TestSeverity.Ok, CoreText.T("All cylinders run evenly"), CoreText.T("No cylinder stands out from the others.")));
         return findings;
+
+        int Number(int i) => cylinders is null ? i + 1 : cylinders[i];
     }
 }
 
@@ -151,6 +155,18 @@ public static class RoughnessRatio
         var others = (all.Sum() - value) / (all.Count - 1);
         return value / (Math.Max(others, value * 0.05) + 1e-9);
     }
+
+    /// <summary>"3", or "4 or 7" when BMW's table may have mixed those two up.</summary>
+    public static string Which(int cylinder, IReadOnlyCollection<int>? doubtful) =>
+        doubtful?.Contains(cylinder) == true ? string.Join(CoreText.T(" or "), doubtful.Order()) : cylinder.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+    /// <summary>What to add to the advice for such a cylinder (nothing for the others).</summary>
+    public static string Doubt(int cylinder, IReadOnlyCollection<int>? doubtful) =>
+        doubtful?.Contains(cylinder) == true ? CoreText.T(" BMW's table for this engine computer contradicts itself about which of these cylinders is which, so check them all before you replace anything.") : "";
+
+    /// <summary>The cylinder numbers among a source's doubtful signals ("rough4" is 4).</summary>
+    public static IReadOnlyCollection<int> Doubtful(ISignalSource signals) =>
+        [.. signals.Doubtful.Where(s => s.StartsWith("rough", StringComparison.Ordinal)).Select(s => int.TryParse(s[5..], out var n) ? n : 0).Where(n => n > 0)];
 }
 
 /// <summary>What a running guided test shows: what the user should do now, how far along it is, and the graph so far.</summary>
@@ -280,8 +296,36 @@ public static partial class GuidedTests
 
     private static readonly TimeSpan Tick = TimeSpan.FromMilliseconds(500);
 
+    /// <summary>
+    /// Where a test's result has been confirmed on a real car: the test, the engine computer and the car. Add a line only
+    /// when an owner has run it on that engine computer and what it said matched the car.
+    /// </summary>
+    public static readonly IReadOnlyList<(string Test, string EngineComputer, string Car)> Confirmed =
+    [
+        ("fuel-trims", "MSV70", "2006 E90 325i"),
+    ];
+
+    /// <summary>One line on how far to trust a test on this car: confirmed with its engine computer, with another one, or not yet.</summary>
+    /// <param name="engineComputer">The connected car's engine computer ("MSV70"), or null when it isn't known.</param>
+    public static string Proof(string testId, string? engineComputer)
+    {
+        var confirmed = Confirmed.Where(c => c.Test == testId).ToList();
+        if (confirmed.FirstOrDefault(c => c.EngineComputer.Equals(engineComputer, StringComparison.OrdinalIgnoreCase)) is { Car: not null } here)
+            return CoreText.F($"Confirmed on a real car with this engine computer ({here.EngineComputer}, {here.Car}).");
+        if (confirmed.Count > 0)
+            return CoreText.F($"Confirmed on a real car with another engine computer ({string.Join("; ", confirmed.Select(c => $"{c.EngineComputer}, {c.Car}"))}), not with every one. If it points to a part, check another way before you buy it.");
+        return CoreText.T("Not confirmed on a real car yet. If it points to a part, check another way before you buy it.");
+    }
+
     /// <param name="faults">Optional: reads the start-chain modules' fault memories, for the no-start triage.</param>
-    public static Task<TestReport> RunAsync(string id, ISignalSource signals, IProgress<TestProgress>? progress, CancellationToken ct, double speed = 1,
+    public static async Task<TestReport> RunAsync(string id, ISignalSource signals, IProgress<TestProgress>? progress, CancellationToken ct, double speed = 1,
+        Func<CancellationToken, Task<IReadOnlyList<NoStartTriage.ModuleFault>>>? faults = null, IActuator? actuator = null)
+    {
+        var watched = new CheckedSignals(signals);
+        return watched.Judge(await StartAsync(id, watched, progress, ct, speed, faults, actuator));
+    }
+
+    private static Task<TestReport> StartAsync(string id, ISignalSource signals, IProgress<TestProgress>? progress, CancellationToken ct, double speed = 1,
         Func<CancellationToken, Task<IReadOnlyList<NoStartTriage.ModuleFault>>>? faults = null, IActuator? actuator = null) => id switch
     {
         "water-pump" => WaterPumpAsync(signals, progress, ct, speed),
@@ -508,25 +552,28 @@ public static partial class GuidedTests
     public static async Task<TestReport> RoughnessAsync(ISignalSource signals, IProgress<TestProgress>? progress, CancellationToken ct, double speed = 1)
     {
         if (await Ready(signals, progress, ct) is { } stop) return stop;
-        var names = Enumerable.Range(1, 8).Select(n => $"rough{n}").ToArray();
-        var sums = new double[8]; var counts = new int[8];
+        const int most = EngineSignals.MostCylinders;
+        var names = Enumerable.Range(1, most).Select(n => $"rough{n}").ToArray();
+        var sums = new double[most]; var counts = new int[most];
         const int ticks = 40;
         for (var tick = 0; tick < ticks; tick++)
         {
             var v = await signals.ReadAsync(["rpm", .. names], ct);
             // The size of each reading, not its sign: readings swing either side of zero on a healthy engine, so a signed
             // average lands near zero for some cylinders and makes the others look rough by comparison.
-            for (var i = 0; i < 8; i++)
+            for (var i = 0; i < most; i++)
                 if (v.TryGetValue(names[i], out var d)) { sums[i] += Math.Abs(d); counts[i]++; }
             progress?.Report(new(CoreText.T("Let the engine idle. Don't touch the pedal."), CoreText.F($"{v.GetValueOrDefault("rpm"):0} rpm"), (double)tick / ticks));
             await Wait(speed, ct);
         }
-        var cylinders = Enumerable.Range(0, 8).Where(i => counts[i] > 0).ToList();
+        // Cylinders the engine doesn't have report nothing, or zero every time (a four-cylinder's table lists six). Left
+        // in, those zeros would make the real cylinders look rougher than they are.
+        var cylinders = Enumerable.Range(0, most).Where(i => sums[i] > 0).ToList();
         if (cylinders.Count < 3)
             return TestReport.Stop(CoreText.T("Per-cylinder values aren't available"), CoreText.T("This engine computer didn't report per-cylinder roughness with this connection. It needs BMW's measurement values: download the engine readings in the Garage, or connect with your BMW files."));
-        // Cylinders the engine doesn't have report nothing (or always zero) and are left out.
+        var doubtful = RoughnessRatio.Doubtful(signals);
         var averages = cylinders.Select(i => sums[i] / counts[i]).ToList();
-        var values = cylinders.Select((c, k) => new KeyValuePair<string, double>(CoreText.F($"Cylinder {c + 1}"), averages[k])).ToList();
-        return new TestReport(GuidedAnalysis.Roughness(averages), values);
+        var values = cylinders.Select((c, k) => new KeyValuePair<string, double>(CoreText.F($"Cylinder {(doubtful.Contains(c + 1) ? $"{c + 1}?" : $"{c + 1}")}"), averages[k])).ToList();
+        return new TestReport(GuidedAnalysis.Roughness(averages, [.. cylinders.Select(c => c + 1)], doubtful), values);
     }
 }

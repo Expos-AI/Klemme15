@@ -1142,6 +1142,7 @@ internal static class Cli
         Console.WriteLine();
         Console.WriteLine(info.Title);
         Console.WriteLine($"  {info.Requirements}");
+        Console.WriteLine($"  {GuidedTests.Proof(info.Id, demo ? null : (measurements as IModuleReadings)?.VariantOf(engine))}");
         var last = "";
         var progress = new DirectProgress<TestProgress>(p =>
         {

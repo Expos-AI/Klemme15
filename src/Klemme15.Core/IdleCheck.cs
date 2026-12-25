@@ -23,6 +23,11 @@ public sealed record IdlePhase
     /// <summary>Average size of each cylinder's roughness readings, when reported.</summary>
     public IReadOnlyList<double> Roughness { get; init; } = [];
 
+    /// <summary>The cylinder number of each roughness value (1, 2, 3... when empty), and those BMW's table may have mixed up.</summary>
+    public IReadOnlyList<int> Cylinders { get; init; } = [];
+    public IReadOnlyCollection<int> Doubtful { get; init; } = [];
+    public int Cylinder(int index) => Cylinders.Count > index ? Cylinders[index] : index + 1;
+
     /// <summary>Total mixture correction per bank (short + long term, %), when reported.</summary>
     public double? Trim1 { get; init; }
     public double? Trim2 { get; init; }
@@ -110,27 +115,27 @@ public static class IdleAnalysis
         double Ratio(IReadOnlyList<double> r, int i) => RoughnessRatio.Of(r[i], r);
         var iOff = Worst(off.Roughness);
         var rOff = Ratio(off.Roughness, iOff);
-        if (on is { Roughness.Count: >= 3 } && on.Roughness.Count == off.Roughness.Count)
+        if (on is { Roughness.Count: >= 3 } && on.Roughness.Count == off.Roughness.Count && on.Cylinders.SequenceEqual(off.Cylinders))
         {
             var iOn = Worst(on.Roughness);
             var rOn = Ratio(on.Roughness, iOn);
             if (rOn >= 2 && rOff < 2)
             {
-                findings.Add(new(rOn >= 3 ? TestSeverity.Problem : TestSeverity.Watch, CoreText.F($"Cylinder {iOn + 1} struggles under the air conditioning's load"),
-                    CoreText.F($"It runs about {rOn:0.0}× rougher than the others with the air conditioning on, but evenly without it. A cylinder that only falters under load is typically a weak ignition coil or spark plug: swap its coil with a neighbouring cylinder and test again. If the problem moves, it's the coil.")));
+                findings.Add(new(rOn >= 3 ? TestSeverity.Problem : TestSeverity.Watch, CoreText.F($"Cylinder {RoughnessRatio.Which(on.Cylinder(iOn), on.Doubtful)} struggles under the air conditioning's load"),
+                    CoreText.F($"It runs about {rOn:0.0}× rougher than the others with the air conditioning on, but evenly without it. A cylinder that only falters under load is typically a weak ignition coil or spark plug: swap its coil with a neighbouring cylinder and test again. If the problem moves, it's the coil.") + RoughnessRatio.Doubt(on.Cylinder(iOn), on.Doubtful)));
                 return;
             }
         }
         if (rOff >= 2)
-            findings.Add(new(rOff >= 3 ? TestSeverity.Problem : TestSeverity.Watch, CoreText.F($"Cylinder {iOff + 1} runs rougher than the others"),
-                CoreText.F($"About {rOff:0.0}× the others at idle. Swap its ignition coil with a neighbouring cylinder and test again: if the problem moves, it's the coil; if not, check the spark plug, then the injector.")));
+            findings.Add(new(rOff >= 3 ? TestSeverity.Problem : TestSeverity.Watch, CoreText.F($"Cylinder {RoughnessRatio.Which(off.Cylinder(iOff), off.Doubtful)} runs rougher than the others"),
+                CoreText.F($"About {rOff:0.0}× the others at idle. Swap its ignition coil with a neighbouring cylinder and test again: if the problem moves, it's the coil; if not, check the spark plug, then the injector.") + RoughnessRatio.Doubt(off.Cylinder(iOff), off.Doubtful)));
     }
 }
 
 public static partial class GuidedTests
 {
     private static readonly string[] IdleSignals =
-        ["rpm", "speed", "idle_target", "ac", "ac_compressor", "stft1", "ltft1", "stft2", "ltft2", "rough1", "rough2", "rough3", "rough4", "rough5", "rough6", "rough7", "rough8"];
+        ["rpm", "speed", "idle_target", "ac", "ac_compressor", "stft1", "ltft1", "stft2", "ltft2", "rough1", "rough2", "rough3", "rough4", "rough5", "rough6", "rough7", "rough8", "rough9", "rough10"];
 
     /// <summary>
     /// The rough idle and air conditioning check: 20 seconds of idle with the air conditioning off, then on. Compares
@@ -172,7 +177,7 @@ public static partial class GuidedTests
         async Task<IdlePhase?> Phase(string instruction, double start)
         {
             var rpm = new List<double>(); var target = new List<double>(); var t1 = new List<double>(); var t2 = new List<double>();
-            var rough = new double[8]; var roughN = new int[8];
+            var rough = new double[EngineSignals.MostCylinders]; var roughN = new int[EngineSignals.MostCylinders];
             for (var tick = 0; tick < phaseTicks; tick++)
             {
                 var v = await Read(instruction, CoreText.F($"{v0(rpm)}measuring ({tick + 1}/{phaseTicks})"), start + 0.5 * tick / phaseTicks);
@@ -180,14 +185,16 @@ public static partial class GuidedTests
                 if (v.TryGetValue("idle_target", out var it)) target.Add(it);
                 if (v.TryGetValue("stft1", out var s1) && v.TryGetValue("ltft1", out var l1)) t1.Add(s1 + l1);
                 if (v.TryGetValue("stft2", out var s2) && v.TryGetValue("ltft2", out var l2)) t2.Add(s2 + l2);
-                for (var c = 0; c < 8; c++) if (v.TryGetValue($"rough{c + 1}", out var d)) { rough[c] += Math.Abs(d); roughN[c]++; }
+                for (var c = 0; c < rough.Length; c++) if (v.TryGetValue($"rough{c + 1}", out var d)) { rough[c] += Math.Abs(d); roughN[c]++; }
                 await Wait(speed, ct);
             }
             if (rpm.Count < phaseTicks / 2) return null;
+            // Zero every time is a cylinder the engine doesn't have.
+            var fitted = Enumerable.Range(0, rough.Length).Where(c => rough[c] > 0).ToList();
             return new IdlePhase
             {
                 Rpm = rpm, Target = target.Count > 0 ? target.Average() : null,
-                Roughness = Enumerable.Range(0, 8).Where(c => roughN[c] > 0).Select(c => rough[c] / roughN[c]).ToList(),
+                Roughness = fitted.Select(c => rough[c] / roughN[c]).ToList(), Cylinders = fitted.Select(c => c + 1).ToList(), Doubtful = RoughnessRatio.Doubtful(signals),
                 Trim1 = t1.Count > 0 ? t1.Average() : null, Trim2 = t2.Count > 0 ? t2.Average() : null,
             };
             static string v0(List<double> r) => r.Count > 0 ? CoreText.F($"{r[^1]:0} rpm: ") : "";
