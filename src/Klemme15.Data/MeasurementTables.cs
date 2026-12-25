@@ -55,7 +55,7 @@ public sealed class MeasurementTables(string folder) : IMeasurementTables
                 }
             }
             catch (Exception) { list.Clear(); }   // a damaged file must never break a session
-            return _cache[variant] = list;
+            return _cache[variant] = MeasurementNames.Repair(list);
         }
     }
 

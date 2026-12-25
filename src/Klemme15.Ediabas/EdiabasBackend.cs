@@ -530,12 +530,7 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
             args = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             try
             {
-                foreach (var row in await RunJobAsync(sgbd, "_TABLE", "MESSWERTETAB", ct))
-                {
-                    var arg = row.FirstOrDefault(kv => kv.Key.Equals("ARG", StringComparison.OrdinalIgnoreCase)).Value;
-                    var result = row.FirstOrDefault(kv => kv.Key.Equals("RESULTNAME", StringComparison.OrdinalIgnoreCase)).Value;
-                    if (!string.IsNullOrWhiteSpace(arg) && arg != "-" && !string.IsNullOrWhiteSpace(result)) args.TryAdd(result.Trim(), arg.Trim());
-                }
+                args = MeasurementNames.Arguments(await RunJobAsync(sgbd, "_TABLE", "MESSWERTETAB", ct));
             }
             catch (DiagnosticException) { /* no measurement table in this file */ }
             lock (_measurementArgs) _measurementArgs[sgbd] = args;

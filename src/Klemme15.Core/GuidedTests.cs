@@ -81,10 +81,23 @@ public static class GuidedAnalysis
             CoreText.T("Not bad enough to point at one cause. Run the test again after a drive; if it keeps getting worse, look at the most common causes for lean (vacuum leaks) or rich (purge valve, injectors)."));
     }
 
+    /// <summary>
+    /// No VANOS can turn a camshaft this far (crankshaft degrees). When target and actual are further apart than this,
+    /// the two values don't belong together, and nothing can be said about the parts.
+    /// </summary>
+    public const double ImpossibleVanosDeviation = 90;
+
+    public static bool VanosReadingsFit(IReadOnlyList<(double Target, double Actual)> samples) =>
+        samples.Average(s => Math.Abs(s.Target - s.Actual)) <= ImpossibleVanosDeviation;
+
     /// <param name="samples">Pairs of (target, actual) camshaft angles.</param>
     public static TestFinding Vanos(string cam, IReadOnlyList<(double Target, double Actual)> samples)
     {
         if (samples.Count < 3) return new(TestSeverity.Unknown, CoreText.F($"{cam} VANOS: not enough readings"), CoreText.T("The engine computer didn't report target and actual positions often enough."));
+        double target = samples.Average(s => s.Target), actual = samples.Average(s => s.Actual);
+        if (!VanosReadingsFit(samples))
+            return new(TestSeverity.Unknown, CoreText.F($"{cam} VANOS: the readings don't fit together"),
+                CoreText.F($"Target {target:0.0}°, actual {actual:0.0}°. No VANOS can be that far off, so Klemme15 is probably reading the wrong value on this engine computer. This says nothing about your VANOS: don't replace parts because of it. Please open an issue on GitHub and attach a saved log."));
         var errors = samples.Select(s => Math.Abs(s.Target - s.Actual)).ToList();
         var mean = errors.Average();
         var worst = errors.Max();
@@ -365,8 +378,8 @@ public static partial class GuidedTests
         if (intake.Count > 0) findings.Add(GuidedAnalysis.Vanos(CoreText.T("Intake"), intake));
         if (exhaust.Count > 0) findings.Add(GuidedAnalysis.Vanos(CoreText.T("Exhaust"), exhaust));
         var values = new List<KeyValuePair<string, double>>();
-        if (intake.Count > 0) values.Add(new(CoreText.T("Intake average deviation"), intake.Average(s => Math.Abs(s.Item1 - s.Item2))));
-        if (exhaust.Count > 0) values.Add(new(CoreText.T("Exhaust average deviation"), exhaust.Average(s => Math.Abs(s.Item1 - s.Item2))));
+        if (intake.Count > 0 && GuidedAnalysis.VanosReadingsFit(intake)) values.Add(new(CoreText.T("Intake average deviation"), intake.Average(s => Math.Abs(s.Item1 - s.Item2))));
+        if (exhaust.Count > 0 && GuidedAnalysis.VanosReadingsFit(exhaust)) values.Add(new(CoreText.T("Exhaust average deviation"), exhaust.Average(s => Math.Abs(s.Item1 - s.Item2))));
         return new TestReport(findings, values, "°") { Traces = graph.Snapshot() };
     }
 

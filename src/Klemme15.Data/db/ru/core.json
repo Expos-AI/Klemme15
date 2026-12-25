@@ -118,6 +118,8 @@
  "Not bad enough to point at one cause. Run the test again after a drive; if it keeps getting worse, look at the most common causes for lean (vacuum leaks) or rich (purge valve, injectors).": "Отклонение недостаточно, чтобы указать на одну причину. Повторите тест после поездки; если становится хуже, проверьте самые частые причины бедной (подсос воздуха) или богатой смеси (клапан продувки адсорбера, форсунки).",
  "{0} VANOS: not enough readings": "VANOS ({0}): мало показаний",
  "The engine computer didn't report target and actual positions often enough.": "Блок управления двигателем слишком редко сообщал целевое и фактическое положение.",
+ "{0} VANOS: the readings don't fit together": "VANOS ({0}): показания не соответствуют друг другу",
+ "Target {0:0.0}°, actual {1:0.0}°. No VANOS can be that far off, so Klemme15 is probably reading the wrong value on this engine computer. This says nothing about your VANOS: don't replace parts because of it. Please open an issue on GitHub and attach a saved log.": "Целевое {0:0.0}°, фактическое {1:0.0}°. Ни один VANOS не может отклониться так сильно, поэтому Klemme15, вероятно, читает не то значение из этого блока управления двигателем. О вашем VANOS это ничего не говорит: не меняйте из-за этого детали. Пожалуйста, создайте Issue на GitHub и приложите сохраненный журнал.",
  "Average deviation {0:0.0}°, worst {1:0.0}°, target moved {2:0.0}° during the test.": "Среднее отклонение {0:0.0}°, наибольшее {1:0.0}°, цель за время теста сместилась на {2:0.0}°.",
  "{0} VANOS follows its target": "VANOS ({0}) следует за целевым положением",
  "{0} VANOS lags a little": "VANOS ({0}) немного отстает",

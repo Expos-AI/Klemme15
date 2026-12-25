@@ -2,6 +2,12 @@
 
 Every Klemme15 release, newest first. The downloads are on the [Releases page](https://github.com/Expos-AI/Klemme15/releases).
 
+## 0.99.81
+
+- Fixed: on an N54 or N43 with the MSD80 engine computer, and on an N45, the VANOS test compared the exhaust camshaft with the intake camshaft's target. It could say the exhaust VANOS was far off when it wasn't, so if you got that result, run the test again before you buy parts. Engine readings you've already downloaded are corrected too, with nothing to download again. Thanks to [gitickle](https://github.com/gitickle) for tracking it down on a 135i ([#50](https://github.com/Expos-AI/Klemme15/issues/50)).
+- If target and actual are further apart than any VANOS can move, the test now says the readings don't fit together instead of naming a part.
+- Under readings and live data, the exhaust camshaft's target now shows the right value on those engine computers. The intake one is listed separately, as STAT_0x581B_WERT.
+
 ## 0.99.80
 
 - Update Klemme15 with one click on Windows and Linux. When a newer version is out, press **Update now**: Klemme15 downloads it from GitHub, checks it against the checksum published with the release, and asks you to restart. The new version then takes the old one's place in the same folder. Your settings, cars and history are kept, and so is anything else you put in that folder.
