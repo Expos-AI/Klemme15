@@ -16,7 +16,7 @@
 </p>
 
 <p align="center"><a href="https://expos-ai.github.io/Klemme15/#download"><b>Download for Windows, macOS or Linux</b></a><br>
-<a href="https://expos-ai.github.io/Klemme15/">Website</a> &nbsp; <a href="https://expos-ai.github.io/Klemme15/de/">Auf Deutsch</a> &nbsp; <a href="#will-it-work-on-my-car">Supported cars</a> &nbsp; <a href="https://expos-ai.github.io/Klemme15/fault-codes/">Fault code lookup</a> &nbsp; <a href="#quick-start">Quick start</a> &nbsp; <a href="docs/BETA.md">Tester guide</a></p>
+<a href="https://expos-ai.github.io/Klemme15/">Website</a> &nbsp; <a href="https://expos-ai.github.io/Klemme15/de/">Auf Deutsch</a> &nbsp; <a href="https://expos-ai.github.io/Klemme15/bg/">На български</a> &nbsp; <a href="https://expos-ai.github.io/Klemme15/ru/">На русском</a> &nbsp; <a href="#will-it-work-on-my-car">Supported cars</a> &nbsp; <a href="https://expos-ai.github.io/Klemme15/fault-codes/">Fault code lookup</a> &nbsp; <a href="#quick-start">Quick start</a> &nbsp; <a href="docs/BETA.md">Tester guide</a></p>
 
 <p align="center">No ads, kept going by owners and shops like <a href="#supporters">RPM Motorsport</a>.<br><a href="https://github.com/sponsors/Expos-AI"><b>Sponsor Klemme15</b></a> or <a href="https://paypal.me/KindricC"><b>leave a tip with PayPal</b></a></p>
 

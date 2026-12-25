@@ -41,6 +41,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - E46-era engine computers' own faults over DS2, and the MS42's live values, which behave as they should in a log from a running engine (still to be compared with the gauges); a reminder to switch the engine off before clearing its faults; baselines from your own DS2 logs (ignition timing and voltage).
 - K-line modules' faults without BMW files: every E46-era module's fault memory read page by page, the airbag included; layouts checked on six modules, the rest marked unconfirmed (pending confirmation on a car); the airbag module's two versions (MRS3 and MRS4) told apart by part number, with the MRS3's codes checked against a shop report, and whether its circuit faults are active now (unconfirmed).
 - Fewer dead ends: on K-line cars the quick test says when only the engine and gearbox answered (the cable's pins 7 and 8); Check cable says when it ran; troubleshooting guides open the service function they mention; every build opens the app on Linux, Windows and macOS to catch a crash at startup.
+- The website in Bulgarian and Russian, next to English and German: the main page, the fault code lookup and the page about reading an E46 on a Mac.
 - The app in German: every page, button and message, following the computer's language with a switch in the Garage that works without a restart, and every text kept in string tables ([how](TRANSLATING.md)). Asked for in #40.
 - The module database in German: every fault meaning and tip, module name, Check Control message, guide, check, symptom, guided test text and service description, kept next to the sourced English, with BMW's own German wording first where your files have it.
 - The guided tests, their results, the quick test's explanations, the health history, the safety notice, the buying check, the battery drain finder and the reports in German.
@@ -64,7 +65,6 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - More normal values next to live data, each from a published source: idle speed, ignition timing and oil temperature where BMW gives them, and other engines.
 - German for the command-line tool, and a German-speaking mechanic reading through the texts.
 - Bulgarian and Russian out of beta, once someone who speaks them and knows cars has read them through.
-- The website in Bulgarian and Russian.
 
 ## Later
 

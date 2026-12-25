@@ -56,6 +56,8 @@
 
     /* Headings: the wide cut of the same family, set tight. Body stays at normal width. */
     h1, h2, h3 { font-stretch: 125%; font-weight: 800; letter-spacing: -0.01em; margin: 0; line-height: 1.04; }
+    h1, h2, h3 { overflow-wrap: anywhere; }
+    @media (max-width: 560px) { h1, h2, h3 { hyphens: auto; } }
     h1 { font-size: clamp(38px, 5.4vw, 66px); }
     h2 { font-size: clamp(30px, 4vw, 50px); margin-bottom: 18px; }
     h3 { font-size: 21px; line-height: 1.2; margin-bottom: 6px; }
@@ -73,7 +75,8 @@
     .bar nav a { color: var(--ink); text-decoration: none; padding: 6px 0; }
     .bar nav a:hover { text-decoration: underline; }
     .bar .get { font-weight: 700; color: var(--wire15); }
-    @media (max-width: 760px) { .bar nav .wide-only { display: none; } .bar .wrap { gap: 12px; } }
+    @media (max-width: 1100px) { .bar nav .wide-only { display: none; } }
+    @media (max-width: 760px) { .bar { position: static; } .bar .wrap { gap: 0 12px; padding-top: 8px; padding-bottom: 4px; } }
 
     /* Hero: what the name means, as the diagram it comes from */
     .hero { padding: 48px 0 56px; }
@@ -263,6 +266,8 @@
   </style>
   <link rel="alternate" hreflang="en" href="https://expos-ai.github.io/Klemme15/">
   <link rel="alternate" hreflang="de" href="https://expos-ai.github.io/Klemme15/de/">
+  <link rel="alternate" hreflang="bg" href="https://expos-ai.github.io/Klemme15/bg/">
+  <link rel="alternate" hreflang="ru" href="https://expos-ai.github.io/Klemme15/ru/">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -274,7 +279,9 @@
   "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
   "inLanguage": [
     "en",
-    "de"
+    "de",
+    "bg",
+    "ru"
   ],
   "isAccessibleForFree": true,
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
@@ -302,6 +309,8 @@
         <a href="fault-codes/">Fault codes</a>
         <a href="#start" class="wide-only">Getting started</a>
         <a href="de/" class="lang" lang="de" hreflang="de">Deutsch</a>
+        <a href="bg/" class="lang" lang="bg" hreflang="bg">Български</a>
+        <a href="ru/" class="lang" lang="ru" hreflang="ru">Русский</a>
         <a href="#download" class="get">Download</a>
       </nav>
     </div>
@@ -712,6 +721,8 @@
         <a href="https://github.com/Expos-AI/Klemme15/blob/main/LICENSE">License</a>
         <a href="#support">Support the project</a>
         <a href="de/" lang="de" hreflang="de">Deutsch</a>
+        <a href="bg/" lang="bg" hreflang="bg">Български</a>
+        <a href="ru/" lang="ru" hreflang="ru">Русский</a>
       </nav>
       <p>Copyright © 2026 Kindric Castro. GPL-3.0. Klemme15 is an independent open-source project, not affiliated with or endorsed by BMW AG. BMW is a trademark of BMW AG.</p>
     </div>

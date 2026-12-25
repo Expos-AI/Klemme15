@@ -2,10 +2,10 @@
 # Klemme15: open-source BMW diagnostics
 # Copyright (C) 2026 Kindric Castro
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Writes the website's fault code pages (docs/fault-codes, docs/de/fault-codes) and docs/sitemap.xml.
+"""Writes the website's fault code pages (docs/fault-codes and the same folder under de, bg and ru) and docs/sitemap.xml.
 
-The pages hold the same meanings as the app, from src/Klemme15.Data/db/bmw-codes.json and its German texts. Run it after
-changing either file; DocsTests fails when the pages and the data differ.
+The pages hold the same meanings as the app, from src/Klemme15.Data/db/bmw-codes.json and its translations. Run it after
+changing any of those files; DocsTests fails when the pages and the data differ.
 
     python scripts/build-code-pages.py
 """
@@ -26,8 +26,12 @@ def load(*path):
 
 CODES = load("bmw-codes.json")["modules"]
 NAMES = {m["id"]: m["name"] for m in load("modules.json")["modules"]}
-DE_CODES = load("de", "bmw-codes.json")
-DE_NAMES = load("de", "modules.json")
+LANGUAGES = {"en": "English", "de": "Deutsch", "bg": "Български", "ru": "Русский"}
+SAY = {lang: load(lang, "bmw-codes.json") for lang in LANGUAGES if lang != "en"}
+SAY_NAME = {lang: load(lang, "modules.json") for lang in LANGUAGES if lang != "en"}
+
+# Archivo has no Cyrillic letters. Sofia Sans, the app's own font for these languages, has both Russian and Bulgarian shapes.
+FONTS = {lang: ("Sofia Sans", "Sofia+Sans:wght@400..800") if lang in ("bg", "ru") else ("Archivo", "Archivo:wdth,wght@75..125,400..800") for lang in LANGUAGES}
 
 # The older modules reuse every number, so each version gets its own section, under the name owners know it by.
 VERSIONS = {
@@ -62,7 +66,7 @@ T = {
         "about_text": 'These meanings are written in our own words from public sources, and most haven\'t been confirmed on a real car. A code says what a module noticed, not which part to buy, so test before you replace anything. <a href="{repo}/blob/main/docs/FAULT-DATA.md">Where the meanings come from</a>, and the <a href="{repo}/blob/main/src/Klemme15.Data/db/bmw-codes.json">data with the sources of every code</a>.',
         "wrong": 'Is one wrong or missing? <a href="{repo}/issues/new/choose">Tell us</a>, with your car and engine.',
         "legal": "Copyright © 2026 Kindric Castro. GPL-3.0. Klemme15 is an independent open-source project, not affiliated with or endorsed by BMW AG. BMW is a trademark of BMW AG.",
-        "nav": "Main", "other": "Deutsch", "src": "Source code", "support": "Help keep it going",
+        "nav": "Main", "download": "Download", "src": "Source code", "support": "Help keep it going",
     },
     "de": {
         "title": {"new": "BMW-Fehlercodes für E90, E60 und E70 in klaren Worten", "old": "BMW-Fehlercodes für E46 und E39 in klaren Worten"},
@@ -86,7 +90,55 @@ T = {
         "about_text": 'Diese Bedeutungen sind in eigenen Worten nach öffentlichen Quellen geschrieben, und die meisten sind noch nicht an einem echten Auto bestätigt. Ein Code sagt, was ein Steuergerät bemerkt hat, nicht, welches Teil Sie kaufen müssen. Testen Sie also, bevor Sie etwas tauschen. <a href="{repo}/blob/main/docs/FAULT-DATA.md">Woher die Bedeutungen kommen</a> und die <a href="{repo}/blob/main/src/Klemme15.Data/db/bmw-codes.json">Daten mit den Quellen zu jedem Code</a> (beides auf Englisch).',
         "wrong": 'Etwas ist falsch oder fehlt? <a href="{repo}/issues/new/choose">Sagen Sie es uns</a>, mit Auto und Motor.',
         "legal": "Copyright © 2026 Kindric Castro. GPL-3.0. Klemme15 ist ein unabhängiges Open-Source-Projekt, nicht mit der BMW AG verbunden oder von ihr unterstützt. BMW ist eine Marke der BMW AG.",
-        "nav": "Hauptmenü", "other": "English", "src": "Quellcode", "support": "Unterstützen",
+        "nav": "Hauptmenü", "download": "Download", "src": "Quellcode", "support": "Unterstützen",
+    },
+    "bg": {
+        "title": {"new": "Кодове за грешки на BMW E90, E60 и E70 с ясни думи", "old": "Кодове за грешки на BMW E46 и E39 с ясни думи"},
+        "desc": {
+            "new": "{n} кода за грешки на BMW за фамилията E90, E60 и E70, обяснени с ясни думи, с това какво да проверите първо: двигател, DSC, FRM, въздушни възглавници, скоростна кутия и още.",
+            "old": "{n} кода за грешки на BMW за E46, E39 и E53, обяснени с ясни думи: компютрите на двигателя MS42, MS43 и MSS54, въздушни възглавници, основен модул, имобилайзер и скоростна кутия.",
+        },
+        "lede": {
+            "new": "Четиризначните кодове, които BMW от около 2006 г. нататък пази в собствените си модули, например 2A82 или 5E1A. Обикновените OBD четци най-често не ги показват.",
+            "old": "Двузначните кодове в модулите на E46, E39 и E53. Един и същ номер означава различно нещо във всеки модул, дори във всяка версия на модула, затова първо намерете своя модул.",
+        },
+        "tabs": {"new": "E90, E60 и E70 (четиризначни)", "old": "E46 и E39 (двузначни)"},
+        "family": {"E9x": "фамилия E90", "E60": "фамилия E60", "E70": "фамилия E70", "E46": "E46", "E39": "E39"},
+        "label": "Код или дума", "hint": "2A82 или VANOS", "hint_old": "3D или волан", "jump": "Модули",
+        "none": "Тук няма такова нещо. Приложението знае и 2066 стандартни кода OBD-II (тези, които започват с P, B, C или U) и дава на всеки друг код на BMW значение според обхвата на номера му.",
+        "count": "{n} значения", "one": "засега един източник", "engines": "Двигатели: ", "cars": "Коли: ",
+        "read": "Прочетете кодовете на своята кола",
+        "read_text": "Klemme15 е безплатно приложение с отворен код, което чете грешките на всички модули с кабел K+DCAN и показва тези значения до тях, с упътвания и тестове. Без профил, без реклами.",
+        "get": "Вземете Klemme15", "home": "bg/", "cars_link": "Ще работи ли с моята кола?",
+        "about": "Добре е да знаете",
+        "about_text": 'Тези значения са написани с наши думи по публични източници и повечето още не са потвърдени на истинска кола. Кодът казва какво е забелязал един модул, а не коя част да купите, затова тествайте, преди да смените нещо. <a href="{repo}/blob/main/docs/FAULT-DATA.md">Откъде идват значенията</a> и <a href="{repo}/blob/main/src/Klemme15.Data/db/bmw-codes.json">данните с източниците за всеки код</a> (и двете на английски).',
+        "wrong": 'Нещо е грешно или липсва? <a href="{repo}/issues/new/choose">Кажете ни</a>, с колата и двигателя си.',
+        "legal": "Copyright © 2026 Kindric Castro. GPL-3.0. Klemme15 е независим проект с отворен код, който не е свързан с BMW AG и не е одобрен от нея. BMW е търговска марка на BMW AG.",
+        "nav": "Главно меню", "download": "Изтегляне", "src": "Изходен код", "support": "Помогнете и вие",
+    },
+    "ru": {
+        "title": {"new": "Коды ошибок BMW E90, E60 и E70 простыми словами", "old": "Коды ошибок BMW E46 и E39 простыми словами"},
+        "desc": {
+            "new": "Коды ошибок BMW ({n}) для семейства E90, E60 и E70 простыми словами и что проверить сначала: двигатель, DSC, FRM, подушки безопасности, коробка передач и другое.",
+            "old": "Коды ошибок BMW ({n}) для E46, E39 и E53 простыми словами: блоки управления двигателем MS42, MS43 и MSS54, подушки безопасности, основной блок кузова, иммобилайзер и коробка передач.",
+        },
+        "lede": {
+            "new": "Четырехзначные коды, которые BMW примерно с 2006 года хранит в собственных блоках, например 2A82 или 5E1A. Обычные сканеры OBD чаще всего их не показывают.",
+            "old": "Двузначные коды в блоках E46, E39 и E53. Один и тот же номер означает разное в каждом блоке и даже в каждой версии блока, поэтому сначала найдите свой блок.",
+        },
+        "tabs": {"new": "E90, E60 и E70 (четырехзначные)", "old": "E46 и E39 (двузначные)"},
+        "family": {"E9x": "семейство E90", "E60": "семейство E60", "E70": "семейство E70", "E46": "E46", "E39": "E39"},
+        "label": "Код или слово", "hint": "2A82 или VANOS", "hint_old": "3D или термостат", "jump": "Блоки",
+        "none": "Здесь такого нет. Приложение знает и 2066 стандартных кодов OBD-II (те, что начинаются с P, B, C или U) и дает любому другому коду BMW значение по диапазону его номера.",
+        "count": "Значений: {n}", "one": "пока один источник", "engines": "Двигатели: ", "cars": "Машины: ",
+        "read": "Прочитайте коды своей машины",
+        "read_text": "Klemme15 - бесплатное приложение с открытым кодом, которое читает ошибки всех блоков через кабель K+DCAN и показывает рядом эти значения, с инструкциями и тестами. Без учетной записи, без рекламы.",
+        "get": "Скачать Klemme15", "home": "ru/", "cars_link": "Подойдет ли она к моей машине?",
+        "about": "Полезно знать",
+        "about_text": 'Эти значения написаны своими словами по открытым источникам, и большинство еще не подтверждено на настоящей машине. Код говорит, что заметил блок, а не какую деталь покупать, поэтому проверяйте, прежде чем что-то менять. <a href="{repo}/blob/main/docs/FAULT-DATA.md">Откуда взяты значения</a> и <a href="{repo}/blob/main/src/Klemme15.Data/db/bmw-codes.json">данные с источниками каждого кода</a> (все на английском).',
+        "wrong": 'Что-то неверно или отсутствует? <a href="{repo}/issues/new/choose">Напишите нам</a>, указав машину и двигатель.',
+        "legal": "Copyright © 2026 Kindric Castro. GPL-3.0. Klemme15 - независимый проект с открытым кодом, не связанный с BMW AG и не одобренный ею. BMW - товарный знак BMW AG.",
+        "nav": "Главное меню", "download": "Скачать", "src": "Исходный код", "support": "Помочь проекту",
     },
 }
 
@@ -103,13 +155,15 @@ CSS = """
     h1, h2 { font-stretch: 125%; font-weight: 800; letter-spacing: -0.01em; line-height: 1.08; margin: 0; }
     h1 { font-size: clamp(34px, 5vw, 60px); max-width: 18ch; }
     h2 { font-size: clamp(23px, 2.6vw, 30px); }
+    h1, h2, p, .jump a { overflow-wrap: anywhere; }
+    @media (max-width: 560px) { h1, h2, p, .jump a { hyphens: auto; } }
     p { margin: 0 0 1em; max-width: 70ch; }
     .lede { font-size: 20px; color: var(--ink-soft); margin-top: 18px; }
     .small { font-size: 15px; color: var(--ink-soft); }
     header { border-bottom: 2px solid var(--ink); }
     header .wrap { display: flex; align-items: center; gap: 10px 24px; min-height: 58px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-stretch: 125%; font-weight: 800; font-size: 20px; }
-    header nav { margin-left: auto; display: flex; gap: 20px; font-size: 16px; }
+    header nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 16px; }
     header nav a { color: var(--ink); text-decoration: none; padding: 6px 0; }
     header nav a.get { color: var(--wire15); font-weight: 700; }
     .top { padding-top: 48px; padding-bottom: 26px; }
@@ -194,11 +248,14 @@ def sections(kind):
 
 def page(kind, lang):
     t = T[lang]
-    say = (lambda s: s) if lang == "en" else (lambda s: DE_CODES[s])
-    name = (lambda s: s) if lang == "en" else (lambda s: DE_NAMES.get(s, s))
+    say = (lambda s: s) if lang == "en" else (lambda s: SAY[lang][s])
+    name = (lambda s: s) if lang == "en" else (lambda s: SAY_NAME[lang].get(s, s))
     file = {"new": "", "old": "e46.html"}[kind]
     up = "../" if lang == "en" else "../../"
-    here, there = SITE + t["home"] + "fault-codes/" + file, ("../de/fault-codes/" if lang == "en" else "../../fault-codes/") + file
+    here = SITE + t["home"] + "fault-codes/" + file
+    others = "".join(f'<a href="{up}{T[o]["home"]}fault-codes/{file}" lang="{o}" hreflang="{o}">{name_of}</a>' for o, name_of in LANGUAGES.items() if o != lang)
+    alternates = "\n".join(f'  <link rel="alternate" hreflang="{o}" href="{SITE}{T[o]["home"]}fault-codes/{file}">' for o in LANGUAGES)
+    font, font_url = FONTS[lang]
     jump, body, total = [], [], 0
     for anchor, module, version, codes in sections(kind):
         title = name(NAMES[module]) + ", " + (VERSIONS[version][0] if version else t["family"][module.split(".")[0]])
@@ -219,7 +276,6 @@ def page(kind, lang):
         body.append("    </section>")
     title, desc = t["title"][kind], t["desc"][kind].format(n=total)
     tabs = "".join(f'<a href="{("./" if k == "new" else "e46.html")}"{" aria-current=" + chr(34) + "page" + chr(34) if k == kind else ""}>{t["tabs"][k]}</a>' for k in ("new", "old"))
-    other = "de" if lang == "en" else "en"
     out = f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -229,8 +285,7 @@ def page(kind, lang):
   <title>{title} | Klemme15</title>
   <meta name="description" content="{esc(desc)}">
   <link rel="canonical" href="{here}">
-  <link rel="alternate" hreflang="en" href="{SITE}fault-codes/{file}">
-  <link rel="alternate" hreflang="de" href="{SITE}de/fault-codes/{file}">
+{alternates}
   <meta property="og:type" content="website">
   <meta property="og:url" content="{here}">
   <meta property="og:title" content="{title}">
@@ -241,14 +296,14 @@ def page(kind, lang):
   <link rel="icon" href="{up}brand/klemme15-icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>{CSS}  </style>
+  <link href="https://fonts.googleapis.com/css2?family={font_url}&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>{CSS.replace('Archivo', font)}  </style>
 </head>
 <body>
   <header>
     <div class="wrap">
       <a class="brand" href="../"><img src="{up}brand/klemme15-icon.svg" alt="" width="30" height="30">Klemme15</a>
-      <nav aria-label="{t["nav"]}"><a href="{there}" lang="{other}" hreflang="{other}">{t["other"]}</a><a class="get" href="../#download">Download</a></nav>
+      <nav aria-label="{t["nav"]}">{others}<a class="get" href="../#download">{t["download"]}</a></nav>
     </div>
   </header>
   <main>
@@ -293,13 +348,10 @@ for language in T:
     for which in ("new", "old"):
         page(which, language)
 
-urls = "".join(
-    f"""  <url>
-    <loc>{SITE}{home}{path}</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="{SITE}{path}"/>
-    <xhtml:link rel="alternate" hreflang="de" href="{SITE}de/{path}"/>
-  </url>
-""" for path in ("", "fault-codes/", "fault-codes/e46.html", "e46-mac.html") for home in ("", "de/"))
+urls = ""
+for path in ("", "fault-codes/", "fault-codes/e46.html", "e46-mac.html"):
+    alternates = "".join(f'    <xhtml:link rel="alternate" hreflang="{o}" href="{SITE}{T[o]["home"]}{path}"/>\n' for o in LANGUAGES)
+    urls += "".join(f"  <url>\n    <loc>{SITE}{T[o]['home']}{path}</loc>\n{alternates}  </url>\n" for o in LANGUAGES)
 (DOCS / "sitemap.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {urls}</urlset>

@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Klemme15: бесплатная диагностика для старых BMW</title>
+  <meta name="description" content="Бесплатная диагностика с открытым кодом для старых BMW (E46, семейство E90 и другие) с кабелем K+DCAN, без интернета. Прочитайте ошибки каждого блока и предупреждения на панели простыми словами, на русском, английском, немецком или болгарском, проводите тесты с графиками и сервисные операции, сохраняйте копию кодировок.">
+  <link rel="canonical" href="https://expos-ai.github.io/Klemme15/ru/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://expos-ai.github.io/Klemme15/ru/">
+  <meta property="og:title" content="Klemme15: бесплатная диагностика для старых BMW">
+  <meta property="og:description" content="Бесплатно и с открытым кодом. Прочитайте, поймите и проверьте свой BMW E-серии с кабелем K+DCAN и собственным ноутбуком.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/Expos-AI/Klemme15/main/docs/brand/klemme15-social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#EDEFEA">
+  <link rel="icon" href="../brand/klemme15-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /*
+      The look of a wiring diagram page: printed paper, blue-black linework, and the wire colours BMW draws its
+      terminals in. Green is terminal 15 (live with the key on), the one the app is named after; red is terminal 30
+      (the battery, always live), used only for the things Klemme15 never does.
+    */
+    :root {
+      --paper: #EDEFEA;
+      --paper-deep: #E1E5DD;
+      --ink: #14233A;
+      --ink-soft: #4B576A;
+      --rule: #B9C0BC;
+      --wire15: #1D7546;
+      --wire15-pale: #D5E7DA;
+      --wire30: #B3261E;
+      --screen: #0E141B;
+      --max: 1180px;
+      --text: 66ch;
+      --wide: "Sofia Sans", system-ui, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: var(--wide); font-stretch: 100%; font-size: 18px; line-height: 1.55;
+      -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums;
+    }
+    a { color: var(--wire15); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    img, video, svg { max-width: 100%; display: block; }
+    :focus-visible { outline: 3px solid var(--wire15); outline-offset: 3px; }
+    code, kbd { font-family: var(--mono); font-size: 0.88em; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Headings: the wide cut of the same family, set tight. Body stays at normal width. */
+    h1, h2, h3 { font-stretch: 125%; font-weight: 800; letter-spacing: -0.01em; margin: 0; line-height: 1.04; }
+    h1, h2, h3 { overflow-wrap: anywhere; }
+    @media (max-width: 560px) { h1, h2, h3 { hyphens: auto; } }
+    h1 { font-size: clamp(38px, 5.4vw, 66px); }
+    h2 { font-size: clamp(30px, 4vw, 50px); margin-bottom: 18px; }
+    h3 { font-size: 21px; line-height: 1.2; margin-bottom: 6px; }
+    p { margin: 0 0 1em; max-width: var(--text); }
+    .lede { font-size: 21px; color: var(--ink-soft); max-width: 58ch; }
+    .soft { color: var(--ink-soft); }
+    .small { font-size: 15px; color: var(--ink-soft); }
+
+    /* Top bar */
+    .bar { border-bottom: 2px solid var(--ink); background: var(--paper); position: sticky; top: 0; z-index: 10; }
+    .bar .wrap { display: flex; align-items: center; gap: 28px; min-height: 58px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-stretch: 125%; font-weight: 800; font-size: 20px; }
+    .brand img { width: 30px; height: 30px; }
+    .bar nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 16px; }
+    .bar nav a { color: var(--ink); text-decoration: none; padding: 6px 0; }
+    .bar nav a:hover { text-decoration: underline; }
+    .bar .get { font-weight: 700; color: var(--wire15); }
+    @media (max-width: 1100px) { .bar nav .wide-only { display: none; } }
+    @media (max-width: 760px) { .bar { position: static; } .bar .wrap { gap: 0 12px; padding-top: 8px; padding-bottom: 4px; } }
+
+    /* Hero: what the name means, as the diagram it comes from */
+    .hero { padding: 48px 0 56px; }
+    .hero h1 { max-width: 19ch; }
+    .hero .lede { margin-top: 18px; max-width: 74ch; }
+    .hero .diagram { margin-top: 56px; }
+    .diagram { margin: 44px 0 8px; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 34px 0 18px; }
+    .diagram .wide { max-width: 1100px; margin: 0 auto; }
+    .diagram svg { width: 100%; height: auto; }
+    .diagram .tall { display: none; max-width: 360px; }
+    @media (max-width: 700px) { .diagram .wide { display: none; } .diagram .tall { display: block; } }
+    .diagram figcaption { font-size: 15px; color: var(--ink-soft); max-width: 72ch; margin-top: 10px; }
+    .diagram .line { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+    .diagram .wire15 { fill: none; stroke: var(--rule); stroke-width: 5; transition: stroke .5s ease; }
+    .diagram .box { fill: var(--paper); stroke: var(--ink); stroke-width: 2.4; }
+    .diagram .lamp { fill: var(--paper); stroke: var(--ink); stroke-width: 2; transition: fill .3s ease; }
+    .diagram text { font-family: var(--wide); font-stretch: 100%; fill: var(--ink); }
+    .diagram .t { font-size: 16px; font-weight: 600; }
+    .diagram .t.soft { font-weight: 400; fill: var(--ink-soft); }
+    .diagram .tag { fill: var(--paper); stroke-width: 2; }
+    .diagram .tag30 { stroke: var(--wire30); }
+    .diagram .tag15 { stroke: var(--rule); transition: stroke .5s ease; }
+    .diagram.on .tag15 { stroke: var(--wire15); }
+    .diagram .tagt { font-size: 16px; font-weight: 700; }
+    .diagram .term30 { fill: var(--wire30); }
+    .diagram .term15 { fill: var(--ink-soft); transition: fill .5s ease; }
+    .diagram.on .term15 { fill: var(--wire15); }
+    .diagram .lever { transform-box: view-box; transform-origin: 304px 80px; transition: transform .6s cubic-bezier(.3, .8, .3, 1); }
+    .diagram.off .lever { transform: rotate(-28deg); }
+    .diagram .lever-down { transform-origin: 70px 160px; }
+    .diagram.off .lever-down { transform: rotate(28deg); }
+    .diagram.on .wire15 { stroke: var(--wire15); }
+    .diagram.on .lamp { fill: var(--wire15); }
+    .diagram .waiting { fill: var(--ink-soft); font-weight: 400; transition: opacity .3s ease; }
+    .diagram .ready { fill: var(--wire15); font-weight: 700; opacity: 0; transition: opacity .4s ease .6s; }
+    .diagram.on .ready { opacity: 1; }
+    .diagram.on .waiting { opacity: 0; transition-delay: .6s; }
+
+    /* Download */
+    .get-it { display: grid; gap: 12px; margin-top: 26px; }
+    .get-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; }
+    .button {
+      display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; min-height: 54px;
+      background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 700; font-size: 18px;
+      border: 2px solid var(--ink); border-radius: 3px;
+    }
+    .button:hover { background: var(--wire15); border-color: var(--wire15); text-decoration: none; }
+    .scoop { display: flex; align-items: center; gap: 10px; border: 2px solid var(--ink); border-radius: 3px; padding: 6px 6px 6px 14px; min-width: 0; max-width: 100%; flex: 0 1 auto; background: var(--paper); }
+    .scoop code { font-size: 14px; overflow-x: auto; white-space: nowrap; color: var(--ink); min-width: 0; flex: 1 1 auto; }
+    .get-it { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+    .get-row > * { min-width: 0; }
+    .scoop button { font: inherit; font-size: 14px; font-weight: 700; border: 0; background: var(--ink); color: var(--paper); padding: 8px 12px; border-radius: 2px; cursor: pointer; flex: none; }
+    .scoop button:hover { background: var(--wire15); }
+    .get-it .small { margin: 0; max-width: 92ch; }
+
+    .video { max-width: 760px; }
+    .video .screen { display: block; }
+
+    /* Phones: less space around things, no install command for a computer, and the details of each section folded
+       behind a button (the script adds it, so without scripts everything shows). */
+    .fold-button { display: none; }
+    @media (max-width: 760px) {
+      section { padding: 44px 0; }
+      .lede { font-size: 19px; }
+      .scoop, .diagram { display: none; }
+      .shot { margin-top: 28px; }
+      .split, .split.reverse { gap: 22px; }
+      .split > .clip { max-width: 300px; }
+      .cars tr { padding: 10px 0; }
+      .cars td { font-size: 15px; }
+      .fold-button { display: inline-block; margin-top: 14px; font: inherit; font-size: 16px; font-weight: 700; color: var(--ink); background: none; border: 2px solid var(--ink); border-radius: 3px; padding: 9px 16px; cursor: pointer; }
+      .folded { display: none !important; }
+    }
+
+    /* Fault code lookup */
+    .lookup { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin: 26px 0 18px; }
+    .lookup label { font-weight: 700; }
+    .lookup input { font: inherit; font-size: 20px; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 3px; padding: 10px 14px; min-height: 54px; width: 280px; max-width: 100%; }
+    .lookup .button { cursor: pointer; font-family: inherit; }
+
+    /* Sections */
+    section { padding: 80px 0; border-top: 2px solid var(--ink); }
+    section.tint { background: var(--paper-deep); }
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 56px; align-items: start; }
+    .split.reverse { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
+    .split.reverse > :first-child { order: 2; }
+    @media (max-width: 900px) {
+      .split, .split.reverse { grid-template-columns: 1fr; gap: 36px; }
+      .split.reverse > :first-child { order: 0; }
+    }
+
+    /* What each thing does: a term and what it means, like a manual's legend */
+    dl.legend { margin: 28px 0 0; display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); border-top: 1px solid var(--rule); max-width: 820px; }
+    dl.legend dt, dl.legend dd { margin: 0; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+    dl.legend dt { font-weight: 700; padding-right: 22px; line-height: 1.35; }
+    dl.legend dd { color: var(--ink-soft); }
+    dl.legend dd a { white-space: nowrap; }
+    @media (max-width: 640px) {
+      dl.legend { grid-template-columns: 1fr; }
+      dl.legend dt { border-bottom: 0; padding-bottom: 2px; }
+      dl.legend dd { padding-top: 0; }
+    }
+
+    /* App clips: the real screen, in a plain black bezel */
+    .clip { margin: 0; }
+    .split > .clip { position: sticky; top: 84px; }
+    @media (max-width: 900px) { .split > .clip { position: static; max-width: 430px; } }
+    .clip .screen { background: var(--screen); border: 2px solid var(--ink); border-radius: 3px; overflow: hidden; }
+    .clip video, .clip img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+    .clip figcaption { font-size: 14px; color: var(--ink-soft); margin-top: 8px; }
+    .shot { margin: 40px 0 0; }
+    .shot .screen { background: var(--screen); border: 2px solid var(--ink); border-radius: 3px; overflow: hidden; }
+    .shot img { width: 100%; height: auto; }
+    .shot figcaption { font-size: 14px; color: var(--ink-soft); margin-top: 8px; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 360px)); gap: 32px; margin-top: 48px; }
+    @media (max-width: 760px) { .pair { grid-template-columns: 1fr; } }
+
+    /* Will it work on my car: the chassis code is how owners know their car, so it leads */
+    .cars { width: 100%; border-collapse: collapse; margin-top: 30px; }
+    .cars th, .cars td { text-align: left; vertical-align: top; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); }
+    .cars thead th { font-size: 15px; font-weight: 600; color: var(--ink-soft); border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+    .cars tbody th { font-stretch: 125%; font-weight: 800; font-size: 22px; line-height: 1.1; white-space: nowrap; }
+    .cars tbody th span { display: block; font-stretch: 100%; font-weight: 400; font-size: 15px; color: var(--ink-soft); margin-top: 4px; }
+    .cars td { font-size: 16px; }
+    .cars td.years { white-space: nowrap; }
+    .cars .models { color: var(--ink-soft); }
+    .cars .status { min-width: 210px; }
+    .cars .status.good { color: var(--wire15); font-weight: 700; }
+    .switch { display: inline-block; border: 1.5px solid var(--ink); border-radius: 3px; padding: 0 7px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+    @media (max-width: 820px) {
+      .cars thead { display: none; }
+      .cars, .cars tbody, .cars tr, .cars th, .cars td { display: block; width: 100%; }
+      .cars tr { border-bottom: 1px solid var(--rule); padding: 14px 0; }
+      .cars th, .cars td { border: 0; padding: 2px 0; }
+      .cars td.years::before { content: "Годы: "; color: var(--ink-soft); }
+    }
+    .notes { margin: 26px 0 0; padding-left: 20px; max-width: 80ch; color: var(--ink-soft); font-size: 16px; }
+    .notes li { margin-bottom: 8px; }
+    .notes b { color: var(--ink); }
+
+    /* Steps: a real sequence, so they're numbered */
+    ol.steps { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; counter-reset: step; }
+    ol.steps li { counter-increment: step; border-top: 2px solid var(--ink); padding-top: 14px; }
+    ol.steps li::before { content: counter(step); display: block; font-stretch: 125%; font-weight: 800; font-size: 44px; line-height: 1; color: var(--wire15); margin-bottom: 10px; }
+    ol.steps p { color: var(--ink-soft); font-size: 17px; }
+    @media (max-width: 860px) { ol.steps { grid-template-columns: 1fr; gap: 26px; } }
+
+    /* Comparison */
+    .table-scroll { overflow-x: auto; margin-top: 28px; }
+    table.vs { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 16px; }
+    table.vs th, table.vs td { text-align: left; vertical-align: top; padding: 12px 18px 12px 0; border-bottom: 1px solid var(--rule); }
+    table.vs thead th { font-stretch: 125%; font-weight: 800; font-size: 20px; border-bottom: 2px solid var(--ink); }
+    table.vs tbody th { font-weight: 600; width: 34%; }
+    table.vs td { color: var(--ink-soft); width: 33%; }
+    table.vs td.us { color: var(--ink); }
+
+    /* Lines we don't cross: drawn in terminal 30 red */
+    .never { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 30px; border-top: 3px solid var(--wire30); }
+    .never div { padding: 16px 20px 6px 0; }
+    .never b { display: block; font-stretch: 125%; font-weight: 800; font-size: 20px; color: var(--wire30); margin-bottom: 4px; }
+    .never span { color: var(--ink-soft); font-size: 16px; }
+    @media (max-width: 860px) { .never { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .never { grid-template-columns: 1fr; } }
+
+    /* Short points in two columns, no boxes */
+    .points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 56px; margin-top: 30px; max-width: 1000px; }
+    .points div { border-top: 1px solid var(--rule); padding-top: 14px; }
+    .points p { color: var(--ink-soft); font-size: 17px; }
+    @media (max-width: 760px) { .points { grid-template-columns: 1fr; } }
+
+    /* The last call to download */
+    #download h2 { max-width: 18ch; }
+    #download .small { max-width: 80ch; margin: 0 0 8px; }
+
+    footer { border-top: 2px solid var(--ink); padding: 34px 0 48px; font-size: 15px; color: var(--ink-soft); }
+    footer .wrap { display: grid; gap: 16px; }
+    footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+    footer nav a { color: var(--ink); }
+    footer p { max-width: 90ch; margin: 0; }
+      /* What's new: a short list under the download, marked with the terminal 15 rule like the other notes. */
+    .news { margin: 34px 0 0; padding: 2px 0 2px 18px; border-left: 3px solid var(--wire15); max-width: 72ch; }
+    .news p { margin: 0 0 6px; }
+    .news ul { margin: 0; padding-left: 18px; }
+    .news li { margin: 4px 0; }
+    .more { margin-top: 18px; }
+    .bar nav a.lang { font-weight: 600; }
+  </style>
+  <link rel="alternate" hreflang="en" href="https://expos-ai.github.io/Klemme15/">
+  <link rel="alternate" hreflang="de" href="https://expos-ai.github.io/Klemme15/de/">
+  <link rel="alternate" hreflang="bg" href="https://expos-ai.github.io/Klemme15/bg/">
+  <link rel="alternate" hreflang="ru" href="https://expos-ai.github.io/Klemme15/ru/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Klemme15",
+  "url": "https://expos-ai.github.io/Klemme15/ru/",
+  "description": "Бесплатная диагностика с открытым кодом для BMW E-серии. Читает и объясняет ошибки каждого блока через кабель K+DCAN, на Windows, macOS и Linux.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
+  "inLanguage": [
+    "en",
+    "de",
+    "bg",
+    "ru"
+  ],
+  "isAccessibleForFree": true,
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "screenshot": "https://raw.githubusercontent.com/Expos-AI/Klemme15/screenshots/11-e90-325i-vehicle.png",
+  "author": {
+    "@type": "Person",
+    "name": "Kindric Castro"
+  },
+  "sameAs": "https://github.com/Expos-AI/Klemme15"
+}
+  </script>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="../brand/klemme15-icon.svg" alt="" width="30" height="30">Klemme15</a>
+      <nav aria-label="Главное меню">
+        <a href="#cars">Машины</a>
+        <a href="#find" class="wide-only">Что она умеет</a>
+        <a href="fault-codes/">Коды ошибок</a>
+        <a href="#start" class="wide-only">Начало работы</a>
+        <a href="../" class="lang" lang="en" hreflang="en">English</a>
+        <a href="../de/" class="lang" lang="de" hreflang="de">Deutsch</a>
+        <a href="../bg/" class="lang" lang="bg" hreflang="bg">Български</a>
+        <a href="#download" class="get">Скачать</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="wrap">
+        <h1>Бесплатная диагностика для старых BMW на вашем ноутбуке</h1>
+        <p class="lede">Прочитайте ошибки и предупреждения, сохраненные в вашем BMW E-серии, узнайте, что они значат, и проверьте деталь, прежде чем ее покупать. Работает с кабелем K+DCAN, без интернета и без учетной записи, а прочитанное из машины не покидает ваш компьютер.</p>
+
+        <div class="get-it">
+          <div class="get-row">
+            <a class="button" data-download href="https://github.com/Expos-AI/Klemme15/releases">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+              <span data-download-label>Скачать Klemme15</span>
+            </a>
+            <div class="scoop">
+              <code id="scoop">scoop bucket add klemme15 https://github.com/Expos-AI/Klemme15; scoop install klemme15</code>
+              <button type="button" data-copy="scoop">Копировать</button>
+            </div>
+          </div>
+          <p class="small">Для Windows, macOS и Linux, на русском, английском, немецком или болгарском. Бесплатно и с открытым кодом (GPL-3.0). Не связана с BMW AG. Бета-версия, подтверждена на E90 325i 2006 года: <a href="#cars">подойдет ли она к моей машине?</a></p>
+          <p class="small">Без рекламы, держится на поддержке владельцев и мастерских, таких как <a href="#supporters">RPM Motorsport</a>. <a href="#support">Помочь проекту</a>.</p>
+          <p class="small" data-mac-only hidden>Mac с процессором Intel? <a data-intel-mac href="https://github.com/Expos-AI/Klemme15/releases">Скачайте версию для Intel</a>.</p>
+          <p class="small" data-on-phone hidden>Klemme15 работает на ноутбуке (Windows, Mac или Linux), а не на телефоне. Откройте эту страницу на компьютере, чтобы скачать ее.</p>
+        </div>
+
+        <figure class="shot">
+          <div class="screen"><img src="https://raw.githubusercontent.com/Expos-AI/Klemme15/screenshots/11-e90-325i-vehicle.png" alt="Klemme15 после быстрого теста E90 325i: все блоки на виде машины сверху, с их ошибками и сообщениями на панели" width="1440" height="900" fetchpriority="high"></div>
+          <figcaption>После быстрого теста E90 325i: все блоки на виде машины сверху, с их ошибками и сообщениями на панели. Здесь приложение на английском.</figcaption>
+        </figure>
+
+        <figure class="shot video">
+          <a class="screen" href="https://www.youtube.com/watch?v=C7myIZwjTcg"><img src="../media/video.jpg" alt="Видео: Klemme15 на настоящем E90" width="1280" height="720" loading="lazy"></a>
+          <figcaption><a href="https://www.youtube.com/watch?v=C7myIZwjTcg">Klemme15 на собственном E90 автора, рядом с дешевым сканером. Смотрите на YouTube (3:34, на английском).</a></figcaption>
+        </figure>
+
+        <figure class="diagram off" id="diagram">
+          <svg class="wide" viewBox="0 0 1100 190" role="img" aria-labelledby="diagram-title">
+            <title id="diagram-title">Клемма 30, аккумулятор, питает замок зажигания. При включенном зажигании клемма 15 получает питание, блоки машины просыпаются, и Klemme15 может общаться с ними через кабель.</title>
+            <!-- One wire at y 80; every part the same height; every name on one line underneath. -->
+            <line class="line" x1="150" y1="80" x2="304" y2="80"/>
+            <path class="wire15" d="M356 80 H520"/>
+            <path class="wire15" d="M760 80 H920"/>
+            <!-- Battery -->
+            <rect class="box" x="30" y="45" width="120" height="70" rx="4"/>
+            <line class="line" x1="76" y1="62" x2="76" y2="98"/><line class="line" x1="86" y1="70" x2="86" y2="90"/>
+            <line class="line" x1="98" y1="62" x2="98" y2="98"/><line class="line" x1="108" y1="70" x2="108" y2="90"/>
+            <!-- Ignition switch: the lever closes onto the second contact -->
+            <circle cx="304" cy="80" r="5.5" fill="var(--ink)"/>
+            <line class="line lever" x1="304" y1="80" x2="351" y2="80"/>
+            <circle cx="356" cy="80" r="5.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.4"/>
+            <!-- Modules -->
+            <rect class="box" x="520" y="45" width="240" height="70" rx="4"/>
+            <circle class="lamp" cx="572" cy="80" r="10"/><circle class="lamp" cx="606" cy="80" r="10"/><circle class="lamp" cx="640" cy="80" r="10"/>
+            <circle class="lamp" cx="674" cy="80" r="10"/><circle class="lamp" cx="708" cy="80" r="10"/>
+            <!-- Laptop -->
+            <rect class="box" x="920" y="45" width="150" height="70" rx="4"/>
+            <text class="t waiting" x="995" y="85" text-anchor="middle">Ждет</text>
+            <text class="t ready" x="995" y="85" text-anchor="middle">Готова</text>
+            <!-- Wire tags, as a diagram labels its wires -->
+            <rect class="tag tag30" x="207" y="66" width="40" height="28" rx="3"/><text class="tagt term30" x="227" y="85" text-anchor="middle">30</text>
+            <rect class="tag tag15" x="418" y="66" width="40" height="28" rx="3"/><text class="tagt term15" x="438" y="85" text-anchor="middle">15</text>
+            <!-- Names -->
+            <text class="t" x="90" y="148" text-anchor="middle">Аккумулятор</text>
+            <text class="t soft" x="90" y="170" text-anchor="middle">всегда под током</text>
+            <text class="t" x="330" y="148" text-anchor="middle">Замок зажигания</text>
+            <text class="t" x="640" y="148" text-anchor="middle">Блоки машины</text>
+            <text class="t soft" x="640" y="170" text-anchor="middle">под током при зажигании</text>
+            <text class="t" x="840" y="148" text-anchor="middle">Кабель K+DCAN</text>
+            <text class="t" x="995" y="148" text-anchor="middle">Klemme15</text>
+            <text class="t soft" x="995" y="170" text-anchor="middle">на вашем ноутбуке</text>
+          </svg>
+          <svg class="tall" viewBox="0 0 340 520" role="img" aria-labelledby="diagram-title-tall">
+            <title id="diagram-title-tall">Клемма 30, аккумулятор, питает замок зажигания. При включенном зажигании клемма 15 получает питание, блоки машины просыпаются, и Klemme15 может общаться с ними через кабель.</title>
+            <!-- One wire at x 70; every part the same width; names to the right. -->
+            <line class="line" x1="70" y1="90" x2="70" y2="160"/>
+            <path class="wire15" d="M70 206 V290"/>
+            <path class="wire15" d="M70 360 V430"/>
+            <rect class="box" x="20" y="30" width="100" height="60" rx="4"/>
+            <line class="line" x1="50" y1="46" x2="50" y2="74"/><line class="line" x1="60" y1="52" x2="60" y2="68"/>
+            <line class="line" x1="76" y1="46" x2="76" y2="74"/><line class="line" x1="86" y1="52" x2="86" y2="68"/>
+            <circle cx="70" cy="160" r="5.5" fill="var(--ink)"/>
+            <line class="line lever lever-down" x1="70" y1="160" x2="70" y2="201"/>
+            <circle cx="70" cy="206" r="5.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.4"/>
+            <rect class="box" x="20" y="290" width="100" height="70" rx="4"/>
+            <circle class="lamp" cx="45" cy="314" r="8"/><circle class="lamp" cx="70" cy="314" r="8"/><circle class="lamp" cx="95" cy="314" r="8"/>
+            <circle class="lamp" cx="57" cy="338" r="8"/><circle class="lamp" cx="83" cy="338" r="8"/>
+            <rect class="box" x="20" y="430" width="100" height="60" rx="4"/>
+            <text class="t waiting" x="70" y="465" text-anchor="middle">Ждет</text>
+            <text class="t ready" x="70" y="465" text-anchor="middle">Готова</text>
+            <rect class="tag tag30" x="50" y="111" width="40" height="28" rx="3"/><text class="tagt term30" x="70" y="130" text-anchor="middle">30</text>
+            <rect class="tag tag15" x="50" y="234" width="40" height="28" rx="3"/><text class="tagt term15" x="70" y="253" text-anchor="middle">15</text>
+            <text class="t" x="144" y="56">Аккумулятор</text><text class="t soft" x="144" y="78">всегда под током</text>
+            <text class="t" x="144" y="188">Замок зажигания</text>
+            <text class="t" x="144" y="318">Блоки машины</text><text class="t soft" x="144" y="340">под током при зажигании</text>
+            <text class="t" x="144" y="400">Кабель K+DCAN</text>
+            <text class="t" x="144" y="456">Klemme15</text><text class="t soft" x="144" y="478">на вашем ноутбуке</text>
+          </svg>
+          <figcaption><b>Откуда название.</b> Klemme 15 (клемма 15)&nbsp;- так BMW называет провод, на который подается питание, когда вы поворачиваете ключ. В этот момент блоки машины просыпаются и могут сказать, что не так, и тогда Klemme15 делает свою работу.</figcaption>
+        </figure>
+
+        <div class="news" data-news="0.99.80">
+          <p class="small">Недавно появилось:</p>
+          <ul class="small">
+            <li>Обновление одним нажатием на Windows и Linux: Klemme15 скачивает новую версию, проверяет ее и перезапускается с ней (0.99.80).</li>
+            <li>Все приложение на русском (0.99.79) и болгарском (0.99.78), оба перевода в бета-версии.</li>
+            <li>Язык меняется в Гараже без перезапуска. Если машина подключена, Klemme15 сначала спросит (0.99.77).</li>
+            <li>1010 кодов ошибок BMW объяснены без загрузки, четыре новые пошаговые проверки, более строгие проверки безопасности перед кодированием и исправление данных двигателя для машин эпохи E46 на Mac и Linux (0.99.76).</li>
+            <li>Машины с D-CAN, у которых терялись ответы, теперь получают короткую паузу между запросами, а программа для командной строки больше не принимает каждый E9x за 325i (0.99.75).</li>
+          </ul>
+          <p class="small"><a href="https://github.com/Expos-AI/Klemme15/blob/main/CHANGELOG.md">Все изменения</a> (на английском)</p>
+        </div>
+      </div>
+    </div>
+
+    <section id="codes" class="tint">
+      <div class="wrap">
+        <h2>Найдите код ошибки BMW</h2>
+        <p class="lede">Получили код в мастерской или от другого прибора? Введите его и узнайте, что он значит и что проверить в первую очередь. Работает прямо здесь, в браузере.</p>
+        <form class="lookup" data-lookup action="fault-codes/">
+          <label for="code">Код ошибки</label>
+          <input id="code" type="search" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="2A82, 5E1A или 3D">
+          <button class="button" type="submit">Найти</button>
+        </form>
+        <p class="small">Или просмотрите коды <a href="fault-codes/">E90, E60 и E70</a> либо <a href="fault-codes/e46.html">E46 и E39</a>. Коды, которые начинаются с P, B, C или U,&nbsp;- это стандартные коды OBD-II, приложение объясняет и их.</p>
+      </div>
+    </section>
+
+    <section id="cars">
+      <div class="wrap">
+        <h2>Подойдет ли она к моей машине?</h2>
+        <p class="lede">Klemme15 сделана для BMW E-серии. Код кузова указан на наклейке в дверном проеме или в документах на машину (например, 5 серия 2008 года&nbsp;- это E60).</p>
+        <table class="cars">
+          <thead><tr><th scope="col">Кузов</th><th scope="col">Годы</th><th scope="col">Модели</th><th scope="col">Переключатель кабеля</th><th scope="col">Состояние</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">E90/E91/E92/E93<span>3 серия</span></th><td class="years">2006-2013</td><td class="models">316i-335i, 325xi-335xi и xDrive, 335is, 335d, M3, 316d-330d</td><td><span class="switch">D-CAN</span></td><td class="status good">Подтверждена</td></tr>
+            <tr><th scope="row">E81/E82/E87/E88<span>1 серия</span></th><td class="years">2007-2013</td><td class="models">116i-130i, 135i, 135is, 1M, 116d-123d</td><td><span class="switch">D-CAN</span></td><td class="status">Как семейство E90, сейчас подтверждается</td></tr>
+            <tr><th scope="row">E60/E61/E63/E64<span>5 серия, 6 серия</span></th><td class="years">2007-2010</td><td class="models">523i-550i, 525xi-535xi и xDrive, 520d-535d, 630i, 650i, 635d, M5, M6</td><td><span class="switch">D-CAN</span></td><td class="status">Как семейство E90, сейчас подтверждается</td></tr>
+            <tr><th scope="row">E70/E71<span>X5, X6</span></th><td class="years">2007-2014</td><td class="models">X5 3.0si-xDrive50i, xDrive30d-40d, X5 M, X6 35i-50i, 30d-40d, X6 M</td><td><span class="switch">D-CAN</span></td><td class="status">Как семейство E90, сейчас подтверждается</td></tr>
+            <tr><th scope="row">E84<span>X1</span></th><td class="years">2009-2015</td><td class="models">sDrive18i-xDrive35i, 20i, 18d-23d</td><td><span class="switch">D-CAN</span></td><td class="status">Как семейство E90, сейчас подтверждается</td></tr>
+            <tr><th scope="row">E89<span>Z4</span></th><td class="years">2009-2016</td><td class="models">sDrive18i-35is</td><td><span class="switch">D-CAN</span></td><td class="status">Как семейство E90, сейчас подтверждается</td></tr>
+            <tr><th scope="row">E46<span>3 серия</span></th><td class="years">1999-2006</td><td class="models">316i-330xi, 323Ci-330Ci, Compact, M3, 318d-330d</td><td><span class="switch">K-line</span></td><td class="status">Ошибки всех блоков, со значениями и инструкциями для подушек безопасности, основного блока кузова и MS42; подтверждается вместе с владельцами</td></tr>
+            <tr><th scope="row">E39<span>5 серия</span></th><td class="years">1997-2003</td><td class="models">520i-540i, M5, 520d-530d</td><td><span class="switch">K-line</span></td><td class="status">Двигатель и ошибки всех блоков, как на E46, на машине еще не пробовали</td></tr>
+            <tr><th scope="row">E53<span>X5</span></th><td class="years">2000-2006</td><td class="models">3.0i-4.8is, 3.0d</td><td><span class="switch">K-line</span></td><td class="status">Двигатель и ошибки всех блоков, как на E46, на машине еще не пробовали</td></tr>
+            <tr><th scope="row">E85/E86<span>Z4</span></th><td class="years">2003-2008</td><td class="models">2.0i-3.0si, Z4 M</td><td><span class="switch">K-line</span></td><td class="status">Двигатель и ошибки всех блоков, как на E46, на машине еще не пробовали</td></tr>
+            <tr><th scope="row">E83<span>X3</span></th><td class="years">2004-2006</td><td class="models">2.0i-3.0i, 2.0d, 3.0d</td><td><span class="switch">K-line</span></td><td class="status">В разработке: двигатель через OBD-II, ошибки блоков, как на E46, на машине еще не пробовали</td></tr>
+            <tr><th scope="row">E38<span>7 серия</span></th><td class="years">1995-2001</td><td class="models">728i-750iL, 730d</td><td><span class="switch">K-line</span></td><td class="status">Двигатель и ошибки всех блоков, как на E46, на машине еще не пробовали</td></tr>
+            <tr><th scope="row">E36<span>3 серия</span></th><td class="years">1996-1999</td><td class="models">318i-328is, 318ti, M3</td><td><span class="switch">K-line</span></td><td class="status">В разработке: двигатель через OBD-II, ошибки блоков, как на E46, на машине еще не пробовали. <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/E36-BETA.md">Инструкция для тестирования E36</a> (на английском)</td></tr>
+          </tbody>
+        </table>
+        <ul class="notes">
+          <li>Без файлов BMW машины с D-CAN (с 2006 года) дают ошибки всех блоков и сообщения на панели, текущие данные, пошаговые тесты, копии кодировок и регистрацию аккумулятора. Машины с K-line (E46 и старше) дают память ошибок всех блоков, ошибки двигателя и текущие данные. Ваши собственные файлы BMW (режим EDIABAS) добавляют показания всех блоков, больше сервисных функций и тексты ошибок BMW.</li>
+          <li>У E60, E61, E63, E64 и E8x, выпущенных до марта 2007 года, нет D-CAN, и им нужен режим EDIABAS. Машины F- и G-серий (Ethernet) пока не поддерживаются.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="e46" class="tint">
+      <div class="wrap split">
+        <div>
+          <h2>У вас E46?</h2>
+          <p class="lede">В последнее время Klemme15 быстрее всего развивается на E46, благодаря владельцам, которые прислали свои журналы.</p>
+          <dl class="legend">
+            <dt>Все блоки</dt><dd>Подушки безопасности, приборная панель, основной блок кузова, свет, климат-контроль, иммобилайзер и остальные читаются без файлов BMW. Формат ошибок пока подтвержден на шести блоках.</dd>
+            <dt>Названия ошибок подушек безопасности</dt><dd>Klemme15 различает ранние и поздние блоки подушек безопасности и называет их ошибки. Это сверено с отчетом мастерской по настоящей машине.</dd>
+            <dt>Инструкции по ремонту</dt><dd>Для подушек безопасности, стекол, центрального замка, стеклоочистителей и открывания багажника, а для блока управления двигателем MS42&nbsp;- по дросселю, холостому ходу, датчикам и термостату: обычная причина, что проверить сначала и какие значения измерить.</dd>
+            <dt>Ранние двигатели</dt><dd>Блоки управления двигателем MS42 и MS43 дают и собственные коды ошибок BMW, а MS42&nbsp;- еще восемь дополнительных текущих значений.</dd>
+            <dt>На Mac</dt><dd>Скорость K-line, которая нужна E46, работает на macOS, это подтверждено на настоящей машине. <a href="e46-mac.html">E46 на Mac, шаг за шагом</a>.</dd>
+          </dl>
+          <p class="small more">Попробовали на своем E46? <a href="https://github.com/Expos-AI/Klemme15/issues/new?template=beta-report.yml">Отчет о проверке</a> подтвердит результат для всех владельцев такой же машины.</p>
+        </div>
+        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="../media/plain-english.jpg" width="720" height="900" aria-label="Ошибка подушек безопасности E46, объясненная простыми словами, и инструкция к ней"><source src="../media/plain-english.mp4" type="video/mp4"></video></div><figcaption>Ошибка подушек безопасности на демонстрационном E46 330i: что она значит, насколько срочна и что проверить.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="find">
+      <div class="wrap split reverse">
+        <div>
+          <h2>Узнайте, что не так, простыми словами</h2>
+          <p class="lede">Подключите кабель, нажмите одну кнопку, и Klemme15 спросит у каждого блока машины его ошибки, а затем скажет, что значит каждая и нужно ли ее устранять.</p>
+          <dl class="legend">
+            <dt>Быстрый тест</dt><dd>Находит все установленные блоки одним общим запросом, читает номер детали и память ошибок и показывает каждую ошибку на виде машины сверху.</dd>
+            <dt>Каждый код объяснен</dt><dd>Коды BMW, изученные и описанные своими словами, с источниками, все 2066 стандартных кодов OBD-II, а при наличии ваших файлов BMW&nbsp;- и текст BMW именно для вашего блока.</dd>
+            <dt>Сначала важное</dt><dd>Устранить сейчас, стоит проверить или фоновая. Ошибки с одной причиной собраны вместе, чтобы десять кодов не превратились в десять деталей.</dd>
+            <dt>Почему горит треугольник</dt><dd>396 расшифрованных сообщений на панели (Check Control) и их история в самой приборной панели, с пробегом.</dd>
+          </dl>
+          <p class="small more"><a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/FAULT-DATA.md">Откуда взяты значения ошибок</a> (на английском)</p>
+        </div>
+        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="../media/quick-test.jpg" width="720" height="900" aria-label="Быстрый тест: каждый блок загорается на чертеже машины, затем видны его ошибки"><source src="../media/quick-test.mp4" type="video/mp4"></video></div><figcaption>Демонстрационный E90 335i, запись из приложения.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="test" class="tint">
+      <div class="wrap split">
+        <div>
+          <h2>Проверьте деталь, прежде чем ее покупать</h2>
+          <p class="lede">Пошаговые тесты говорят, что делать (холостой ход, держать 2500 об/мин, включить кондиционер), строят график работы двигателя и заканчиваются понятным выводом.</p>
+          <dl class="legend">
+            <dt>Тест топливных коррекций</dt><dd>Бедная смесь на холостом ходу, но нормальная при 2500 об/мин&nbsp;- это подсос воздуха; бедная везде&nbsp;- подача топлива или расходомер воздуха.</dd>
+            <dt>Поиск подсоса воздуха</dt><dd>Измеряет топливные коррекции, просит приподнять крышку маслозаливной горловины и указывает на клапан вентиляции картера или на подсос.</dd>
+            <dt>Начните с симптома</dt><dd>Нет кода? Выберите, что делает машина, и увидите, что она уже сообщает, а затем что проверить и в каком порядке.</dd>
+            <dt>Текущие данные</dt><dd>Графики, запись и воспроизведение, любое значение, которое сообщает блок управления двигателем, и рядом с некоторыми&nbsp;- нормальные значения из опубликованных источников.</dd>
+          </dl>
+          <p class="small more"><a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/LIVE-DATA.md">Подробнее о текущих данных и тестах</a> (на английском)</p>
+        </div>
+        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="../media/tests.jpg" width="720" height="900" aria-label="Тест холостого хода и кондиционера, с графиком и выводом"><source src="../media/tests.mp4" type="video/mp4"></video></div><figcaption>Демонстрационный E82 135i, ускорено, запись из приложения.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="workshop">
+      <div class="wrap split reverse">
+        <div>
+          <h2>Сервисные операции и кодирование, с возможностью вернуть все назад</h2>
+          <p class="lede">Сервисные функции сначала проверяют машину, просят подтвердить каждое условие и выполняют собственную процедуру BMW для вашего блока. Кодирование сначала делает копию и возвращает исходное, если что-то прочиталось обратно неверно.</p>
+          <dl class="legend">
+            <dt>Регистрация аккумулятора</dt><dd>После замены аккумулятора, на большинстве блоков управления двигателем нужен только кабель. Подтверждено на E90.</dd>
+            <dt>Сбросы и калибровки</dt><dd>Напоминания об обслуживании, адаптации, угол поворота руля, прокачка ABS и другое: 78 функций, большинство с вашими файлами BMW, все экспериментальные.</dd>
+            <dt>Кодирование комфорта</dt><dd>Копия, сравнение и восстановление для блоков комфорта на машинах с D-CAN, а также быстрые коды, которые открываются, только когда Klemme15 точно знает, где находится настройка в вашем блоке.</dd>
+            <dt>Блокировка руля</dt><dd>На раннем E90 горит красный руль? Сбросьте счетчики событий блокировки. Ключи и данные иммобилайзера никогда не затрагиваются.</dd>
+          </dl>
+          <p class="small more"><a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/SERVICE-FUNCTIONS.md">Все сервисные функции</a> и <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/CODING.md">как кодирование остается безопасным</a> (на английском)</p>
+        </div>
+        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="../media/service.jpg" width="720" height="900" aria-label="Страница «Сервис» и список функций"><source src="../media/service.mp4" type="video/mp4"></video></div><figcaption>Демонстрационный E90 325i, запись из приложения.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="health" class="tint">
+      <div class="wrap split">
+        <div>
+          <h2>Купите правильную машину и держите ее в порядке</h2>
+          <p class="lede">Каждый быстрый тест оставляет небольшую запись на вашем компьютере, поэтому Klemme15 замечает, что начинает уходить от нормы, раньше, чем это станет ошибкой.</p>
+          <dl class="legend">
+            <dt>Покупаете подержанный BMW?</dt><dd>Сравнивает пробег, который помнит каждый блок, с одометром, так что скрученная приборная панель видна, и отмечает ошибки безопасности и недавно стертые коды.</dd>
+            <dt>Состояние со временем</dt><dd>Аккумулятор, у которого напряжение в покое каждую неделю ниже, топливные коррекции, уходящие в бедную смесь, ошибки, которые все время возвращаются. VIN не сохраняется.</dd>
+            <dt>Садится аккумулятор?</dt><dd>Что записала машина, на сколько дней хватит аккумулятора при таком токе на стоянке и поиск виновной цепи, предохранитель за предохранителем.</dd>
+          </dl>
+        </div>
+        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="../media/buying-check.jpg" width="720" height="900" aria-label="Проверка перед покупкой сравнивает пробег, который помнит каждый блок"><source src="../media/buying-check.mp4" type="video/mp4"></video></div><figcaption>Демонстрационный E70 X5 3.0si, запись из приложения.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="ghost">
+      <div class="wrap split reverse">
+        <div>
+          <h2>Поймайте ошибку, которая появляется лишь иногда</h2>
+          <p class="lede">Скажите, что вы ищете, поезжайте, и Klemme15 сохранит минуту до и после события.</p>
+          <dl class="legend">
+            <dt>Ловец призраков</dt><dd>Пропуск зажигания, провал напряжения, бедная смесь на холостом ходу, перегрев, двигатель заглох. Когда это случается, Klemme15 сохраняет снимок, а при пропуске называет цилиндр.</dd>
+            <dt>Проверенные эталоны</dt><dd>Диапазон исправного двигателя за вашей записью и строка о том, где ваш двигатель из него выходит.</dd>
+          </dl>
+        </div>
+        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="../media/ghost-hunter.jpg" width="720" height="900" aria-label="Ловец призраков ждет заданного условия и сохраняет момент"><source src="../media/ghost-hunter.mp4" type="video/mp4"></video></div><figcaption>Демонстрационный E39 540i, ускорено, запись из приложения.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="share" class="tint">
+      <div class="wrap split">
+        <div>
+          <h2>Получите помощь от кого угодно и где угодно</h2>
+          <p class="lede">Отправьте один файл вместо списка кодов. Тот, кто вам помогает, откроет вашу машину только для чтения, с вашей заметкой сверху и без VIN.</p>
+          <dl class="legend">
+            <dt>Снимки</dt><dd>Блоки, ошибки, сообщения на панели, состояние со временем и графики тестов в одном файле. У собеседника нет Klemme15? <a href="../viewer.html">Снимок открывается и в браузере</a> (на английском).</dd>
+            <dt>До и после</dt><dd>Сравните два снимка: какие ошибки исчезли, какие появились, какие остались.</dd>
+            <dt>Сообщение для форума</dt><dd>Одно нажатие копирует краткую сводку, готовую для форума или группы.</dd>
+          </dl>
+          <p class="small more"><a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/SNAPSHOTS.md">Подробнее о снимках</a> (на английском)</p>
+        </div>
+        <figure class="clip"><div class="screen"><video muted loop playsinline preload="none" poster="../media/share.jpg" width="720" height="900" aria-label="Отправка снимка с заметкой для форума"><source src="../media/share.mp4" type="video/mp4"></video></div><figcaption>Демонстрационный E89 Z4 sDrive35i, запись из приложения.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="wrap">
+        <h2>Сделана для владельцев, а не для дилеров</h2>
+        <p class="lede">Заводские программы рассчитаны на мастерские с лицензией, отдельным ноутбуком и половиной дня на установку. Klemme15 работает на ноутбуке, который у вас уже есть.</p>
+        <div class="points">
+          <div><h3>Небольшая и портативная</h3><p>Распакуйте и запустите или установите через Scoop на Windows. Без лицензионного ключа и без виртуальной машины.</p></div>
+          <div><h3>Бережна к вашим блокам</h3><p>Для каждой записи делается копия, результат читается обратно и отменяется, если что-то не так. При слабом аккумуляторе ничего не записывается, а Klemme15 проверяет кабель, прежде чем обратиться к машине.</p></div>
+          <div><h3>На русском, английском, немецком или болгарском</h3><p>Приложение говорит на языке вашего компьютера, а в Гараже язык можно сменить без перезапуска. Значения ошибок, инструкции и предупреждения на панели тоже переведены. Русский и болгарский новые и пока в бета-версии: если что-то звучит неправильно, сообщите нам. <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/TRANSLATING.md">Как устроен перевод</a> (на английском).</p></div>
+          <div><h3>Ваши данные остаются у вас</h3><p>Без учетной записи, без аналитики, без рекламы. Ничего из прочитанного в машине не покидает ваш компьютер, если вы сами этим не поделитесь. <a href="https://github.com/Expos-AI/Klemme15/blob/main/PRIVACY.md">Политика конфиденциальности</a> (на английском).</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="tint">
+      <div class="wrap">
+        <h2>Klemme15 и ISTA рядом</h2>
+        <p class="lede">ISTA&nbsp;- это программа BMW для мастерских. Вот что каждая из них дает владельцу, который занимается машиной E-серии дома, в том числе в чем Klemme15 уступает.</p>
+        <div class="table-scroll">
+          <table class="vs">
+            <thead><tr><th scope="col"><span class="soft" style="font-size: 15px; font-weight: 600; font-stretch: 100%">Для владельца дома</span></th><th scope="col">ISTA</th><th scope="col">Klemme15</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Чтение и стирание ошибок во всех блоках, включая теневую и информационную память</th><td>Да</td><td class="us">Да на машинах с D-CAN. На K-line: память ошибок всех блоков, а с вашими файлами BMW и тексты BMW</td></tr>
+              <tr><th scope="row">Значения ошибок</th><td>Тексты BMW, написанные для мастерских</td><td class="us">Простые слова на русском, английском, немецком или болгарском, по важности, с указанием, что проверить дальше. Для текста BMW нужны ваши файлы или необязательная загрузка от третьей стороны</td></tr>
+              <tr><th scope="row">Текущие значения и состояние блоков</th><td>Да</td><td class="us">Значения двигателя сразу, все блоки с вашими файлами BMW. Графики, запись и воспроизведение</td></tr>
+              <tr><th scope="row">Пошаговый поиск неисправностей и проверка деталей</th><td>Да, план проверки для каждой ошибки</td><td class="us">Меньший набор тестов с графиками и цепочек проверок</td></tr>
+              <tr><th scope="row">Сервисные функции (регистрация аккумулятора, сбросы, калибровки)</th><td>Да</td><td class="us">78. Для большинства нужны ваши файлы BMW; все экспериментальные. Регистрация аккумулятора подтверждена на E90 и пока остается за переключателем экспериментальных функций</td></tr>
+              <tr><th scope="row">Кодирование функций комфорта</th><td>Отдельная программа (NCS Expert)</td><td class="us">Встроено для блоков комфорта, с копией и автоматическим восстановлением (экспериментально)</td></tr>
+              <tr><th scope="row">Состояние со временем, проверка перед покупкой, снимки, которыми можно поделиться</th><td>Нет</td><td class="us">Да</td></tr>
+              <tr><th scope="row">Программирование или перепрошивка блоков, ключи и иммобилайзер</th><td>Да</td><td class="us">Нет</td></tr>
+              <tr><th scope="row">Электрические схемы</th><td>Да</td><td class="us">Заметки о разъемах и проверки своими словами</td></tr>
+              <tr><th scope="row">Машины F- и G-серий</th><td>Да</td><td class="us">Пока нет (E-серия)</td></tr>
+              <tr><th scope="row">Опыт применения</th><td>Программа дилеров BMW</td><td class="us">Бета, подтверждена на E90 325i 2006 года</td></tr>
+              <tr><th scope="row">Установка</th><td>Большая установка только для Windows</td><td class="us">Небольшое портативное приложение: Windows, macOS, Linux</td></tr>
+              <tr><th scope="row">Цена</th><td>По лицензии</td><td class="us">Бесплатно и с открытым кодом (GPL-3.0)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="start">
+      <div class="wrap">
+        <h2>Ваша машина, кабель и десять минут</h2>
+        <p class="lede">Klemme15 общается с BMW E-серии через кабель K+DCAN, недорогой USB-кабель, который продают для INPA и NCS Expert.</p>
+        <ol class="steps">
+          <li><h3>Возьмите кабель</h3><p>USB-кабель K+DCAN с чипом FTDI и переключателем K-line / D-CAN: K-line для E46 и старше, D-CAN для семейства E90 и новее. <a href="https://www.amazon.com/dp/B079KC43WG">AntiBreak с переключателем</a>&nbsp;- кабель, с которым Klemme15 подтверждена.</p></li>
+          <li><h3>Установите Klemme15</h3><p>Скачайте .zip для Windows, macOS или Linux и запустите приложение, а на Windows можно и так: <code>scoop install klemme15</code> после добавления репозитория, указанного выше. Без установщика и без учетной записи. К каждой загрузке прилагаются контрольные суммы и подписанная запись о сборке, так что вы можете <a href="https://github.com/Expos-AI/Klemme15/blob/main/SECURITY.md#verifying-your-download">ее проверить</a>.</p></li>
+          <li><h3>Выполните быстрый тест</h3><p>Включите зажигание, выберите свою модель в Гараже и нажмите «Подключиться к машине». Проверьте кабель, подключитесь и запустите быстрый тест. Машины рядом нет? Откройте демо-автомобиль.</p></li>
+        </ol>
+        <p class="small more">Вопросы о кабеле, ELM327 на машине с D-CAN или мост Wi-Fi: все это есть в <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/CABLE.md">инструкции по кабелю</a> (на английском).</p>
+      </div>
+    </section>
+
+    <section id="never" class="tint">
+      <div class="wrap">
+        <h2>Границы, которые мы не переступаем</h2>
+        <p class="lede">Есть вещи, которые бесплатная программа никогда не должна делать с вашей машиной. Klemme15 никогда их не делает.</p>
+        <div class="never">
+          <div><b>Никакой перепрошивки</b><span>Программное обеспечение блоков никогда не перезаписывается.</span></div>
+          <div><b>Никакой работы с иммобилайзером</b><span>Ключи и данные иммобилайзера никогда не затрагиваются. Единственное действие с блоком ключей: сброс счетчиков блокировки руля.</span></div>
+          <div><b>Никаких изменений пробега</b><span>Записанный пробег читается, но никогда не меняется.</span></div>
+          <div><b>Никаких файлов BMW в комплекте</b><span>Ваши файлы остаются вашими и остаются на вашем компьютере.</span></div>
+        </div>
+        <p class="small" style="margin-top: 22px">Подробнее в разделе <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/ru/LEGAL.md">Безопасность и право</a>.</p>
+      </div>
+    </section>
+
+    <section id="questions">
+      <div class="wrap">
+        <h2>Частые вопросы</h2>
+        <div class="points">
+          <div><h3>Нужны ли мне INPA, ISTA или EDIABAS?</h3><p>Нет. Klemme15 сама общается с машиной. Если у вас уже есть файлы BMW, она может использовать их для показаний всех блоков, дополнительных сервисных функций и собственных текстов ошибок BMW.</p></div>
+          <div><h3>Работает ли она на Mac?</h3><p>Да, на Mac с чипом Apple или процессором Intel, а также на Linux. Не нужны ни Windows, ни виртуальная машина. <a href="e46-mac.html">Как прочитать E46 на Mac</a>.</p></div>
+          <div><h3>Можно ли использовать мой Bluetooth-адаптер OBD?</h3><p>В принципе адаптер ELM327 работает с машинами с D-CAN (семейство E90 и новее): это новая возможность, и о проверке на настоящей машине еще никто не сообщал. С E46 и старше он общаться не может, им нужен кабель K+DCAN. <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/CABLE.md#elm327-adapters">Как его настроить</a> (на английском).</p></div>
+          <div><h3>Есть ли приложение для телефона?</h3><p>Нет, она работает на ноутбуке. Есть режим без окна, который показывает текущие значения на вашем телефоне, пока ноутбук или небольшой компьютер подключен к машине.</p></div>
+          <div><h3>Может ли она навредить моей машине?</h3><p>Быстрый тест только задает вопросы. Перед стиранием ошибок приложение спрашивает вас, а все, что записывает в блок или приводит в движение деталь, помечено как экспериментальное и сначала проверяет машину. Гарантии нет, поэтому прочитайте <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/ru/LEGAL.md">замечания о безопасности</a>.</p></div>
+          <div><h3>В чем подвох, если это бесплатно?</h3><p>Подвоха нет: ни учетной записи, ни рекламы, ни платной версии, а код открыт. Проект делается в свободное время, и некоторые владельцы и мастерские оставляют чаевые.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="wrap">
+        <h2>Сначала попробуйте на демо-автомобиле</h2>
+        <p class="lede">Бесплатно, с открытым кодом и навсегда ваше. Для демо-автомобиля кабель не нужен.</p>
+        <div class="get-it">
+          <div class="get-row">
+            <a class="button" data-download href="https://github.com/Expos-AI/Klemme15/releases">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+              <span data-download-label>Скачать Klemme15</span>
+            </a>
+            <div class="scoop">
+              <code id="scoop-bottom">scoop bucket add klemme15 https://github.com/Expos-AI/Klemme15; scoop install klemme15</code>
+              <button type="button" data-copy="scoop-bottom">Копировать</button>
+            </div>
+          </div>
+          <p class="small">Windows, macOS и Linux. Без установщика и без учетной записи. Не связана с BMW AG. <span data-version></span></p>
+          <p class="small" data-mac-only hidden>Mac с процессором Intel? <a data-intel-mac href="https://github.com/Expos-AI/Klemme15/releases">Скачайте версию для Intel</a>.</p>
+          <p class="small" data-on-phone hidden>Klemme15 работает на ноутбуке (Windows, Mac или Linux), а не на телефоне. Откройте эту страницу на компьютере, чтобы скачать ее.</p>
+          <p class="small">Первый запуск: Windows может сообщить, что защитила ваш компьютер (нажмите <b>Подробнее</b>, затем <b>Выполнить в любом случае</b>); на Mac откройте системные настройки (<b>System Settings</b>), затем раздел конфиденциальности и безопасности (<b>Privacy &amp; Security</b>) и нажмите кнопку «открыть все равно» (<b>Open Anyway</b>). <a href="https://github.com/Expos-AI/Klemme15#the-first-time-you-open-it">Почему?</a></p>
+          <p class="small">Есть E46, E60 или машина семейства E90 и кабель? <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/BETA.md">Присоединяйтесь к бета-тесту</a> и помогите подтвердить ее работу до версии 1.0. Есть E36 1996-1999 годов? <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/E36-BETA.md">Помогите его описать</a>. (Обе страницы на английском.)</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="tint">
+      <div class="wrap">
+        <h2>Помогите проекту продолжаться</h2>
+        <p class="lede">Klemme15 бесплатна и останется бесплатной: ничего не заблокировано, нет ни рекламы, ни учетной записи. Она делается в свободное время, поэтому важны каждый отчет, каждая ссылка и доброе слово.</p>
+        <div class="points">
+          <div><h3>Расскажите, как все прошло</h3><p><a href="https://github.com/Expos-AI/Klemme15/issues/new?template=beta-report.yml">Отчет о проверке</a> с вашей моделью и кабелем переводит функцию из экспериментальных в подтвержденные для всех с такой же машиной.</p></div>
+          <div><h3>Сообщите, что не так</h3><p>Обычно достаточно <a href="https://github.com/Expos-AI/Klemme15/issues/new/choose">сообщения о проблеме</a> со снимком. Именно по журналам одного владельца E46 приложение Klemme15 научилось читать все блоки этой машины (<a href="https://github.com/Expos-AI/Klemme15/issues/40">#40</a>).</p></div>
+          <div><h3>Расскажите другому владельцу</h3><p>Большинство находит Klemme15 через форум, группу или комментарии. Звезда на <a href="https://github.com/Expos-AI/Klemme15">GitHub</a> тоже помогает.</p></div>
+          <div><h3>Оставьте чаевые</h3><p>Если она избавила вас от поездки в мастерскую, можно сказать спасибо через <a href="https://paypal.me/KindricC">PayPal</a> или <a href="https://github.com/sponsors/Expos-AI">GitHub Sponsors</a>. Деньги идут на кабели и оборудование для тестов и на подпись приложения, чтобы компьютеры перестали предупреждать о загрузке (одно только членство у Apple стоит 99 долларов США в год). Никто этого не ждет. Чаевые не покупают ни поддержку, ни гарантию, а Klemme15 не благотворительная организация.</p></div>
+        </div>
+        <h3 id="supporters">Кто поддержал</h3>
+        <p>Эти люди и компании оставили чаевые, чтобы помочь Klemme15 продолжаться. Спасибо.</p>
+        <ul>
+          <li><a href="https://rpmmotorsport.net">RPM Motorsport</a>, Виктория, Британская Колумбия, первая компания, поддержавшая Klemme15</li>
+        </ul>
+        <p class="small">Имена добавляются только с разрешения. Чтобы попасть в список или убрать себя из него, <a href="https://github.com/Expos-AI/Klemme15/issues/new/choose">напишите нам на GitHub</a> или отправьте сообщение. Список&nbsp;- это благодарность, а не рекомендация.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <nav aria-label="Нижнее меню">
+        <a href="https://github.com/Expos-AI/Klemme15">Исходный код</a>
+        <a href="https://github.com/Expos-AI/Klemme15/releases">Версии</a>
+        <a href="https://github.com/Expos-AI/Klemme15/discussions">Задать вопрос</a>
+        <a href="https://github.com/Expos-AI/Klemme15/blob/main/PRIVACY.md">Конфиденциальность</a>
+        <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/ru/LEGAL.md">Безопасность и право</a>
+        <a href="https://github.com/Expos-AI/Klemme15/blob/main/SECURITY.md">Защита</a>
+        <a href="https://github.com/Expos-AI/Klemme15/blob/main/LICENSE">Лицензия</a>
+        <a href="#support">Поддержать проект</a>
+        <a href="../" lang="en" hreflang="en">English</a>
+        <a href="../de/" lang="de" hreflang="de">Deutsch</a>
+        <a href="../bg/" lang="bg" hreflang="bg">Български</a>
+      </nav>
+      <p>Copyright © 2026 Kindric Castro. GPL-3.0. Klemme15&nbsp;- независимый проект с открытым кодом, не связанный с BMW AG и не одобренный ею. BMW&nbsp;- товарный знак BMW AG.</p>
+    </div>
+  </footer>
+
+  <script>
+    // The newest version comes from latest.json on this site (the release workflow writes it), not from GitHub's
+    // API: the API turns away visitors who aren't logged in once their network has made too many requests, which
+    // happens to everyone on a shared mobile connection. The buttons then point straight at the file for this
+    // computer. A browser can't tell an Apple chip from an Intel one, so Macs get the Apple silicon file (every Mac
+    // since late 2020) and a link to the Intel one underneath.
+    (function () {
+      var releases = "https://github.com/Expos-AI/Klemme15/releases";
+      fetch("../latest.json", { cache: "no-cache" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (latest) {
+          var tag = latest && latest.tag;
+          if (!/^v\d+\.\d+\.\d+/.test(tag || "")) return;
+          document.querySelectorAll("[data-version]").forEach(function (s) { s.textContent = "Последняя версия: " + tag.slice(1) + "."; });
+          var file = function (rid) { return releases + "/download/" + tag + "/Klemme15-" + tag + "-" + rid + ".zip"; };
+          var ua = navigator.userAgent, mobile = /Android|iPhone|iPad|iPod/.test(ua);
+          var os = mobile ? null : /Windows/.test(ua) ? "win-x64" : /Mac/.test(ua) ? "osx-arm64" : /Linux/.test(ua) ? "linux-x64" : null;
+          var name = { "win-x64": "Windows", "linux-x64": "Linux", "osx-arm64": "Mac" }[os];
+          document.querySelectorAll("[data-download]").forEach(function (a) {
+            a.href = os ? file(os) : releases + "/tag/" + tag;
+            if (name) a.querySelector("[data-download-label]").textContent = "Скачать для " + name;
+            else if (mobile) a.querySelector("[data-download-label]").textContent = "Загрузки (для ноутбука)";
+          });
+          document.querySelectorAll("[data-intel-mac]").forEach(function (a) {
+            a.href = file("osx-x64");
+            a.closest("[data-mac-only]").hidden = os !== "osx-arm64";
+          });
+          document.querySelectorAll("[data-on-phone]").forEach(function (p) { p.hidden = !mobile; });
+        })
+        .catch(function () {});
+    })();
+
+    // The one moment of motion, on a loop: the key turns, terminal 15 goes live, the modules wake and Klemme15 is
+    // ready; a few seconds later the key goes off and it starts again. It only runs while the diagram is on screen,
+    // and with reduced motion it simply shows the result.
+    (function () {
+      var d = document.getElementById("diagram");
+      if (!d) return;
+      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (still) { d.classList.remove("off"); d.classList.add("on"); return; }
+      var lamps = d.querySelectorAll(".lamp");
+      var timers = [], visible = false;
+      var later = function (fn, ms) { timers.push(setTimeout(fn, ms)); };
+      var stop = function () { timers.forEach(clearTimeout); timers = []; };
+      var cycle = function () {
+        // Key off: everything goes dark at once.
+        lamps.forEach(function (l) { l.style.transitionDelay = "0s"; });
+        d.classList.remove("on"); d.classList.add("off");
+        // Key on: the switch closes, then the wire, the modules one by one, and Ready.
+        later(function () { d.classList.remove("off"); }, 1200);
+        later(function () {
+          lamps.forEach(function (l, i) { l.style.transitionDelay = (0.25 + i * 0.09) + "s"; });
+          d.classList.add("on");
+        }, 1800);
+        later(cycle, 6500);
+      };
+      var start = function () { if (!visible) { visible = true; cycle(); } };
+      var pause = function () { visible = false; stop(); };
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (e) { e[0].isIntersecting ? start() : pause(); }, { threshold: 0.4 }).observe(d);
+      } else start();
+      document.addEventListener("visibilitychange", function () { if (document.hidden) pause(); });
+    })();
+
+    // Clips play while they're on screen and pause when they leave; with reduced motion they wait for a click.
+    (function () {
+      var clips = document.querySelectorAll(".clip video");
+      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (still || !("IntersectionObserver" in window)) { clips.forEach(function (v) { v.controls = true; v.preload = "metadata"; }); return; }
+      var watch = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) {
+            if (v.preload === "none") { v.preload = "auto"; }
+            var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; });
+          } else v.pause();
+        });
+      }, { threshold: 0.35 });
+      clips.forEach(function (v) { watch.observe(v); });
+    })();
+
+    // The lookup goes to the page with that kind of code: two digits on the older cars, four on the newer ones. The
+    // code travels after the # in the address, which browsers don't send to the server.
+    document.querySelector("[data-lookup]").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var code = document.getElementById("code").value.trim().replace(/^0x/i, "");
+      location.href = "fault-codes/" + (/^[0-9a-f]{2}$/i.test(code) ? "e46.html" : "") + (code ? "#" + encodeURIComponent(code) : "");
+    });
+
+    // On a phone, each section's details wait behind a button. The button only shows at that width.
+    document.querySelectorAll("section dl.legend, #why .points, #compare .table-scroll").forEach(function (el) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "fold-button"; b.textContent = "Показать подробности";
+      b.addEventListener("click", function () { el.classList.remove("folded"); b.remove(); });
+      el.classList.add("folded"); el.before(b);
+    });
+
+    // Copy the install command.
+    document.querySelectorAll("[data-copy]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var text = document.getElementById(button.dataset.copy).textContent;
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(text).then(function () {
+          button.textContent = "Скопировано";
+          setTimeout(function () { button.textContent = "Копировать"; }, 1600);
+        }).catch(function () {});
+      });
+    });
+  </script>
+</body>
+</html>

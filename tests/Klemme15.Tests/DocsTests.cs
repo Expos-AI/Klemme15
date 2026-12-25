@@ -76,29 +76,72 @@ public class DocsTests
         Assert.Equal(Version, changelog.Groups[1].Value);
     }
 
+    // The website's languages: the English page is at the top, each translation in a folder of its own.
+    private static readonly string[] SiteLanguages = ["en", "de", "bg", "ru"];
+    private static string Site(string language, params string[] path) => Path.Combine(["docs", .. language == "en" ? Array.Empty<string>() : [language], .. path]);
+
     [Fact]
-    public void The_website_says_whats_new_in_this_version_in_both_languages()
+    public void The_website_says_whats_new_in_this_version_in_every_language()
     {
-        // "New lately" under the download names the newest version, so a release updates it on both pages.
-        foreach (var page in new[] { Path.Combine("docs", "index.html"), Path.Combine("docs", "de", "index.html") })
+        // "New lately" under the download names the newest version, so a release updates it on every page.
+        foreach (var language in SiteLanguages)
         {
-            var html = Read(page);
+            var html = Read(Site(language, "index.html"));
             Assert.Equal(Version, Regex.Match(html, @"data-news=""([0-9.]+)""").Groups[1].Value);
             Assert.Contains($"({Version})", html);
-            // Each page links the notice in its own language (the German one links the English original, which counts).
-            Assert.Contains(page.EndsWith(Path.Combine("de", "index.html"), StringComparison.Ordinal) ? "docs/de/LEGAL.md" : "docs/LEGAL.md", html);
+            Assert.Contains($"<html lang=\"{language}\">", html);
+            // Each page links the notice in its own language (a translation links the English original, which counts).
+            Assert.Contains(language == "en" ? "blob/main/docs/LEGAL.md" : $"blob/main/docs/{language}/LEGAL.md", html);
         }
-        Assert.Contains("href=\"de/\"", Read(Path.Combine("docs", "index.html")));
-        Assert.Contains("href=\"../\"", Read(Path.Combine("docs", "de", "index.html")));
+    }
+
+    [Theory]
+    [InlineData("index.html")]
+    [InlineData("e46-mac.html")]
+    public void Every_language_of_a_website_page_has_the_same_parts_and_links(string file)
+    {
+        // Links to the other languages, to a translated file and up a folder differ on purpose.
+        static List<string> Links(string html) => Regex.Matches(Regex.Replace(html, @"<a [^>]*hreflang=[^>]*>", ""), @"<(?:a|img|source|video)\b[^>]*?(?:href|src|poster)=""([^""]+)""")
+            .Select(m => Regex.Replace(m.Groups[1].Value, @"^(\.\./)+|(?<=blob/main/docs/)(de|bg|ru)/", "")).OrderBy(l => l, StringComparer.Ordinal).ToList();
+        static List<string> Parts(string html) => Regex.Matches(html[html.IndexOf("<body", StringComparison.Ordinal)..], @"<(section|h1|h2|h3|p|li|tr|td|th|dt|dd|figure|figcaption|button|text)\b").Select(m => m.Groups[1].Value).ToList();
+        var english = Read(Site("en", file));
+        foreach (var language in SiteLanguages)
+        {
+            var html = Read(Site(language, file));
+            Assert.Equal(Parts(english), Parts(html));
+            Assert.Equal(Links(english), Links(html));
+            foreach (var other in SiteLanguages)
+            {
+                Assert.Contains($"<link rel=\"alternate\" hreflang=\"{other}\"", html);
+                if (other != language) Assert.Matches($@"<a href=""[^""]+""[^>]* lang=""{other}"" hreflang=""{other}"">", html);
+            }
+        }
+    }
+
+    [Fact]
+    public void Every_link_between_the_websites_pages_leads_somewhere()
+    {
+        var pages = SiteLanguages.SelectMany(l => new[] { Site(l, "index.html"), Site(l, "e46-mac.html"), Site(l, "fault-codes", "index.html"), Site(l, "fault-codes", "e46.html") });
+        var dead = new List<string>();
+        foreach (var page in pages)
+            foreach (Match link in Regex.Matches(Read(page), @"(?:href|src|poster)=""(?!https?:|mailto:)([^""#]*)(?:#([^""]*))?"""))
+            {
+                var target = link.Groups[1].Value.Length == 0 ? page : Path.Combine(Path.GetDirectoryName(page)!, link.Groups[1].Value);
+                if (link.Groups[1].Value.EndsWith('/')) target = Path.Combine(target, "index.html");
+                if (!File.Exists(Path.Combine(Root(), target)) || (link.Groups[2].Length > 0 && !Read(target).Contains($"id=\"{link.Groups[2].Value}\"")))
+                    dead.Add($"{page}: {link.Value}");
+            }
+        Assert.True(dead.Count == 0, string.Join(Environment.NewLine, dead));
     }
 
     [Fact]
     public void The_websites_fault_code_pages_say_what_the_app_says()
     {
-        var german = Json(Path.Combine("de", "bmw-codes.json"));
-        foreach (var (folder, inGerman) in new[] { (Path.Combine("docs", "fault-codes"), false), (Path.Combine("docs", "de", "fault-codes"), true) })
+        foreach (var language in SiteLanguages)
             foreach (var (file, older) in new[] { ("index.html", false), ("e46.html", true) })
             {
+                var folder = Site(language, "fault-codes");
+                var translated = language == "en" ? default : Json(Path.Combine(language, "bmw-codes.json"));
                 var expected = new List<string>();
                 foreach (var module in Json("bmw-codes.json").GetProperty("modules").EnumerateObject())
                 {
@@ -106,7 +149,7 @@ public class DocsTests
                     foreach (var code in module.Value.EnumerateObject())
                         foreach (var entry in code.Value.ValueKind == JsonValueKind.Array ? code.Value.EnumerateArray().ToArray() : [code.Value])
                         {
-                            string Say(string english) => inGerman ? german.GetProperty(english).GetString()! : english;
+                            string Say(string english) => language == "en" ? english : translated.GetProperty(english).GetString()!;
                             var line = code.Name + " " + Say(entry.GetProperty("text").GetString()!) + " " + (entry.TryGetProperty("hint", out var hint) ? Say(hint.GetString()!) : "");
                             var versions = entry.TryGetProperty("variants", out var v) ? v.GetArrayLength() : 1;
                             expected.AddRange(Enumerable.Repeat(line.Trim(), versions));

@@ -133,7 +133,10 @@ are; outside them, write decimals the German way (12,45 V).
    `db_texts.py export <code> out`) and add the code to `Translations` in `tests/Klemme15.Tests/DbTextTests.cs`.
    The app uses them as soon as the files are there.
 5. Run `dotnet test`. The string table tests fail if a key is missing, left over, or has different placeholders.
-6. Start the app, pick the language in the Garage, and go through every page: longer words can crowd a
+6. For the website, translate `docs/index.html` and `docs/e46-mac.html` into `docs/<code>/`, add the language to
+   `LANGUAGES` and `T` in `scripts/build-code-pages.py` and run it, link the new pages from the other languages, and add
+   the code to `SiteLanguages` in `tests/Klemme15.Tests/DocsTests.cs`.
+7. Start the app, pick the language in the Garage, and go through every page: longer words can crowd a
    button or the sidebar.
 
 A language can be added before it's complete: put its code in `Unfinished` in `StringTableTests.cs`. Missing texts then
