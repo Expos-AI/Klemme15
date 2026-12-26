@@ -109,6 +109,10 @@ translation, that no translation is left over from a text that changed, and that
 (`{0}`, `{idle.stft1_ltft1:+0.0;-0.0}`) is still there. Keep the number formats inside placeholders exactly as they
 are; outside them, write decimals the German way (12,45 V).
 
+## The phone dashboard
+
+The page (`web/dashboard/src/main.tsx`) has its words in English inside `t("...")`. The same list is in `src/Klemme15.Dashboard/PageTexts.cs`, its translations are in `db/<language>/core.json`, and the server puts the ones for the language it runs in into the page. A test fails when the page and the list differ.
+
 ## The command-line tool
 
 Its messages are in `src/Klemme15.Cli/Program.cs` and go through `CoreText`, so their translations are in `core.json` too.
@@ -125,7 +129,7 @@ computer's language; it doesn't use the language chosen in the app's Garage.
 - Names inside files other people or programs read: the column names of a recording (CSV), the labels in the JSON
   report, and the saved Ghost Hunter rules. A file saved in German opens in English and the other way round. HTML and
   text reports and the forum post are in the app's language.
-- The phone dashboard's page.
+- In the headless mode's JSON: `name`, `unit`, `state`, `priority` and `advice`, so scripts keep working. The page shows `label`, `unitLabel`, `stateLabel` and `priorityLabel` instead.
 - In the command-line tool: commands, options, placeholders such as `<file>`, and the word YES you type before faults are cleared.
 - Messages for developers in the log and in crash reports.
 

@@ -399,14 +399,14 @@ public class SharedFileTests
 /// <summary>The headless server on a real socket, with the demo car and a small stand-in for an MQTT broker.</summary>
 public class HeadlessServerTests
 {
-    private static int FreePort()
+    internal static int FreePort()
     {
         var l = new TcpListener(IPAddress.Loopback, 0);
         l.Start();
         try { return ((IPEndPoint)l.LocalEndpoint).Port; } finally { l.Stop(); }
     }
 
-    private sealed class Car(double value) : IDiagnosticBackend
+    internal sealed class Car(double value, params Fault[] faults) : IDiagnosticBackend
     {
         public int FaultReads;
         public string Name => "test";
@@ -415,7 +415,7 @@ public class HeadlessServerTests
         public Task ConnectAsync(CancellationToken ct = default) => Task.CompletedTask;
         public Task<string?> ReadVinAsync(CancellationToken ct = default) => Task.FromResult<string?>("WBAVB13586PT12345");
         public Task<EcuIdentity?> IdentifyAsync(EcuDefinition ecu, CancellationToken ct = default) => Task.FromResult<EcuIdentity?>(null);
-        public async Task<IReadOnlyList<Fault>> ReadFaultsAsync(EcuDefinition ecu, CancellationToken ct = default) { Interlocked.Increment(ref FaultReads); await Task.Delay(200, ct); return []; }
+        public async Task<IReadOnlyList<Fault>> ReadFaultsAsync(EcuDefinition ecu, CancellationToken ct = default) { Interlocked.Increment(ref FaultReads); await Task.Delay(200, ct); return faults; }
         public Task ClearFaultsAsync(EcuDefinition ecu, CancellationToken ct = default) => throw new InvalidOperationException("never");
         public IReadOnlyList<LiveParameter> GetLiveParameters(EcuDefinition ecu) => [new LiveParameter { Id = "rpm", Name = "Engine speed", Unit = "rpm", Source = "x" }];
         public Task<IReadOnlyList<LiveValue>> ReadLiveAsync(EcuDefinition ecu, IReadOnlyList<LiveParameter> parameters, CancellationToken ct = default) =>
@@ -423,11 +423,11 @@ public class HeadlessServerTests
         public ValueTask DisposeAsync() => ValueTask.CompletedTask;
     }
 
-    private static async Task With(Car car, DashboardOptions options, Func<HttpClient, Task> test)
+    internal static async Task With(Car car, DashboardOptions options, Func<HttpClient, Task> test, IFaultCodeDatabase? codes = null)
     {
         var engine = VehicleDatabase.Load(Path.Combine(Path.GetTempPath(), "klemme15-no-overrides")).FindVehicle("E9x")!.Modules.First(m => m.IsEngine);
         using var stop = new CancellationTokenSource();
-        var running = new DashboardServer(car, engine, car.GetLiveParameters(engine), options).RunAsync(stop.Token);
+        var running = new DashboardServer(car, engine, car.GetLiveParameters(engine), options, codes: codes).RunAsync(stop.Token);
         using var http = new HttpClient { BaseAddress = new Uri($"http://localhost:{options.HttpPort}/"), Timeout = TimeSpan.FromSeconds(10) };
         try
         {

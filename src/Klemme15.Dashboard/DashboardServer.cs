@@ -189,7 +189,7 @@ public sealed class DashboardServer(IDiagnosticBackend backend, EcuDefinition en
             if (context.Request.HttpMethod is not ("GET" or "HEAD")) { Send(context, 405, "text/plain; charset=utf-8", "This server only reads."); return; }
             var (body, type) = context.Request.Url?.AbsolutePath switch
             {
-                "/" or "/index.html" => (Asset("index.html") ?? ClassicHtml(), "text/html; charset=utf-8"),
+                "/" or "/index.html" => (Asset("index.html") is { } page ? PageTexts.Fill(page) : ClassicHtml(), "text/html; charset=utf-8"),
                 "/dashboard.js" => (Asset("dashboard.js") ?? "", "text/javascript; charset=utf-8"),
                 "/classic" => (ClassicHtml(), "text/html; charset=utf-8"),
                 "/health" => (Health(), "application/json"),
@@ -219,6 +219,10 @@ public sealed class DashboardServer(IDiagnosticBackend backend, EcuDefinition en
         if (context.Request.HttpMethod != "HEAD") context.Response.OutputStream.Write(bytes);
     }
 
+    /// <summary>
+    /// name, unit, state, priority and advice are the same in every language, for scripts; label, unitLabel, stateLabel
+    /// and priorityLabel are what the page shows.
+    /// </summary>
     private string LiveJson()
     {
         IReadOnlyList<LiveValue> values; DateTimeOffset at;
@@ -230,7 +234,9 @@ public sealed class DashboardServer(IDiagnosticBackend backend, EcuDefinition en
             sb.Append(i > 0 ? "," : "").Append(JsonSerializer.Serialize(v.Parameter.Id)).Append(":{\"value\":")
               .Append(v.Value is { } number && double.IsFinite(number) ? number.ToString(CultureInfo.InvariantCulture) : "null")
               .Append(",\"unit\":").Append(JsonSerializer.Serialize(v.Parameter.Unit))
-              .Append(",\"name\":").Append(JsonSerializer.Serialize(v.Parameter.Name)).Append('}');
+              .Append(",\"name\":").Append(JsonSerializer.Serialize(v.Parameter.Name))
+              .Append(",\"label\":").Append(JsonSerializer.Serialize(CoreText.T(v.Parameter.Name)))
+              .Append(",\"unitLabel\":").Append(JsonSerializer.Serialize(DisplayUnits.Name(v.Parameter.Unit))).Append('}');
         }
         return sb.Append("}}").ToString();
     }
@@ -263,11 +269,11 @@ public sealed class DashboardServer(IDiagnosticBackend backend, EcuDefinition en
         try
         {
             var faults = backend.ReadFaultsAsync(engine).GetAwaiter().GetResult();
-            if (codes is not null) faults = new VehicleScanner(backend, codes).Describe(faults);
+            if (codes is not null) faults = new VehicleScanner(backend, codes).Describe(faults, engine, null);
             return JsonSerializer.Serialize(faults.Select(f =>
             {
                 var verdict = FaultTriage.Assess(f);
-                return new { code = f.Code, state = f.State.ToString(), description = f.Description, priority = verdict.Priority.ToString(), advice = verdict.Advice };
+                return new { code = f.Code, state = f.State.ToString(), description = f.Description is null ? null : f.ShownDescription, priority = verdict.Priority.ToString(), advice = verdict.Advice, stateLabel = f.MemoryLabel, priorityLabel = CoreText.T(verdict.Label) };
             }));
         }
         catch (Exception e) { return JsonSerializer.Serialize(new { error = e.Message }); }
@@ -301,7 +307,7 @@ public sealed class DashboardServer(IDiagnosticBackend backend, EcuDefinition en
     private string ClassicHtml()
     {
         static string H(string s) => System.Net.WebUtility.HtmlEncode(s);
-        var rows = string.Join("", parameters.Select(p => $"<tr><td>{H(p.Name)}</td><td id=\"{H(p.Id)}\">-</td><td>{H(p.Unit)}</td></tr>"));
+        var rows = string.Join("", parameters.Select(p => $"<tr><td>{H(CoreText.T(p.Name))}</td><td id=\"{H(p.Id)}\">-</td><td>{H(DisplayUnits.Name(p.Unit))}</td></tr>"));
         const string css = "body{font-family:system-ui,sans-serif;margin:2rem;background:#121a23;color:#dce3ea}"
             + "h1{font-size:1.2rem}table{border-collapse:collapse;width:100%;max-width:480px}"
             + "td{padding:.4rem .6rem;border-bottom:1px solid #2a3746}td:nth-child(2){text-align:right;font-variant-numeric:tabular-nums;font-weight:600}"
@@ -309,8 +315,8 @@ public sealed class DashboardServer(IDiagnosticBackend backend, EcuDefinition en
         const string js = "async function tick(){try{const r=await fetch('/live.json');const d=await r.json();"
             + "for(const k in d.values){const e=document.getElementById(k);if(e)e.textContent=(d.values[k].value==null?'-':d.values[k].value);}}catch(e){}}"
             + "setInterval(tick,1000);tick();";
-        return "<!doctype html><html><head><meta charset=\"utf-8\"><title>Klemme15</title>"
+        return $"<!doctype html><html lang=\"{CoreText.Language}\"><head><meta charset=\"utf-8\"><title>Klemme15</title>"
             + "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>" + css + "</style></head>"
-            + "<body><h1>Klemme15 live data</h1><table>" + rows + "</table><script>" + js + "</script></body></html>";
+            + "<body><h1>" + H(CoreText.T("Klemme15 live data")) + "</h1><table>" + rows + "</table><script>" + js + "</script></body></html>";
     }
 }

@@ -34,14 +34,15 @@ The original Pi Zero, Zero W and Pi 1 have an older processor that .NET, which K
 
 A small web server runs on port 8080 (change it with `--http`):
 
-- `http://<pi>:8080/`: the **phone dashboard**: big gauges (engine speed, coolant, speed, battery), a tile with a sparkline for every value, warnings when the engine runs hot, the alternator isn't charging or the fuel trims drift, and a Faults tab that reads the engine's fault memory sorted by priority. It has °C/°F and km/h/mph settings and a dark or light theme, and "Add to Home Screen" makes it a full-screen app. It only reads.
+- `http://<pi>:8080/`: the **phone dashboard**: big gauges (engine speed, coolant, speed, battery), a tile with a sparkline for every value, warnings when the engine runs hot, the alternator isn't charging or the fuel trims drift, and a Faults tab that reads the engine's fault memory sorted by priority. It has °C/°F and km/h/mph settings and a dark or light theme, and "Add to Home Screen" makes it a full-screen app. It only reads. It's in the language `serve` runs in: English, German, Bulgarian or Russian. A Pi is usually set to English, so add `--language de` (or `bg`, `ru`) for another one.
 - `http://<pi>:8080/classic`: the original one-table page, for very old browsers.
 - `http://<pi>:8080/info`: the car name, poll interval and the list of values being published.
 - `http://<pi>:8080/live.json`: the latest values as JSON. Web pages from other sites can't read it unless you start with `--cors`, so a page someone opens on the same network can't read your car:
   ```json
-  { "time": "...", "values": { "rpm": { "value": 820, "unit": "rpm", "name": "Engine speed" }, ... } }
+  { "time": "...", "values": { "rpm": { "value": 820, "unit": "rpm", "name": "Engine speed", "label": "Engine speed", "unitLabel": "rpm" }, ... } }
   ```
-- `http://<pi>:8080/faults`: the current faults with their triage priority.
+  `name` and `unit` are the same in every language. `label` and `unitLabel` are in the language `serve` runs in.
+- `http://<pi>:8080/faults`: the current faults with their triage priority. `state`, `priority` and `advice` are always in English; the description, `stateLabel` and `priorityLabel` follow the language.
 - `http://<pi>:8080/health`: read count, error count, the last error and the last problem with the MQTT broker, for monitoring.
 
 The server answers when you open it by its address (`192.168.1.20`), a name without a dot (`raspberrypi`) or a home network name (`raspberrypi.local`, `.lan`, `.home`, `.home.arpa`, `.internal`, `.fritz.box` and similar). Any other name gets a refusal, because a web page elsewhere could point its own name at your Pi to read your car. If you open the dashboard by a name of your own, pass it: `--host car.example.org` (several with commas).

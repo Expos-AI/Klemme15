@@ -63,7 +63,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - Wheel speeds on the car drawing, from the stability control module, once the value names are validated on vehicles.
 - The new checks (misfires, low boost, catalytic converter, crankcase vent valve) confirmed on real cars.
 - More normal values next to live data, each from a published source: idle speed, ignition timing and oil temperature where BMW gives them, and other engines.
-- The phone dashboard in the app's languages, and mechanics who speak German, Bulgarian and Russian reading through the texts.
+- Mechanics who speak German, Bulgarian and Russian reading through the texts.
 - Bulgarian and Russian out of beta, once someone who speaks them and knows cars has read them through.
 
 ## Later
