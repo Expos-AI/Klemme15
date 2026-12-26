@@ -11,6 +11,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using Klemme15.Data;
 using Xunit;
 
@@ -28,6 +29,19 @@ public class UpdateCheckTests
         Assert.Equal("v0.99.24", update!.Tag);
         Assert.Equal($"https://github.com/Expos-AI/Klemme15/releases/download/v0.99.24/Klemme15-v0.99.24-{UpdateCheck.Rid}.zip", update.DownloadUrl);
         Assert.Equal("https://github.com/Expos-AI/Klemme15/releases/tag/v0.99.24", update.ReleaseUrl);
+    }
+
+    [Theory]
+    [InlineData(true, false, Architecture.X64, "win-x64")]
+    [InlineData(true, false, Architecture.Arm64, "win-x64")]     // Windows on ARM runs the Intel/AMD version
+    [InlineData(false, true, Architecture.Arm64, "osx-arm64")]
+    [InlineData(false, true, Architecture.X64, "osx-x64")]
+    [InlineData(false, false, Architecture.X64, "linux-x64")]
+    [InlineData(false, false, Architecture.Arm64, "linux-arm64")] // Raspberry Pi
+    public void EveryComputerGetsADownloadThatIsBuilt(bool windows, bool mac, Architecture chip, string rid)
+    {
+        Assert.Equal(rid, UpdateCheck.RidFor(windows, mac, chip));
+        Assert.Matches($@"rid: [^}}]*\b{rid}\b", File.ReadAllText(Path.Combine(Root(), ".github", "workflows", "build.yml")));
     }
 
     [Theory]

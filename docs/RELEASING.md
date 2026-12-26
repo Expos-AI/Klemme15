@@ -22,7 +22,7 @@ Work on a branch, then run the build workflow on it before merging: `gh workflow
 
 When it's green, merge to `main` with a fast-forward and push. Pushes that only touch `*.md`, `docs/` or `LICENSE` don't build at all, so a docs fix needs no release.
 
-Wait for the build of that push on `main` to pass, then release: `gh workflow run build.yml --ref main -f version=v0.99.x`. A release has eight files: the Windows, macOS (Apple silicon and Intel) and Linux zips (each with the command-line tool inside), `SHA256SUMS.txt`, the community maps `coding-verified.json`, the parts list (`.spdx.json`) and the signed build record (`.intoto.jsonl`). Check them on the release page when it finishes.
+Wait for the build of that push on `main` to pass, then release: `gh workflow run build.yml --ref main -f version=v0.99.x`. A release has nine files: the Windows, macOS (Apple silicon and Intel) and Linux (Intel/AMD and ARM) zips (each with the command-line tool inside), `SHA256SUMS.txt`, the community maps `coding-verified.json`, the parts list (`.spdx.json`) and the signed build record (`.intoto.jsonl`). Check them on the release page when it finishes.
 
 Things that will catch you out:
 

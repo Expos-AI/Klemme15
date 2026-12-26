@@ -43,13 +43,13 @@ jobs:
           RELEASE: ${{ github.event_name == 'workflow_dispatch' && inputs.version != '' }}
         run: |
           set -uo pipefail
-          os='["ubuntu-latest","windows-latest","macos-latest"]'
+          os='["ubuntu-latest","ubuntu-24.04-arm","windows-latest","macos-latest"]'
           if [ "$RELEASE" = "true" ]; then
             for run in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/build.yml/runs?head_sha=$GITHUB_SHA&event=push&branch=main" --jq '.workflow_runs[].id'); do
               passed="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100" --jq '[.jobs[] | select(.name == "Test (macos-latest)" and .conclusion == "success")] | length')" || passed=0
               if [ "$passed" = "1" ]; then
                 echo "::notice::The Mac test already passed for $GITHUB_SHA in run $run, so this release doesn't repeat it."
-                os='["ubuntu-latest","windows-latest"]'
+                os='["ubuntu-latest","ubuntu-24.04-arm","windows-latest"]'
                 break
               fi
             done
@@ -243,6 +243,8 @@ jobs:
         include:
           - { os: windows-latest, rid: win-x64 }
           - { os: ubuntu-latest, rid: linux-x64 }
+          # Raspberry Pi and other 64-bit ARM computers, built and started on a real ARM one.
+          - { os: ubuntu-24.04-arm, rid: linux-arm64 }
           # One Mac job builds both Mac downloads: half the Mac minutes, and one runner to wait for.
           - { os: macos-latest, rid: osx-arm64 osx-x64 }
     runs-on: ${{ matrix.os }}
@@ -326,11 +328,11 @@ jobs:
           case "$RUNNER_OS" in
             macOS) bash scripts/check-download.sh "publish/Klemme15-${RELEASE_TAG}-osx-arm64.zip" --window ;;
             Windows) bash scripts/check-download.sh "publish/Klemme15-${RELEASE_TAG}-win-x64.zip" --window ;;
-            *) bash scripts/check-download.sh "publish/Klemme15-${RELEASE_TAG}-linux-x64.zip" ;;
+            *) bash scripts/check-download.sh "publish/Klemme15-${RELEASE_TAG}-${{ matrix.rid }}.zip" ;;
           esac
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: Klemme15-${{ runner.os }}
+          name: Klemme15-${{ runner.os }}-${{ runner.arch }}
           path: publish/*.zip
 
   release:
@@ -400,7 +402,7 @@ jobs:
           if [[ "$RELEASE_TAG" == *-* ]]; then pre=(--prerelease); fi
           # The downloads come first in the notes: GitHub folds the file list away under them.
           files="https://github.com/$GITHUB_REPOSITORY/releases/download/$RELEASE_TAG/Klemme15-$RELEASE_TAG"
-          { echo "**Download for [Windows]($files-win-x64.zip), [Mac with an Apple chip]($files-osx-arm64.zip), [Mac with an Intel chip]($files-osx-x64.zip) or [Linux]($files-linux-x64.zip)**"
+          { echo "**Download for [Windows]($files-win-x64.zip), [Mac with an Apple chip]($files-osx-arm64.zip), [Mac with an Intel chip]($files-osx-x64.zip), [Linux]($files-linux-x64.zip) or [Raspberry Pi (64-bit)]($files-linux-arm64.zip)**"
             echo; cat .github/release-notes.md; } > notes.md
           ls -la dist
           shopt -s nullglob

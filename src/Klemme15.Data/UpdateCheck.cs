@@ -38,10 +38,11 @@ public static partial class UpdateCheck
     private static partial Regex Tag();
 
     /// <summary>The release download for this computer, e.g. "win-x64" or "osx-arm64".</summary>
-    public static string Rid =>
-        OperatingSystem.IsWindows() ? "win-x64"
-        : OperatingSystem.IsMacOS() ? (RuntimeInformation.OSArchitecture == Architecture.Arm64 ? "osx-arm64" : "osx-x64")
-        : "linux-x64";
+    public static string Rid => RidFor(OperatingSystem.IsWindows(), OperatingSystem.IsMacOS(), RuntimeInformation.OSArchitecture);
+
+    /// <summary>A Raspberry Pi needs the ARM version: the Intel/AMD one would take the old one's place and not start.</summary>
+    public static string RidFor(bool windows, bool mac, Architecture chip) =>
+        windows ? "win-x64" : (mac ? "osx-" : "linux-") + (chip == Architecture.Arm64 ? "arm64" : "x64");
 
     /// <summary>The newer release described by a latest.json file, or null when <paramref name="current"/> is up to date.</summary>
     public static AvailableUpdate? FromJson(string json, Version current)

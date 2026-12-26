@@ -6,6 +6,23 @@
 klemme15 serve --port /dev/ttyUSB0 --vehicle E9x --model 335i
 ```
 
+## Which Raspberry Pi
+
+Use a Pi 3, 4, 5 or Zero 2 W with the 64-bit Raspberry Pi OS, and the `linux-arm64` download. Every release is started on a 64-bit ARM computer before it goes out, but nobody has confirmed it on a Raspberry Pi with a car yet, so [a report helps](https://github.com/Expos-AI/Klemme15/issues/new/choose).
+
+Unzip it on the Pi and try the demo car first:
+
+```bash
+unzip Klemme15-v*-linux-arm64.zip
+sudo mv Klemme15-v*-linux-arm64 /opt/klemme15
+chmod +x /opt/klemme15/cli/klemme15
+/opt/klemme15/cli/klemme15 serve --demo
+```
+
+If it stops with a message about ICU, install it with `sudo apt install libicu-dev`.
+
+The original Pi Zero, Zero W and Pi 1 have an older processor that .NET, which Klemme15 is built on, doesn't support. One of those can still pass the cable on over Wi-Fi with ser2net, with Klemme15 running on your laptop ([how](CABLE.md)).
+
 ## Before you leave it plugged in
 
 - The dashboard has no password. Anyone on the same network can open it: use it only on a network you trust.
@@ -70,7 +87,7 @@ Description=Klemme15 live data
 After=network.target
 
 [Service]
-ExecStart=/opt/klemme15/klemme15 serve --port /dev/ttyUSB0 --vehicle E9x --mqtt 192.168.1.10
+ExecStart=/opt/klemme15/cli/klemme15 serve --port /dev/ttyUSB0 --vehicle E9x --mqtt 192.168.1.10
 Restart=always
 User=pi
 

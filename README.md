@@ -127,7 +127,8 @@ On any system you can download the zip for your computer from [Releases](https:/
 | Windows 10 or 11 | `Klemme15-v<version>-win-x64.zip` |
 | Mac with an Apple chip (M1 or later) | `Klemme15-v<version>-osx-arm64.zip` |
 | Mac with an Intel chip | `Klemme15-v<version>-osx-x64.zip` |
-| Linux (64-bit) | `Klemme15-v<version>-linux-x64.zip` |
+| Linux (64-bit Intel or AMD) | `Klemme15-v<version>-linux-x64.zip` |
+| Raspberry Pi and other 64-bit ARM Linux ([which Pi](docs/HEADLESS.md#which-raspberry-pi)) | `Klemme15-v<version>-linux-arm64.zip` |
 
 ### The first time you open it
 
