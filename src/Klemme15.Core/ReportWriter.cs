@@ -46,8 +46,8 @@ public static class ReportWriter
         _ => e.Status.ToString(),
     };
 
-    /// <summary>The verdict's label and advice in the app's language (<see cref="FaultVerdict.Label"/> itself stays English).</summary>
-    private static string LabelText(FaultVerdict v) => v.Label switch
+    /// <summary>The verdict's label in the app's language (<see cref="FaultVerdict.Label"/> itself stays English).</summary>
+    public static string LabelText(FaultVerdict v) => v.Label switch
     {
         "Fix now" => CoreText.T("Fix now"),
         "Check it" => CoreText.T("Check it"),
@@ -56,7 +56,8 @@ public static class ReportWriter
         _ => v.Label,
     };
 
-    private static string AdviceText(FaultVerdict v) =>
+    /// <summary>The verdict's advice in the app's language.</summary>
+    public static string AdviceText(FaultVerdict v) =>
         string.Format(System.Globalization.CultureInfo.CurrentCulture, CoreText.T(v.AdviceTemplate), [.. v.AdviceArgs]);
 
     private static string Info(EcuScanResult e) =>

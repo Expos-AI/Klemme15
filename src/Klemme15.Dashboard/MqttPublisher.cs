@@ -40,8 +40,8 @@ public sealed class MqttPublisher : IAsyncDisposable
         using var limit = CancellationTokenSource.CreateLinkedTokenSource(ct);
         limit.CancelAfter(TimeSpan.FromSeconds(15));
         try { await ConnectWithinAsync(limit.Token); }
-        catch (OperationCanceledException) when (!ct.IsCancellationRequested) { throw new IOException("The MQTT broker didn't answer."); }
-        catch (EndOfStreamException) { throw new IOException("The MQTT broker closed the connection."); }
+        catch (OperationCanceledException) when (!ct.IsCancellationRequested) { throw new IOException(Core.CoreText.T("The MQTT broker didn't answer.")); }
+        catch (EndOfStreamException) { throw new IOException(Core.CoreText.T("The MQTT broker closed the connection.")); }
         _ = DrainAsync(_stream!);
     }
 
@@ -79,7 +79,7 @@ public sealed class MqttPublisher : IAsyncDisposable
         var ack = new byte[4];
         await _stream.ReadExactlyAsync(ack, ct);
         if (ack[0] != 0x20 || ack[3] != 0x00)
-            throw new IOException(ack[0] != 0x20 ? "What answered isn't an MQTT broker." : ack[3] is 4 or 5 ? "The MQTT broker refused the user name or password." : $"The MQTT broker refused the connection (code {ack[3]}).");
+            throw new IOException(ack[0] != 0x20 ? Core.CoreText.T("What answered isn't an MQTT broker.") : ack[3] is 4 or 5 ? Core.CoreText.T("The MQTT broker refused the user name or password.") : Core.CoreText.F($"The MQTT broker refused the connection (code {ack[3]})."));
     }
 
     public async Task PublishAsync(string topic, string value, bool retain = false, CancellationToken ct = default)

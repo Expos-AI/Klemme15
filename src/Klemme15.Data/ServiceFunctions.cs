@@ -258,7 +258,7 @@ public static class ServiceRunner
         if (checks.Ignition)
             list.Add(s.Ignition switch
             {
-                true => new("Ignition on", CheckState.Pass),
+                true => new(DbText.T("Ignition on"), CheckState.Pass),
                 false => new(DbText.T("Ignition on"), CheckState.Fail, DbText.T("The cable reports the ignition is off.")),
                 _ => new(DbText.T("Ignition on"), CheckState.Unknown, DbText.T("Klemme15 can't see this with your cable: confirm it.")),
             });
@@ -266,7 +266,7 @@ public static class ServiceRunner
             list.Add(s.Rpm switch
             {
                 null => new(DbText.T("Engine off"), CheckState.Unknown, DbText.T("Engine speed couldn't be read: confirm the engine is off.")),
-                0 => new("Engine off", CheckState.Pass),
+                0 => new(DbText.T("Engine off"), CheckState.Pass),
                 var r => new(DbText.T("Engine off"), CheckState.Fail, DbText.F("The engine is running ({0:0} rpm).", r)),
             });
         if (checks.EngineRunning)

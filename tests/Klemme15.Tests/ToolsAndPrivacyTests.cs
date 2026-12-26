@@ -33,12 +33,18 @@ public sealed class CommandLineTests : IDisposable
     private readonly string _dir = Directory.CreateTempSubdirectory("k15-cli").FullName;
     public void Dispose() => Directory.Delete(_dir, true);
 
-    private (int Code, string Out, string Err) Run(params string[] args)
+    private (int Code, string Out, string Err) Run(params string[] args) => RunIn("en", args);
+
+    /// <summary>Runs the tool with KLEMME15_LANGUAGE set, so the result doesn't depend on the computer's own language.</summary>
+    private (int Code, string Out, string Err) RunIn(string language, params string[] args)
     {
         var start = new ProcessStartInfo("dotnet") { RedirectStandardOutput = true, RedirectStandardError = true, RedirectStandardInput = true, WorkingDirectory = _dir };
         start.ArgumentList.Add(Path.Combine(AppContext.BaseDirectory, "klemme15.dll"));
         foreach (var a in args) start.ArgumentList.Add(a);
         start.Environment["KLEMME15_HOME"] = _dir;
+        start.Environment["KLEMME15_LANGUAGE"] = language;
+        // Read as a terminal would show it, whatever code page the test runs under.
+        start.StandardOutputEncoding = start.StandardErrorEncoding = language == "en" ? null : OutputEncodingFor(language);
         using var p = Process.Start(start)!;
         p.StandardInput.Close();
         var err = p.StandardError.ReadToEndAsync();
@@ -81,6 +87,81 @@ public sealed class CommandLineTests : IDisposable
         Assert.StartsWith("error: ", r.Err.Split('\n').Last(l => l.Trim().Length > 0));
         Assert.DoesNotContain("   at ", r.Err);
         if (code == 2) Assert.DoesNotContain("Connecting", r.Out);
+    }
+
+    /// <summary>The tool keeps the console's code page for redirected output when that has the letters, and uses UTF-8 otherwise.</summary>
+    private static Encoding OutputEncodingFor(string language)
+    {
+        if (!OperatingSystem.IsWindows()) return Encoding.UTF8;
+        var letters = language == "de" ? "äöüÄÖÜß" : "абвгджзиклмнопрстуфхцчшщъьюя";
+        var now = Console.OutputEncoding;
+        return now.GetString(now.GetBytes(letters)) == letters ? now : Encoding.UTF8;
+    }
+
+    [Theory]
+    [InlineData("de", "Aufruf: klemme15", "Fehler: Unbekannter Befehl 'scna'", "[Demo-Auto]")]
+    [InlineData("bg", "Употреба: klemme15", "грешка: Непозната команда 'scna'", "[демо кола]")]
+    [InlineData("ru", "Использование: klemme15", "ошибка: Неизвестная команда 'scna'", "[демо-автомобиль]")]
+    public void The_tool_speaks_the_chosen_language_and_exits_with_the_same_codes(string language, string help, string mistake, string demo)
+    {
+        Assert.Contains(help, RunIn(language, "help").Out);
+        var wrong = RunIn(language, "scna");
+        Assert.Equal(2, wrong.Code);
+        Assert.Contains(mistake, wrong.Err);
+        var mileage = RunIn(language, "mileage", "--odometer", "1000", "--demo");
+        Assert.Contains(demo, mileage.Out);
+        var english = Run("mileage", "--odometer", "1000", "--demo");
+        Assert.Equal(1, english.Code);          // the figures don't add up, and that's found in every language
+        Assert.Equal(english.Code, mileage.Code);
+        Assert.Equal(english.Out.Split('\n').Length, mileage.Out.Split('\n').Length);
+    }
+
+    [Fact]
+    public void The_language_option_wins_over_the_variable_and_an_unknown_one_is_refused()
+    {
+        Assert.Contains("Usage: klemme15", RunIn("de", "help", "--language", "en").Out);
+        Assert.Contains("Aufruf: klemme15", RunIn("de", "help", "--language", "de-AT").Out);
+        var unknown = Run("scan", "--demo", "--language", "xx");
+        Assert.Equal(2, unknown.Code);
+        Assert.Contains("Unknown language 'xx'", unknown.Err);
+        Assert.DoesNotContain("Connecting", unknown.Out);
+    }
+
+    [Fact]
+    public void Files_for_other_programs_are_the_same_in_every_language()
+    {
+        static string[] Names(string json) => System.Text.RegularExpressions.Regex.Matches(json, "\"([A-Za-z]+)\":").Select(m => m.Groups[1].Value)
+            .Where(n => n != "EnglishDescription").ToArray();   // only there when the description itself is translated
+        Assert.Equal(0, Run("scan", "--demo", "--report", "en.json").Code);
+        Assert.Equal(0, RunIn("ru", "scan", "--demo", "--report", "ru.json").Code);
+        Assert.Equal(Names(File.ReadAllText(Path.Combine(_dir, "en.json"))), Names(File.ReadAllText(Path.Combine(_dir, "ru.json"))));
+    }
+
+    [Theory]
+    [InlineData(null, null, "de", "de")]
+    [InlineData(null, null, "fr", "en")]
+    [InlineData(null, "ru_RU.UTF-8", "de", "ru")]
+    [InlineData(null, "fr", "bg", "bg")]
+    [InlineData("en", "ru", "de", "en")]
+    [InlineData("DE-at", "ru", "en", "de")]
+    [InlineData("fr", "ru", "de", null)]
+    public void The_language_is_the_option_then_the_variable_then_the_computers(string? option, string? variable, string computer, string? expected) =>
+        Assert.Equal(expected, Cli.PickLanguage(option, variable, computer));
+
+    [Fact]
+    public void Every_help_text_has_the_same_commands_and_options()
+    {
+        static List<string> Commands(string help) => help.Split('\n').Select(l => l.TrimEnd())
+            .Where(l => System.Text.RegularExpressions.Regex.IsMatch(l, "^ {2}[a-z-]")).Select(l => System.Text.RegularExpressions.Regex.Split(l.Trim(), " {2,}(?!--)| (?=\\p{Lu}|\\p{IsCyrillic})")[0]).ToList();
+        static List<string> Options(string help) => System.Text.RegularExpressions.Regex.Matches(help, "--[a-z][a-z0-9-]*").Select(m => m.Value).Distinct().Order().ToList();
+        var english = Cli.Help("en");
+        Assert.True(Commands(english).Count > 50);
+        foreach (var language in Cli.Languages.Skip(1))
+        {
+            Assert.Equal(Commands(english), Commands(Cli.Help(language)));
+            Assert.Equal(Options(english), Options(Cli.Help(language)));
+        }
+        Assert.All(Cli.Languages.Skip(1), l => Assert.NotEmpty(DbText.TableFor(l)));
     }
 
     [Fact]

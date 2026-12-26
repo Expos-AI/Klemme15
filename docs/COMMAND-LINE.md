@@ -2,6 +2,8 @@
 
 The `klemme15` command-line tool ships in the `cli/` folder of every download. It covers what the app does, for scripts, a small Linux computer or a quick look without the window. Releases are built for 64-bit Windows, Linux and macOS only, so a Raspberry Pi needs a build from source for now. Run `klemme15 --help` for every option.
 
+The tool speaks English, German, Bulgarian and Russian (the last two in beta) and follows your computer's language. `--language en`, `de`, `bg` or `ru` chooses one, and the `KLEMME15_LANGUAGE` environment variable does the same for every run. Commands, options, exit codes and the names inside CSV and JSON files don't change with the language. In a script that reads the tool's messages, pass `--language en`.
+
 ```bash
 klemme15 ports                                   # find the cable
 klemme15 scan --vehicle E9x --port COM3 --report scan.html

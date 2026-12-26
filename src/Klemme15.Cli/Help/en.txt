@@ -1,0 +1,98 @@
+Klemme15 - open-source BMW E-series diagnostics
+
+Usage: klemme15 <command> [options]
+
+Commands
+  ports                         List serial ports (K+DCAN cables are marked)
+  vehicles                      List supported vehicles and their modules
+  scan                          Quick test: identify every module and read faults
+  open <file.k15>               Show a snapshot someone shared (add --report or --forum to export it)
+  diff <before.k15> <after.k15> Compare two snapshots: faults gone, new and unchanged (add --report out.html)
+  faults  --module <id>         Read one module's fault memory
+  readings --module <id>        Read every status value a module offers (needs --ediabas, or --demo)
+           [--filter lambda] [--job STATUS_X]
+  clear   --module <id> [--yes] Clear one module's fault memory and Shadow / Info memory
+  clear   --all [--yes]         Clear every module that answers
+                                (each module is read again afterwards, so you see what came straight back)
+  test                          List guided tests (fuel trims, VANOS, cylinder roughness)
+  test <id>                     Run one: measures while telling you what to do, then explains the result
+  service                       List service functions (battery registration, calibrations, tests)
+  service <id> [--experimental] Run one, e.g. 'service battery-registration --port COM3 --experimental'
+                                Choices as options: 'service service-reset --item oil', 'service cylinder-cutout --cyl 3'
+                                (checks the car, asks you to confirm each step; --yes skips the questions)
+  live    [--pids rpm,coolant]  Stream live engine data (Ctrl+C to stop)
+  serve   [--http 8080]         Headless mode: live data as JSON over HTTP (and MQTT)
+          [--mqtt host[:port]]  for a Raspberry Pi, Grafana or a home dashboard
+          [--pids ...] [--interval 1] [--mqtt-topic klemme15] [--mqtt-user u --mqtt-pass p]
+          [--cors]              let web pages from other sites read the values (off by default)
+          [--host name]         another name you open the dashboard by, e.g. car.example.org
+  coding --module <id> backup   Save a comfort module's coding to a file (no BMW data needed)
+         [--out file]
+  coding --module <id> restore <file> --experimental [--yes]
+                                Put a backup back (each block read back)
+  coding --module <id> compare <file>           Show what changed since a backup
+  coding --module <id> show --ncs <DATEN> [--trc FSW_PSW.TRC]   Settings by name, from your NCS Expert data
+  coding --module <id> set <option> on|off --experimental [--ncs <DATEN> --trc <FSW_PSW.TRC>]
+                                Switch a comfort option (see 'coding options'). Needs either NCS Expert's
+                                reading of this module to verify the map, or a community-verified map for it.
+  coding --module <id> export --ncs <DATEN> --trc <FSW_PSW.TRC> [--out f] [--by name]
+                                After verifying, save this module's map to contribute to the shared database
+  coding options                List the comfort options
+  mileage [--odometer N] [--miles]
+                                Read the mileage every module remembers (read-only) and compare it with
+                                the odometer: catches a wound-back cluster. Every module needs --ediabas.
+  discover                      Probe every other address for modules the database doesn't list
+  jobs    <sgbd>                List EDIABAS jobs in an SGBD (EDIABAS mode)
+  job     <sgbd> <job> [args]   Run an EDIABAS job (EDIABAS mode). A job that writes or drives something needs
+                                --experimental, asks first and checks the battery
+  dismiss                       Forget the note about a job that was cut off, once you've dealt with it
+  db status                     Show which official BMW fault texts are available
+  db download                   Download the optional BMW fault database (bmw-unified-db, ~13 MB)
+  db download-full              Also add engine readings without BMW files (~130 MB once, keeps a few MB)
+  db install <json.tar.gz>      Install that database from a file you downloaded yourself
+  guides [id]                   List the how-to guides, or print one (where modules are, wiring, battery drain...)
+  code <module> <code>          Look up what a code means, e.g. 'code E9x.DSC 5E1A --model 325i'
+  sgbd <file.prg> [TABLE]       List the tables in one of your BMW files, or print one
+  recording <file.k15log>       Show what a session recording holds (add --text for every request and reply)
+  capture <file.json>           Check a service capture (saved on the Service page in EDIABAS mode) and print
+                                the recipe that lets the function work without BMW files, if it qualifies
+  decode --map <map.json> --recording <file.k15log>
+                                Apply a community reading map to a recording (or to one reply: --reply <hex>)
+  mapped --map <map.json> --module <id>
+                                Read a module's values with a community reading map (read-only; pending field validation)
+  explore --module <id> [--minutes 15] [--out file.csv]
+                                Find where a module keeps a value, without BMW files: reads every local
+                                identifier it answers during a warm-up and lists the bytes that follow
+                                coolant temperature or engine speed (read-only; D-CAN modules)
+
+Options
+  --vehicle <id>     E46, E39, E53, E38, E85, E83 beta, E36 beta (K-line) or E9x, E8x, E60, E70, E84, E89 (D-CAN); default E9x
+  --model <name>     your car's model, e.g. 318i or 335i (its engine narrows down fault meanings; see 'klemme15 vehicles')
+  --port <name>      Cable port, e.g. COM3 or /dev/ttyUSB0
+  --demo             Use the built-in virtual car instead of a cable
+  --ediabas <dir>    Use your own SGBD files from this folder (Windows build)
+  --elm327           The port is an ELM327 adapter (Bluetooth or USB), not a K+DCAN cable;
+                     D-CAN cars only, with or without --ediabas
+  --ecu <dir>        Read official fault texts from this BMW Ecu folder (any OS; auto-detected on Windows)
+  --trust-dsr        Your cable reports ignition on DSR; refuse to run with ignition off
+  --report <file>    Save the scan as .html, .md or .json
+  --forum            After a scan, print a short summary for a forum post (VIN removed)
+  --snapshot <file>  After a scan, save a .k15 snapshot others can open in Klemme15 (VIN removed)
+  --note "<text>"    With --snapshot: what's wrong, shown to whoever opens it
+  --csv <file>       Log live data to CSV
+  --log <file>       Save the raw cable traffic for a bug report (the VIN is removed where it's in one
+                     message; skim the file if that matters to you)
+  --record <file>    Record the whole session to a .k15log file, to play back later without the car
+  --replay <file>    Play a .k15log recording back instead of using a cable (nothing is sent anywhere)
+  --speed <n>        With --replay: play n times faster (default 1, the original timing)
+  --language <code>  en, de, bg or ru. Without it, Klemme15 speaks the computer's language, or the one in the
+                     KLEMME15_LANGUAGE environment variable; English if it doesn't have that one
+
+Exit codes
+  0 done   1 it didn't work (or the car needs attention)   2 the command was typed wrong or needs an option
+  3 a guided test found a problem   130 stopped with Ctrl+C
+
+Examples
+  klemme15 scan --vehicle E9x --port COM3 --report scan.html
+  klemme15 live --vehicle E46 --port /dev/ttyUSB0 --pids rpm,coolant,stft1,ltft1
+  klemme15 scan --demo --vehicle E9x --model 335i

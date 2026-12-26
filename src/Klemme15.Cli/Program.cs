@@ -22,127 +22,92 @@ return await Cli.MainAsync(args);
 
 internal static class Cli
 {
-    private const string Usage = """
-        Klemme15 - open-source BMW E-series diagnostics
+    /// <summary>The languages the tool speaks, each with its help text under Help/.</summary>
+    internal static readonly string[] Languages = ["en", "de", "bg", "ru"];
 
-        Usage: klemme15 <command> [options]
+    /// <summary>The help text. Commands, options and file names in it are the same in every language.</summary>
+    internal static string Help(string language)
+    {
+        using var reader = new StreamReader(typeof(Cli).Assembly.GetManifestResourceStream($"Klemme15.Cli.Help.{language}.txt")!);
+        return reader.ReadToEnd().TrimEnd();
+    }
 
-        Commands
-          ports                         List serial ports (K+DCAN cables are marked)
-          vehicles                      List supported vehicles and their modules
-          scan                          Quick test: identify every module and read faults
-          open <file.k15>               Show a snapshot someone shared (add --report or --forum to export it)
-          diff <before.k15> <after.k15> Compare two snapshots: faults gone, new and unchanged (add --report out.html)
-          faults  --module <id>         Read one module's fault memory
-          readings --module <id>        Read every status value a module offers (needs --ediabas, or --demo)
-                   [--filter lambda] [--job STATUS_X]
-          clear   --module <id> [--yes] Clear one module's fault memory and Shadow / Info memory
-          clear   --all [--yes]         Clear every module that answers
-                                        (each module is read again afterwards, so you see what came straight back)
-          test                          List guided tests (fuel trims, VANOS, cylinder roughness)
-          test <id>                     Run one: measures while telling you what to do, then explains the result
-          service                       List service functions (battery registration, calibrations, tests)
-          service <id> [--experimental] Run one, e.g. 'service battery-registration --port COM3 --experimental'
-                                        Choices as options: 'service service-reset --item oil', 'service cylinder-cutout --cyl 3'
-                                        (checks the car, asks you to confirm each step; --yes skips the questions)
-          live    [--pids rpm,coolant]  Stream live engine data (Ctrl+C to stop)
-          serve   [--http 8080]         Headless mode: live data as JSON over HTTP (and MQTT)
-                  [--mqtt host[:port]]  for a Raspberry Pi, Grafana or a home dashboard
-                  [--pids ...] [--interval 1] [--mqtt-topic klemme15] [--mqtt-user u --mqtt-pass p]
-                  [--cors]              let web pages from other sites read the values (off by default)
-                  [--host name]         another name you open the dashboard by, e.g. car.example.org
-          coding --module <id> backup   Save a comfort module's coding to a file (no BMW data needed)
-                 [--out file]
-          coding --module <id> restore <file> --experimental [--yes]
-                                        Put a backup back (each block read back)
-          coding --module <id> compare <file>           Show what changed since a backup
-          coding --module <id> show --ncs <DATEN> [--trc FSW_PSW.TRC]   Settings by name, from your NCS Expert data
-          coding --module <id> set <option> on|off --experimental [--ncs <DATEN> --trc <FSW_PSW.TRC>]
-                                        Switch a comfort option (see 'coding options'). Needs either NCS Expert's
-                                        reading of this module to verify the map, or a community-verified map for it.
-          coding --module <id> export --ncs <DATEN> --trc <FSW_PSW.TRC> [--out f] [--by name]
-                                        After verifying, save this module's map to contribute to the shared database
-          coding options                List the comfort options
-          mileage [--odometer N] [--miles]
-                                        Read the mileage every module remembers (read-only) and compare it with
-                                        the odometer: catches a wound-back cluster. Every module needs --ediabas.
-          discover                      Probe every other address for modules the database doesn't list
-          jobs    <sgbd>                List EDIABAS jobs in an SGBD (EDIABAS mode)
-          job     <sgbd> <job> [args]   Run an EDIABAS job (EDIABAS mode). A job that writes or drives something needs
-                                        --experimental, asks first and checks the battery
-          dismiss                       Forget the note about a job that was cut off, once you've dealt with it
-          db status                     Show which official BMW fault texts are available
-          db download                   Download the optional BMW fault database (bmw-unified-db, ~13 MB)
-          db download-full              Also add engine readings without BMW files (~130 MB once, keeps a few MB)
-          db install <json.tar.gz>      Install that database from a file you downloaded yourself
-          guides [id]                   List the how-to guides, or print one (where modules are, wiring, battery drain...)
-          code <module> <code>          Look up what a code means, e.g. 'code E9x.DSC 5E1A --model 325i'
-          sgbd <file.prg> [TABLE]       List the tables in one of your BMW files, or print one
-          recording <file.k15log>       Show what a session recording holds (add --text for every request and reply)
-          capture <file.json>           Check a service capture (saved on the Service page in EDIABAS mode) and print
-                                        the recipe that lets the function work without BMW files, if it qualifies
-          decode --map <map.json> --recording <file.k15log>
-                                        Apply a community reading map to a recording (or to one reply: --reply <hex>)
-          mapped --map <map.json> --module <id>
-                                        Read a module's values with a community reading map (read-only; pending field validation)
-          explore --module <id> [--minutes 15] [--out file.csv]
-                                        Find where a module keeps a value, without BMW files: reads every local
-                                        identifier it answers during a warm-up and lists the bytes that follow
-                                        coolant temperature or engine speed (read-only; D-CAN modules)
+    /// <summary>
+    /// The language to speak: --language, then KLEMME15_LANGUAGE, then the computer's; English when Klemme15 doesn't have it.
+    /// "de-AT" and "de_AT.UTF-8" count as "de". Null when --language itself names one Klemme15 doesn't have.
+    /// </summary>
+    internal static string? PickLanguage(string? option, string? variable, string computer)
+    {
+        static string? Known(string? name)
+        {
+            var code = name?.Trim().Split('-', '_', '.')[0].ToLowerInvariant();
+            return Languages.Contains(code) ? code : null;
+        }
+        return option is { Length: > 0 } ? Known(option) : Known(variable) ?? Known(computer) ?? "en";
+    }
 
-        Options
-          --vehicle <id>     E46, E39, E53, E38, E85, E83 beta, E36 beta (K-line) or E9x, E8x, E60, E70, E84, E89 (D-CAN); default E9x
-          --model <name>     your car's model, e.g. 318i or 335i (its engine narrows down fault meanings; see 'klemme15 vehicles')
-          --port <name>      Cable port, e.g. COM3 or /dev/ttyUSB0
-          --demo             Use the built-in virtual car instead of a cable
-          --ediabas <dir>    Use your own SGBD files from this folder (Windows build)
-          --elm327           The port is an ELM327 adapter (Bluetooth or USB), not a K+DCAN cable;
-                             D-CAN cars only, with or without --ediabas
-          --ecu <dir>        Read official fault texts from this BMW Ecu folder (any OS; auto-detected on Windows)
-          --trust-dsr        Your cable reports ignition on DSR; refuse to run with ignition off
-          --report <file>    Save the scan as .html, .md or .json
-          --forum            After a scan, print a short summary for a forum post (VIN removed)
-          --snapshot <file>  After a scan, save a .k15 snapshot others can open in Klemme15 (VIN removed)
-          --note "<text>"    With --snapshot: what's wrong, shown to whoever opens it
-          --csv <file>       Log live data to CSV
-          --log <file>       Save the raw cable traffic for a bug report (the VIN is removed where it's in one
-                             message; skim the file if that matters to you)
-          --record <file>    Record the whole session to a .k15log file, to play back later without the car
-          --replay <file>    Play a .k15log recording back instead of using a cable (nothing is sent anywhere)
-          --speed <n>        With --replay: play n times faster (default 1, the original timing)
+    /// <summary>Before anything else is printed or the database is loaded: both come in the language chosen here.</summary>
+    private static void ChooseLanguage(Args a)
+    {
+        var variable = Environment.GetEnvironmentVariable("KLEMME15_LANGUAGE");
+        var computer = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        var picked = PickLanguage(a.Get("language"), variable, computer);
+        DbText.Use(picked ?? PickLanguage(null, variable, computer));
+        ShowItsLetters();
+        if (picked is null) throw new UsageException(CoreText.F($"Unknown language '{a.Get("language")}'. Known: {string.Join(", ", Languages)}"));
+    }
 
-        Exit codes
-          0 done   1 it didn't work (or the car needs attention)   2 the command was typed wrong or needs an option
-          3 a guided test found a problem   130 stopped with Ctrl+C
+    private static System.Text.Encoding? _encodingBefore;
 
-        Examples
-          klemme15 scan --vehicle E9x --port COM3 --report scan.html
-          klemme15 live --vehicle E46 --port /dev/ttyUSB0 --pids rpm,coolant,stft1,ltft1
-          klemme15 scan --demo --vehicle E9x --model 335i
-        """;
+    /// <summary>
+    /// A Windows console starts in an old code page without most of these letters, so a window gets UTF-8. Output that
+    /// goes to a file or another program keeps the code page that program expects, as long as it has the letters.
+    /// </summary>
+    private static void ShowItsLetters()
+    {
+        if (!OperatingSystem.IsWindows() || CoreText.Language == "en") return;
+        var letters = CoreText.Language == "de" ? "äöüÄÖÜß" : "абвгджзиклмнопрстуфхцчшщъьюя";
+        var now = Console.OutputEncoding;
+        if (Console.IsOutputRedirected && now.GetString(now.GetBytes(letters)) == letters) return;
+        _encodingBefore = now;
+        Console.OutputEncoding = new System.Text.UTF8Encoding(false);
+    }
+
+    // The words behind the states and levels in brackets.
+    private static readonly HashSet<string> Words =
+    [
+        CoreText.Key("Ok"), CoreText.Key("Watch"), CoreText.Key("Problem"), CoreText.Key("Unknown"),          // TestSeverity
+        CoreText.Key("Good"), CoreText.Key("Info"), CoreText.Key("Ask"), CoreText.Key("Warn"), CoreText.Key("Act"),   // CheckLevel, TrendLevel
+        CoreText.Key("Present"), CoreText.Key("Stored"), CoreText.Key("Intermittent"),                        // FaultState
+        CoreText.Key("Current"), CoreText.Key("Programmed"), CoreText.Key("Event"), CoreText.Key("Reference"),   // MileageKind
+    ];
+
+    internal static string Word(Enum value) => Words.Contains(value.ToString()) ? CoreText.T(value.ToString()) : value.ToString();
 
     /// <summary>klemme15 recording FILE.k15log [--text]: what a session recording holds.</summary>
     private static int ShowRecording(Args a)
     {
-        if (a.Positional.Count == 0) { Console.Error.WriteLine("usage: klemme15 recording <file.k15log> [--text]"); return 2; }
+        if (a.Positional.Count == 0) { Console.Error.WriteLine(CoreText.T("usage:") + " klemme15 recording <file.k15log> [--text]"); return 2; }
         Klemme15.Protocols.Recording.K15Log log;
         try { log = Klemme15.Protocols.Recording.K15Log.Read(File.ReadAllBytes(a.Positional[0])); }
-        catch (Exception e) when (e is DiagnosticException or IOException or UnauthorizedAccessException) { Console.Error.WriteLine($"error: {e.Message}"); return 1; }
-        Console.WriteLine($"Vehicle:   {log.Info.Vehicle} {log.Info.Model}".TrimEnd());
-        Console.WriteLine($"Cable:     {log.Info.Cable}");
-        Console.WriteLine($"Recorded:  {log.Info.Started:yyyy-MM-dd HH:mm} with Klemme15 {log.Info.App}");
-        Console.WriteLine($"Length:    {log.Duration:h\\:mm\\:ss}, {log.Exchanges.Count} requests, {log.Exchanges.Count(e => e.Replies.Count == 0)} without a reply");
-        if (!log.Complete) Console.WriteLine("Note:      the file stops mid-record (the recording wasn't closed). Everything before that is here.");
-        Console.WriteLine("A recording holds what the car's modules answered, which includes the VIN. Share it only with people you trust.");
+        catch (Exception e) when (e is DiagnosticException or IOException or UnauthorizedAccessException) { Console.Error.WriteLine(CoreText.F($"error: {e.Message}")); return 1; }
+        Console.WriteLine(CoreText.F($"Vehicle:   {log.Info.Vehicle} {log.Info.Model}").TrimEnd());
+        Console.WriteLine(CoreText.F($"Cable:     {log.Info.Cable}"));
+        Console.WriteLine(CoreText.F($"Recorded:  {log.Info.Started:yyyy-MM-dd HH:mm} with Klemme15 {log.Info.App}"));
+        Console.WriteLine(CoreText.F($"Length:    {Length(log.Duration)}, {log.Exchanges.Count} requests, {log.Exchanges.Count(e => e.Replies.Count == 0)} without a reply"));
+        if (!log.Complete) Console.WriteLine(CoreText.T("Note:      the file stops mid-record (the recording wasn't closed). Everything before that is here."));
+        Console.WriteLine(CoreText.T("A recording holds what the car's modules answered, which includes the VIN. Share it only with people you trust."));
         if (a.Has("text")) Console.Write(log.ToText());
         return 0;
     }
 
+    private static string Length(TimeSpan t) => t.ToString("h\\:mm\\:ss", CultureInfo.InvariantCulture);
+
     private static IReadOnlyList<ReadingMap>? LoadMaps(Args a)
     {
-        if (a.Get("map") is not { } file) { Console.Error.WriteLine("Pass the map file: --map <map.json>"); return null; }
+        if (a.Get("map") is not { } file) { Console.Error.WriteLine(CoreText.T("Pass the map file: --map <map.json>")); return null; }
         try { return ReadingMaps.Load(File.ReadAllText(file)); }
-        catch (Exception e) when (e is DiagnosticException or IOException or UnauthorizedAccessException) { Console.Error.WriteLine($"error: {e.Message}"); return null; }
+        catch (Exception e) when (e is DiagnosticException or IOException or UnauthorizedAccessException) { Console.Error.WriteLine(CoreText.F($"error: {e.Message}")); return null; }
     }
 
     /// <summary>klemme15 decode --map M.json (--reply HEX | --recording FILE.k15log): applies a reading map without a car.</summary>
@@ -153,17 +118,17 @@ internal static class Cli
         {
             byte[] reply;
             try { reply = Convert.FromHexString(hex.Replace(" ", "").Replace("-", "")); }
-            catch (FormatException) { Console.Error.WriteLine("--reply isn't valid hex."); return 2; }
+            catch (FormatException) { Console.Error.WriteLine(CoreText.T("--reply isn't valid hex.")); return 2; }
             var found = 0;
             foreach (var map in maps)
                 foreach (var v in ReadingMaps.Decode(map, reply)) { Console.WriteLine($"{map.Module,-10} {ReadingMaps.Format(v)}"); found++; }
-            if (found == 0) Console.WriteLine("No map in that file describes this reply.");
+            if (found == 0) Console.WriteLine(CoreText.T("No map in that file describes this reply."));
             return found > 0 ? 0 : 1;
         }
-        if (a.Get("recording") is not { } file) { Console.Error.WriteLine("Pass what to decode: --recording <file.k15log> or --reply <hex>"); return 2; }
+        if (a.Get("recording") is not { } file) { Console.Error.WriteLine(CoreText.T("Pass what to decode: --recording <file.k15log> or --reply <hex>")); return 2; }
         Klemme15.Protocols.Recording.K15Log log;
         try { log = Klemme15.Protocols.Recording.K15Log.Read(File.ReadAllBytes(file)); }
-        catch (Exception e) when (e is DiagnosticException or IOException or UnauthorizedAccessException) { Console.Error.WriteLine($"error: {e.Message}"); return 1; }
+        catch (Exception e) when (e is DiagnosticException or IOException or UnauthorizedAccessException) { Console.Error.WriteLine(CoreText.F($"error: {e.Message}")); return 1; }
         var lines = 0;
         foreach (var exchange in log.Exchanges)
         {
@@ -178,7 +143,7 @@ internal static class Cli
                         lines++;
                     }
         }
-        if (lines == 0) Console.WriteLine("The recording has no reply these maps describe.");
+        if (lines == 0) Console.WriteLine(CoreText.T("The recording has no reply these maps describe."));
         return lines > 0 ? 0 : 1;
     }
 
@@ -186,21 +151,21 @@ internal static class Cli
     private static async Task<int> Mapped(IDiagnosticBackend backend, EcuDefinition ecu, Args a, CancellationToken ct)
     {
         if (LoadMaps(a) is not { } maps) return 2;
-        if (backend is not IRawRequests raw) { Console.Error.WriteLine("Reading maps need Klemme15's own connection (not --ediabas)."); return 2; }
+        if (backend is not IRawRequests raw) { Console.Error.WriteLine(CoreText.T("Reading maps need Klemme15's own connection (not --ediabas).")); return 2; }
         var identity = await backend.IdentifyAsync(ecu, ct);
         var mine = maps.Where(m => m.Module.Equals(ecu.Id, StringComparison.OrdinalIgnoreCase)
                                    || (identity?.Variant is { } variant && m.Module.Equals(variant, StringComparison.OrdinalIgnoreCase))).ToList();
         if (mine.Count == 0)
         {
-            Console.Error.WriteLine($"No map in that file is for {ecu.Id}{(identity?.Variant is { } v ? $" ({v})" : "")}. It has: {string.Join(", ", maps.Select(m => m.Module).Distinct())}");
+            Console.Error.WriteLine(CoreText.F($"No map in that file is for {ecu.Id}{(identity?.Variant is { } v ? $" ({v})" : "")}. It has: {string.Join(", ", maps.Select(m => m.Module).Distinct())}"));
             return 1;
         }
-        Console.WriteLine("Community map: these values are only as good as the map. Pending field validation.");
+        Console.WriteLine(CoreText.T("Community map: these values are only as good as the map. Pending field validation."));
         foreach (var map in mine)
         {
             var reply = await raw.RequestAsync(ecu, map.RequestBytes, ct);
             var values = reply is null ? [] : ReadingMaps.Decode(map, reply);
-            if (values.Count == 0) { Console.WriteLine($"  {map.Request}: {(reply is null ? "no reply" : "the module answered " + Convert.ToHexString(reply) + ", which isn't what the map describes")}"); continue; }
+            if (values.Count == 0) { Console.WriteLine($"  {map.Request}: {(reply is null ? CoreText.T("no reply") : CoreText.F($"the module answered {Convert.ToHexString(reply)}, which isn't what the map describes"))}"); continue; }
             foreach (var value in values) Console.WriteLine($"  {ReadingMaps.Format(value)}");
         }
         return 0;
@@ -212,12 +177,12 @@ internal static class Cli
     /// </summary>
     private static async Task<int> Explore(IDiagnosticBackend backend, VehicleFamily vehicle, EcuDefinition ecu, Args a, CancellationToken ct)
     {
-        if (backend is not IRawRequests raw) { Console.Error.WriteLine("Exploring needs Klemme15's own connection (not --ediabas)."); return 2; }
-        if (ecu.Protocol != BusProtocol.BmwFast) { Console.Error.WriteLine($"{ecu.Name} isn't a D-CAN (KWP2000) module; exploring works on D-CAN modules only."); return 2; }
+        if (backend is not IRawRequests raw) { Console.Error.WriteLine(CoreText.T("Exploring needs Klemme15's own connection (not --ediabas).")); return 2; }
+        if (ecu.Protocol != BusProtocol.BmwFast) { Console.Error.WriteLine(CoreText.F($"{ecu.Name} isn't a D-CAN (KWP2000) module; exploring works on D-CAN modules only.")); return 2; }
         var minutes = Minutes(a);
 
-        Console.WriteLine($"Exploring {ecu.Name}. Only read requests are sent: '21 xx' to the module, OBD-II to the engine.");
-        Console.WriteLine("Step 1: which local identifiers does it answer?");
+        Console.WriteLine(CoreText.F($"Exploring {ecu.Name}. Only read requests are sent: '21 xx' to the module, OBD-II to the engine."));
+        Console.WriteLine(CoreText.T("Step 1: which local identifiers does it answer?"));
         var answering = new List<byte>();
         Task<byte[]?> Ask(byte[] request) => raw.RequestAsync(ecu, request, ct);
         for (var id = 1; id <= 0xFE && !ct.IsCancellationRequested; id++)
@@ -227,15 +192,15 @@ internal static class Cli
         }
         if (answering.Count == 0)
         {
-            Console.WriteLine($"{ecu.Name} answered none. It doesn't read values this way, so a map for it needs other requests.");
+            Console.WriteLine(CoreText.F($"{ecu.Name} answered none. It doesn't read values this way, so a map for it needs other requests."));
             return 1;
         }
-        Console.WriteLine($"  It answers {answering.Count}: {string.Join(" ", answering.Select(i => i.ToString("X2")))}");
+        Console.WriteLine("  " + CoreText.F($"It answers {answering.Count}: {string.Join(" ", answering.Select(i => i.ToString("X2")))}"));
 
         var engine = vehicle.Modules.First(x => x.IsEngine);
         var references = backend.GetLiveParameters(engine).Where(p => p.Id is "coolant" or "rpm" or "iat").ToList();
-        Console.WriteLine($"Step 2: recording for {minutes:0} minutes. Start the engine cold if you can and let it idle, with a few");
-        Console.WriteLine("        revs now and then. Ctrl+C stops early; what's recorded is still analysed.");
+        Console.WriteLine(CoreText.F($"Step 2: recording for {minutes:0} minutes. Start the engine cold if you can and let it idle, with a few"));
+        Console.WriteLine("        " + CoreText.T("revs now and then. Ctrl+C stops early; what's recorded is still analysed."));
         var samples = new List<ExploreSample>();
         var clock = System.Diagnostics.Stopwatch.StartNew();
         var lastNote = -10.0;
@@ -256,7 +221,10 @@ internal static class Cli
                 if (seconds - lastNote >= 30)
                 {
                     lastNote = seconds;
-                    Console.WriteLine($"  {TimeSpan.FromSeconds(seconds):mm\\:ss}  coolant {(refs.TryGetValue("coolant", out var c) ? $"{c:0} °C" : "--")}  engine {(refs.TryGetValue("rpm", out var r) ? $"{r:0} rpm" : "--")}  samples {samples.Count}");
+                    var at = TimeSpan.FromSeconds(seconds).ToString("mm\\:ss", CultureInfo.InvariantCulture);
+                    var coolant = refs.TryGetValue("coolant", out var c) ? $"{c:0} °C" : "--";
+                    var speed = refs.TryGetValue("rpm", out var r) ? CoreText.F($"{r:0} rpm") : "--";
+                    Console.WriteLine("  " + CoreText.F($"{at}  coolant {coolant}  engine {speed}  samples {samples.Count}"));
                 }
                 await Task.Delay(500, ct);
             }
@@ -265,49 +233,49 @@ internal static class Cli
 
         var file = a.Get("out") ?? $"explore-{ecu.Id.Replace('.', '-')}-{DateTime.Now:yyyyMMdd-HHmm}.csv";
         File.WriteAllText(file, ValueExplorer.ToCsv(samples));
-        Console.WriteLine($"Saved {samples.Count} samples to {file}. It has no VIN, only the module's replies and the reference values.");
+        Console.WriteLine(CoreText.F($"Saved {samples.Count} samples to {file}. It has no VIN, only the module's replies and the reference values."));
 
         var missed = ValueExplorer.Unanswered(samples, answering.Count);
-        if (missed >= 0.05) Console.WriteLine(FormattableString.Invariant($"{missed:P0} of the module's answers are missing even after asking twice. Please say so when you share the file."));
+        if (missed >= 0.05) Console.WriteLine(CoreText.F($"{missed:P0} of the module's answers are missing even after asking twice. Please say so when you share the file."));
 
-        Console.WriteLine("Step 3: bytes that moved with a reference value");
+        Console.WriteLine(CoreText.T("Step 3: bytes that moved with a reference value"));
         var any = false;
         foreach (var reference in new[] { "coolant", "rpm", "iat" })
         {
             var found = ValueExplorer.Analyse(samples, reference);
             if (found.Count == 0) continue;
             any = true;
-            Console.WriteLine($"  With {references.FirstOrDefault(p => p.Id == reference)?.Name ?? reference}:");
+            Console.WriteLine("  " + CoreText.F($"With {(references.FirstOrDefault(p => p.Id == reference) is { } p ? CoreText.T(p.Name) : reference)}:"));
             foreach (var c in found)
-                Console.WriteLine(FormattableString.Invariant($"    {c.Request}  byte {c.Byte}{(c.Bits == 16 ? "-" + (c.Byte + 1) : "")}  r = {c.Correlation:0.000}  raw {c.FirstRaw:0} -> {c.LastRaw:0}  (fits as raw x {c.Factor} {(c.Offset < 0 ? "-" : "+")} {Math.Abs(c.Offset)})"));
+                Console.WriteLine(FormattableString.Invariant($"    {c.Request}  byte {c.Byte}{(c.Bits == 16 ? "-" + (c.Byte + 1) : "")}  r = {c.Correlation:0.000}  raw {c.FirstRaw:0} -> {c.LastRaw:0}  (= raw x {c.Factor} {(c.Offset < 0 ? "-" : "+")} {Math.Abs(c.Offset)})"));
         }
-        if (!any) Console.WriteLine("  None moved clearly with them. A longer warm-up, or a cold start, gives the values room to move.");
+        if (!any) Console.WriteLine("  " + CoreText.T("None moved clearly with them. A longer warm-up, or a cold start, gives the values room to move."));
         Console.WriteLine();
-        Console.WriteLine("These are candidates, not answers. A byte that follows the coolant may be the oil temperature, an intake or");
-        Console.WriteLine("coolant model, or something else that warms up. Confirm one against something you can measure, then");
-        Console.WriteLine("write it up as a reading map with what you observed (docs/READING-MAPS.md) and share it.");
+        Console.WriteLine(CoreText.T("These are candidates, not answers. A byte that follows the coolant may be the oil temperature, an intake or"));
+        Console.WriteLine(CoreText.T("coolant model, or something else that warms up. Confirm one against something you can measure, then"));
+        Console.WriteLine(CoreText.T("write it up as a reading map with what you observed (docs/READING-MAPS.md) and share it."));
         return 0;
     }
 
     /// <summary>klemme15 capture FILE.json: what a reviewer needs to know about a shared service capture.</summary>
     private static int ReviewCapture(Args a)
     {
-        if (a.Positional.Count == 0) { Console.Error.WriteLine("usage: klemme15 capture <file.json>"); return 2; }
+        if (a.Positional.Count == 0) { Console.Error.WriteLine(CoreText.T("usage:") + " klemme15 capture <file.json>"); return 2; }
         ServiceCapture capture;
         try { capture = ServiceCapture.Load(File.ReadAllText(a.Positional[0])); }
         catch (Exception e) when (e is DiagnosticException or IOException or UnauthorizedAccessException)
         {
-            Console.Error.WriteLine($"error: {e.Message}");
+            Console.Error.WriteLine(CoreText.F($"error: {e.Message}"));
             return 2;
         }
         var review = CaptureReviewer.Review(capture);
         foreach (var r in capture.Requests)
-            Console.WriteLine($"  {r.Seconds,7:0.00} s  {r.Target} <- {r.Request}  ->  {r.Reply ?? "no answer"}");
+            Console.WriteLine($"  {r.Seconds,7:0.00} s  {r.Target} <- {r.Request}  ->  {r.Reply ?? CoreText.T("no answer")}");
         Console.WriteLine();
         foreach (var f in review.Findings) Console.WriteLine($"- {f}");
         if (review.Recipe is { } recipe)
         {
-            Console.WriteLine("\nRecipe for tools/service-catalog/build_service.py (add to the function's R(...), then rerun the generator):");
+            Console.WriteLine("\n" + CoreText.T("Recipe for tools/service-catalog/build_service.py (add to the function's R(...), then rerun the generator):"));
             Console.WriteLine($"  {recipe}");
         }
         return review.Usable ? 0 : 1;
@@ -316,29 +284,29 @@ internal static class Cli
     /// <summary>klemme15 sgbd FILE.prg [TABLE]: lists the tables in a local EDIABAS file, or prints one as TSV.</summary>
     private static int DumpSgbd(Args a)
     {
-        if (a.Positional.Count == 0) { Console.Error.WriteLine("usage: klemme15 sgbd <file.prg|file.grp> [TABLE]"); return 2; }
+        if (a.Positional.Count == 0) { Console.Error.WriteLine(CoreText.T("usage:") + " klemme15 sgbd <file.prg|file.grp> [TABLE]"); return 2; }
         var f = SgbdFile.Open(a.Positional[0]);
         if (a.Positional.Count == 1)
         {
-            foreach (var t in f.TableNames.OrderBy(n => n)) Console.WriteLine($"{t,-32} {f.ReadTable(t)!.Count} rows");
+            foreach (var t in f.TableNames.OrderBy(n => n)) Console.WriteLine($"{t,-32} {CoreText.F($"{f.ReadTable(t)!.Count} rows")}");
             return 0;
         }
         var rows = f.ReadTable(a.Positional[1]);
-        if (rows is null) { Console.Error.WriteLine($"No table {a.Positional[1]} in {f.Name}."); return 1; }
+        if (rows is null) { Console.Error.WriteLine(CoreText.F($"No table {a.Positional[1]} in {f.Name}.")); return 1; }
         if (rows.Count == 0) return 0;
         Console.WriteLine(string.Join('\t', rows[0].Keys));
         foreach (var r in rows) Console.WriteLine(string.Join('\t', r.Values));
         return 0;
     }
 
-    /// <summary>The third-party data notice; carries on with --yes, or after "y" at an interactive prompt.</summary>
+    /// <summary>The third-party data notice; carries on with --yes, or after a yes at an interactive prompt.</summary>
     private static bool ConfirmThirdPartyData(Args a)
     {
         Console.WriteLine(FaultDataDownload.Notice);
         if (a.Has("yes")) return true;
-        if (Console.IsInputRedirected) { Console.Error.WriteLine("Add --yes to download it without asking."); return false; }
-        Console.Write("Download it? [y/N] ");
-        return Console.ReadLine()?.Trim().StartsWith('y') == true;
+        if (Console.IsInputRedirected) { Console.Error.WriteLine(CoreText.T("Add --yes to download it without asking.")); return false; }
+        Console.Write($"{CoreText.T("Download it?")} {CoreText.T("[y/N]")} ");
+        return SaidYes();
     }
 
     private static async Task<int> Database(VehicleDatabase db, Args a)
@@ -347,11 +315,11 @@ internal static class Cli
         {
             case "status":
                 Console.WriteLine(OfficialSetup.Apply(db, a.Get("ecu")).Summary);
-                Console.WriteLine($"Optional database: {FaultDataDownload.ProjectUrl} (third-party; BMW-derived data, see {FaultDataDownload.LicenseUrl})");
+                Console.WriteLine(CoreText.F($"Optional database: {FaultDataDownload.ProjectUrl} (third-party; BMW-derived data, see {FaultDataDownload.LicenseUrl})"));
                 return 0;
             case "download":
                 if (!ConfirmThirdPartyData(a)) return 2;
-                Console.WriteLine($"Downloading {FaultDataDownload.AssetName} from {FaultDataDownload.ProjectUrl} ...");
+                Console.WriteLine(CoreText.F($"Downloading {FaultDataDownload.AssetName} from {FaultDataDownload.ProjectUrl} ..."));
                 var last = -1;
                 var m = await FaultDataDownload.DownloadAsync(db, progress: new DirectProgress<double>(p =>
                 {
@@ -359,24 +327,24 @@ internal static class Cli
                     if (pct / 10 > last / 10) { last = pct; Console.Error.Write($" {pct}%"); }
                 }));
                 Console.Error.WriteLine();
-                Console.WriteLine($"Installed {m.Variants} module dictionaries ({m.Release ?? "latest"}, sha256 {m.Sha256[..12]}...) in {FaultDataDownload.DefaultFolder}");
+                Console.WriteLine(CoreText.F($"Installed {m.Variants} module dictionaries ({m.Release ?? "latest"}, sha256 {m.Sha256[..12]}...) in {FaultDataDownload.DefaultFolder}"));
                 return 0;
             case "install":
-                if (a.Positional.Count < 2) { Console.Error.WriteLine("usage: klemme15 db install <json.tar.gz | bmw.sqlite.gz>"); return 2; }
+                if (a.Positional.Count < 2) { Console.Error.WriteLine(CoreText.T("usage:") + " klemme15 db install <json.tar.gz | bmw.sqlite.gz>"); return 2; }
                 if (a.Positional[1].Contains(".sqlite", StringComparison.OrdinalIgnoreCase))
-                    Console.WriteLine($"Added measurement tables for {Klemme15.DataImport.FullDatabaseImport.ImportFromFile(a.Positional[1], db)} engine computers.");
+                    Console.WriteLine(CoreText.F($"Added measurement tables for {Klemme15.DataImport.FullDatabaseImport.ImportFromFile(a.Positional[1], db)} engine computers."));
                 else
-                    Console.WriteLine($"Installed {FaultDataDownload.InstallFromFile(a.Positional[1], db)} module dictionaries in {FaultDataDownload.DefaultFolder}");
+                    Console.WriteLine(CoreText.F($"Installed {FaultDataDownload.InstallFromFile(a.Positional[1], db)} module dictionaries in {FaultDataDownload.DefaultFolder}"));
                 return 0;
             case "download-full":
             {
                 if (!ConfirmThirdPartyData(a)) return 2;
                 if (FaultDataDownload.ReadManifest() is null)
                 {
-                    Console.WriteLine("Downloading the fault database first ...");
+                    Console.WriteLine(CoreText.T("Downloading the fault database first ..."));
                     await FaultDataDownload.DownloadAsync(db);
                 }
-                Console.WriteLine($"Downloading the full database ({Klemme15.DataImport.FullDatabaseImport.ApproxSize}) to extract engine measurement tables ...");
+                Console.WriteLine(CoreText.F($"Downloading the full database ({Klemme15.DataImport.FullDatabaseImport.ApproxSize}) to extract engine measurement tables ..."));
                 var shown = -1;
                 var n = await Klemme15.DataImport.FullDatabaseImport.DownloadAsync(db, progress: new DirectProgress<double>(p =>
                 {
@@ -384,11 +352,11 @@ internal static class Cli
                     if (pct / 10 > shown / 10) { shown = pct; Console.Error.Write($" {pct}%"); }
                 }));
                 Console.Error.WriteLine();
-                Console.WriteLine($"Added measurement tables for {n} engine computers; the large download was deleted again.");
+                Console.WriteLine(CoreText.F($"Added measurement tables for {n} engine computers; the large download was deleted again."));
                 return 0;
             }
             default:
-                Console.Error.WriteLine("usage: klemme15 db status|download|install <file>");
+                Console.Error.WriteLine(CoreText.T("usage:") + " klemme15 db status|download|install <file>");
                 return 2;
         }
     }
@@ -396,28 +364,28 @@ internal static class Cli
     /// <summary>klemme15 code E9x.DSC 5E1A [--model 325i] [--variant dsc_87]</summary>
     private static int LookupCode(VehicleDatabase db, Args a)
     {
-        if (a.Positional.Count < 2) { Console.Error.WriteLine("usage: klemme15 code <module id> <code> [--model 325i] [--variant name]"); return 2; }
+        if (a.Positional.Count < 2) { Console.Error.WriteLine(CoreText.T("usage:") + " klemme15 code <module id> <code> [--model 325i] [--variant name]"); return 2; }
         var ecu = db.Modules.FirstOrDefault(m => m.Id.Equals(a.Positional[0], StringComparison.OrdinalIgnoreCase));
-        if (ecu is null) { Console.Error.WriteLine($"Unknown module {a.Positional[0]}. See 'klemme15 vehicles'."); return 1; }
+        if (ecu is null) { Console.Error.WriteLine(CoreText.F($"Unknown module {a.Positional[0]}. See 'klemme15 vehicles'.")); return 1; }
         var model = a.Get("model") is { } mn ? db.FindModel(mn) ?? db.FindVehicle(ecu.Chassis[0])?.FindModel(mn) : null;
         var identity = a.Get("variant") is { } v ? new EcuIdentity { Variant = v } : null;
         var code = a.Positional[1].ToUpperInvariant();
         var fault = new Fault { EcuId = ecu.Id, Code = code, Source = code.Length == 5 && char.IsLetter(code[0]) ? FaultSource.Obd2 : FaultSource.Bmw };
         var f = db.Describe(fault, ecu, identity, model?.EngineCode);
-        Console.WriteLine($"{ecu.Id} {f.Code}: {f.DisplayDescription}");
-        if (f.ModuleVariant is not null) Console.WriteLine($"  module variant: {f.ModuleVariant}{(f.VariantConfirmed ? "" : " (most likely; read the car to confirm)")}");
-        if (f.OfficialText is not null && f.OfficialText != f.Description) Console.WriteLine($"  BMW text: {f.OfficialText}");
-        foreach (var alt in f.Alternatives) Console.WriteLine($"  on other variants: {alt}");
-        if (f.Hint is not null) Console.WriteLine($"  tip: {f.Hint}");
+        Console.WriteLine($"{ecu.Id} {f.Code}: {f.ShownDescription}");
+        if (f.ModuleVariant is not null) Console.WriteLine("  " + CoreText.F($"module variant: {f.ModuleVariant}{(f.VariantConfirmed ? "" : " " + CoreText.T("(most likely; read the car to confirm)"))}"));
+        if (f.OfficialText is not null && f.OfficialText != f.Description) Console.WriteLine("  " + CoreText.F($"BMW text: {f.OfficialText}"));
+        foreach (var alt in f.Alternatives) Console.WriteLine("  " + CoreText.F($"on other variants: {alt}"));
+        if (f.Hint is not null) Console.WriteLine("  " + CoreText.F($"tip: {f.Hint}"));
         if (db.Guides.For(f, ecu) is { } guide)
         {
-            Console.WriteLine($"  troubleshooting: {guide.Title}");
+            Console.WriteLine("  " + CoreText.F($"troubleshooting: {guide.Title}"));
             var n = 0;
             foreach (var step in guide.StepsFor(model?.EngineCode)) Console.WriteLine($"    {++n}. {step.Text}");
-            foreach (var src in guide.SourceList) Console.WriteLine($"    guide source: {src}");
+            foreach (var src in guide.SourceList) Console.WriteLine("    " + CoreText.F($"guide source: {src}"));
         }
-        if (f.OfficialSource is not null) Console.WriteLine($"  source: {f.OfficialSource}");
-        foreach (var src in f.Sources) Console.WriteLine($"  community source: {src}");
+        if (f.OfficialSource is not null) Console.WriteLine("  " + CoreText.F($"source: {f.OfficialSource}"));
+        foreach (var src in f.Sources) Console.WriteLine("  " + CoreText.F($"community source: {src}"));
         return 0;
     }
 
@@ -437,46 +405,48 @@ internal static class Cli
         catch (Exception e) when (e is DiagnosticException or SnapshotException or InvalidDataException or TimeoutException) { return Fail(e.Message); }
         catch (Exception e) when (e is FileNotFoundException or DirectoryNotFoundException)
         {
-            return Fail((e as FileNotFoundException)?.FileName is { } file ? $"There's no file {file}." : e.Message);
+            return Fail((e as FileNotFoundException)?.FileName is { } file ? CoreText.F($"There's no file {file}.") : e.Message);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidOperationException) { return Fail(e.Message); }
-        catch (System.Net.Http.HttpRequestException e) { return Fail($"The download didn't work: {e.Message}"); }
-        catch (OperationCanceledException) { Console.Error.WriteLine("Stopped."); return 130; }
+        catch (System.Net.Http.HttpRequestException e) { return Fail(CoreText.F($"The download didn't work: {e.Message}")); }
+        catch (OperationCanceledException) { Console.Error.WriteLine(CoreText.T("Stopped.")); return 130; }
         catch (Exception e)
         {
-            Fail("Klemme15 ran into a problem it didn't expect. Please report it with the lines below.");
+            Fail(CoreText.T("Klemme15 ran into a problem it didn't expect. Please report it with the lines below."));
             Console.Error.WriteLine(e);
             return 1;
         }
-        static int Fail(string message, int code = 1) { Console.Error.WriteLine($"error: {message}"); return code; }
+        finally { if (_encodingBefore is { } before) Console.OutputEncoding = before; }   // the window is the owner's again
+        static int Fail(string message, int code = 1) { Console.Error.WriteLine(CoreText.F($"error: {message}")); return code; }
     }
 
     public static async Task<int> RunAsync(string[] argv)
     {
         var a = Args.Parse(argv);
+        ChooseLanguage(a);
         if (a.Command is null or "help" || a.Has("help"))
         {
             if (a.Command is null && a.Has("version")) { Console.WriteLine($"Klemme15 {typeof(Cli).Assembly.GetName().Version?.ToString(3)}"); return 0; }
-            if (a.Command is null && argv.Length > 0 && !a.Has("help")) throw new UsageException("Which command? Run 'klemme15 help' for the list.");
-            Console.WriteLine(Usage);
+            if (a.Command is null && argv.Length > 0 && !a.Has("help")) throw new UsageException(CoreText.T("Which command? Run 'klemme15 help' for the list."));
+            Console.WriteLine(Help(CoreText.Language));
             return 0;
         }
-        if (!Commands.Contains(a.Command)) throw new UsageException($"Unknown command '{a.Command}'. Run 'klemme15 help'.");
+        if (!Commands.Contains(a.Command)) throw new UsageException(CoreText.F($"Unknown command '{a.Command}'. Run 'klemme15 help'."));
 
         var db = VehicleDatabase.Load();
-        foreach (var w in db.LoadWarnings) Console.Error.WriteLine($"warning: {w}");
+        foreach (var w in db.LoadWarnings) Console.Error.WriteLine(CoreText.F($"warning: {w}"));
         a.Check(db.Service.All.SelectMany(f => f.Inputs).Select(i => i.Id));
 
         switch (a.Command)
         {
             case "dismiss":
                 Journal.Dismiss();
-                Console.WriteLine("Forgotten.");
+                Console.WriteLine(CoreText.T("Forgotten."));
                 return 0;
             case "ports":
                 var ports = PortDiscovery.List();
-                if (ports.Count == 0) Console.WriteLine("No serial ports found. Is the cable plugged in and its driver installed?");
-                foreach (var p in ports) Console.WriteLine($"{p.Name,-22} {p.Description}{(p.LikelyKDCan ? "   <- likely K+DCAN" : "")}");
+                if (ports.Count == 0) Console.WriteLine(CoreText.T("No serial ports found. Is the cable plugged in and its driver installed?"));
+                foreach (var p in ports) Console.WriteLine($"{p.Name,-22} {p.Description}{(p.LikelyKDCan ? "   " + CoreText.T("<- likely K+DCAN") : "")}");
                 return 0;
             case "open":
                 return OpenSnapshot(a);
@@ -494,12 +464,12 @@ internal static class Cli
             case "vehicles":
                 foreach (var v in db.Vehicles)
                 {
-                    Console.WriteLine($"{v.Id,-5} {v.Name} {v.Years}  (cable switch: {v.Cable})");
+                    Console.WriteLine($"{v.Id,-5} {v.Name} {v.Years}  ({CoreText.F($"cable switch: {v.Cable}")})");
                     if (v.Note is { } vnote) Console.WriteLine($"      {vnote}");
                     foreach (var m in v.Models)
-                        Console.WriteLine($"      model {m.Name,-7} {m.Years,-10} {m.Engine}, {m.Drive}");
+                        Console.WriteLine($"      {CoreText.T("model")} {m.Name,-7} {m.Years,-10} {m.Engine}, {m.Drive}");
                     foreach (var m in v.Modules)
-                        Console.WriteLine($"      {m.Id,-12} {m.AddressHex}  {m.Name}{(m.Verified ? "" : "  [unverified]")}");
+                        Console.WriteLine($"      {m.Id,-12} {m.AddressHex}  {m.Name}{(m.Verified ? "" : "  " + CoreText.T("[unverified]"))}");
                 }
                 return 0;
             case "sgbd":
@@ -518,14 +488,14 @@ internal static class Cli
                 }
                 if (db.Guides.All.FirstOrDefault(g => g.Id.Equals(gid, StringComparison.OrdinalIgnoreCase)) is not { } guide)
                 {
-                    Console.Error.WriteLine("Unknown guide. Run 'klemme15 guides'.");
+                    Console.Error.WriteLine(CoreText.T("Unknown guide. Run 'klemme15 guides'."));
                     return 2;
                 }
                 Console.WriteLine($"{guide.Title}\n{guide.Summary}\n");
                 foreach (var w in guide.Safety) Console.WriteLine($"  ! {w}");
                 var number = 0;
                 foreach (var step in guide.StepsFor(a.Get("engine"))) Console.WriteLine($"  {++number}. {step.Text}");
-                foreach (var src in guide.SourceList) Console.WriteLine($"  source: {src}");
+                foreach (var src in guide.SourceList) Console.WriteLine("  " + CoreText.F($"source: {src}"));
                 return 0;
             case "db":
                 return await Database(db, a);
@@ -539,16 +509,16 @@ internal static class Cli
         if (a.Get("replay") is { } replayFile)
         {
             try { replay = Klemme15.Protocols.Recording.K15Log.Read(File.ReadAllBytes(replayFile)); }
-            catch (Exception e) when (e is DiagnosticException or IOException or UnauthorizedAccessException) { Console.Error.WriteLine($"error: {e.Message}"); return 1; }
-            Console.Error.WriteLine($"Playing back a recording of {replay.Duration:h\\:mm\\:ss} ({replay.Exchanges.Count} requests). Nothing is sent to a car.");
+            catch (Exception e) when (e is DiagnosticException or IOException or UnauthorizedAccessException) { Console.Error.WriteLine(CoreText.F($"error: {e.Message}")); return 1; }
+            Console.Error.WriteLine(CoreText.F($"Playing back a recording of {Length(replay.Duration)} ({replay.Exchanges.Count} requests). Nothing is sent to a car."));
         }
         var vehicle = db.FindVehicle(a.Get("vehicle") ?? (replay?.Info.Vehicle is { Length: > 0 } recorded ? recorded : "E9x"));
         if (vehicle is null)
         {
-            Console.Error.WriteLine($"Unknown vehicle. Known: {string.Join(", ", db.Vehicles.Select(v => v.Id))}");
+            Console.Error.WriteLine(CoreText.F($"Unknown vehicle. Known: {string.Join(", ", db.Vehicles.Select(v => v.Id))}"));
             return 2;
         }
-        if (vehicle.Note is { } note && !a.Has("demo")) Console.Error.WriteLine($"Beta: {note}");
+        if (vehicle.Note is { } note && !a.Has("demo")) Console.Error.WriteLine(CoreText.F($"Beta: {note}"));
 
         var model = (a.Get("model") ?? replay?.Info.Model) is { } wanted
             ? vehicle.FindModel(wanted)
@@ -556,11 +526,11 @@ internal static class Cli
             : null;   // a real car's model is only known when the owner says so
         if (a.Get("model") is { } asked && model is null)
         {
-            Console.Error.WriteLine($"Unknown model '{asked}' for {vehicle.Id}. Known: {string.Join(", ", vehicle.Models.Select(m => m.Name))}");
+            Console.Error.WriteLine(CoreText.F($"Unknown model '{asked}' for {vehicle.Id}. Known: {string.Join(", ", vehicle.Models.Select(m => m.Name))}"));
             return 2;
         }
         if (model is null)
-            Console.Error.WriteLine($"No --model given. Klemme15 can say more about a fault when it knows the engine, e.g. --model \"{vehicle.Models.FirstOrDefault()?.Name}\" (see 'klemme15 vehicles').");
+            Console.Error.WriteLine(CoreText.F($"No --model given. Klemme15 can say more about a fault when it knows the engine, e.g. --model \"{vehicle.Models.FirstOrDefault()?.Name}\" (see 'klemme15 vehicles')."));
         CheckBeforeConnecting(db, vehicle, a);
         IFaultCodeDatabase codes = a.Has("demo") && model is not null ? db.ForDemo(model) : db.ForEngine(model?.EngineCode);
 
@@ -579,7 +549,7 @@ internal static class Cli
         };
         if (!settings.Demo && settings.Replay is null && settings.Port is null)
         {
-            Console.Error.WriteLine("No cable found. Pass --port (see 'klemme15 ports') or try --demo.");
+            Console.Error.WriteLine(CoreText.T("No cable found. Pass --port (see 'klemme15 ports') or try --demo."));
             return 2;
         }
 
@@ -592,9 +562,9 @@ internal static class Cli
         try
         {
             await using var backend = BackendFactory.Create(settings, vehicle, log, model);
-            Console.WriteLine($"Connecting: {vehicle.Id}{(model is null ? "" : " " + model.Name)} via {backend.Name}{(settings.Demo ? " [demo car]" : "")}");
+            Console.WriteLine(CoreText.F($"Connecting: {vehicle.Id}{(model is null ? "" : " " + model.Name)} via {backend.Name}{(settings.Demo ? " " + CoreText.T("[demo car]") : "")}"));
             await backend.ConnectAsync(cts.Token);
-            if (backend.IgnitionOn is { } ign) Console.WriteLine($"Ignition: {(ign ? "on" : "OFF")}");
+            if (backend.IgnitionOn is { } ign) Console.WriteLine(CoreText.F($"Ignition: {(ign ? CoreText.Inline("On") : CoreText.T("OFF"))}"));
             var real = !settings.Demo && settings.Replay is null;
             if (real) TellAboutCutOffJob();
 
@@ -616,12 +586,12 @@ internal static class Cli
                 "explore" => await Explore(backend, vehicle, Module(vehicle, a), a, cts.Token),
                 "jobs" => await Jobs(backend, a, cts.Token),
                 "job" => await Job(backend, vehicle, a, real, cts.Token),
-                _ => throw new UsageException($"Unknown command '{a.Command}'. Run 'klemme15 help'."),
+                _ => throw new UsageException(CoreText.F($"Unknown command '{a.Command}'. Run 'klemme15 help'.")),
             };
         }
         catch (OperationCanceledException)
         {
-            Console.WriteLine("Stopped.");
+            Console.WriteLine(CoreText.T("Stopped."));
             return 130;
         }
         finally
@@ -632,9 +602,9 @@ internal static class Cli
                 try
                 {
                     File.WriteAllText(logFile, SnapshotFile.Scrub(log.Export(), null));
-                    Console.WriteLine($"Traffic log saved to {logFile}. The VIN is removed where it's in one message; skim the file if that matters to you.");
+                    Console.WriteLine(CoreText.F($"Traffic log saved to {logFile}. The VIN is removed where it's in one message; skim the file if that matters to you."));
                 }
-                catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Console.Error.WriteLine($"error: the traffic log couldn't be saved: {e.Message}"); }
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Console.Error.WriteLine(CoreText.F($"error: the traffic log couldn't be saved: {e.Message}")); }
             }
         }
     }
@@ -645,16 +615,16 @@ internal static class Cli
         if (a.Command is "faults" or "readings" or "coding" or "mapped" or "explore" || a.Command == "clear" && !a.Has("all")) Module(vehicle, a);
         // "clear all" or "clear DSC" would otherwise clear the engine computer, which is what no --module means.
         if (a.Command == "clear" && a.Positional.Count > 0)
-            throw new UsageException($"Clear what? Type 'klemme15 clear --module {a.Positional[0]}' for one module or 'klemme15 clear --all' for every module.");
-        if (a.Command == "clear" && a.Has("all") && a.Has("module")) throw new UsageException("Pass --all or --module, not both.");
+            throw new UsageException(CoreText.F($"Clear what? Type 'klemme15 clear --module {a.Positional[0]}' for one module or 'klemme15 clear --all' for every module."));
+        if (a.Command == "clear" && a.Has("all") && a.Has("module")) throw new UsageException(CoreText.T("Pass --all or --module, not both."));
         _ = (Broker(a), Interval(a), HttpPort(a), Minutes(a), Odometer(a));
         var id = a.Positional.FirstOrDefault();
         if (a.Command == "test" && !GuidedTests.All.Select(t => t.Id).Concat(db.Chains.Select(c => c.Id)).Contains(id, StringComparer.OrdinalIgnoreCase))
-            throw new UsageException($"Unknown test '{id}'. See 'klemme15 test'.");
+            throw new UsageException(CoreText.F($"Unknown test '{id}'. See 'klemme15 test'."));
         if (a.Command == "service" && !db.Service.All.Any(f => f.Id.Equals(id, StringComparison.OrdinalIgnoreCase)))
-            throw new UsageException($"Unknown service function '{id}'. See 'klemme15 service'.");
-        if (a.Command == "job" && a.Positional.Count < 2) throw new UsageException("Usage: klemme15 job <sgbd> <job> [args]");
-        if (a.Command == "jobs" && id is null) throw new UsageException("Usage: klemme15 jobs <sgbd>");
+            throw new UsageException(CoreText.F($"Unknown service function '{id}'. See 'klemme15 service'."));
+        if (a.Command == "job" && a.Positional.Count < 2) throw new UsageException(CoreText.T("usage:") + " klemme15 job <sgbd> <job> [args]");
+        if (a.Command == "jobs" && id is null) throw new UsageException(CoreText.T("usage:") + " klemme15 jobs <sgbd>");
     }
 
     // ---------------------------------------------------------------- jobs that change the car
@@ -693,11 +663,11 @@ internal static class Cli
     {
         if (Journal.CutOff() is not { } op) return;
         Console.Error.WriteLine();
-        Console.Error.WriteLine($"! {OperationJournal.Headline(op)}, on {op.ModuleName}.");
+        Console.Error.WriteLine(CoreText.F($"! {OperationJournal.Headline(op)}, on {op.ModuleName}."));
         Console.Error.WriteLine($"  {OperationJournal.Advice(op)}");
         if (op.Kind == OperationKind.CodingWrite)
-            Console.Error.WriteLine($"  On the command line: klemme15 coding --module {op.ModuleId} restore <backup file> --experimental. Backups are in {BackupFolder}.");
-        Console.Error.WriteLine("  Dealt with it? Run 'klemme15 dismiss' and this note goes away.");
+            Console.Error.WriteLine("  " + CoreText.F($"On the command line: klemme15 coding --module {op.ModuleId} restore <backup file> --experimental. Backups are in {BackupFolder}."));
+        Console.Error.WriteLine("  " + CoreText.T("Dealt with it? Run 'klemme15 dismiss' and this note goes away."));
         Console.Error.WriteLine();
     }
 
@@ -711,15 +681,15 @@ internal static class Cli
     internal static string SaveBackup(Klemme15.Core.Coding.CodingBackup backup, string? to, string folder)
     {
         if (to is null || Directory.Exists(to)) return backup.Save(to ?? folder);
-        if (File.Exists(to)) throw new DiagnosticException($"{to} is already there and may be an older backup, so Klemme15 won't replace it. Nothing was written to the module. Choose another name with --out.");
+        if (File.Exists(to)) throw new DiagnosticException(CoreText.F($"{to} is already there and may be an older backup, so Klemme15 won't replace it. Nothing was written to the module. Choose another name with --out."));
         try
         {
             SafeFile.Write(to, backup.ToJson(), overwrite: false);
-            if (Klemme15.Core.Coding.CodingBackup.FromJson(File.ReadAllText(to)).ToJson() != backup.ToJson()) throw new InvalidDataException("it reads back differently");
+            if (Klemme15.Core.Coding.CodingBackup.FromJson(File.ReadAllText(to)).ToJson() != backup.ToJson()) throw new InvalidDataException(CoreText.T("it reads back differently"));
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException)
         {
-            throw new DiagnosticException($"The coding backup couldn't be saved ({e.Message}), so nothing was written to the module.", e);
+            throw new DiagnosticException(CoreText.F($"The coding backup couldn't be saved ({e.Message}), so nothing was written to the module."), e);
         }
         return to;
     }
@@ -727,15 +697,15 @@ internal static class Cli
     /// <summary>klemme15 coding --module FRM backup|restore|compare|show|set ...</summary>
     private static async Task<int> Coding(IDiagnosticBackend backend, VehicleDatabase db, VehicleFamily vehicle, bool demo, bool real, TrafficLog log, Args a, CancellationToken ct)
     {
-        if (backend is not IRawRequests raw) { Console.Error.WriteLine("Coding needs Klemme15's own connection (not --ediabas)."); return 2; }
+        if (backend is not IRawRequests raw) { Console.Error.WriteLine(CoreText.T("Coding needs Klemme15's own connection (not --ediabas).")); return 2; }
         var ecu = Module(vehicle, a);
         if (!Klemme15.Core.Coding.CodingProtocol.IsCodable(ecu))
         {
-            Console.Error.WriteLine($"Klemme15 doesn't code {ecu.Name}. Codable: {string.Join(", ", vehicle.Modules.Where(Klemme15.Core.Coding.CodingProtocol.IsCodable).Select(m => m.Id))}");
+            Console.Error.WriteLine(CoreText.F($"Klemme15 doesn't code {ecu.Name}. Codable: {string.Join(", ", vehicle.Modules.Where(Klemme15.Core.Coding.CodingProtocol.IsCodable).Select(m => m.Id))}"));
             return 2;
         }
         var identity = await backend.IdentifyAsync(ecu, ct);
-        if (identity is null) { Console.Error.WriteLine($"{ecu.Name} didn't answer. Check the ignition is on and try again."); return 1; }
+        if (identity is null) { Console.Error.WriteLine(CoreText.F($"{ecu.Name} didn't answer. Check the ignition is on and try again.")); return 1; }
         Console.WriteLine($"{ecu.Name}: {identity.Summary}");
         if (FrmGuard.IsFootwellModule(ecu)) Console.WriteLine($"  {FrmGuard.Assess(identity).Label}: {FrmGuard.Assess(identity).Advice}");
         var verb = a.Positional.FirstOrDefault() ?? "backup";
@@ -752,9 +722,9 @@ internal static class Cli
         {
             if (demo) return true;
             // Asked again each time: the cable may be on another car by now.
-            if (Klemme15.Core.Coding.CodingProtocol.Changed(ecu, identity, await backend.IdentifyAsync(ecu, ct)) is { } changed) { Console.WriteLine($"Not written: {changed}"); return false; }
+            if (Klemme15.Core.Coding.CodingProtocol.Changed(ecu, identity, await backend.IdentifyAsync(ecu, ct)) is { } changed) { Console.WriteLine(CoreText.F($"Not written: {changed}")); return false; }
             var guard = await WriteGuard.CheckAsync(backend, ecu, identity, WriteKind.Coding, vehicle.Modules.FirstOrDefault(m => m.IsEngine), null, ct);
-            if (!guard.Allowed) Console.WriteLine($"Not written: {guard.Reason}");
+            if (!guard.Allowed) Console.WriteLine(CoreText.F($"Not written: {guard.Reason}"));
             return guard.Allowed;
         }
 
@@ -762,7 +732,7 @@ internal static class Cli
         {
             var blocks = await Klemme15.Core.Coding.CodingProtocol.DiscoverAsync(raw, ecu, progress, ct);
             Console.Error.WriteLine();
-            if (blocks.Count == 0) throw new DiagnosticException($"{ecu.Name} didn't return any coding blocks.");
+            if (blocks.Count == 0) throw new DiagnosticException(CoreText.F($"{ecu.Name} didn't return any coding blocks."));
             var b = new Klemme15.Core.Coding.CodingBackup
             {
                 ModuleId = ecu.Id, ModuleName = ecu.Name, PartNumber = identity.PartNumber, CodingIndex = identity.CodingIndex,
@@ -770,17 +740,17 @@ internal static class Cli
             };
             // One you ask for goes where you are. One taken before a change goes with the app's, where the Coding page lists it.
             var file = SaveBackup(b, useOut ? a.Get("out") : null, note is null || !real ? Directory.GetCurrentDirectory() : BackupFolder);
-            Console.WriteLine($"Backup of {blocks.Count} blocks saved to {file}");
+            Console.WriteLine(CoreText.F($"Backup of {blocks.Count} blocks saved to {file}"));
             return b;
         }
 
         Klemme15.Core.Coding.NcsModule? LoadMap(IReadOnlyList<Klemme15.Core.Coding.CodingBlock> blocks, IReadOnlyDictionary<string, string>? trace)
         {
-            if (a.Get("ncs") is not { } folder) { Console.Error.WriteLine("Pass --ncs <your NCS Expert DATEN folder>."); return null; }
+            if (a.Get("ncs") is not { } folder) { Console.Error.WriteLine(CoreText.T("Pass --ncs <your NCS Expert DATEN folder>.")); return null; }
             var lib = Klemme15.Core.Coding.NcsLibrary.Open(folder, vehicle.Id);
-            if (lib is null) { Console.Error.WriteLine($"No NCS data for {vehicle.Id} in {folder}."); return null; }
+            if (lib is null) { Console.Error.WriteLine(CoreText.F($"No NCS data for {vehicle.Id} in {folder}.")); return null; }
             var candidates = lib.Candidates(Klemme15.Core.Coding.CodingProtocol.ShortName(ecu), identity.CodingIndex, blocks, trace);
-            foreach (var c in candidates.Take(3)) Console.WriteLine($"  candidate {c.FileName}: {c.Why}");
+            foreach (var c in candidates.Take(3)) Console.WriteLine("  " + CoreText.F($"candidate {c.FileName}: {c.Why}"));
             return candidates.Count == 0 ? null : lib.Load(candidates[0].FileName);
         }
 
@@ -792,7 +762,7 @@ internal static class Cli
             case "restore":
             case "compare":
             {
-                if (a.Positional.Count < 2) { Console.Error.WriteLine($"usage: klemme15 coding --module <id> {verb} <backup file>"); return 2; }
+                if (a.Positional.Count < 2) { Console.Error.WriteLine($"{CoreText.T("usage:")} klemme15 coding --module <id> {verb} <backup file>"); return 2; }
                 var backup = Klemme15.Core.Coding.CodingBackup.FromJson(File.ReadAllText(a.Positional[1]));
                 if (Klemme15.Core.Coding.CodingProtocol.Mismatch(backup, ecu, identity) is { } why) { Console.Error.WriteLine(why); return 1; }
                 if (verb == "compare")
@@ -800,39 +770,39 @@ internal static class Cli
                     var now = await Klemme15.Core.Coding.CodingProtocol.ReadBlocksAsync(raw, ecu, backup.Blocks.Select(b => b.Id), progress, ct);
                     Console.Error.WriteLine();
                     var diffs = Klemme15.Core.Coding.CodingProtocol.Compare(backup.Blocks, now);
-                    Console.WriteLine(diffs.Count == 0 ? "Identical to the backup." : $"{diffs.Count} byte(s) differ:");
+                    Console.WriteLine(diffs.Count == 0 ? CoreText.T("Identical to the backup.") : CoreText.F($"{diffs.Count} byte(s) differ:"));
                     foreach (var d in diffs) Console.WriteLine($"  {d}");
                     return 0;
                 }
-                if (!a.Has("experimental")) { Console.Error.WriteLine("Restoring writes to the module: add --experimental."); return 2; }
-                if (!Confirm($"Write the backup from {backup.Taken.LocalDateTime:g} back to {ecu.Name}?", a)) return 1;
+                if (!a.Has("experimental")) { Console.Error.WriteLine(CoreText.T("Restoring writes to the module: add --experimental.")); return 2; }
+                if (!Confirm(CoreText.F($"Write the backup from {backup.Taken.LocalDateTime:g} back to {ecu.Name}?"), a)) return 1;
                 if (!await Guard()) return 1;
-                var undo = await Backup("before restoring", useOut: false);
+                var undo = await Backup(CoreText.T("before restoring"), useOut: false);
                 if (!await Guard()) return 1;   // again, right before writing: reading the backup takes a while
-                var written = await Journaled(real, Writing("Restore coding backup", undo), () => Klemme15.Core.Coding.CodingProtocol.RestoreAsync(raw, ecu, backup, identity, progress, ct),
+                var written = await Journaled(real, Writing(CoreText.T("Restore coding backup"), undo), () => Klemme15.Core.Coding.CodingProtocol.RestoreAsync(raw, ecu, backup, identity, progress, ct),
                     _ => false, e => e is DiagnosticException or TimeoutException);
                 Console.Error.WriteLine();
                 log.Note($"Coding of {ecu.Name} restored: {written} blocks");
-                Console.WriteLine(written == 0 ? "Already identical: nothing written." : $"Restored {written} block(s), each read back. Switch the ignition off for 10 s and on again.");
+                Console.WriteLine(written == 0 ? CoreText.T("Already identical: nothing written.") : CoreText.F($"Restored {written} block(s), each read back. Switch the ignition off for 10 s and on again."));
                 return 0;
             }
             case "set" when a.Get("ncs") is null && a.Get("trc") is null:
             {
                 // No NCS data this run: the only way to write is a shipped community-verified map for this exact module.
-                if (a.Positional.Count < 3 || a.Positional[2] is not ("on" or "off")) { Console.Error.WriteLine("usage: klemme15 coding --module <id> set <option> on|off --experimental"); return 2; }
+                if (a.Positional.Count < 3 || a.Positional[2] is not ("on" or "off")) { Console.Error.WriteLine(CoreText.T("usage:") + " klemme15 coding --module <id> set <option> on|off --experimental"); return 2; }
                 var toggle = Klemme15.Core.Coding.CodingToggles.All.FirstOrDefault(t => t.Id.Equals(a.Positional[1], StringComparison.OrdinalIgnoreCase));
-                if (toggle is null) { Console.Error.WriteLine("Unknown option. See 'klemme15 coding options'."); return 2; }
-                if (!toggle.Module.Equals(Klemme15.Core.Coding.CodingProtocol.ShortName(ecu), StringComparison.OrdinalIgnoreCase)) { Console.Error.WriteLine($"'{toggle.Id}' is a {toggle.Module} option, not for {ecu.Name}."); return 2; }
-                if (!a.Has("experimental")) { Console.Error.WriteLine("Coding is experimental: add --experimental."); return 2; }
+                if (toggle is null) { Console.Error.WriteLine(CoreText.T("Unknown option. See 'klemme15 coding options'.")); return 2; }
+                if (!toggle.Module.Equals(Klemme15.Core.Coding.CodingProtocol.ShortName(ecu), StringComparison.OrdinalIgnoreCase)) { Console.Error.WriteLine(CoreText.F($"'{toggle.Id}' is a {toggle.Module} option, not for {ecu.Name}.")); return 2; }
+                if (!a.Has("experimental")) { Console.Error.WriteLine(CoreText.T("Coding is experimental: add --experimental.")); return 2; }
                 if (db.VerifiedCoding.For(ecu, identity) is not { } shared || !shared.Toggles.ContainsKey(toggle.Id))
                 {
-                    Console.Error.WriteLine("No community-verified map for this module is built in. Pass --ncs <DATEN> --trc <FSW_PSW.TRC> to verify it yourself. See docs/CODING.md.");
+                    Console.Error.WriteLine(CoreText.T("No community-verified map for this module is built in. Pass --ncs <DATEN> --trc <FSW_PSW.TRC> to verify it yourself. See docs/CODING.md."));
                     return 1;
                 }
-                Console.WriteLine($"Using a community-verified map for this module (part {shared.PartNumber}, CI {shared.CodingIndex}).");
-                if (!Confirm($"Code {ecu.Name} now? A backup is saved first.", a)) return 1;
+                Console.WriteLine(CoreText.F($"Using a community-verified map for this module (part {shared.PartNumber}, CI {shared.CodingIndex})."));
+                if (!Confirm(CoreText.F($"Code {ecu.Name} now? A backup is saved first."), a)) return 1;
                 if (!await Guard()) return 1;
-                var sbackup = await Backup($"before {toggle.Id} {a.Positional[2]}");
+                var sbackup = await Backup(CoreText.F($"before {toggle.Id} {a.Positional[2]}"));
                 if (!await Guard()) return 1;   // again, right before writing: reading the backup takes a while
                 var sresult = await Journaled(real, Writing(toggle.Title, sbackup),
                     () => Klemme15.Core.Coding.VerifiedWriter.ApplyAsync(raw, ecu, identity, shared, toggle.Id, a.Positional[2] == "on", sbackup, progress, ct), HalfWritten, ServiceOutcome.IsCutOff);
@@ -855,7 +825,7 @@ internal static class Cli
                 if (trace is not null)
                 {
                     var check = Klemme15.Core.Coding.NcsDecoder.Verify(map, blocks, trace);
-                    Console.WriteLine(verified.Count > 0 ? $"Verified against NCS Expert: {check.Summary}" : $"NOT verified: {check.Summary}");
+                    Console.WriteLine(verified.Count > 0 ? CoreText.F($"Verified against NCS Expert: {check.Summary}") : CoreText.F($"NOT verified: {check.Summary}"));
                     foreach (var m in check.Mismatches) Console.WriteLine($"  {m}");
                 }
                 if (verb == "show")
@@ -864,22 +834,22 @@ internal static class Cli
                         Console.WriteLine($"  {setting.Key,-40} {value ?? "?"}");
                     return 0;
                 }
-                if (a.Positional.Count < 3 || a.Positional[2] is not ("on" or "off")) { Console.Error.WriteLine("usage: klemme15 coding --module <id> set <option> on|off ..."); return 2; }
+                if (a.Positional.Count < 3 || a.Positional[2] is not ("on" or "off")) { Console.Error.WriteLine(CoreText.T("usage:") + " klemme15 coding --module <id> set <option> on|off ..."); return 2; }
                 var toggle = Klemme15.Core.Coding.CodingToggles.All.FirstOrDefault(t => t.Id.Equals(a.Positional[1], StringComparison.OrdinalIgnoreCase));
-                if (toggle is null) { Console.Error.WriteLine("Unknown option. See 'klemme15 coding options'."); return 2; }
+                if (toggle is null) { Console.Error.WriteLine(CoreText.T("Unknown option. See 'klemme15 coding options'.")); return 2; }
                 if (!toggle.Module.Equals(Klemme15.Core.Coding.CodingProtocol.ShortName(ecu), StringComparison.OrdinalIgnoreCase))
                 {
-                    Console.Error.WriteLine($"'{toggle.Id}' is a {toggle.Module} option, not for {ecu.Name}.");
+                    Console.Error.WriteLine(CoreText.F($"'{toggle.Id}' is a {toggle.Module} option, not for {ecu.Name}."));
                     return 2;
                 }
-                if (!a.Has("experimental")) { Console.Error.WriteLine("Coding is experimental: add --experimental."); return 2; }
-                if (verified.Count == 0) { Console.Error.WriteLine("Writing needs --trc with NCS Expert's FSW_PSW.TRC read from this module, and a full match. See docs/CODING.md."); return 1; }
+                if (!a.Has("experimental")) { Console.Error.WriteLine(CoreText.T("Coding is experimental: add --experimental.")); return 2; }
+                if (verified.Count == 0) { Console.Error.WriteLine(CoreText.T("Writing needs --trc with NCS Expert's FSW_PSW.TRC read from this module, and a full match. See docs/CODING.md.")); return 1; }
                 var changes = Klemme15.Core.Coding.CodingToggles.ChangesFor(toggle, map, a.Positional[2] == "on");
-                if (changes.Count == 0) { Console.Error.WriteLine($"{map.FileName} has none of this option's settings."); return 1; }
+                if (changes.Count == 0) { Console.Error.WriteLine(CoreText.F($"{map.FileName} has none of this option's settings.")); return 1; }
                 foreach (var (setting, value) in changes) Console.WriteLine($"  {setting.Key} -> {value}");
-                if (!Confirm($"Code {ecu.Name} now? A backup is saved first.", a)) return 1;
+                if (!Confirm(CoreText.F($"Code {ecu.Name} now? A backup is saved first."), a)) return 1;
                 if (!await Guard()) return 1;
-                var backup = await Backup($"before {toggle.Id} {a.Positional[2]}");
+                var backup = await Backup(CoreText.F($"before {toggle.Id} {a.Positional[2]}"));
                 var evidence = new Klemme15.Core.Coding.NcsEvidence(map, trace!, blocks);
                 if (!await Guard()) return 1;   // again, right before writing: reading the backup takes a while
                 var result = await Journaled(real, Writing(toggle.Title, backup),
@@ -892,21 +862,21 @@ internal static class Cli
             case "export":
             {
                 var trace = a.Get("trc") is { } trc ? Klemme15.Core.Coding.NcsFiles.ParseTrace(File.ReadAllText(trc, System.Text.Encoding.Latin1)) : null;
-                if (trace is null) { Console.Error.WriteLine("Export needs --ncs <DATEN> and --trc <FSW_PSW.TRC> from a real reading of this module."); return 2; }
+                if (trace is null) { Console.Error.WriteLine(CoreText.T("Export needs --ncs <DATEN> and --trc <FSW_PSW.TRC> from a real reading of this module.")); return 2; }
                 var blocks = await Klemme15.Core.Coding.CodingProtocol.DiscoverAsync(raw, ecu, progress, ct);
                 Console.Error.WriteLine();
                 if (LoadMap(blocks, trace) is not { } map) return 1;
                 var evidence = new Klemme15.Core.Coding.NcsEvidence(map, trace, blocks);
                 var entry = Klemme15.Core.Coding.VerifiedCodingExport.FromEvidence(ecu, identity, vehicle.Id, evidence, a.Get("by"));
-                if (entry is null) { Console.Error.WriteLine("Not verified against NCS Expert, so nothing to export. Check the trace was read from this module."); return 1; }
+                if (entry is null) { Console.Error.WriteLine(CoreText.T("Not verified against NCS Expert, so nothing to export. Check the trace was read from this module.")); return 1; }
                 var json = Klemme15.Core.Coding.VerifiedCodingExport.ToJson(entry);
-                if (a.Get("out") is { } outFile) { File.WriteAllText(outFile, json); Console.WriteLine($"Verified coding map for {ecu.Name} (part {entry.PartNumber}, CI {entry.CodingIndex}) written to {outFile}."); }
+                if (a.Get("out") is { } outFile) { File.WriteAllText(outFile, json); Console.WriteLine(CoreText.F($"Verified coding map for {ecu.Name} (part {entry.PartNumber}, CI {entry.CodingIndex}) written to {outFile}.")); }
                 else Console.WriteLine(json);
-                Console.Error.WriteLine("Please open a pull request adding this to db/coding-verified.json so others with the same module can use it.");
+                Console.Error.WriteLine(CoreText.T("Please open an issue on GitHub and attach this file, so others with the same module can use it."));
                 return 0;
             }
             default:
-                Console.Error.WriteLine("usage: klemme15 coding --module <id> backup|restore|compare|show|set|export");
+                Console.Error.WriteLine(CoreText.T("usage:") + " klemme15 coding --module <id> backup|restore|compare|show|set|export");
                 return 2;
         }
     }
@@ -917,7 +887,7 @@ internal static class Cli
         return vehicle.Modules.FirstOrDefault(m =>
                    m.Id.Equals(id, StringComparison.OrdinalIgnoreCase) ||
                    m.Id.EndsWith("." + id, StringComparison.OrdinalIgnoreCase))
-               ?? throw new UsageException($"{vehicle.Id} has no module '{id}'. See 'klemme15 vehicles'.");
+               ?? throw new UsageException(CoreText.F($"{vehicle.Id} has no module '{id}'. See 'klemme15 vehicles'."));
     }
 
     /// <summary>klemme15 mileage: every mileage figure the modules remember, against each other and the odometer. Read-only.</summary>
@@ -926,47 +896,48 @@ internal static class Cli
     {
         var miles = a.Has("miles");
         var odometer = Odometer(a);
-        Console.WriteLine("Quick test first, to see which modules answer...");
+        Console.WriteLine(CoreText.T("Quick test first, to see which modules answer..."));
         var scan = await new VehicleScanner(backend, db).ScanAsync(vehicle.Modules, vehicle.Id, null, ct);
         var answered = scan.Ecus.Where(e => e.Status is EcuScanStatus.Ok or EcuScanStatus.Faults).Select(e => e.Ecu).ToList();
-        Console.WriteLine($"{answered.Count} modules answered. Reading the mileage they remember (read-only)...");
+        Console.WriteLine(CoreText.F($"{answered.Count} modules answered. Reading the mileage they remember (read-only)..."));
         var stored = await MileageReader.ReadAsync(backend, readings, answered, new DirectProgress<string>(t => Console.Error.WriteLine("  " + t)), ct);
         var report = PurchaseCheck.Assess(scan, model, odometer, stored, miles);
         Console.WriteLine();
         foreach (var r in report.Mileage ?? [])
-            Console.WriteLine($"  {(miles ? $"{r.Km / 1.609344:N0} mi" : $"{r.Km:N0} km"),14}  {r.Kind,-10}  {r.Module}: {r.What}");
+            Console.WriteLine($"  {(miles ? $"{r.Km / 1.609344:N0} mi" : $"{r.Km:N0} km"),14}  {Word(r.Kind),-12}  {r.Module}: {r.What}");
         Console.WriteLine();
-        foreach (var i in report.Items.Where(i => i.Title.Contains("ileage", StringComparison.Ordinal) || i.Title.Contains("counted", StringComparison.Ordinal)))
-            Console.WriteLine($"[{i.Level}] {i.Title}\n  {i.Detail}");
-        foreach (var note in report.NotChecked.Where(x => x.Contains("ileage", StringComparison.Ordinal)))
-            Console.WriteLine($"Not checked: {note}");
-        return report.Items.Any(i => i.Level == CheckLevel.Warn && (i.Title.Contains("ileage", StringComparison.Ordinal) || i.Title.Contains("counted", StringComparison.Ordinal))) ? 1 : 0;
+        var (findings, notChecked) = MileageAnalysis.Assess(report.Mileage ?? [], odometer, miles);
+        foreach (var i in findings.OrderByDescending(i => i.Level)) Console.WriteLine($"[{Word(i.Level)}] {i.Title}\n  {i.Detail}");
+        foreach (var note in notChecked) Console.WriteLine(CoreText.F($"Not checked: {note}"));
+        return findings.Any(i => i.Level == CheckLevel.Warn) ? 1 : 0;
     }
 
     private static async Task<int> Scan(IDiagnosticBackend backend, IFaultCodeDatabase db, VehicleFamily vehicle, Args a, CancellationToken ct)
     {
         var scanner = new VehicleScanner(backend, db);
+        string fault = CoreText.T("FAULT"), error = CoreText.T("ERROR");
+        var width = Math.Max(fault.Length, error.Length);
         var progress = new DirectProgress<ScanProgress>(p =>
         {
             if (p.Latest is not { } r) return;
             var mark = r.Status switch
             {
-                EcuScanStatus.Ok when r.FaultsUnread => "?    ",
-                EcuScanStatus.Ok => "OK   ",
-                EcuScanStatus.Faults => "FAULT",
-                EcuScanStatus.NoResponse => " -   ",
-                EcuScanStatus.Error => "ERROR",
-                _ => "     ",
+                EcuScanStatus.Ok when r.FaultsUnread => "?",
+                EcuScanStatus.Ok => "OK",
+                EcuScanStatus.Faults => fault,
+                EcuScanStatus.NoResponse => " -",
+                EcuScanStatus.Error => error,
+                _ => "",
             };
             // Info / Shadow memory entries are background, not faults (the module's status is still OK).
             var real = r.Faults.Count(f => !f.IsInfo);
             var background = r.Faults.Count - real;
-            var faults = real > 0 ? real + " fault(s)" : background > 0 ? background + (background == 1 ? " info entry" : " info entries") : "";
-            Console.WriteLine($"  [{mark}] {r.Ecu.Name,-34} {r.Ecu.AddressHex}  {faults,-15} {r.Identity?.Summary} {r.Error}".TrimEnd());
+            var faults = real > 0 ? CoreText.F($"{real} fault(s)") : background == 1 ? CoreText.T("1 info entry") : background > 1 ? CoreText.F($"{background} info entries") : "";
+            Console.WriteLine($"  [{mark.PadRight(width)}] {r.Ecu.Name,-34} {r.Ecu.AddressHex}  {faults,-15} {r.Identity?.Summary} {r.Error}".TrimEnd());
         });
         var scan = await scanner.ScanAsync(vehicle.Modules, $"{vehicle.Id} {a.Get("model")}".Trim(), progress, ct);
         Console.WriteLine();
-        Console.WriteLine($"VIN {scan.Vin ?? "not read"} | {scan.RespondingEcus}/{scan.Ecus.Count} modules answered | {scan.TotalFaults} fault(s) | {scan.Elapsed.TotalSeconds:0.0}s");
+        Console.WriteLine(CoreText.F($"VIN {scan.Vin ?? CoreText.T("not read")} | {scan.RespondingEcus}/{scan.Ecus.Count} modules answered | {scan.TotalFaults} fault(s) | {scan.Elapsed.TotalSeconds:0.0}s"));
         if (scan.SilentExtrasNote is { } extras) Console.WriteLine(extras);
         if (scan.UnreadNote is { } unread) Console.WriteLine($"[?] {unread}");
         foreach (var e in scan.Ecus.Where(e => e.Faults.Count > 0))
@@ -976,9 +947,9 @@ internal static class Cli
             PrintFaults(e.Faults);
         }
         foreach (var group in scan.Ecus.Where(e => e.Note is not null).GroupBy(e => e.Note))
-            Console.WriteLine($"\nnote: {string.Join(", ", group.Select(e => e.Ecu.Id))}: {group.Key}");
+            Console.WriteLine("\n" + CoreText.F($"note: {string.Join(", ", group.Select(e => e.Ecu.Id))}: {group.Key}"));
         PrintCheckControl(scan);
-        if (scan.Cancelled) { Console.WriteLine("\nStopped before every module was asked, so nothing was saved."); return 130; }
+        if (scan.Cancelled) { Console.WriteLine("\n" + CoreText.T("Stopped before every module was asked, so nothing was saved.")); return 130; }
 
         if (a.Get("report") is { } file)
         {
@@ -989,12 +960,12 @@ internal static class Cli
                 ".md" => ReportWriter.ToMarkdown(scan),
                 _ => ReportWriter.ToHtml(scan),
             });
-            Console.WriteLine($"Report saved to {file}");
+            Console.WriteLine(CoreText.F($"Report saved to {file}"));
         }
         if (a.Has("forum"))
         {
             Console.WriteLine();
-            Console.WriteLine("----- forum post (VIN removed), copy from here -----");
+            Console.WriteLine(CoreText.T("----- forum post (VIN removed), copy from here -----"));
             Console.WriteLine(ReportWriter.ToForumPost(scan));
         }
         if (a.Get("snapshot") is { } snapFile)
@@ -1012,12 +983,12 @@ internal static class Cli
             var path = snapFile.EndsWith(SnapshotFile.Extension, StringComparison.OrdinalIgnoreCase) ? snapFile : snapFile + SnapshotFile.Extension;
             var snapshotBytes = SnapshotFile.Write(snapshot);
             File.WriteAllBytes(path, snapshotBytes);
-            Console.WriteLine($"Snapshot saved to {path} (VIN removed). Anyone can open it in Klemme15's Garage, with 'klemme15 open {Path.GetFileName(path)}', or in a browser at https://expos-ai.github.io/Klemme15/viewer.html.");
-            Console.WriteLine($"Fingerprint: {SnapshotFile.Fingerprint(snapshotBytes)} (post it next to the file; it changes if the file is altered)");
+            Console.WriteLine(CoreText.F($"Snapshot saved to {path} (VIN removed). Anyone can open it in Klemme15's Garage, with 'klemme15 open {Path.GetFileName(path)}', or in a browser at https://expos-ai.github.io/Klemme15/viewer.html."));
+            Console.WriteLine(CoreText.F($"Fingerprint: {SnapshotFile.Fingerprint(snapshotBytes)} (post it next to the file; it changes if the file is altered)"));
         }
         if (scan.RespondingEcus == 0)
         {
-            Console.Error.WriteLine("No module answered. Check that the ignition is on, that --vehicle is your car, and the cable's switch.");
+            Console.Error.WriteLine(CoreText.T("No module answered. Check that the ignition is on, that --vehicle is your car, and the cable's switch."));
             return 1;
         }
         return 0;
@@ -1026,32 +997,32 @@ internal static class Cli
     /// <summary>Prints what a shared .k15 snapshot holds, and exports it as a report or forum post.</summary>
     private static int DiffSnapshots(Args a)
     {
-        if (a.Positional.Count < 2) throw new UsageException("Usage: klemme15 diff <before.k15> <after.k15> [--report out.html]");
+        if (a.Positional.Count < 2) throw new UsageException(CoreText.T("usage:") + " klemme15 diff <before.k15> <after.k15> [--report out.html]");
         SnapshotComparison result;
         try { result = SnapshotDiff.Compare(SnapshotFile.Read(File.ReadAllBytes(a.Positional[0])), SnapshotFile.Read(File.ReadAllBytes(a.Positional[1]))); }
-        catch (SnapshotException e) { Console.Error.WriteLine($"error: {e.Message}"); return 1; }
+        catch (SnapshotException e) { Console.Error.WriteLine(CoreText.F($"error: {e.Message}")); return 1; }
         Console.Write(SnapshotDiff.ToText(result));
         if (a.Get("report") is { } report)
         {
             File.WriteAllText(report, SnapshotDiff.ToHtml(result));
-            Console.WriteLine($"\nComparison saved to {report}");
+            Console.WriteLine("\n" + CoreText.F($"Comparison saved to {report}"));
         }
         return 0;
     }
 
     private static int OpenSnapshot(Args a)
     {
-        var file = a.Positional.ElementAtOrDefault(0) ?? throw new UsageException("Usage: klemme15 open <file.k15>");
+        var file = a.Positional.ElementAtOrDefault(0) ?? throw new UsageException(CoreText.T("usage:") + " klemme15 open <file.k15>");
         CarSnapshot snap;
         try { snap = SnapshotFile.Read(File.ReadAllBytes(file)); }
-        catch (SnapshotException e) { Console.Error.WriteLine($"error: {e.Message}"); return 1; }
+        catch (SnapshotException e) { Console.Error.WriteLine(CoreText.F($"error: {e.Message}")); return 1; }
         var m = snap.Manifest;
-        Console.WriteLine($"Snapshot of {m.ModelName ?? m.Chassis ?? "a BMW"} from {m.Created:yyyy-MM-dd HH:mm} (Klemme15 {m.App})");
-        if (m.Note is { } note) Console.WriteLine($"Owner's note: {note}");
-        Console.WriteLine($"Fingerprint: {snap.Fingerprint}");
+        Console.WriteLine(CoreText.F($"Snapshot of {m.ModelName ?? m.Chassis ?? CoreText.T("a BMW")} from {m.Created:yyyy-MM-dd HH:mm} (Klemme15 {m.App})"));
+        if (m.Note is { } note) Console.WriteLine(CoreText.F($"Owner's note: {note}"));
+        Console.WriteLine(CoreText.F($"Fingerprint: {snap.Fingerprint}"));
         var scan = snap.Scan;
-        Console.WriteLine($"{scan.RespondingEcus}/{scan.Ecus.Count} modules answered | {scan.TotalFaults} fault(s) | dash messages: {scan.ActiveCheckControl}" +
-                          (scan.BatteryVoltage is { } v ? $" | battery {v:0.0} V" : ""));
+        Console.WriteLine(CoreText.F($"{scan.RespondingEcus}/{scan.Ecus.Count} modules answered | {scan.TotalFaults} fault(s) | dash messages: {scan.ActiveCheckControl}") +
+                          (scan.BatteryVoltage is { } v ? " " + CoreText.F($"| battery {v:0.0} V") : ""));
         foreach (var e in scan.Ecus.Where(e => e.Faults.Count > 0))
         {
             Console.WriteLine();
@@ -1062,17 +1033,17 @@ internal static class Cli
         if (scan.Health is { Trends.Count: > 0 } h)
         {
             Console.WriteLine();
-            Console.WriteLine("Health over time:");
-            foreach (var t in h.Trends) Console.WriteLine($"  [{t.Level}] {t.Title}: {t.Detail}");
+            Console.WriteLine(CoreText.T("Health over time:"));
+            foreach (var t in h.Trends) Console.WriteLine($"  [{Word(t.Level)}] {t.Title}: {t.Detail}");
         }
-        foreach (var t in snap.Tests) Console.WriteLine($"\nTest: {t.Title} ({t.Time:yyyy-MM-dd}): {string.Join("; ", t.Report.Findings.Select(f => $"{f.Severity}: {f.Title}"))}");
-        if (snap.HasLive) Console.WriteLine($"\nLive data: {DataLog.Parse(snap.LiveCsv).Duration.TotalSeconds:0} s recorded ({string.Join(", ", DataLog.Parse(snap.LiveCsv).Channels.Select(c => c.Name))})");
-        if (snap.Coding.Count > 0) Console.WriteLine($"Coding included (view only): {string.Join(", ", snap.Coding.Select(c => c.Module))}");
+        foreach (var t in snap.Tests) Console.WriteLine("\n" + CoreText.F($"Test: {t.Title} ({t.Time:yyyy-MM-dd}): {string.Join("; ", t.Report.Findings.Select(f => $"{Word(f.Severity)}: {f.Title}"))}"));
+        if (snap.HasLive) Console.WriteLine("\n" + CoreText.F($"Live data: {DataLog.Parse(snap.LiveCsv).Duration.TotalSeconds:0} s recorded ({string.Join(", ", DataLog.Parse(snap.LiveCsv).Channels.Select(c => c.Name))})"));
+        if (snap.Coding.Count > 0) Console.WriteLine(CoreText.F($"Coding included (view only): {string.Join(", ", snap.Coding.Select(c => c.Module))}"));
         if (a.Get("report") is { } report)
         {
             var ext = Path.GetExtension(report).ToLowerInvariant();
             File.WriteAllText(report, ext switch { ".json" => ReportWriter.ToJson(scan), ".md" => ReportWriter.ToMarkdown(scan), _ => ReportWriter.ToHtml(scan) });
-            Console.WriteLine($"Report saved to {report}");
+            Console.WriteLine(CoreText.F($"Report saved to {report}"));
         }
         if (a.Has("forum")) { Console.WriteLine(); Console.WriteLine(ReportWriter.ToForumPost(scan, m.ModelName)); }
         return 0;
@@ -1087,26 +1058,27 @@ internal static class Cli
     {
         if (scan.CheckControl.Count == 0)
         {
-            if (scan.CheckControlNote is { } note) Console.WriteLine($"\ndash messages: {note}");
+            if (scan.CheckControlNote is { } note) Console.WriteLine("\n" + CoreText.F($"dash messages: {note}"));
             return;
         }
         Console.WriteLine();
-        Console.WriteLine($"Dash messages (Check Control): {scan.ActiveCheckControl} showing now");
+        Console.WriteLine(CoreText.F($"Dash messages (Check Control): {scan.ActiveCheckControl} showing now"));
         foreach (var m in scan.CheckControl.Where(m => m.Active))
         {
-            var colour = m.Severity == CcSeverity.Critical ? "RED   " : "YELLOW";
+            string red = CoreText.T("RED"), yellow = CoreText.T("YELLOW");
+            var colour = (m.Severity == CcSeverity.Critical ? red : yellow).PadRight(Math.Max(red.Length, yellow.Length));
             Console.WriteLine($"  [{colour}] {m.Code,-7} {m.Title}");
-            if (m.Hint is { } tip) Console.WriteLine($"           Tip: {tip}");
+            if (m.Hint is { } tip) Console.WriteLine("           " + CoreText.F($"Tip: {tip}"));
             if (m.OfficialText is { } bmw && bmw != m.Title) Console.WriteLine($"           BMW: {bmw}");
         }
         foreach (var m in scan.CheckControl.Where(m => !m.Active).Take(10))
-            Console.WriteLine($"  [earlier] {m.Code,-7} {m.Title}{(m.MileageKm is { } km ? $" (~{km:N0} km)" : "")}");
+            Console.WriteLine($"  [{CoreText.T("earlier")}] {m.Code,-7} {m.Title}{(m.MileageKm is { } km ? $" (~{km:N0} km)" : "")}");
         if (scan.ActiveCheckControl > 0 && scan.TotalFaults == 0)
-            Console.WriteLine("  These are messages, not fault codes, which is why the fault memory is empty.");
+            Console.WriteLine("  " + CoreText.T("These are messages, not fault codes, which is why the fault memory is empty."));
         if (scan.Story is { IsEmpty: false } story)
         {
             Console.WriteLine();
-            Console.WriteLine($"The car's story ({story.Entries} warnings the cluster remembers, newest first):");
+            Console.WriteLine(CoreText.F($"The car's story ({story.Entries} warnings the cluster remembers, newest first):"));
             foreach (var e in story.Events.Reverse())
             {
                 Console.WriteLine($"  {e.When,-24} {e.Title}");
@@ -1134,7 +1106,7 @@ internal static class Cli
         var id = a.Positional.ElementAtOrDefault(0);
         var chain = db.Chains.FirstOrDefault(c => c.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
         var info = chain?.Info ?? GuidedTests.All.FirstOrDefault(t => t.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
-        if (info is null) { Console.Error.WriteLine($"Unknown test '{id}'. See 'klemme15 test'."); return 2; }
+        if (info is null) { Console.Error.WriteLine(CoreText.F($"Unknown test '{id}'. See 'klemme15 test'.")); return 2; }
         if (chain?.NotForEngine(model) is { } notFor) { Console.Error.WriteLine(notFor); return 2; }
         var engine = vehicle.Modules.First(m => m.IsEngine);
         var measurements = demo ? new Klemme15.Protocols.Simulation.DemoReadings(model) : await MeasurementsFor(backend, db, vehicle, model, log, ct);
@@ -1179,7 +1151,7 @@ internal static class Cli
         foreach (var f in report.Findings)
         {
             Console.WriteLine();
-            Console.WriteLine($"[{f.Severity}] {f.Title}");
+            Console.WriteLine($"[{Word(f.Severity)}] {f.Title}");
             Console.WriteLine($"  {f.Explanation}");
         }
         return report.Findings.Any(f => f.Severity == TestSeverity.Problem) ? 3 : 0;
@@ -1191,10 +1163,10 @@ internal static class Cli
         {
             Console.WriteLine(group.Key);
             foreach (var f in group)
-                Console.WriteLine($"  {f.Id,-30} {f.Title}{(f.Verified ? "" : "  [experimental]")}");
+                Console.WriteLine($"  {f.Id,-30} {f.Title}{(f.Verified ? "" : "  " + CoreText.T("[experimental]"))}");
             Console.WriteLine();
         }
-        Console.WriteLine("Run one with: klemme15 service <id> --port <cable port> [--ediabas <BMW Ecu folder>] [--experimental]");
+        Console.WriteLine(CoreText.T("Run one with: klemme15 service <id> --port <cable port> [--ediabas <BMW Ecu folder>] [--experimental]"));
         return 0;
     }
 
@@ -1204,17 +1176,18 @@ internal static class Cli
     {
         var id = a.Positional.ElementAtOrDefault(0);
         var f = db.Service.All.FirstOrDefault(x => x.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
-        if (f is null) { Console.Error.WriteLine($"Unknown service function '{id}'. See 'klemme15 service'."); return 2; }
+        if (f is null) { Console.Error.WriteLine(CoreText.F($"Unknown service function '{id}'. See 'klemme15 service'.")); return 2; }
 
         Console.WriteLine();
         Console.WriteLine(f.Title);
         Console.WriteLine($"  {f.Summary}");
-        Console.WriteLine($"  When: {f.When}");
-        Console.WriteLine($"  Risk: {f.Risk}{(f.Verified ? "" : ", EXPERIMENTAL (pending field validation)")}");
-        foreach (var b in f.Before) Console.WriteLine($"  Before: {b}");
+        Console.WriteLine("  " + CoreText.F($"When: {f.When}"));
+        var risk = f.Risk switch { ServiceRisk.Low => CoreText.T("Risk: Low"), ServiceRisk.Medium => CoreText.T("Risk: Medium"), _ => CoreText.T("Risk: High") };
+        Console.WriteLine($"  {risk}{(f.Verified ? "" : CoreText.T(", EXPERIMENTAL (pending field validation)"))}");
+        foreach (var b in f.Before) Console.WriteLine("  " + CoreText.F($"Before you start: {b}"));
         if (!ServiceRunner.Allowed(f, a.Has("experimental")))
         {
-            Console.Error.WriteLine("This function is experimental. Add --experimental to run it at your own risk.");
+            Console.Error.WriteLine(CoreText.T("This function is experimental. Add --experimental to run it at your own risk."));
             return 2;
         }
 
@@ -1235,12 +1208,12 @@ internal static class Cli
         {
             var offered = input.Choices.Where(c => plan.Mode == ServiceMode.Demo || plan.Implementation!.Supports(input.Id, c.Value)).ToList();
             var given = a.Get(input.Id);
-            if (given is null && a.Has("yes")) { Console.Error.WriteLine($"Pass --{input.Id} <value> ({input.Label})."); return 2; }
+            if (given is null && a.Has("yes")) { Console.Error.WriteLine(CoreText.F($"Pass --{input.Id} <value> ({input.Label}).")); return 2; }
             if (given is null && input.IsChoice)
             {
                 Console.WriteLine($"  {input.Label}:");
                 for (var i = 0; i < offered.Count; i++) Console.WriteLine($"    {i + 1}. {offered[i].Label} ({offered[i].Value})");
-                Console.Write("  Number: ");
+                Console.Write($"  {CoreText.T("Number:")} ");
                 given = int.TryParse(Console.ReadLine(), out var n) && n >= 1 && n <= offered.Count ? offered[n - 1].Value : null;
             }
             else if (given is null)
@@ -1248,7 +1221,7 @@ internal static class Cli
                 Console.Write($"  {input.Label}{(input.Hint is null ? "" : $" ({input.Hint})")}: ");
                 given = Console.ReadLine();
             }
-            if (string.IsNullOrWhiteSpace(given)) { Console.WriteLine("Not run."); return 1; }
+            if (string.IsNullOrWhiteSpace(given)) { Console.WriteLine(CoreText.T("Not run.")); return 1; }
             values[input.Id] = given.Trim();
         }
         if (ServiceRunner.ValidateInputs(f, plan.Mode == ServiceMode.Demo ? null : plan.Implementation, values) is { } problem)
@@ -1271,25 +1244,25 @@ internal static class Cli
                 Console.WriteLine($"  {frm.Label}: {frm.Advice}");
             }
             var guard = WriteGuard.Decide(ecu!, frmId, WriteKind.ServiceFunction, state.Voltage);
-            if (!guard.Allowed) { Console.WriteLine($"Not run: {guard.Reason}"); return 1; }
+            if (!guard.Allowed) { Console.WriteLine(CoreText.F($"Not run: {guard.Reason}")); return 1; }
             if (guard.Floor is { } floor && (checks.MinVoltage is null || checks.MinVoltage < floor)) checks = checks with { MinVoltage = floor };
         }
         var confirmed = new HashSet<string>();
         foreach (var c in ServiceRunner.Evaluate(checks, state))
         {
-            Console.WriteLine($"  [{c.State switch { CheckState.Pass => "OK", CheckState.Fail => "NO", _ => "??" }}] {c.Text}{(c.Detail is null ? "" : $": {c.Detail}")}");
+            Console.WriteLine($"  [{c.State switch { CheckState.Pass => "OK", CheckState.Fail => CoreText.T("NO"), _ => "??" }}] {c.Text}{(c.Detail is null ? "" : $": {c.Detail}")}");
             if (c.State == CheckState.Fail) ok = false;
-            else if (c.State == CheckState.Unknown) { if (Confirm($"Confirm: {c.Text}?", a)) confirmed.Add(c.Text); else ok = false; }
+            else if (c.State == CheckState.Unknown) { if (Confirm(CoreText.F($"Confirm: {c.Text}?"), a)) confirmed.Add(c.Text); else ok = false; }
         }
         foreach (var item in f.Checks.Confirm)
             if (!Confirm(item, a)) ok = false;
-        if (!ok) { Console.WriteLine("Not run: a requirement isn't met."); return 1; }
-        if (!Confirm($"Run '{f.Title}' on {ecu!.Name} now?", a)) { Console.WriteLine("Not run."); return 1; }
+        if (!ok) { Console.WriteLine(CoreText.T("Not run: a requirement isn't met.")); return 1; }
+        if (!Confirm(CoreText.F($"Run '{f.Title}' on {ecu!.Name} now?"), a)) { Console.WriteLine(CoreText.T("Not run.")); return 1; }
 
         if (!demo && await NotReadyAnyMore(checks, confirmed, ecu, frmIdentity,
                 async () => await ServiceRunner.ReadStateAsync(backend, vehicle.Modules.FirstOrDefault(m => m.IsEngine), await MeasurementsFor(backend, db, vehicle, model, log, ct), ct)) is { } why)
         {
-            Console.WriteLine($"Not run: {why}");
+            Console.WriteLine(CoreText.F($"Not run: {why}"));
             return 1;
         }
         var progress = new DirectProgress<string>(text => Console.Write($"\r  {text}".PadRight(70)));
@@ -1298,9 +1271,9 @@ internal static class Cli
             Kind = OperationKind.ServiceFunction, Title = f.Title, ModuleId = ecu.Id, ModuleName = ecu.Name, Car = $"{vehicle.Id} {model?.Name}".Trim(), Started = DateTimeOffset.Now,
         }, () => ServiceRunner.RunAsync(f, plan, backend, ecu, values, progress, log, ct), o => o.CutOff, ServiceOutcome.IsCutOff);
         Console.WriteLine();
-        Console.WriteLine(outcome.Success ? outcome.Message : $"Failed: {outcome.Message}");
+        Console.WriteLine(outcome.Success ? outcome.Message : CoreText.F($"Failed: {outcome.Message}"));
         foreach (var d in outcome.Details) Console.WriteLine($"  {d}");
-        if (outcome.Success) foreach (var s in f.After) Console.WriteLine($"Afterwards: {s}");
+        if (outcome.Success) foreach (var s in f.After) Console.WriteLine(CoreText.F($"Afterwards: {s}"));
         return outcome.Success ? 0 : 1;
     }
 
@@ -1312,18 +1285,26 @@ internal static class Cli
         return guard.Allowed ? ServiceRunner.NoLongerReady(ServiceRunner.Evaluate(checks, now), confirmed) : guard.Reason;
     }
 
+    /// <summary>Whether what's typed next is a yes: in English, or in the language the question was asked in.</summary>
+    internal static bool SaidYes() => Console.ReadLine()?.Trim().ToLowerInvariant() is { } answer
+        && (answer is "y" or "yes" || CoreText.Language switch
+        {
+            "de" => answer is "j" or "ja",
+            "bg" or "ru" => answer is "д" or "да",
+            _ => false,
+        });
+
     private static bool Confirm(string question, Args a)
     {
-        if (a.Has("yes")) { Console.WriteLine($"  {question} yes (--yes)"); return true; }
-        Console.Write($"  {question} [y/N] ");
-        var answer = Console.ReadLine()?.Trim();
-        return answer is not null && (answer.Equals("y", StringComparison.OrdinalIgnoreCase) || answer.Equals("yes", StringComparison.OrdinalIgnoreCase));
+        if (a.Has("yes")) { Console.WriteLine("  " + CoreText.F($"{question} yes (--yes)")); return true; }
+        Console.Write($"  {question} {CoreText.T("[y/N]")} ");
+        return SaidYes();
     }
 
     private static async Task<int> Readings(IDiagnosticBackend backend, VehicleDatabase db, VehicleModel? model, IModuleReadings? readings, EcuDefinition ecu, Args a, CancellationToken ct)
     {
         var identity = await backend.IdentifyAsync(ecu, ct);
-        if (identity is null) { Console.Error.WriteLine($"{ecu.Name} did not answer."); return 1; }
+        if (identity is null) { Console.Error.WriteLine(CoreText.F($"{ecu.Name} did not answer.")); return 1; }
         // Without BMW files: Klemme15 reads engine values itself from the downloaded measurement tables.
         readings ??= backend is IRawRequests raw && db.Measurements is { } tables
             ? new Klemme15.Protocols.NativeReadings(raw, tables,
@@ -1331,7 +1312,7 @@ internal static class Cli
             : null;
         if (readings is null || !readings.Supports(ecu))
         {
-            Console.Error.WriteLine("No readings for this module yet. Engine readings without BMW files: run 'klemme15 db download-full'. Every module: add --ediabas <your BMW Ecu folder>.");
+            Console.Error.WriteLine(CoreText.T("No readings for this module yet. Engine readings without BMW files: run 'klemme15 db download-full'. Every module: add --ediabas <your BMW Ecu folder>."));
             return 2;
         }
         var list = await readings.ListReadingsAsync(ecu, ct);
@@ -1339,11 +1320,11 @@ internal static class Cli
         var jobs = list.Where(r => a.Get("job") is { } j ? r.Job.Equals(j, StringComparison.OrdinalIgnoreCase)
                 : filter is null || ReadingLabels.JobTitle(r.Job, r.Comment).Contains(filter, StringComparison.OrdinalIgnoreCase)
                   || r.Job.Contains(filter, StringComparison.OrdinalIgnoreCase)).ToList();
-        Console.WriteLine($"{ecu.Name}, module version {readings.VariantOf(ecu) ?? "?"}: {list.Count} readings{(jobs.Count != list.Count ? $", showing {jobs.Count}" : "")}");
+        Console.WriteLine(CoreText.F($"{ecu.Name}, module version {readings.VariantOf(ecu) ?? "?"}: {list.Count} readings{(jobs.Count != list.Count ? CoreText.F($", showing {jobs.Count}") : "")}"));
         foreach (var group in jobs.GroupBy(r => ReadingLabels.GroupOf(r.Job, r.Comment)).OrderBy(g => ReadingLabels.GroupOrder.ToList().IndexOf(g.Key)))
         {
             Console.WriteLine();
-            Console.WriteLine($"== {group.Key}");
+            Console.WriteLine($"== {CoreText.T(group.Key)}");
             foreach (var r in group)
             {
                 Console.WriteLine($"  {ReadingLabels.JobTitle(r.Job, r.Comment)}  [{r.Job}]");
@@ -1362,18 +1343,22 @@ internal static class Cli
     {
         var identity = await backend.IdentifyAsync(ecu, ct);
         var faults = new VehicleScanner(backend, db).Describe(await backend.ReadFaultsAsync(ecu, ct), ecu, identity);
-        Console.WriteLine($"{ecu.Name}: {faults.Count} fault(s)");
+        Console.WriteLine(CoreText.F($"{ecu.Name}: {faults.Count} fault(s)"));
         PrintFaults(faults);
         return 0;
     }
 
     private static void PrintFaults(IReadOnlyList<Fault> faults)
     {
-        foreach (var f in faults.OrderBy(f => FaultTriage.Assess(f).Priority))
+        static string State(Fault f) => f.IsShadow || f.IsInfo ? CoreText.T("Shadow/Info") : Word(f.State);
+        var lines = faults.Select(f => (Fault: f, State: State(f), Verdict: FaultTriage.Assess(f))).OrderBy(x => x.Verdict.Priority).ToList();
+        // At least as wide as in English, wider where a language's words are longer.
+        var states = Math.Max(12, lines.Select(x => x.State.Length).DefaultIfEmpty().Max());
+        var labels = Math.Max(17, lines.Select(x => ReportWriter.LabelText(x.Verdict).Length).DefaultIfEmpty().Max());
+        foreach (var (f, state, v) in lines)
         {
-            var v = FaultTriage.Assess(f);
-            Console.WriteLine($"  {f.Code,-6} {(f.IsShadow || f.IsInfo ? "Shadow/Info" : f.State.ToString()),-12} {v.Label,-17} {f.DisplayDescription}");
-            Console.WriteLine($"         {v.Advice}");
+            Console.WriteLine($"  {f.Code,-6} {state.PadRight(states)} {ReportWriter.LabelText(v).PadRight(labels)} {f.ShownDescription}");
+            Console.WriteLine($"         {ReportWriter.AdviceText(v)}");
         }
     }
 
@@ -1382,16 +1367,16 @@ internal static class Cli
         if (!yes)
         {
             if (ecu.IsEngine) Console.WriteLine(ClearAdvice.EngineOff);
-            Console.Write($"Clear all faults and the Shadow / Info memory in {ecu.Name}? Readiness monitors reset too. Type YES: ");
-            if (Console.ReadLine()?.Trim() != "YES") { Console.WriteLine("Cancelled: nothing was cleared."); return 1; }
+            Console.Write(CoreText.F($"Clear all faults and the Shadow / Info memory in {ecu.Name}? Readiness monitors reset too. Type YES:") + " ");
+            if (Console.ReadLine()?.Trim() != "YES") { Console.WriteLine(CoreText.T("Cancelled: nothing was cleared.")); return 1; }
         }
         var identity = FrmGuard.IsFootwellModule(ecu) ? await backend.IdentifyAsync(ecu, ct) : null;
         var guard = await WriteGuard.CheckAsync(backend, ecu, identity, WriteKind.ClearFaults, vehicle?.Modules.FirstOrDefault(m => m.IsEngine), null, ct);
-        if (!guard.Allowed) { Console.WriteLine($"Not cleared: {guard.Reason}"); return 1; }
+        if (!guard.Allowed) { Console.WriteLine(CoreText.F($"Not cleared: {guard.Reason}")); return 1; }
         var result = await ClearAndReadAgain(backend, db, ecu, ct);
         Console.WriteLine($"{ecu.Name}: {result.Text}");
         PrintFaults(result.Left);
-        if (result.Left.Count == 0) Console.WriteLine("Read it again after a drive to see what returns.");
+        if (result.Left.Count == 0) Console.WriteLine(CoreText.T("Read it again after a drive to see what returns."));
         return 0;
     }
 
@@ -1412,14 +1397,16 @@ internal static class Cli
         try { now = ClearCheck.Mark(new VehicleScanner(backend, db).Describe(await backend.ReadFaultsAsync(ecu, ct), ecu, null), before); }
         catch (Exception e) when (e is DiagnosticException or NotSupportedException or TimeoutException)
         {
-            return new((kept ?? "the module confirmed that it cleared its faults.") + $" It couldn't be read again, so what's in it now isn't known ({e.Message})", []);
+            return new((kept ?? CoreText.T("the module confirmed that it cleared its faults.")) + " " + CoreText.F($"It couldn't be read again, so what's in it now isn't known ({e.Message})"), []);
         }
         var real = now.Where(f => !f.IsInfo && !f.IsShadow).ToList();
         var background = now.Count - real.Count;
-        var text = real.Count == 0 ? "cleared. Read again just now, it has no faults."
-            : $"cleared, but {(real.Count == 1 ? "1 fault is" : $"{real.Count} faults are")} there again already: the cause is still present.";
-        if (background > 0) text += $" It kept {background} background {(background == 1 ? "entry" : "entries")} (Shadow / Info memory), which some modules do.";
-        else if (kept is not null) text += " It didn't confirm clearing its background entries (Shadow / Info memory).";
+        var text = real.Count == 0 ? CoreText.T("cleared. Read again just now, it has no faults.")
+            : real.Count == 1 ? CoreText.T("cleared, but 1 fault is there again already: the cause is still present.")
+            : CoreText.F($"cleared, but {real.Count} faults are there again already: the cause is still present.");
+        if (background == 1) text += " " + CoreText.T("It kept 1 background entry (Shadow / Info memory), which some modules do.");
+        else if (background > 1) text += " " + CoreText.F($"It kept {background} background entries (Shadow / Info memory), which some modules do.");
+        else if (kept is not null) text += " " + CoreText.T("It didn't confirm clearing its background entries (Shadow / Info memory).");
         return new(text, real);
     }
 
@@ -1429,8 +1416,8 @@ internal static class Cli
         Console.WriteLine(ClearAdvice.EngineOff);
         if (!yes)
         {
-            Console.Write($"Clear the fault memory and Shadow / Info memory of every {vehicle.Id} module that answers? Type YES: ");
-            if (Console.ReadLine()?.Trim() != "YES") { Console.WriteLine("Cancelled: nothing was cleared."); return 1; }
+            Console.Write(CoreText.F($"Clear the fault memory and Shadow / Info memory of every {vehicle.Id} module that answers? Type YES:") + " ");
+            if (Console.ReadLine()?.Trim() != "YES") { Console.WriteLine(CoreText.T("Cancelled: nothing was cleared.")); return 1; }
         }
         var engine = vehicle.Modules.FirstOrDefault(m => m.IsEngine);
         int cleared = 0, skipped = 0, failed = 0;
@@ -1442,19 +1429,19 @@ internal static class Cli
                 var identity = await backend.IdentifyAsync(ecu, ct);
                 if (identity is null) continue;
                 var guard = await WriteGuard.CheckAsync(backend, ecu, identity, WriteKind.ClearFaults, engine, null, ct);
-                if (!guard.Allowed) { Console.WriteLine($"  skipped {ecu.Name}: {guard.Reason}"); skipped++; continue; }
+                if (!guard.Allowed) { Console.WriteLine("  " + CoreText.F($"skipped {ecu.Name}: {guard.Reason}")); skipped++; continue; }
                 var result = await ClearAndReadAgain(backend, db, ecu, ct);
                 Console.WriteLine($"  {ecu.Name}: {result.Text}{(result.Left.Count > 0 ? " " + string.Join(", ", result.Left.Select(f => f.Code)) : "")}");
                 cleared++;
             }
             catch (Exception e) when (e is DiagnosticException or NotSupportedException or TimeoutException)
             {
-                Console.WriteLine($"  couldn't clear {ecu.Name}: {e.Message}");
+                Console.WriteLine("  " + CoreText.F($"couldn't clear {ecu.Name}: {e.Message}"));
                 failed++;
             }
         }
-        if (cleared + skipped + failed == 0) { Console.Error.WriteLine("No module answered, so nothing was cleared. Check that the ignition is on and that --vehicle is your car."); return 1; }
-        Console.WriteLine($"Cleared {cleared} modules{(skipped > 0 ? $", skipped {skipped}" : "")}{(failed > 0 ? $", {failed} failed" : "")}. Scan again after a drive to see what returns.");
+        if (cleared + skipped + failed == 0) { Console.Error.WriteLine(CoreText.T("No module answered, so nothing was cleared. Check that the ignition is on and that --vehicle is your car.")); return 1; }
+        Console.WriteLine(CoreText.F($"Cleared {cleared} modules{(skipped > 0 ? CoreText.F($", skipped {skipped}") : "")}{(failed > 0 ? CoreText.F($", {failed} failed") : "")}. Scan again after a drive to see what returns."));
         return failed + skipped > 0 ? 1 : 0;
     }
 
@@ -1466,11 +1453,11 @@ internal static class Cli
         var parameters = available.Where(p => wanted.Contains(p.Id, StringComparer.OrdinalIgnoreCase)).ToList();
         if (parameters.Count == 0)
         {
-            Console.Error.WriteLine($"None of those values are available. Available: {string.Join(", ", available.Select(p => p.Id))}");
+            Console.Error.WriteLine(CoreText.F($"None of those values are available. Available: {string.Join(", ", available.Select(p => p.Id))}"));
             return 2;
         }
         if (a.Get("pids") is not null && wanted.Where(w => w.Length > 0 && !available.Any(p => p.Id.Equals(w, StringComparison.OrdinalIgnoreCase))).ToList() is { Count: > 0 } missing)
-            Console.Error.WriteLine($"Not available here: {string.Join(", ", missing)}. Available: {string.Join(", ", available.Select(p => p.Id))}");
+            Console.Error.WriteLine(CoreText.F($"Not available here: {string.Join(", ", missing)}. Available: {string.Join(", ", available.Select(p => p.Id))}"));
 
         StreamWriter? csv = null;
         if (a.Get("csv") is { } csvFile)
@@ -1478,7 +1465,7 @@ internal static class Cli
             csv = new StreamWriter(csvFile);
             csv.WriteLine("time," + string.Join(",", parameters.Select(p => $"\"{p.Name.Replace("\"", "'")} ({p.Unit})\"")));
         }
-        Console.WriteLine("Live data, Ctrl+C to stop\n");
+        Console.WriteLine(CoreText.T("Live data, Ctrl+C to stop") + "\n");
         try
         {
             while (!ct.IsCancellationRequested)
@@ -1491,19 +1478,19 @@ internal static class Cli
                 await Task.Delay(100, ct);
             }
         }
-        catch (OperationCanceledException) { Console.WriteLine("\nStopped."); }
+        catch (OperationCanceledException) { Console.WriteLine("\n" + CoreText.T("Stopped.")); }
         finally { csv?.Dispose(); }
         return 0;
     }
 
     private static (string? Host, int Port) Broker(Args a)
     {
-        if (a.Get("mqtt-topic") is { } topic && (topic.Length == 0 || topic.AsSpan().IndexOfAny('+', '#') >= 0)) throw new UsageException("An MQTT topic to publish to can't be empty or contain + or #.");
+        if (a.Get("mqtt-topic") is { } topic && (topic.Length == 0 || topic.AsSpan().IndexOfAny('+', '#') >= 0)) throw new UsageException(CoreText.T("An MQTT topic to publish to can't be empty or contain + or #."));
         if (a.Get("mqtt") is not { } m) return (null, 1883);
         var parts = m.Split(':', 2);
         var port = 1883;
         if (parts[0].Length == 0 || parts.Length > 1 && (!int.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out port) || port is < 1 or > 65535))
-            throw new UsageException($"'{m}' isn't a broker address. Type --mqtt host or --mqtt host:port, like 192.168.1.10:1883.");
+            throw new UsageException(CoreText.F($"'{m}' isn't a broker address. Type --mqtt host or --mqtt host:port, like 192.168.1.10:1883."));
         return (parts[0], port);
     }
 
@@ -1512,7 +1499,7 @@ internal static class Cli
     private static double Minutes(Args a) => a.Number("minutes", 15, 0.01, 60);
     private static long? Odometer(Args a) => a.Get("odometer") is not { } o ? null
         : MileageReader.Parse(o) is { } n ? (long)Math.Round(a.Has("miles") ? n * DisplayUnits.KmPerMile : n)
-        : throw new UsageException($"'{o}' isn't a mileage. Type the odometer's number, like --odometer 152000.");
+        : throw new UsageException(CoreText.F($"'{o}' isn't a mileage. Type the odometer's number, like --odometer 152000."));
 
     private static async Task<int> Serve(IDiagnosticBackend backend, VehicleFamily vehicle, TrafficLog log, Args a, CancellationToken ct, IFaultCodeDatabase? codes = null)
     {
@@ -1522,11 +1509,11 @@ internal static class Cli
         var parameters = available.Where(p => wanted.Contains(p.Id, StringComparer.OrdinalIgnoreCase)).ToList();
         if (parameters.Count == 0)
         {
-            Console.Error.WriteLine($"None of those values are available. Available: {string.Join(", ", available.Select(p => p.Id))}");
+            Console.Error.WriteLine(CoreText.F($"None of those values are available. Available: {string.Join(", ", available.Select(p => p.Id))}"));
             return 2;
         }
         if (a.Get("pids") is not null && wanted.Where(w => w.Length > 0 && !available.Any(p => p.Id.Equals(w, StringComparison.OrdinalIgnoreCase))).ToList() is { Count: > 0 } missing)
-            Console.Error.WriteLine($"Not available here: {string.Join(", ", missing)}. Available: {string.Join(", ", available.Select(p => p.Id))}");
+            Console.Error.WriteLine(CoreText.F($"Not available here: {string.Join(", ", missing)}. Available: {string.Join(", ", available.Select(p => p.Id))}"));
         var (mqttHost, mqttPort) = Broker(a);
         var options = new Klemme15.Dashboard.DashboardOptions(
             HttpPort: HttpPort(a),
@@ -1538,40 +1525,40 @@ internal static class Cli
             AllowCrossOrigin: a.Has("cors"),
             HostNames: a.Get("host")?.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries));
 
-        Console.WriteLine($"Reading {parameters.Count} live values (Ctrl+C to stop)");
+        Console.WriteLine(CoreText.F($"Reading {parameters.Count} live values (Ctrl+C to stop)"));
         Console.WriteLine($"  JSON: http://localhost:{options.HttpPort}/live.json   faults: /faults   health: /health");
-        if (mqttHost is not null) Console.WriteLine($"  MQTT: publishing to {mqttHost}:{mqttPort} under topic '{options.MqttTopic}/<value>'");
+        if (mqttHost is not null) Console.WriteLine("  " + CoreText.F($"MQTT: publishing to {mqttHost}:{mqttPort} under topic '{options.MqttTopic}/<value>'"));
         var server = new Klemme15.Dashboard.DashboardServer(backend, engine, parameters, options, log, codes) { Status = Console.WriteLine };
         try { await server.RunAsync(ct); }
-        catch (OperationCanceledException) { Console.WriteLine("Stopped."); }
+        catch (OperationCanceledException) { Console.WriteLine(CoreText.T("Stopped.")); }
         return 0;
     }
 
     private static async Task<int> Discover(IDiagnosticBackend backend, VehicleFamily vehicle, CancellationToken ct)
     {
-        if (backend is not IModuleDiscovery discovery) throw new DiagnosticException("Module discovery needs the native backend (no --ediabas).");
+        if (backend is not IModuleDiscovery discovery) throw new DiagnosticException(CoreText.T("Module discovery needs Klemme15's own connection (not --ediabas)."));
         var addresses = VehicleDatabase.UnlistedAddresses(vehicle);
-        Console.WriteLine($"Probing {addresses.Count} addresses the database doesn't list (read-only, about {addresses.Count * 0.15:0} s)...");
+        Console.WriteLine(CoreText.F($"Probing {addresses.Count} addresses the database doesn't list (read-only, about {addresses.Count * 0.15:0} s)..."));
         var progress = new DirectProgress<int>(n => { if (n % 32 == 0) Console.WriteLine($"  {n}/{addresses.Count}"); });
         var found = await discovery.DiscoverAsync(addresses, progress, ct);
-        Console.WriteLine(found.Count == 0 ? "No other modules answered." : $"{found.Count} other module(s) answered:");
+        Console.WriteLine(found.Count == 0 ? CoreText.T("No other modules answered.") : CoreText.F($"{found.Count} other module(s) answered:"));
         foreach (var m in found) Console.WriteLine($"  {m.AddressHex}  {m.Identity.Summary}");
-        if (found.Count > 0) Console.WriteLine("Please report these (with --log traffic.txt) so they can be added to the database.");
+        if (found.Count > 0) Console.WriteLine(CoreText.T("Please report these (with --log traffic.txt) so they can be added to the database."));
         return 0;
     }
 
     private static async Task<int> Jobs(IDiagnosticBackend backend, Args a, CancellationToken ct)
     {
-        if (backend is not IJobRunner runner) throw new DiagnosticException("Listing jobs needs EDIABAS mode (--ediabas <folder>).");
-        var sgbd = a.Positional.ElementAtOrDefault(0) ?? throw new UsageException("Usage: klemme15 jobs <sgbd>");
+        if (backend is not IJobRunner runner) throw new DiagnosticException(CoreText.T("Listing jobs needs EDIABAS mode (--ediabas <folder>)."));
+        var sgbd = a.Positional.ElementAtOrDefault(0) ?? throw new UsageException(CoreText.T("usage:") + " klemme15 jobs <sgbd>");
         foreach (var job in await runner.ListJobsAsync(sgbd, ct)) Console.WriteLine(job);
         return 0;
     }
 
     internal static async Task<int> Job(IDiagnosticBackend backend, VehicleFamily vehicle, Args a, bool real, CancellationToken ct)
     {
-        if (backend is not IJobRunner runner) throw new DiagnosticException("Running jobs needs EDIABAS mode (--ediabas <folder>).");
-        if (a.Positional.Count < 2) throw new UsageException("Usage: klemme15 job <sgbd> <job> [args]");
+        if (backend is not IJobRunner runner) throw new DiagnosticException(CoreText.T("Running jobs needs EDIABAS mode (--ediabas <folder>)."));
+        if (a.Positional.Count < 2) throw new UsageException(CoreText.T("usage:") + " klemme15 job <sgbd> <job> [args]");
         string sgbd = a.Positional[0], job = a.Positional[1], arguments = string.Join(";", a.Positional.Skip(2));
         if (JobPolicy.Refusal(sgbd, job, arguments) is { } refusal) { Console.Error.WriteLine(refusal); return 1; }
         IReadOnlyList<IReadOnlyDictionary<string, string>> sets;
@@ -1579,23 +1566,23 @@ internal static class Cli
         else
         {
             // A job that writes, resets or drives something gets the same gates as on the Expert page.
-            if (!a.Has("experimental")) { Console.Error.WriteLine($"{job} writes to the module or drives a part. Add --experimental to run it at your own risk."); return 2; }
+            if (!a.Has("experimental")) { Console.Error.WriteLine(CoreText.F($"{job} writes to the module or drives a part. Add --experimental to run it at your own risk.")); return 2; }
             if (ModuleOfSgbd(backend, vehicle, sgbd) is not { } ecu)
             {
-                Console.Error.WriteLine($"Klemme15 can't tell which {vehicle.Id} module {sgbd} belongs to, so it can't check that running {job} is safe. Use the module's own file or group file, and pass --vehicle.");
+                Console.Error.WriteLine(CoreText.F($"Klemme15 can't tell which {vehicle.Id} module {sgbd} belongs to, so it can't check that running {job} is safe. Use the module's own file or group file, and pass --vehicle."));
                 return 2;
             }
-            if (!Confirm($"Run {job} on {ecu.Name}? It writes to the module or drives a part, and Klemme15 doesn't know this job's effects.", a)) { Console.WriteLine("Not run."); return 1; }
+            if (!Confirm(CoreText.F($"Run {job} on {ecu.Name}? It writes to the module or drives a part, and Klemme15 doesn't know this job's effects."), a)) { Console.WriteLine(CoreText.T("Not run.")); return 1; }
             var guard = await WriteGuard.CheckAsync(backend, ecu, await backend.IdentifyAsync(ecu, ct), WriteKind.ServiceFunction, vehicle.Modules.FirstOrDefault(m => m.IsEngine), backend as IMeasurementReader, ct);
-            if (!guard.Allowed) { Console.WriteLine($"Not run: {guard.Reason}"); return 1; }
+            if (!guard.Allowed) { Console.WriteLine(CoreText.F($"Not run: {guard.Reason}")); return 1; }
             sets = await Journaled(real, new RunningOperation
             {
-                Kind = OperationKind.ServiceFunction, Title = $"Job {job}", ModuleId = ecu.Id, ModuleName = ecu.Name, Car = $"{vehicle.Id} {a.Get("model")}".Trim(), Started = DateTimeOffset.Now,
+                Kind = OperationKind.ServiceFunction, Title = CoreText.F($"Job {job}"), ModuleId = ecu.Id, ModuleName = ecu.Name, Car = $"{vehicle.Id} {a.Get("model")}".Trim(), Started = DateTimeOffset.Now,
             }, () => runner.RunJobAsync(sgbd, job, arguments, ct), _ => false, ServiceOutcome.IsCutOff);
         }
         for (var i = 0; i < sets.Count; i++)
         {
-            Console.WriteLine($"--- set {i}");
+            Console.WriteLine(CoreText.F($"--- set {i}"));
             foreach (var kv in sets[i]) Console.WriteLine($"  {kv.Key,-32} {kv.Value}");
         }
         return 0;
@@ -1629,10 +1616,10 @@ internal sealed class ConsolePrompt(bool demo) : IChainPrompt
         Console.WriteLine();
         Console.WriteLine($"?? {question}");
         for (var i = 0; i < choices.Count; i++) Console.WriteLine($"   {i + 1}. {choices[i].Label}");
-        if (demo) { Console.WriteLine("   (demo car: answering 1)"); return Task.FromResult(choices[0].Value); }
+        if (demo) { Console.WriteLine("   " + CoreText.T("(demo car: answering 1)")); return Task.FromResult(choices[0].Value); }
         while (true)
         {
-            Console.Write("   Your answer (number): ");
+            Console.Write("   " + CoreText.T("Your answer (number):") + " ");
             var line = Console.ReadLine();
             if (line is null) return Task.FromResult(choices[^1].Value);
             if (int.TryParse(line.Trim(), out var n) && n >= 1 && n <= choices.Count) return Task.FromResult(choices[n - 1].Value);
@@ -1654,7 +1641,7 @@ internal sealed class Args
     {
         "vehicle", "model", "port", "ediabas", "ecu", "report", "snapshot", "note", "csv", "log", "record", "replay", "speed", "module", "filter", "job",
         "pids", "http", "mqtt", "interval", "mqtt-topic", "mqtt-user", "mqtt-pass", "host", "out", "ncs", "trc", "by", "odometer", "minutes", "map",
-        "reply", "recording", "variant", "engine",
+        "reply", "recording", "variant", "engine", "language",
     };
 
     public static Args Parse(string[] argv)
@@ -1687,10 +1674,10 @@ internal sealed class Args
         {
             if (Flags.Contains(key))
             {
-                if (value is not null) throw new UsageException($"--{key} doesn't take a value.");
+                if (value is not null) throw new UsageException(CoreText.F($"--{key} doesn't take a value."));
             }
-            else if (!valued.Contains(key)) throw new UsageException($"Unknown option --{key}. Run 'klemme15 help'.");
-            else if (string.IsNullOrEmpty(value)) throw new UsageException($"--{key} needs a value after it. (If the value itself starts with --, write --{key}=value.)");
+            else if (!valued.Contains(key)) throw new UsageException(CoreText.F($"Unknown option --{key}. Run 'klemme15 help'."));
+            else if (string.IsNullOrEmpty(value)) throw new UsageException(CoreText.F($"--{key} needs a value after it. (If the value itself starts with --, write --{key}=value.)"));
         }
     }
 
@@ -1702,6 +1689,6 @@ internal sealed class Args
     {
         if (Get(key) is not { } text) return otherwise;
         return double.TryParse(text, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var v) && v >= min && v <= max ? v
-            : throw new UsageException(FormattableString.Invariant($"--{key} takes a number from {min} to {max}, not '{text}'."));
+            : throw new UsageException(CoreText.F($"--{key} takes a number from {min.ToString(CultureInfo.InvariantCulture)} to {max.ToString(CultureInfo.InvariantCulture)}, not '{text}'."));
     }
 }

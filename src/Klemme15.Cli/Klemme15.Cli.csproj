@@ -6,6 +6,7 @@
     <RootNamespace>Klemme15.Cli</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Help\*.txt" LogicalName="Klemme15.Cli.Help.%(Filename)%(Extension)" />
     <ProjectReference Include="..\Klemme15.Core\Klemme15.Core.csproj" />
     <ProjectReference Include="..\Klemme15.Protocols\Klemme15.Protocols.csproj" />
     <ProjectReference Include="..\Klemme15.Data\Klemme15.Data.csproj" />

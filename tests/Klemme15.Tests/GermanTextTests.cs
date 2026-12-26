@@ -60,7 +60,7 @@ public class GermanTextTests
         "PurchaseCheck.cs", "BatteryDrain.cs", "Mileage.cs", "ReportWriter.cs", "ServiceDue.cs", "CableCheck.cs", "FrmGuard.cs", "Retrofits.cs",
         "OperationJournal.cs", "SnapshotDiff.cs", "SnapshotBackend.cs", "LinkWatch.cs", "DriftDetector.cs", "ModuleGlossary.cs", "VehicleSearch.cs",
         "PinnedReadings.cs", "JobPolicy.cs", "GhostHunter/RuleProgress.cs", "GhostHunter/TriggerCondition.cs", "Coding/CodingChanges.cs",
-        "../Klemme15.Data/WriteGuard.cs", "../Klemme15.Protocols/Channels/Ds2Channel.cs", "../Shared/BackendFactory.cs",
+        "../Klemme15.Data/WriteGuard.cs", "../Klemme15.Protocols/Channels/Ds2Channel.cs", "../Shared/BackendFactory.cs", "../Klemme15.Cli/Program.cs", "../Klemme15.Dashboard/MqttPublisher.cs",
     ]);
 
     [Theory]

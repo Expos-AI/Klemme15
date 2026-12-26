@@ -39,15 +39,17 @@ public sealed class DashboardServer(IDiagnosticBackend backend, EcuDefinition en
     /// <summary>Where the server tells the person who started it what's going on: its address, a broker that can't be reached.</summary>
     public Action<string>? Status { get; init; }
 
-    private void Tell(string text) { log?.Note("Dashboard: " + text); Status?.Invoke(text); }
+    /// <summary>In the reader's language on the screen, in English in the log, which goes into bug reports.</summary>
+    private void Tell(Func<string> text) { log?.Note("Dashboard: " + CoreText.InEnglish(text)); Status?.Invoke(text()); }
 
     public async Task RunAsync(CancellationToken ct)
     {
         using var http = Listen(out var thisComputerOnly);
-        Tell($"serving http://localhost:{options.HttpPort}/ (dashboard; endpoints: /live.json /faults /health /info /classic)");
-        Tell(thisComputerOnly
-            ? $"only this computer can open it. For your phone, start Klemme15 once as administrator, or allow it for good with: netsh http add urlacl url=http://+:{options.HttpPort}/ user=%USERNAME%"
-            : $"on your phone (same Wi-Fi), open http://<this computer's address>:{options.HttpPort}/");
+        Tell(() => CoreText.F($"serving http://localhost:{options.HttpPort}/ (dashboard; endpoints: /live.json /faults /health /info /classic)"));
+        var local = thisComputerOnly;
+        Tell(() => local
+            ? CoreText.F($"only this computer can open it. For your phone, start Klemme15 once as administrator, or allow it for good with: netsh http add urlacl url=http://+:{options.HttpPort}/ user=%USERNAME%")
+            : CoreText.F($"on your phone (same Wi-Fi), open http://<this computer's address>:{options.HttpPort}/"));
 
         using var stop = CancellationTokenSource.CreateLinkedTokenSource(ct);
         var serving = ServeHttpAsync(http, stop.Token);
@@ -97,7 +99,7 @@ public sealed class DashboardServer(IDiagnosticBackend backend, EcuDefinition en
     }
 
     private DiagnosticException CantListen(Exception e) =>
-        new($"The dashboard can't use port {options.HttpPort} ({e.Message.TrimEnd('.')}). Another program may be using it: choose another one with --http.", e);
+        new(CoreText.F($"The dashboard can't use port {options.HttpPort} ({e.Message.TrimEnd('.')}). Another program may be using it: choose another one with --http."), e);
 
     private readonly SemaphoreSlim _fresh = new(0);
 
@@ -118,7 +120,7 @@ public sealed class DashboardServer(IDiagnosticBackend backend, EcuDefinition en
                 await using var mqtt = new MqttPublisher(host, options.MqttPort, "klemme15", options.MqttUser, options.MqttPass);
                 await mqtt.ConnectAsync(ct);
                 lock (_gate) _mqttError = null;
-                Tell($"connected to MQTT broker {host}:{options.MqttPort}");
+                Tell(() => CoreText.F($"connected to MQTT broker {host}:{options.MqttPort}"));
                 while (true)
                 {
                     // Nothing new for 30 seconds (the car is asleep): a ping keeps the connection open.
@@ -136,7 +138,7 @@ public sealed class DashboardServer(IDiagnosticBackend backend, EcuDefinition en
             {
                 bool news;
                 lock (_gate) { news = _mqttError != e.Message; _mqttError = e.Message; }
-                if (news) Tell($"MQTT broker {host}:{options.MqttPort}: {e.Message.TrimEnd('.')}. Trying again every {BrokerRetry.TotalSeconds:0} seconds.");
+                if (news) Tell(() => CoreText.F($"MQTT broker {host}:{options.MqttPort}: {e.Message.TrimEnd('.')}. Trying again every {BrokerRetry.TotalSeconds:0} seconds."));
             }
             try { await Task.Delay(BrokerRetry, ct); } catch (OperationCanceledException) { return; }
         }

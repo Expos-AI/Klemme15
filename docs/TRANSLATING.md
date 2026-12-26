@@ -109,6 +109,13 @@ translation, that no translation is left over from a text that changed, and that
 (`{0}`, `{idle.stft1_ltft1:+0.0;-0.0}`) is still there. Keep the number formats inside placeholders exactly as they
 are; outside them, write decimals the German way (12,45 V).
 
+## The command-line tool
+
+Its messages are in `src/Klemme15.Cli/Program.cs` and go through `CoreText`, so their translations are in `core.json` too.
+The help is one text per language, `src/Klemme15.Cli/Help/en.txt`, `de.txt`, `bg.txt` and `ru.txt`. The tests check that
+every language's help has the same commands and options. The tool uses `--language`, then `KLEMME15_LANGUAGE`, then the
+computer's language; it doesn't use the language chosen in the app's Garage.
+
 ## What stays English for now
 
 - The original of the safety, legal and privacy notice, `docs/LEGAL.md`. `docs/de/LEGAL.md`,
@@ -118,7 +125,8 @@ are; outside them, write decimals the German way (12,45 V).
 - Names inside files other people or programs read: the column names of a recording (CSV), the labels in the JSON
   report, and the saved Ghost Hunter rules. A file saved in German opens in English and the other way round. HTML and
   text reports and the forum post are in the app's language.
-- The command-line tool and the phone dashboard.
+- The phone dashboard's page.
+- In the command-line tool: commands, options, placeholders such as `<file>`, and the word YES you type before faults are cleared.
 - Messages for developers in the log and in crash reports.
 
 [ROADMAP.md](ROADMAP.md) lists these as later steps.
@@ -132,6 +140,7 @@ are; outside them, write decimals the German way (12,45 V).
 4. For the module database, put the translations in `src/Klemme15.Data/db/<code>/` the same way (start from
    `db_texts.py export <code> out`) and add the code to `Translations` in `tests/Klemme15.Tests/DbTextTests.cs`.
    The app uses them as soon as the files are there.
+   For the command-line tool, add a help text in `src/Klemme15.Cli/Help` and the code to `Cli.Languages`.
 5. Run `dotnet test`. The string table tests fail if a key is missing, left over, or has different placeholders.
 6. For the website, translate `docs/index.html` and `docs/e46-mac.html` into `docs/<code>/`, add the language to
    `LANGUAGES` and `T` in `scripts/build-code-pages.py` and run it, link the new pages from the other languages, and add
