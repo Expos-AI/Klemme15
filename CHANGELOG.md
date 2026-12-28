@@ -2,6 +2,12 @@
 
 Every Klemme15 release, newest first. The downloads are on the [Releases page](https://github.com/Expos-AI/Klemme15/releases).
 
+## 0.99.86
+
+- The first reading map from a real car: coolant temperature and engine speed from the engine computer of an E91 318i (MEV9N46L), without BMW files. Thanks to [idearis](https://github.com/idearis), who recorded two cold starts and worked out the values ([#41](https://github.com/Expos-AI/Klemme15/issues/41), [what they found](https://github.com/Expos-AI/Klemme15/blob/main/docs/READING-MAPS.md#found-so-far)). Oil temperature and oil level haven't been found yet.
+- Fixed: `klemme15 mapped` never used a map written for one version of a module. It does now when the module itself settles which version it is; otherwise it refuses the map rather than show wrong values.
+- Confirmed on that car: `klemme15 explore` now gets every answer. Before 0.99.75 about a quarter went missing.
+
 ## 0.99.85
 
 - The phone dashboard (`klemme15 serve`) speaks German, Bulgarian and Russian: its pages, warnings, value names and fault descriptions. It uses the language `serve` runs in, so on a Raspberry Pi add `--language de` (or `bg`, `ru`). Bulgarian and Russian are in beta, as in the app.

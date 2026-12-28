@@ -1,0 +1,34 @@
+{
+  "maps": [
+    {
+      "module": "MEV9N46L",
+      "request": "21 55",
+      "author": "Klemme15, from idearis's recordings (issue #41)",
+      "fields": [
+        { "name": "Coolant temperature", "unit": "°C", "byte": 2, "bits": 8, "factor": 0.75, "offset": -48,
+          "observed": "Two cold starts of about 15 minutes at idle, 12 to 69 °C. All 267 readings agree with the coolant temperature over OBD-II, which this car gives in steps of 3 °C.",
+          "confirmedOn": "E91 318i, N46B20B" }
+      ]
+    },
+    {
+      "module": "MEV9N46L",
+      "request": "21 50",
+      "author": "Klemme15, from idearis's recordings (issue #41)",
+      "fields": [
+        { "name": "Engine speed", "unit": "rpm", "byte": 2, "bits": 16, "factor": 0.25,
+          "observed": "A cold start of 15 minutes at idle, 1,110 falling to 700 rpm. 199 readings, on average 5 rpm from the engine speed over OBD-II, which is read a moment earlier or later.",
+          "confirmedOn": "E91 318i, N46B20B" }
+      ]
+    },
+    {
+      "module": "MEV9N46L",
+      "request": "21 51",
+      "author": "Klemme15, from idearis's recordings (issue #41)",
+      "fields": [
+        { "name": "Engine speed (steps of 10)", "unit": "rpm", "byte": 2, "bits": 8, "factor": 10,
+          "observed": "The same cold start: 199 readings, on average 5 rpm from the engine speed over OBD-II.",
+          "confirmedOn": "E91 318i, N46B20B" }
+      ]
+    }
+  ]
+}

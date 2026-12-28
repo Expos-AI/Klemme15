@@ -102,6 +102,11 @@ public static class ReadingMaps
         return maps;
     }
 
+    /// <summary>The maps written for this module: by its id, or by its version when that's known for certain.</summary>
+    public static IReadOnlyList<ReadingMap> For(IEnumerable<ReadingMap> maps, string moduleId, string? variant) =>
+        maps.Where(m => m.Module.Equals(moduleId, StringComparison.OrdinalIgnoreCase)
+                        || (variant is not null && m.Module.Equals(variant, StringComparison.OrdinalIgnoreCase))).ToList();
+
     public static string ToJson(IEnumerable<ReadingMap> maps) => JsonSerializer.Serialize(new MapFile(maps.ToList()), Json);
 
     /// <summary>What is wrong with a map, or null when it can be used.</summary>

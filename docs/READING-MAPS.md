@@ -2,7 +2,7 @@
 
 A reading map is a small JSON file that says where values sit in a module's reply: which request to send, which bytes and bits hold the value, and how to scale it. With a map, Klemme15 can show those values on a car without anyone's BMW files.
 
-Status: the decoder is tested; reading a car with a map is **pending field validation**, and no maps ship with Klemme15 yet.
+Status: the decoder is tested, and the first map comes from recordings of a real car ([MEV9N46L](reading-maps/MEV9N46L.json)). Reading a car with a map is **pending field validation**.
 
 ## Rules
 
@@ -37,15 +37,19 @@ Only read requests are sent: `21` to the module you name, and the standard OBD-I
 
 ## Found so far
 
-From an owner's 15-minute cold start of an E91 318i (N46B20B, MEV9N46L engine computer), shared in [issue #41](https://github.com/Expos-AI/Klemme15/issues/41). The scale raw x 0.75 - 48 fits all three; what each one measures is our reading of the recording, not confirmed.
+From two 15-minute cold starts of an E91 318i (N46B20B, MEV9N46L engine computer), recorded and worked through by [idearis](https://github.com/idearis) in [issue #41](https://github.com/Expos-AI/Klemme15/issues/41). The second one, with 0.99.85, found 97 identifiers and got every one of its 19,303 answers.
 
 | Request | First data byte | What it did | Probably |
 |---|---|---|---|
-| `21 55` | 82 to 153 | 13.5 to 66.75 °C, together with the coolant over OBD-II (r = 0.999) | coolant temperature |
-| `21 54` | 82 to 86 | 13.5 to 16.5 °C | a temperature that hardly warms at idle, such as the intake air |
-| `21 5C` | 82 to 84 | 13.5 to 15 °C | the same kind of temperature |
+| `21 55` | 82 to 159 | raw x 0.75 - 48: 13.5 to 71.25 °C, and all 267 readings agree with the coolant over OBD-II | coolant temperature, in the map |
+| `21 50` | two bytes | raw x 0.25: follows the engine speed over OBD-II, on average within 5 rpm | engine speed, in the map |
+| `21 51` | 109 to 70 | raw x 10: the same | engine speed in steps of 10, in the map |
+| `21 54` | 82 to 90 | raw x 0.75 - 48: 13.5 to 19.5 °C, close to the intake air over OBD-II | intake air or a similar temperature, not confirmed |
+| `21 5C` | 82 to 87 | raw x 0.75 - 48: 13.5 to 17.25 °C | the same kind of temperature, not confirmed |
 
-No oil temperature among the 78 identifiers recorded. That version of `explore` asked for each one only once and this car lost about a quarter of the answers, so some identifiers may have been missed. The car also has an oil sensor fault stored (2F9E), which could keep the value from moving.
+To read those values on a car with this engine computer, save [the map](reading-maps/MEV9N46L.json) and run `klemme15 mapped --map MEV9N46L.json --vehicle E9x --model 318i --module DME --port COM3`. Klemme15 uses a map written for one version only when the module itself settles which version it is, which needs the fault database (**Update fault database** in the Garage).
+
+No oil temperature or oil level showed up in either recording: nothing in the 97 identifiers warms up slower than the coolant. The car has an oil level sensor fault stored (2F9E), which could keep both from moving, or this engine computer gives them another way.
 
 ## The file
 

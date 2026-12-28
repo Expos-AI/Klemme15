@@ -10,6 +10,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+using System.Runtime.CompilerServices;
 using Klemme15.Core;
 using Xunit;
 
@@ -112,5 +113,34 @@ public class ReadingMapsTests
         Assert.Contains("observed", Assert.Throws<DiagnosticException>(() => ReadingMaps.Load(Good.Replace("held the engine at a known speed", " "))).Message);
         Assert.Contains("bits", Assert.Throws<DiagnosticException>(() => ReadingMaps.Load(Good.Replace("\"bits\": 16", "\"bits\": 40"))).Message);
         Assert.Contains("hex", Assert.Throws<DiagnosticException>(() => ReadingMaps.Load(Good.Replace("21 05", "21 0G"))).Message);
+    }
+
+    private static string Root([CallerFilePath] string here = "") => Path.GetFullPath(Path.Combine(Path.GetDirectoryName(here)!, "..", ".."));
+
+    [Fact]
+    public void TheSharedMapsLoadAndSayWhichCarTheyWereSeenOn()
+    {
+        var files = Directory.GetFiles(Path.Combine(Root(), "docs", "reading-maps"), "*.json");
+        Assert.NotEmpty(files);
+        foreach (var file in files)
+            foreach (var map in ReadingMaps.Load(File.ReadAllText(file)))
+            {
+                Assert.Equal(Path.GetFileNameWithoutExtension(file), map.Module);
+                Assert.All(map.Fields, f => Assert.False(string.IsNullOrWhiteSpace(f.ConfirmedOn), f.Name));
+            }
+    }
+
+    [Fact]
+    public void TheMev9MapReadsWhatTheCarAnswered()
+    {
+        // First replies of an E91 318i's cold start (issue #41): 15 °C and 1,088 rpm over OBD-II at that moment.
+        var maps = ReadingMaps.Load(File.ReadAllText(Path.Combine(Root(), "docs", "reading-maps", "MEV9N46L.json")));
+        double Value(string reply) => maps.SelectMany(m => ReadingMaps.Decode(m, Convert.FromHexString(reply))).Single().Value;
+        Assert.Equal(15.75, Value("615555"));
+        Assert.Equal(1085.75, Value("615010F7"));
+        Assert.Equal(1090, Value("61516D"));
+        Assert.Equal(3, ReadingMaps.For(maps, "E9x.DME", "mev9n46l").Count);
+        Assert.Empty(ReadingMaps.For(maps, "E9x.DME", "MEV17N46"));   // another engine computer in the same car family
+        Assert.Empty(ReadingMaps.For(maps, "E9x.DME", null));
     }
 }

@@ -59,6 +59,13 @@ public static class OfficialLookup
     }
 
     /// <summary>
+    /// The module's variant when the module itself settled it (its name, part number or variant index), else null. For
+    /// whatever would show wrong values on another variant, such as a reading map: a likely one isn't enough there.
+    /// </summary>
+    public static string? ConfirmedVariant(IReadOnlyList<IOfficialFaultSource> sources, EcuDefinition ecu, EcuIdentity? identity, string? engine) =>
+        Candidates(sources, ecu, identity, engine) is ({ Count: 1 } only, true) ? only[0].ToUpperInvariant() : null;
+
+    /// <summary>
     /// The module's possible variants, most likely first: the variant the module named (EDIABAS mode), the one its
     /// BMW part number belongs to, or the ones made for this engine. Confirmed when the module itself pinned it down.
     /// </summary>

@@ -190,6 +190,8 @@ public class OfficialFaultTests
         var picked = OfficialLookup.Candidates([s], dme, exact, "N46");
         Assert.Equal(["mev9n46l"], picked.Candidates);
         Assert.True(picked.Confirmed);
+        Assert.Equal("MEV9N46L", OfficialLookup.ConfirmedVariant([s], dme, exact, "N46"));
+        Assert.Null(OfficialLookup.ConfirmedVariant([s], dme, identity, "N46"));   // two are possible: not certain enough for a reading map
         // The index works without the flash records too, and an index no candidate lists changes nothing.
         s.Families.Clear();
         picked = OfficialLookup.Candidates([s], dme, exact, "N46");

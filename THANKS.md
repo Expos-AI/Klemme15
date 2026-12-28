@@ -5,7 +5,7 @@ These people's reports and ideas made Klemme15 better. They're listed by GitHub 
 | Who | What they helped with |
 |---|---|
 | [jakobleander-glitch](https://github.com/jakobleander-glitch) | Tested an early E46 on a Mac and sent logs and a shop report, which is how Klemme15 learned to read that car's modules and airbag faults ([#40](https://github.com/Expos-AI/Klemme15/issues/40)) |
-| [idearis](https://github.com/idearis) | Tested an E91 318i and reported that its engine computer was taken for another one ([#41](https://github.com/Expos-AI/Klemme15/issues/41)) |
+| [idearis](https://github.com/idearis) | Tested an E91 318i, reported that its engine computer was taken for another one, and made the recordings behind the first reading map ([#41](https://github.com/Expos-AI/Klemme15/issues/41)) |
 | [OskarZambrzycki](https://github.com/OskarZambrzycki) | Reported that the app crashed at every start on Linux ([#39](https://github.com/Expos-AI/Klemme15/issues/39)) |
 | [siriusdiekatze](https://github.com/siriusdiekatze) | Found that the vacuum leak check left out the second cylinder bank ([#33](https://github.com/Expos-AI/Klemme15/issues/33)) |
 | [danihristov06](https://github.com/danihristov06) | Suggested changing the language without a restart ([#47](https://github.com/Expos-AI/Klemme15/pull/47)) and updating with one click ([#49](https://github.com/Expos-AI/Klemme15/issues/49)) |

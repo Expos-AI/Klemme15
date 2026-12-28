@@ -148,16 +148,16 @@ internal static class Cli
     }
 
     /// <summary>klemme15 mapped --map M.json --module ID: reads a module's values with a community map. Read requests only.</summary>
-    private static async Task<int> Mapped(IDiagnosticBackend backend, EcuDefinition ecu, Args a, CancellationToken ct)
+    private static async Task<int> Mapped(IDiagnosticBackend backend, VehicleDatabase db, VehicleModel? model, EcuDefinition ecu, Args a, CancellationToken ct)
     {
         if (LoadMaps(a) is not { } maps) return 2;
         if (backend is not IRawRequests raw) { Console.Error.WriteLine(CoreText.T("Reading maps need Klemme15's own connection (not --ediabas).")); return 2; }
         var identity = await backend.IdentifyAsync(ecu, ct);
-        var mine = maps.Where(m => m.Module.Equals(ecu.Id, StringComparison.OrdinalIgnoreCase)
-                                   || (identity?.Variant is { } variant && m.Module.Equals(variant, StringComparison.OrdinalIgnoreCase))).ToList();
+        var variant = OfficialLookup.ConfirmedVariant(db.OfficialSources, ecu, identity, model?.EngineCode);
+        var mine = ReadingMaps.For(maps, ecu.Id, variant);
         if (mine.Count == 0)
         {
-            Console.Error.WriteLine(CoreText.F($"No map in that file is for {ecu.Id}{(identity?.Variant is { } v ? $" ({v})" : "")}. It has: {string.Join(", ", maps.Select(m => m.Module).Distinct())}"));
+            Console.Error.WriteLine(CoreText.F($"No map in that file is for {ecu.Id}{(variant is { } v ? $" ({v})" : "")}. It has: {string.Join(", ", maps.Select(m => m.Module).Distinct())}"));
             return 1;
         }
         Console.WriteLine(CoreText.T("Community map: these values are only as good as the map. Pending field validation."));
@@ -582,7 +582,7 @@ internal static class Cli
                 "discover" => await Discover(backend, vehicle, cts.Token),
                 "mileage" => await Mileage(backend, codes, vehicle, model, settings.Demo ? null : backend as IModuleReadings, a, cts.Token),
                 "coding" => await Coding(backend, db, vehicle, settings.Demo, real, log, a, cts.Token),
-                "mapped" => await Mapped(backend, Module(vehicle, a), a, cts.Token),
+                "mapped" => await Mapped(backend, db, model, Module(vehicle, a), a, cts.Token),
                 "explore" => await Explore(backend, vehicle, Module(vehicle, a), a, cts.Token),
                 "jobs" => await Jobs(backend, a, cts.Token),
                 "job" => await Job(backend, vehicle, a, real, cts.Token),
