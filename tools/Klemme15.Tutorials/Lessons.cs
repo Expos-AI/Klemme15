@@ -180,14 +180,14 @@ public sealed class Lessons(MainWindow window, Func<Stage> stage)
         return csv.ToString();
     }
 
-    private static string LeanDrive()
+    private static string LeanDrive(double atIdle = 13)
     {
         var rng = new Random(15);
         var csv = new StringBuilder("time,\"Engine speed (rpm)\",\"Coolant temperature (°C)\",\"Short-term fuel trim bank 1 (%)\",\"Long-term fuel trim bank 1 (%)\",\"Engine load (%)\"\n");
         for (var i = 0; i < 400; i++)
         {
             var rpm = i < 120 ? 760 + rng.Next(-20, 20) : 900 + (i - 120) * 14 + rng.Next(-60, 60);
-            var lean = Math.Max(0, 13 - (rpm - 760) / 120.0);
+            var lean = Math.Max(0, atIdle - (rpm - 760) / 120.0);
             csv.AppendLine(FormattableString.Invariant($"{i * 0.25:0.00},{rpm},91,{lean * 0.3 + rng.NextDouble() * 3 - 1.5:0.0},{lean * 0.7 + 1:0.0},{18 + rpm / 220.0:0}"));
         }
         return csv.ToString();
@@ -629,10 +629,19 @@ public sealed class Lessons(MainWindow window, Func<Stage> stage)
             S.Step("On the Faults page, trends show what's slowly changing, like a battery that rests lower each week.");
             S.ScrollTo(S.Find<ItemsControl>(i => ReferenceEquals(i.ItemsSource, vm.Faults.Trends))!);
         }
+        // A made-up car with three quick tests, because demo cars aren't kept.
+        foreach (var (weeks, volts, check) in new[] { (9, 12.6, 2), (5, 12.5, 1), (1, 12.5, 1) })
+            vm.Session.History.Add(new HealthSnapshot { Time = DateTimeOffset.Now.AddDays(-7 * weeks), CarKey = "tutorial", ModelId = "E46-330i", ModelName = "E46 330i", Km = 182_400 - weeks * 310, Voltage = volts, CheckIt = check });
+        vm.Session.ForgetCar("nobody");   // has the page read the list again
         Go(vm.Garage);
-        S.Step("Your own cars are listed in the Garage under Your cars. Demo cars aren't kept.");
+        S.Step("Your own cars are listed in the Garage under Your cars. This one is made up, because demo cars aren't kept.");
+        S.LookAt("Your cars");
         S.Step("Select picks that car's model next time.");
-        S.Step("Forget deletes its history from this computer.");
+        S.Press("Select");
+        S.Step("Forget deletes its history from this computer. It asks first.");
+        S.Press("Forget");
+        S.Press("Delete");
+        S.Until(() => !vm.Garage.HasCars, "the car's history being deleted");
     }
 
     private void OtherModules()
@@ -1051,7 +1060,7 @@ public sealed class Lessons(MainWindow window, Func<Stage> stage)
 
     private void MakeBaseline()
     {
-        LoadDrive(LeanDrive());
+        LoadDrive(LeanDrive(atIdle: 0));   // a healthy engine
         S.Step("Has your car got a healthy engine? A recording of a warm drive can help others compare.");
         var make = S.Find<Button>(b => (b.Content as string) == "Make a baseline from this log")!;
         S.ScrollTo(make);
@@ -1064,7 +1073,7 @@ public sealed class Lessons(MainWindow window, Func<Stage> stage)
         S.Until(() => S.DialogOpen || vm.Analyse.BaselineStatus.Length > 0, "an answer");
         S.Run(800);
         if (S.DialogOpen) CloseDialog();
-        else S.ScrollBy(3000, 500);
+        else S.LookAt(vm.Analyse.BaselineStatus);
         S.Step("You save the file and attach it to a form on GitHub yourself. It has no VIN.");
     }
 
@@ -1306,9 +1315,12 @@ public sealed class Lessons(MainWindow window, Func<Stage> stage)
         S.Until(() => vm.Coding.LearnAfterCommand.CanExecute(null) && vm.Coding.LearnStatus.Length > 0, "the first reading");
         S.Run(400);
         S.Step("Disconnect, change only that one option with your other tool, then connect again.");
-        S.Step("Press Read after. Klemme15 compares the two readings and finds the bits that changed.");
-        S.Hover(S.Find<Button>(b => (b.Content as string) == "2. Read after")!);
-        S.Step("Press Save, and the option works here from now on, on this exact module.");
+        S.Step("Press Read after. Klemme15 compares the two readings and finds the bits that changed. Nothing changed on the demo car, and it says so.");
+        var first = vm.Coding.LearnStatus;
+        S.Press("2. Read after");
+        S.Until(() => vm.Session.BusyWith is null && vm.Coding.LearnStatus != first && !vm.Coding.LearnStatus.Contains("Looking for", StringComparison.Ordinal), "the second reading");
+        S.Run(800);
+        S.Step("When it found the change, press Save. The option works here from then on, on this exact module.");
         S.Hover(S.Find<Button>(b => (b.Content as string) == "3. Save")!);
         S.LookAll();
     }
@@ -1423,9 +1435,13 @@ public sealed class Lessons(MainWindow window, Func<Stage> stage)
         S.Step("Then the later one.");
         S.Press("Open");
         S.Run(700);
-        S.Step("Save the comparison. It opens in your browser.");
-        if (S.DialogOpen && S.Find<Button>(b => (b.Content as string) == "Save") is not null) S.Press("Save");
-        S.Run(600);
+        S.Step("Save the comparison, then open the file in your browser.");
+        S.Until(() => S.DialogOpen, "the save window");
+        S.Press("Save");
+        S.Until(() => dialogs.Saved is not null, "the comparison");
+        var html = System.IO.Path.Combine(Cli.Folder, "comparison.html");
+        File.WriteAllBytes(html, dialogs.Saved!.Value.Data);
+        S.Slide(Slides.Picture(Photograph(new Uri(html).AbsoluteUri, "comparison.png", 1000, 760)));
         S.Step("It lists the faults that are gone, new or still there, and modules or dash messages that changed.");
     }
 
@@ -1598,13 +1614,13 @@ public sealed class Lessons(MainWindow window, Func<Stage> stage)
     }
 
     /// <summary>A picture of a web page at a phone's size, taken with the browser on this computer.</summary>
-    private static string Photograph(string url, string name)
+    private static string Photograph(string url, string name, int width = 500, int height = 900)
     {
         string[] places = [Environment.GetEnvironmentVariable("KLEMME15_BROWSER") ?? "", "/usr/bin/google-chrome", "/usr/bin/chromium", @"C:\Program Files\Google\Chrome\Application\chrome.exe", @"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"];
-        var browser = places.FirstOrDefault(File.Exists) ?? throw new FileNotFoundException("no Chrome, Chromium or Edge to photograph the dashboard with");
+        var browser = places.FirstOrDefault(File.Exists) ?? throw new FileNotFoundException("no Chrome, Chromium or Edge to photograph the page with");
         var file = System.IO.Path.Combine(Cli.Folder, name);
         var profile = Directory.CreateDirectory(System.IO.Path.Combine(Cli.Folder, "browser")).FullName;
-        using var p = Process.Start(new ProcessStartInfo(browser, $"--headless=new --no-sandbox --hide-scrollbars --user-data-dir=\"{profile}\" --window-size=500,900 --force-device-scale-factor=2 --timeout=6000 --screenshot=\"{file}\" {url}") { UseShellExecute = false, RedirectStandardError = true, RedirectStandardOutput = true })!;
+        using var p = Process.Start(new ProcessStartInfo(browser, $"--headless=new --no-sandbox --hide-scrollbars --user-data-dir=\"{profile}\" --window-size={width},{height} --force-device-scale-factor=2 --timeout=6000 --screenshot=\"{file}\" {url}") { UseShellExecute = false, RedirectStandardError = true, RedirectStandardOutput = true })!;
         if (!p.WaitForExit(40000)) p.Kill(true);
         return File.Exists(file) ? file : throw new InvalidOperationException("the browser didn't take the picture");
     }

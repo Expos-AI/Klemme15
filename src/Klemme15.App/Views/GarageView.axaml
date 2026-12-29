@@ -113,6 +113,7 @@
               <TextBlock TextWrapping="Wrap" Text="{Binding StartCableStep, StringFormat='2.  {0}'}" />
               <TextBlock TextWrapping="Wrap" Text="{l:T garage.startStep3}" />
               <TextBlock Classes="muted small" TextWrapping="Wrap" Text="{l:T garage.noCableYet}" />
+              <Button Content="{l:T garage.tutorials}" Command="{Binding OpenTutorialsCommand}" HorizontalAlignment="Left" Margin="0,4,0,0" />
             </StackPanel>
           </DockPanel>
         </Border>

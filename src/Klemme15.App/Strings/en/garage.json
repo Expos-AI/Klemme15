@@ -12,6 +12,7 @@
   "garage.startHere": "Start here",
   "garage.startStep1": "1.  Pick your car on the left. Not sure of the chassis code? Type the model and year in the search box.",
   "garage.startStep3": "3.  Press Run quick test. Klemme15 asks every module for its faults and explains what it finds. Nothing is changed on the car.",
+  "garage.tutorials": "Watch the video tutorials",
   "garage.noCableYet": "No cable yet? Press Open demo car to look around first.",
   "garage.yourCars": "Your cars",
   "garage.carSelect": "Select",

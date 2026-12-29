@@ -338,10 +338,21 @@ public sealed class Stage
         Idle(10);
         var p = Centre(c);
         _cursorTo = p; _rippleAt = p; _rippleStart = _virtual;
-        _window.MouseMove(p);
-        _window.MouseDown(p, MouseButton.Left);
-        _window.MouseUp(p, MouseButton.Left);
-        Run(350);
+        var clicked = c is not Button;
+        void Clicked(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => clicked = true;
+        if (c is Button button) button.Click += Clicked;
+        // On a slow computer the page can still be settling under the pointer: press again if the button didn't notice.
+        for (var attempt = 0; attempt < 3; attempt++)
+        {
+            _window.MouseMove(p);
+            _window.MouseDown(p, MouseButton.Left);
+            _window.MouseUp(p, MouseButton.Left);
+            Run(350);
+            if (clicked || !c.IsEffectivelyVisible || !c.IsEffectivelyEnabled) break;
+            Console.WriteLine($"    the click on \"{Label(c)}\" didn't land, trying again");
+            p = Centre(c);
+        }
+        if (c is Button b) b.Click -= Clicked;
     }
 
     private void PointAt(Point p)

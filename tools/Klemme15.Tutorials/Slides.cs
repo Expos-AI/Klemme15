@@ -108,7 +108,7 @@ public static class Slides
     /// <summary>A terminal. The commands are really run and what's shown is what they answered.</summary>
     public sealed class Terminal : Border
     {
-        private readonly TextBlock _text = new() { FontSize = 17, Foreground = Ink, LineHeight = 25, TextWrapping = TextWrapping.NoWrap, FontFamily = new FontFamily("Cascadia Mono, DejaVu Sans Mono, Consolas, monospace"), VerticalAlignment = VerticalAlignment.Bottom };
+        private readonly TextBlock _text = new() { FontSize = 17, Foreground = Ink, LineHeight = 25, TextWrapping = TextWrapping.NoWrap, FontFamily = new FontFamily("Cascadia Mono, DejaVu Sans Mono, Consolas, monospace"), VerticalAlignment = VerticalAlignment.Top };
         private readonly List<string> _lines = [];
 
         public Terminal()

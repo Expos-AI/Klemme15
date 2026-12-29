@@ -19,6 +19,8 @@ public static class Links
     public const string Support = "https://github.com/Expos-AI/Klemme15/issues";
     public const string Privacy = "https://github.com/Expos-AI/Klemme15/blob/main/PRIVACY.md";
     public const string CableGuide = "https://github.com/Expos-AI/Klemme15/blob/main/docs/CABLE.md";
+    /// <summary>One short video per task, on the project's website.</summary>
+    public const string Tutorials = "https://expos-ai.github.io/Klemme15/learn/";
     public const string Legal = "https://github.com/Expos-AI/Klemme15/blob/main/docs/LEGAL.md";
 
     /// <summary>Step-by-step guide to quick codes (NCS Expert route and the "teach from another tool" route).</summary>

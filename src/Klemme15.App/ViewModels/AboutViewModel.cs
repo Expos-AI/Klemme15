@@ -25,6 +25,7 @@ public sealed class AboutViewModel : ViewModelBase
         _dialogs = dialogs;
         Version = version;
         ProjectCommand = new RelayCommand(() => _ = _dialogs.OpenUrlAsync(Links.Project));
+        TutorialsCommand = new RelayCommand(() => _ = _dialogs.OpenUrlAsync(Links.Tutorials));
         SupportCommand = new RelayCommand(() => _ = _dialogs.OpenUrlAsync(Links.Support));
         PrivacyCommand = new RelayCommand(() => _ = _dialogs.OpenUrlAsync(Links.Privacy));
         CoffeeCommand = new RelayCommand(() => _ = _dialogs.OpenUrlAsync(Links.Coffee));
@@ -44,6 +45,7 @@ public sealed class AboutViewModel : ViewModelBase
     public bool HasCoffee => !string.IsNullOrWhiteSpace(Links.Coffee);
 
     public RelayCommand ProjectCommand { get; }
+    public RelayCommand TutorialsCommand { get; }
     public RelayCommand SupportCommand { get; }
     public RelayCommand PrivacyCommand { get; }
     public RelayCommand CoffeeCommand { get; }

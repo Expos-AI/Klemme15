@@ -17,6 +17,7 @@
   "main.noThanks": "No thanks",
   "main.askUpdates": "Check for new versions when Klemme15 starts? It reads one small version file from the Klemme15 website, at most once a day; nothing about you or your car is sent. You can also check any time with the arrow button in the sidebar.",
   "main.hideInterrupted": "Hide this once you've followed the steps",
+  "main.about.tutorials": "Video tutorials",
   "main.about.project": "Project & source",
   "main.about.report": "Report an issue",
   "main.about.privacy": "Privacy",

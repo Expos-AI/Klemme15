@@ -635,6 +635,8 @@ public sealed class GarageViewModel : PageViewModel
     public bool ShowConnectHelp => HasError && ShowCable && !_session.IsConnected;
     public AsyncCommand OpenCableGuideCommand => _openCableGuide ??= new AsyncCommand(() => _dialogs.OpenUrlAsync(Services.Links.CableGuide));
     private AsyncCommand? _openCableGuide;
+    public AsyncCommand OpenTutorialsCommand => _openTutorials ??= new AsyncCommand(() => _dialogs.OpenUrlAsync(Services.Links.Tutorials));
+    private AsyncCommand? _openTutorials;
 
     public AsyncCommand OpenDemoCommand { get; }
     public AsyncCommand OpenSnapshotCommand { get; }
