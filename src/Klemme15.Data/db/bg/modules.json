@@ -80,7 +80,7 @@
  "Light check module": "Модул за проверка на светлините",
  "Instrument cluster": "Табло",
  "Body electronics (ZKE)": "Електроника на купето (ZKE)",
- "E46s up to about 9/2000 have a Teves MK20 (ASC, or DSC III) or a Bosch DSC 5.7 here, answering DS2 like the body modules. From about 9/2000 the Teves MK60 answers at 29 in a different format, which Klemme15 reads only in EDIABAS mode so far.": "Колите E46 до около 9/2000 имат тук Teves MK20 (ASC или DSC III) или Bosch DSC 5.7, които отговарят по DS2 като модулите на купето. От около 9/2000 на адрес 29 отговаря Teves MK60 в друг формат, който Klemme15 засега чете само в режим EDIABAS.",
+ "E46s up to about 9/2000 have a Teves MK20 (ASC, or DSC III) or a Bosch DSC 5.7 here, answering DS2 like the body modules. From about 9/2000 the Teves MK60 answers at 29 in a different format. Klemme15 asks both ways.": "Колите E46 до около 9/2000 имат тук Teves MK20 (ASC или DSC III) или Bosch DSC 5.7, които отговарят по DS2 като модулите на купето. От около 9/2000 на адрес 29 отговаря Teves MK60 в друг формат. Klemme15 пита и по двата начина.",
  "Early E46s have the MRS3, later ones the MRS4. They number their faults differently, so the part number decides which meanings apply.": "Ранните E46 имат MRS3, а по-късните MRS4. Те номерират грешките си различно, затова номерът на частта решава кои значения важат.",
  "Only with park distance control.": "Само с паркинг сензори.",
  "Only with a multi-function steering wheel.": "Само с мултифункционален волан.",

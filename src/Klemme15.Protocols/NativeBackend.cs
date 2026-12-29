@@ -196,12 +196,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
             }
             case BusProtocol.Ds2:
             {
-                UseDs2();
-                var r = _ds2.Request(ecu.Address, [Ds2.Identify], _options.ProbeTimeout, ct);
-                if (r is null) return null;
-                var identity = ParseDs2Ident(r.Data.Length > 1 ? r.Data[1..] : []);
-                if (!Busy(r)) _ds2Parts[ecu.Address] = identity.PartNumber;
-                return identity;
+                return IdentifyOnKLine(ecu, ct);
             }
             default:
             {
@@ -216,6 +211,101 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
         }
     }, ct);
 
+    /// <summary>Modules on the DS2 line that answered only in KWP2000 (<see cref="KwpStarFrame"/>).</summary>
+    private readonly HashSet<string> _kwpOnly = [];
+    /// <summary>Modules that could speak either, and answered DS2.</summary>
+    private readonly HashSet<string> _ds2Only = [];
+
+    /// <summary>
+    /// Asks a K-line module who it is: in DS2 and, when it stays silent and later versions of it are known to speak KWP2000
+    /// on the same line (<see cref="EcuDefinition.KwpAddress"/>), in that. Remembers which one it answered.
+    /// </summary>
+    private EcuIdentity? IdentifyOnKLine(EcuDefinition ecu, CancellationToken ct)
+    {
+        UseDs2();
+        if (!_kwpOnly.Contains(ecu.Id) && _ds2.Request(ecu.Address, [Ds2.Identify], _options.ProbeTimeout, ct) is { } r)
+        {
+            _ds2Only.Add(ecu.Id);
+            var identity = ParseDs2Ident(r.Data.Length > 1 ? r.Data[1..] : []);
+            if (!Busy(r)) _ds2Parts[ecu.Address] = identity.PartNumber;
+            return identity;
+        }
+        if (ecu.KwpAddress is not { } address || _ds2Only.Contains(ecu.Id)) return null;
+        var answer = _ds2.RequestKwp(address, [Kwp2000.ReadEcuIdentification, 0x80], _options.ProbeTimeout, ct);
+        if (answer is null) return null;
+        _kwpOnly.Add(ecu.Id);
+        var kwp = answer[0] == 0x7F
+            ? new EcuIdentity { Raw = new Dictionary<string, string> { ["negative"] = Convert.ToHexString(answer) } }
+            : ParseKwpIdent(answer.Length > 2 ? answer[2..] : []);
+        _ds2Parts[ecu.Address] = kwp.PartNumber;
+        // The variant index is left out: it's only known to tell the E90 family's module versions apart.
+        var raw = kwp.Raw.Where(p => p.Key != "variantIndex").ToDictionary(p => p.Key, p => p.Value);
+        raw[EcuIdentity.KwpOnKLine] = $"{address:X2}";
+        return kwp with { Raw = raw };
+    }
+
+    /// <summary>Whether this module speaks KWP2000 on the DS2 line; asks it when nothing has yet.</summary>
+    private bool SpeaksKwp(EcuDefinition ecu, CancellationToken ct)
+    {
+        if (ecu.KwpAddress is null || ProtocolFor(ecu) != BusProtocol.Ds2) return false;
+        if (!_kwpOnly.Contains(ecu.Id) && !_ds2Only.Contains(ecu.Id)) IdentifyOnKLine(ecu, ct);
+        return _kwpOnly.Contains(ecu.Id);
+    }
+
+    /// <summary>The faults in a KWP2000 "read faults by status" answer: a count, then two code bytes and a status byte each.</summary>
+    private static IEnumerable<Fault> KwpFaults(EcuDefinition ecu, byte[] r)
+    {
+        var count = r[1];
+        for (int i = 2, n = 0; i + 2 < r.Length && n < count; i += 3, n++)
+        {
+            var status = r[i + 2];
+            yield return new Fault
+            {
+                EcuId = ecu.Id,
+                Code = $"{r[i]:X2}{r[i + 1]:X2}",
+                Source = FaultSource.Bmw,
+                State = Kwp2000.StateFromStatus(status),
+                Details = new Dictionary<string, string>
+                {
+                    ["status"] = $"0x{status:X2}",
+                    ["symptom"] = $"0x{status & 0x1F:X2}",
+                    ["warning lamp"] = (status & 0x80) != 0 ? "requested" : "off",
+                },
+            };
+        }
+    }
+
+    /// <summary>Fault memory of a module that speaks KWP2000 on the DS2 line; an engine computer's standard OBD-II codes as well.</summary>
+    private List<Fault> ReadKwpFaultsOnKLine(EcuDefinition ecu, CancellationToken ct)
+    {
+        var faults = new List<Fault>();
+        DiagnosticException? failed = null;
+        try
+        {
+            UseDs2();
+            var what = CoreText.F($"Reading faults from {ecu.Name}");
+            var r = _ds2.RequestKwp(ecu.KwpAddress!.Value, [Kwp2000.ReadDtcByStatus, 0x02, 0xFF, 0xFF], KwpFaultWait, ct);
+            BmwFastChannel.EnsurePositive(r, Kwp2000.ReadDtcByStatus, what);
+            faults.AddRange(KwpFaults(ecu, r!));
+        }
+        catch (DiagnosticException e) when (ecu.IsEngine && !_noObd.Contains(ecu.Address)) { failed = e; }
+        if (!ecu.IsEngine || _noObd.Contains(ecu.Address)) return faults;
+        try
+        {
+            UseObd();
+            foreach (var p in _obd.Request([0x03], ct)) faults.AddRange(ObdFaults(ecu, Obd2.DecodeDtcs(p, hasCountByte: false)));
+        }
+        catch (DiagnosticException)
+        {
+            if (failed is not null) throw failed;
+            _noObd.Add(ecu.Address);   // awake, and still no OBD-II
+        }
+        return faults;
+    }
+
+    /// <summary>A long fault list takes its time at 9600 baud: 40 faults are 130 ms on the line, and the module may think first.</summary>
+    private TimeSpan KwpFaultWait => _options.ResponseTimeout ?? TimeSpan.FromMilliseconds(1200);
+
     public Task<IReadOnlyList<Fault>> ReadFaultsAsync(EcuDefinition ecu, CancellationToken ct = default) => OnBus<IReadOnlyList<Fault>>(() =>
     {
         var faults = new List<Fault>();
@@ -226,24 +316,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                 UseFast();
                 var r = _fast.Request(ecu.Address, [Kwp2000.ReadDtcByStatus, 0x02, 0xFF, 0xFF], ct: ct);
                 BmwFastChannel.EnsurePositive(r, Kwp2000.ReadDtcByStatus, CoreText.F($"Reading faults from {ecu.Name}"));
-                var count = r![1];
-                for (int i = 2, n = 0; i + 2 < r.Length && n < count; i += 3, n++)
-                {
-                    var status = r[i + 2];
-                    faults.Add(new Fault
-                    {
-                        EcuId = ecu.Id,
-                        Code = $"{r[i]:X2}{r[i + 1]:X2}",
-                        Source = FaultSource.Bmw,
-                        State = Kwp2000.StateFromStatus(status),
-                        Details = new Dictionary<string, string>
-                        {
-                            ["status"] = $"0x{status:X2}",
-                            ["symptom"] = $"0x{status & 0x1F:X2}",
-                            ["warning lamp"] = (status & 0x80) != 0 ? "requested" : "off",
-                        },
-                    });
-                }
+                faults.AddRange(KwpFaults(ecu, r!));
                 if (InfoMemory.Offered(ecu))
                 {
                     // Info / shadow memory ($22 2000): a bonus, so a refusal or silence is fine.
@@ -257,6 +330,9 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                 }
                 break;
             }
+            case BusProtocol.Ds2 when SpeaksKwp(ecu, ct):
+                faults.AddRange(ReadKwpFaultsOnKLine(ecu, ct));
+                break;
             case BusProtocol.Ds2 when ecu.IsEngine:
             {
                 // OBD-II first: standard codes with meanings. An engine computer that doesn't answer it (the MS42 in
@@ -328,6 +404,16 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
                 BmwFastChannel.EnsurePositive(_fast.Request(ecu.Address, [Kwp2000.ClearDtc, 0xFF, 0xFF], ct: ct), Kwp2000.ClearDtc, CoreText.F($"Clearing faults in {ecu.Name}"));
                 if (ecu.IsEngine) _fast.Request(ecu.Address, [0x04], ct: ct);
                 ClearInfoMemory(ecu, ct);
+                break;
+            case BusProtocol.Ds2 when SpeaksKwp(ecu, ct):
+                UseDs2();
+                BmwFastChannel.EnsurePositive(_ds2.RequestKwp(ecu.KwpAddress!.Value, [Kwp2000.ClearDtc, 0xFF, 0xFF], KwpFaultWait, ct), Kwp2000.ClearDtc, CoreText.F($"Clearing faults in {ecu.Name}"));
+                if (ecu.IsEngine && !_noObd.Contains(ecu.Address))
+                {
+                    // The standard codes too; its own memory is already cleared, so no answer here isn't a failure.
+                    try { UseObd(); _obd.Request([0x04], ct); }
+                    catch (DiagnosticException) { }
+                }
                 break;
             case BusProtocol.Ds2 when !ecu.IsEngine || _noObd.Contains(ecu.Address):
                 // An engine computer that didn't answer OBD-II had its faults read over DS2, so they're cleared there too.

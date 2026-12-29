@@ -32,6 +32,13 @@ public sealed record EcuDefinition
     public required string Name { get; init; }
     public required byte Address { get; init; }
     public required BusProtocol Protocol { get; init; }
+
+    /// <summary>
+    /// DS2 modules only: the address where later versions of this module answer KWP2000 on the same K-line, for when it
+    /// stays silent in DS2 (the E46's MS45 engine computer at 12, its MK60 brake computer at 29). Null when none is known.
+    /// </summary>
+    public byte? KwpAddress { get; init; }
+
     public string Category { get; init; } = "Other";
 
     /// <summary>EDIABAS group/variant files to try, in order (e.g. "D_0012", "D_MOTOR").</summary>
@@ -90,6 +97,9 @@ public sealed record EcuIdentity
     public string? Supplier { get; init; }
     public string? ProductionDate { get; init; }
     public string? Variant { get; init; }
+
+    /// <summary>In <see cref="Raw"/>: the address a K-line module answered KWP2000 at, after staying silent in DS2.</summary>
+    public const string KwpOnKLine = "kwpOnKLine";
 
     /// <summary>Everything the ECU returned, for display and bug reports.</summary>
     public IReadOnlyDictionary<string, string> Raw { get; init; } = new Dictionary<string, string>();

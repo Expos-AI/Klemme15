@@ -5,6 +5,7 @@
       "id": "E46.DME",
       "name": "Engine (DME)",
       "address": "12",
+      "kwpAddress": "12",
       "protocol": "Ds2",
       "category": "Powertrain",
       "engine": true,
@@ -70,6 +71,7 @@
       "id": "E46.DSC",
       "name": "ABS / ASC / DSC",
       "address": "56",
+      "kwpAddress": "29",
       "protocol": "Ds2",
       "category": "Chassis",
       "sgbd": [
@@ -88,7 +90,7 @@
         "dsc_mk60",
         "ascmk20"
       ],
-      "note": "E46s up to about 9/2000 have a Teves MK20 (ASC, or DSC III) or a Bosch DSC 5.7 here, answering DS2 like the body modules. From about 9/2000 the Teves MK60 answers at 29 in a different format, which Klemme15 reads only in EDIABAS mode so far.",
+      "note": "E46s up to about 9/2000 have a Teves MK20 (ASC, or DSC III) or a Bosch DSC 5.7 here, answering DS2 like the body modules. From about 9/2000 the Teves MK60 answers at 29 in a different format. Klemme15 asks both ways.",
       "sources": [
         "https://github.com/inferiorhumanorgans/DS2PlusPlus/tree/master/dpp-json/dsc",
         "https://ia600902.us.archive.org/26/items/BMWTechnicalTrainingDocuments/ST034%20E46%20Complete%20Vehicle/13%20P1%20Traction%20and%20Stability%20Control%20Internet.pdf"
@@ -5182,6 +5184,7 @@
       "id": "E39.DME",
       "name": "Engine (DME)",
       "address": "12",
+      "kwpAddress": "12",
       "protocol": "Ds2",
       "category": "Powertrain",
       "sgbd": [
@@ -5500,6 +5503,7 @@
       "id": "E53.DME",
       "name": "Engine (DME)",
       "address": "12",
+      "kwpAddress": "12",
       "protocol": "Ds2",
       "category": "Powertrain",
       "sgbd": [
@@ -6993,6 +6997,7 @@
       "id": "E85.DME",
       "name": "Engine (DME)",
       "address": "12",
+      "kwpAddress": "12",
       "protocol": "Ds2",
       "category": "Powertrain",
       "sgbd": [
@@ -7047,6 +7052,7 @@
       "id": "E85.DSC",
       "name": "ABS / ASC / DSC",
       "address": "56",
+      "kwpAddress": "29",
       "protocol": "Ds2",
       "category": "Chassis",
       "sgbd": [
@@ -7236,6 +7242,7 @@
       "id": "E83.DME",
       "name": "Engine (DME)",
       "address": "12",
+      "kwpAddress": "12",
       "protocol": "Ds2",
       "category": "Powertrain",
       "sgbd": [

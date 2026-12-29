@@ -180,6 +180,48 @@ public sealed record Ds2Frame(byte Address, byte[] Data)
     }
 }
 
+/// <summary>
+/// KWP2000 requests on a DS2 line, which EDIABAS calls KWP2000*: <c>B8 target source length data xor</c>, at DS2's speed
+/// and parity and without a wake-up. The E46's MS45 engine computer and MK60 brake computer speak this and stay silent
+/// when asked in DS2 (issue #52).
+/// </summary>
+public static class KwpStarFrame
+{
+    public const byte Format = 0xB8;
+    public const byte Tester = 0xF1;
+
+    public static byte[] Build(byte target, byte source, ReadOnlySpan<byte> data)
+    {
+        if (data.Length is 0 or > 250) throw new ArgumentOutOfRangeException(nameof(data), "KWP2000* frames carry 1-250 data bytes");
+        var frame = new byte[data.Length + 5];
+        frame[0] = Format;
+        frame[1] = target;
+        frame[2] = source;
+        frame[3] = (byte)data.Length;
+        data.CopyTo(frame.AsSpan(4));
+        frame[^1] = Checksum.Xor(frame.AsSpan(0, frame.Length - 1));
+        return frame;
+    }
+
+    /// <summary>
+    /// The data of the next whole frame from <paramref name="source"/> to <paramref name="target"/> at or after
+    /// <paramref name="i"/>, which moves past it. Null when there's none (yet).
+    /// </summary>
+    public static byte[]? Find(ReadOnlySpan<byte> buf, byte source, byte target, ref int i)
+    {
+        for (; i + 5 < buf.Length; i++)
+        {
+            if (buf[i] != Format || buf[i + 1] != target || buf[i + 2] != source || buf[i + 3] == 0) continue;
+            var length = buf[i + 3] + 5;
+            if (i + length > buf.Length || Checksum.Xor(buf.Slice(i, length - 1)) != buf[i + length - 1]) continue;
+            var data = buf.Slice(i + 4, length - 5).ToArray();
+            i += length;
+            return data;
+        }
+        return null;
+    }
+}
+
 /// <summary>ISO 9141-2 OBD frame: 68 6A F1 data... [sum] (request), 48 6B src data... [sum] (response). No length byte.</summary>
 public static class Iso9141Frame
 {

@@ -60,7 +60,7 @@ and for EDIABAS mode.
 [DS2PlusPlus](https://github.com/inferiorhumanorgans/DS2PlusPlus) is an open-source project under the LGPL 3. Klemme15
 takes the facts from it (which number is which part, and the part numbers) and writes its own text.
 
-Not covered yet, because the sources for the meanings or the part numbers were missing or unclear: MS45, BMS46, ME9, the E46's gearbox
+Not covered yet (the codes of the MS45 and the MK60 brake computer are read, without a meaning of our own), because the sources for the meanings or the part numbers were missing or unclear: MS45, BMS46, ME9, the E46's gearbox
 computers, DSC, instrument cluster, light module, climate control, PDC and the MRS4.
 
 You can try this without a car:

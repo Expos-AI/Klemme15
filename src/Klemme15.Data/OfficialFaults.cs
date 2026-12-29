@@ -66,6 +66,15 @@ public static class OfficialLookup
         Candidates(sources, ecu, identity, engine) is ({ Count: 1 } only, true) ? only[0].ToUpperInvariant() : null;
 
     /// <summary>
+    /// E46-era versions known to answer DS2: the MS41, MS42, MS43 and the M cars' MSS5x engine computers, and the brake
+    /// computers before the MK60.
+    /// </summary>
+    private static bool SpeaksDs2(string variant) =>
+        variant.StartsWith("ms41", StringComparison.Ordinal) || variant.StartsWith("ms42", StringComparison.Ordinal)
+        || variant.StartsWith("ms43", StringComparison.Ordinal) || variant.StartsWith("mss5", StringComparison.Ordinal)
+        || variant is "dsc_e46" or "dsc57" or "ascmk20";
+
+    /// <summary>
     /// The module's possible variants, most likely first: the variant the module named (EDIABAS mode), the one its
     /// BMW part number belongs to, or the ones made for this engine. Confirmed when the module itself pinned it down.
     /// </summary>
@@ -78,6 +87,8 @@ public static class OfficialLookup
             return ([named.ToLowerInvariant()], true);
 
         var candidates = ecu.Variants.Select(v => v.ToLowerInvariant()).Where(Has).ToList();
+        // It answered KWP2000 after staying silent in DS2, so it can't be a version that speaks DS2 (issue #52).
+        if (identity?.Raw.ContainsKey(EcuIdentity.KwpOnKLine) == true) candidates.RemoveAll(SpeaksDs2);
 
         // The variant index the module gave when it identified itself: BMW's group files pick the variant with it.
         // It only narrows: when no candidate lists the index, the list stays as it was.

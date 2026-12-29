@@ -80,7 +80,7 @@
  "Light check module": "Lichtkontrollmodul",
  "Instrument cluster": "Kombiinstrument",
  "Body electronics (ZKE)": "Karosserieelektronik (ZKE)",
- "E46s up to about 9/2000 have a Teves MK20 (ASC, or DSC III) or a Bosch DSC 5.7 here, answering DS2 like the body modules. From about 9/2000 the Teves MK60 answers at 29 in a different format, which Klemme15 reads only in EDIABAS mode so far.": "E46 bis etwa 9/2000 haben hier ein Teves MK20 (ASC oder DSC III) oder ein Bosch DSC 5.7, das wie die Karosserie-Steuergeräte DS2 spricht. Ab etwa 9/2000 antwortet das Teves MK60 auf 29 in einem anderen Format, das Klemme15 bisher nur im EDIABAS-Modus ausliest.",
+ "E46s up to about 9/2000 have a Teves MK20 (ASC, or DSC III) or a Bosch DSC 5.7 here, answering DS2 like the body modules. From about 9/2000 the Teves MK60 answers at 29 in a different format. Klemme15 asks both ways.": "E46 bis etwa 9/2000 haben hier ein Teves MK20 (ASC oder DSC III) oder ein Bosch DSC 5.7, das wie die Karosserie-Steuergeräte DS2 spricht. Ab etwa 9/2000 antwortet das Teves MK60 auf 29 in einem anderen Format. Klemme15 fragt auf beide Arten.",
  "Early E46s have the MRS3, later ones the MRS4. They number their faults differently, so the part number decides which meanings apply.": "Frühe E46 haben das MRS3, spätere das MRS4. Sie nummerieren ihre Fehler unterschiedlich, daher entscheidet die Teilenummer, welche Bedeutungen gelten.",
  "Only with park distance control.": "Nur mit Park Distance Control.",
  "Only with a multi-function steering wheel.": "Nur mit Multifunktionslenkrad.",

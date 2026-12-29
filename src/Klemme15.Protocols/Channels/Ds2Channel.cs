@@ -93,6 +93,67 @@ public sealed class Ds2Channel(ITransport transport)
         }
     }
 
+    /// <summary>
+    /// A KWP2000 request on the DS2 line (<see cref="KwpStarFrame"/>). Returns the answer's data (5A 80 ..., or 7F ... for a
+    /// refusal), or null when nothing answered.
+    /// </summary>
+    public byte[]? RequestKwp(byte target, ReadOnlySpan<byte> data, TimeSpan? timeout = null, CancellationToken ct = default)
+    {
+        var request = KwpStarFrame.Build(target, KwpStarFrame.Tester, data);
+        var key = Convert.ToHexString(request);
+        var wait = timeout ?? ResponseTimeout;
+        var isRead = data[0] is Kwp2000.ReadEcuIdentification or Kwp2000.ReadDtcByStatus;
+        var again = false;
+        // A DS2 answer still on its way can't be mistaken for one of these, but it has to be off the line first.
+        if (_owed is { } owed)
+        {
+            var left = Stopwatch.GetElapsedTime(Stopwatch.GetTimestamp(), owed.Until);
+            if (left > TimeSpan.Zero) BusReader.ReadUntil(transport, left, buf => Find(Echo.Strip(owed.Request, buf), owed.Ecu, owed.Request, true) is not null, ct);
+            _owed = null;
+        }
+        for (var tries = 1; ; tries++)
+        {
+            var rushed = _pacer.Wait(ct);
+            transport.DiscardInput();
+            transport.Write(request);
+            var received = BusReader.ReadUntil(transport, wait, buf => Answer(buf, target) is not null, ct);
+            var answer = Answer(received, target);
+            if (answer is null)
+            {
+                var repeat = !again && _pacer.AskAgain(key, target, isRead, rushed, wait);
+                _pacer.Learn(key, false, rushed);
+                if (!repeat) return null;
+                again = true;
+                continue;
+            }
+            // "Still working": the real answer follows by itself, up to five seconds later.
+            if (BmwFastChannel.IsResponsePending(answer))
+            {
+                received = BusReader.ReadUntil(transport, TimeSpan.FromSeconds(5),
+                    buf => Answer(buf, target) is { } a && !BmwFastChannel.IsResponsePending(a), ct, received);
+                answer = Answer(received, target)!;
+            }
+            _pacer.Heard(target);
+            _pacer.Learn(key, true, rushed);
+            // Busy, or a routine that isn't finished: ask again.
+            if (answer is not [0x7F, _, 0x21 or 0x23] || !isRead || tries >= 3) return answer;
+            PreciseTime.Delay(100);
+        }
+    }
+
+    /// <summary>The module's answer: the first one that isn't "still working", else that. The cable's echo goes to the module, so it's never taken for one.</summary>
+    private static byte[]? Answer(ReadOnlySpan<byte> buf, byte module)
+    {
+        byte[]? pending = null;
+        var i = 0;
+        while (KwpStarFrame.Find(buf, module, KwpStarFrame.Tester, ref i) is { } data)
+        {
+            if (!BmwFastChannel.IsResponsePending(data)) return data;
+            pending = data;
+        }
+        return pending;
+    }
+
     /// <param name="more">
     /// Bytes may still be coming: an answer that has started is waited for, instead of looking inside it for a shorter one
     /// (the body module is address 00, so zeros in its data can look like one).

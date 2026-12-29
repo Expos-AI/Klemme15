@@ -769,6 +769,7 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
             Name = Str("name") ?? id,
             Address = byte.Parse(Str("address") ?? throw new FormatException($"{id}: no address"), NumberStyles.HexNumber),
             Protocol = Enum.Parse<BusProtocol>(Str("protocol") ?? "Obd2", ignoreCase: true),
+            KwpAddress = Str("kwpAddress") is { } kwp ? byte.Parse(kwp, NumberStyles.HexNumber) : null,
             Category = Str("category") ?? "Other",
             Sgbd = m.TryGetProperty("sgbd", out var s) ? s.EnumerateArray().Select(x => x.GetString()!).ToList() : [],
             Variants = m.TryGetProperty("variants", out var vs) ? vs.EnumerateArray().Select(x => x.GetString()!).ToList() : [],

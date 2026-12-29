@@ -43,6 +43,14 @@ public sealed class VirtualEcu
     /// </summary>
     public Dictionary<string, byte[]> Ds2Replies { get; init; } = new();
 
+    /// <summary>
+    /// K-line only: speaks KWP2000 instead of DS2 (<see cref="KwpStarFrame"/>), like the E46's MS45 and MK60.
+    /// </summary>
+    public bool KwpOnKLine { get; init; }
+
+    /// <summary>With <see cref="KwpOnKLine"/>: answers to specific requests, both in hex, so a test can replay a real module.</summary>
+    public Dictionary<string, string> KwpReplies { get; init; } = new();
+
     /// <summary>OBD-II codes as raw 16-bit values, e.g. 0x0171 for P0171.</summary>
     public List<ushort> ObdCodes { get; init; } = [];
 
@@ -340,8 +348,15 @@ public sealed class VirtualCar : ITransport
 
     private byte[]? HandleDs2(ReadOnlySpan<byte> data)
     {
+        if (data is [KwpStarFrame.Format, var target, KwpStarFrame.Tester, ..])
+        {
+            var i = 0;
+            if (!_ecus.TryGetValue(target, out var star) || !star.KwpOnKLine || KwpStarFrame.Find(data, KwpStarFrame.Tester, target, ref i) is not { } req) return null;
+            var answer = star.KwpReplies.TryGetValue(Convert.ToHexString(req), out var hex) ? Convert.FromHexString(hex) : KwpService(star, req, canStyleObd: false);
+            return answer is null ? null : KwpStarFrame.Build(KwpStarFrame.Tester, target, answer);
+        }
         var frames = Ds2Frame.ParseAll(data);
-        if (frames.Count == 0 || !_ecus.TryGetValue(frames[0].Address, out var ecu)) return null;
+        if (frames.Count == 0 || !_ecus.TryGetValue(frames[0].Address, out var ecu) || ecu.KwpOnKLine) return null;
         var cmd = frames[0].Data;
         if (ecu.Ds2Replies.TryGetValue(Convert.ToHexString(cmd), out var canned)) return Ds2Frame.Build(ecu.Address, canned);
         byte[] resp = cmd.Length > 0 ? cmd[0] switch
