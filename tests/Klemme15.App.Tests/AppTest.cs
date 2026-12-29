@@ -68,8 +68,12 @@ public abstract class AppTest
     protected static VehicleFamily E9x => Database.FindVehicle("E9x")!;
     protected static VehicleModel Model => E9x.Models[0];
 
+    /// <summary>
+    /// The fault texts count as looked up already, as after the splash screen. Otherwise each window loads them in the background
+    /// into the database all tests share, and can replace what a test put there while it runs.
+    /// </summary>
     protected static MainViewModel Main(FakeDialogs? dialogs = null, AppSettings? settings = null) =>
-        new(dialogs ?? new FakeDialogs(), settings ?? new AppSettings { Units = "Metric" }, Database, new StartupInfo { Ports = [], EdiabasSearched = true });
+        new(dialogs ?? new FakeDialogs(), settings ?? new AppSettings { Units = "Metric" }, Database, new StartupInfo { Official = new(null, null, null), Ports = [], EdiabasSearched = true });
 
     protected static async Task<FakeCar> Connect(MainViewModel main, FakeCar? car = null)
     {
