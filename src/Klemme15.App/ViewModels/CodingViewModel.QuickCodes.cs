@@ -68,8 +68,19 @@ public sealed partial class CodingViewModel
 
     private (string Path, DateTime Written)? LatestTrace() => Install is { } i ? NcsLocator.LatestTrace(i) : null;
 
-    private IReadOnlyList<CodingToggle> ModuleOptions =>
-        _selected is { } m ? CodingToggles.All.Where(t => t.Module.Equals(CodingProtocol.ShortName(m.Ecu), StringComparison.OrdinalIgnoreCase)).ToList() : [];
+    private (CodingModuleItem? For, IReadOnlyList<CodingToggle> Options) _moduleOptions = (null, []);
+
+    /// <summary>The same list for as long as the module stays selected: a new one would make the drop-down on the page
+    /// choose again, and that throws away the reading made before the change.</summary>
+    private IReadOnlyList<CodingToggle> ModuleOptions
+    {
+        get
+        {
+            if (_moduleOptions.For != _selected)
+                _moduleOptions = (_selected, _selected is { } m ? CodingToggles.All.Where(t => t.Module.Equals(CodingProtocol.ShortName(m.Ecu), StringComparison.OrdinalIgnoreCase)).ToList() : []);
+            return _moduleOptions.Options;
+        }
+    }
 
     private void UpdateSetup()
     {
@@ -136,7 +147,7 @@ public sealed partial class CodingViewModel
     public CodingToggle? LearnOption
     {
         get => _learnOption;
-        set { if (Set(ref _learnOption, value)) { _learnBefore = null; _learned = null; LearnChanges = ""; LearnStatus = ""; RefreshLearn(); } }
+        set { if (Set(ref _learnOption, value)) { if (value is not null) _learnKept = null; _learnBefore = null; _learned = null; LearnChanges = ""; LearnStatus = ""; RefreshLearn(); } }
     }
 
     public bool LearnTurnedOn { get => _learnTurnedOn; set { if (Set(ref _learnTurnedOn, value)) Raise(nameof(LearnTurnedOff)); } }
@@ -144,6 +155,29 @@ public sealed partial class CodingViewModel
     public string LearnStatus { get => _learnStatus; private set => Set(ref _learnStatus, value); }
     public string LearnChanges { get => _learnChanges; private set { if (Set(ref _learnChanges, value)) Raise(nameof(HasLearnChanges)); } }
     public bool HasLearnChanges => _learnChanges.Length > 0;
+
+    /// <summary>The reading made before the change. Only one program can use the cable, so the owner disconnects here to
+    /// use the other tool and connects again: the reading has to outlast that. Kept in memory only.</summary>
+    private sealed record KeptReading(string EcuId, string? PartNumber, string? CodingIndex, string? Vin, CodingToggle Option, bool TurnedOn, IReadOnlyList<CodingBlock> Before);
+
+    private KeptReading? _learnKept;
+
+    /// <summary>Picks up the reading made before the change, when this is the same module of the same car.</summary>
+    private void ResumeLearning()
+    {
+        if (_learnKept is not { } kept || _selected is not { } m || m.Ecu.Id != kept.EcuId || m.Identity?.PartNumber != kept.PartNumber
+            || m.Identity?.CodingIndex != kept.CodingIndex || !ModuleOptions.Contains(kept.Option)) return;
+        if (kept.Vin is { } was && _session.LastScan?.Vin is { } now && was != now) return;
+        _learnOption = kept.Option;
+        _learnBefore = kept.Before;
+        LearnTurnedOn = kept.TurnedOn;
+        LearnStatus = NowChangeIt();
+        Raise(nameof(LearnOption));
+        RefreshLearn();
+    }
+
+    private string NowChangeIt() => LearnTurnedOn ? Tr.F("coding.learn.nowTurnOn", _learnBefore!.Count, _learnOption!.ShownTitle)
+        : Tr.F("coding.learn.nowTurnOff", _learnBefore!.Count, _learnOption!.ShownTitle);
 
     private void ResetLearning()
     {
@@ -169,11 +203,11 @@ public sealed partial class CodingViewModel
         await Busy(async () =>
         {
             LearnStatus = Tr.Get("coding.learn.readingBefore");
-            _learnBefore = await CodingProtocol.DiscoverAsync(Raw, m.Ecu, new Progress<string>(x => LearnStatus = x));
+            _learnBefore = await CodingProtocol.DiscoverAsync(Raw, m.Ecu, new UiProgress<string>(x => LearnStatus = x));
             _learned = null;
             LearnChanges = "";
-            LearnStatus = LearnTurnedOn ? Tr.F("coding.learn.nowTurnOn", _learnBefore.Count, _learnOption.ShownTitle)
-                : Tr.F("coding.learn.nowTurnOff", _learnBefore.Count, _learnOption.ShownTitle);
+            _learnKept = new(m.Ecu.Id, m.Identity?.PartNumber, m.Identity?.CodingIndex, _session.LastScan?.Vin, _learnOption, LearnTurnedOn, _learnBefore);
+            LearnStatus = NowChangeIt();
             _session.Log.Note($"Coding learn ({m.Name}): before reading, {_learnBefore.Count} blocks");
             return 0;
         });
@@ -186,7 +220,7 @@ public sealed partial class CodingViewModel
         await Busy(async () =>
         {
             LearnStatus = Tr.Get("coding.learn.readingAfter");
-            var after = await CodingProtocol.DiscoverAsync(Raw, m.Ecu, new Progress<string>(x => LearnStatus = x));
+            var after = await CodingProtocol.DiscoverAsync(Raw, m.Ecu, new UiProgress<string>(x => LearnStatus = x));
             _learned = CodingLearner.Learn(m.Ecu, m.Identity, _session.Vehicle?.Id ?? "", _learnOption, LearnTurnedOn, _learnBefore, after);
             LearnChanges = string.Join("\n", _learned.Changes.Select(c => c.ToString()));
             LearnStatus = _learned.Entry is null ? _learned.Message
@@ -205,6 +239,7 @@ public sealed partial class CodingViewModel
         LearnStatus = Tr.F("coding.learn.saved", path, entry.PartNumber);
         _learned = null;
         _learnBefore = null;
+        _learnKept = null;
         FillToggles();
         RefreshLearn();
         RebuildLibrary();

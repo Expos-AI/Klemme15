@@ -208,6 +208,9 @@ public sealed partial class LiveViewModel : PageViewModel
         Raise(nameof(RecoveredText));
     }
 
+    /// <summary>The recording that was saved last, until a new one starts.</summary>
+    private string? _saved;
+
     /// <summary>Hands the current recording's CSV text to the Analyse page.</summary>
     public Action<string>? AnalyseRecording { get; set; }
 
@@ -224,6 +227,7 @@ public sealed partial class LiveViewModel : PageViewModel
         RecordCommand = new RelayCommand(() =>
         {
             _recording = new StringBuilder();
+            _saved = null;
             _recordingStarted = DateTime.UtcNow;
             try { _autosave = new RecordingAutosave(RecordingAutosave.DefaultFolder); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { _autosave = null; }   // record in memory only
@@ -232,8 +236,8 @@ public sealed partial class LiveViewModel : PageViewModel
             RaiseCommands();
         }, () => _recording is null);
         SaveRecordingCommand = new AsyncCommand(SaveRecordingAsync, () => _recording is not null, e => Error = Problems.Describe(e));
-        AnalyseCommand = new RelayCommand(() => { if (_recording is { } rec) AnalyseRecording?.Invoke(rec.ToString()); },
-            () => _recording is not null && AnalyseRecording is not null);
+        AnalyseCommand = new RelayCommand(() => { if ((_recording?.ToString() ?? _saved) is { } csv) AnalyseRecording?.Invoke(csv); },
+            () => (_recording is not null || _saved is not null) && AnalyseRecording is not null);
         OpenRecoveredCommand = new RelayCommand(() =>
         {
             if (_recovered is not { } file) return;
@@ -607,6 +611,7 @@ public sealed partial class LiveViewModel : PageViewModel
         // Keep the recording until it's really saved: cancelling the dialog, or a save that fails, loses nothing.
         if (!await _dialogs.SaveTextAsync(Tr.Get("live.saveDialogTitle"), $"klemme15-live-{DateTime.Now:yyyyMMdd-HHmm}.csv", "csv", text)) return;
         _recording = null;
+        _saved = text;   // Analyse still opens it, without looking for the file again
         _autosave?.Discard();   // it's saved where the owner wants it; the safety copy isn't needed any more
         _autosave = null;
         Raise(nameof(IsRecording));

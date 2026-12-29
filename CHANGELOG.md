@@ -2,6 +2,13 @@
 
 Every Klemme15 release, newest first. The downloads are on the [Releases page](https://github.com/Expos-AI/Klemme15/releases).
 
+## 0.99.88
+
+- Fixed: teaching Klemme15 a coding option from another tool didn't work in the app. The first reading was thrown away as soon as it finished, so **Read after** never became available. The first reading is now also kept while you disconnect, change the option with the other tool and connect again.
+- Fixed: **Find other modules** stayed on "Asking other addresses: 194 of 194" and never showed what it found. The same fix covers other pages where the last progress message could replace a result.
+- After you save a live data recording, **Analyse** still opens it. Before, you had to find the file again.
+- The first two bugs turned up while recording video tutorials with the demo cars, where every button is really pressed. Teaching an option hasn't been tried on a real car with this fix yet. If you do, [tell us how it went](https://github.com/Expos-AI/Klemme15/issues).
+
 ## 0.99.87
 
 - Values from reading maps show up on the Readings page by themselves. If your engine computer is one that has a map, connect and open Readings: no BMW files and no command line. The first one is the MEV9N46L (coolant temperature and engine speed). Klemme15 has to be sure which engine computer you have, so download the free fault database in the Garage first. Each value says which car it was worked out on and stays experimental until a second owner confirms it, and you can add it to Live data.

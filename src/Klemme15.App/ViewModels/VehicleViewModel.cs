@@ -456,7 +456,7 @@ public sealed class VehicleViewModel : PageViewModel
         var done = false;
         try
         {
-            var progress = new Progress<int>(n => Discovery = Tr.F("vehicle.discover.progress", n, addresses.Count));
+            var progress = new UiProgress<int>(n => Discovery = Tr.F("vehicle.discover.progress", n, addresses.Count));
             var found = await discovery.DiscoverAsync(addresses, progress);
             Discovery = found.Count == 0
                 ? Tr.Get("vehicle.discover.none")
@@ -515,7 +515,7 @@ public sealed class VehicleViewModel : PageViewModel
         _cts = new CancellationTokenSource();
         ProgressText = Tr.Get("vehicle.progress.battery");
         var battery = await CheckBatteryAsync(backend, vehicle);
-        var progress = new Progress<ScanProgress>(p =>
+        var progress = new UiProgress<ScanProgress>(p =>
         {
             Progress = p.Total == 0 ? 0 : 100.0 * p.Done / p.Total;
             ProgressText = ProgressMessage(p);

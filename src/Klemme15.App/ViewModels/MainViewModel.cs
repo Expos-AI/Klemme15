@@ -244,7 +244,7 @@ public sealed class MainViewModel : ViewModelBase
         var name = update.Tag;
         SetUpdate(update, Tr.F("main.updateDownloading", name, 0));
         // Late progress must not write over the result.
-        var progress = new Progress<double>(p => { if (_updateDownload == cancel) SetUpdate(update, Tr.F("main.updateDownloading", name, (int)(p * 100))); });
+        var progress = new UiProgress<double>(p => { if (_updateDownload == cancel) SetUpdate(update, Tr.F("main.updateDownloading", name, (int)(p * 100))); });
         var message = "";
         try
         {

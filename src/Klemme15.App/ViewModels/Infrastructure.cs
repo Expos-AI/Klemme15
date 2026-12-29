@@ -42,6 +42,19 @@ public abstract class ViewModelBase : INotifyPropertyChanged
 }
 
 /// <summary>
+/// Shows progress on the page. .NET's own Progress always queues a report, so the last "194 of 194" could be shown after
+/// the result it leads up to and replace it. A report made on the UI thread is shown right away here.
+/// </summary>
+public sealed class UiProgress<T>(Action<T> show) : IProgress<T>
+{
+    public void Report(T value)
+    {
+        if (Dispatcher.UIThread.CheckAccess()) show(value);
+        else Dispatcher.UIThread.Post(() => show(value));
+    }
+}
+
+/// <summary>
 /// Async command that disables itself while running and reports errors through a callback. A command without its own
 /// callback reports to <see cref="DefaultError"/> (a banner in the main window), so no error ever closes the app.
 /// </summary>

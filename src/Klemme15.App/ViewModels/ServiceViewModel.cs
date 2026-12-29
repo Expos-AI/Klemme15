@@ -560,7 +560,7 @@ public sealed class ServiceViewModel : PageViewModel
                     return;
                 }
             }
-            var progress = new Progress<string>(text => Status = text);
+            var progress = new UiProgress<string>(text => Status = text);
             var outcome = await ServiceRunner.RunAsync(item.Function, item.Availability, backend, ecu, InputValues(), progress, _session.Log, _cts.Token);
             ResultOk = outcome.Success;
             cutOff = outcome.CutOff;

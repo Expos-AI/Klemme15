@@ -1,0 +1,64 @@
+# Records the video tutorials: the real app on its demo cars, one short video per task (tools/Klemme15.Tutorials).
+# The videos end up as artifacts; a person looks at them before they go into docs/media/learn.
+name: tutorials
+
+on:
+  push:
+    branches: [main]
+    paths: ["tools/Klemme15.Tutorials/**", ".github/workflows/tutorials.yml"]
+  workflow_dispatch:
+    inputs:
+      lessons:
+        description: "Lesson ids to record, comma-separated (empty = all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tutorials
+  cancel-in-progress: true
+
+jobs:
+  record:
+    name: Record part ${{ matrix.part }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+      - name: Build
+        run: |
+          dotnet build src/Klemme15.Cli -c Release --nologo -v q
+          dotnet build tools/Klemme15.Tutorials -c Release --nologo -v q
+      - name: Record
+        env:
+          LESSONS: ${{ inputs.lessons || '' }}
+          PART: ${{ matrix.part }}
+        run: |
+          options=(--part "$PART/6")
+          if [ -n "$LESSONS" ]; then options+=(--only "$LESSONS"); fi
+          dotnet tools/Klemme15.Tutorials/bin/Release/net10.0/Klemme15.Tutorials.dll "$RUNNER_TEMP/raw" "${options[@]}"
+      - name: Make the website's files
+        if: always()
+        run: bash tools/Klemme15.Tutorials/finish.sh "$RUNNER_TEMP/raw" "$RUNNER_TEMP/learn"
+      - name: Keep what failed
+        if: failure()
+        run: cp "$RUNNER_TEMP"/raw/failed-*.txt "$RUNNER_TEMP"/raw/*-failed.png "$RUNNER_TEMP/learn/" 2>/dev/null || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: tutorials-${{ matrix.part }}
+          path: ${{ runner.temp }}/learn
+          retention-days: 14

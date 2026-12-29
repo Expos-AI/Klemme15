@@ -491,7 +491,7 @@ public sealed class TestsViewModel : PageViewModel, IChainPrompt
             : new CompositeHold(Klemme15.App.Services.SleepGuard.Hold(test.Title), _session.ClaimBus(test.Title));
         try
         {
-            var progress = new Progress<TestProgress>(p => { Instruction = p.Instruction; Status = p.Status; Fraction = p.Fraction * 100; ShowTraces(p.Traces); });
+            var progress = new UiProgress<TestProgress>(p => { Instruction = p.Instruction; Status = p.Status; Fraction = p.Fraction * 100; ShowTraces(p.Traces); });
             Func<CancellationToken, Task<IReadOnlyList<NoStartTriage.ModuleFault>>>? faults =
                 test.Info.Id == "no-start" ? StartChainFaultsAsync : null;
             var report = test.Chain is { } chain

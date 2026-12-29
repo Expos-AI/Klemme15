@@ -112,7 +112,7 @@ public sealed class PurchaseCheckViewModel : ViewModelBase
             else
             {
                 using var bus = _session.ClaimBus("Reading the mileage");
-                var progress = new Progress<string>(t => MileageStatus = t);
+                var progress = new UiProgress<string>(t => MileageStatus = t);
                 _stored = await MileageReader.ReadAsync(_session.Backend, _session.Readings, answered, progress);
             }
             _storedFor = scan.Started;

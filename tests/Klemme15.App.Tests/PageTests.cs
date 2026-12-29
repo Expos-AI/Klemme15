@@ -92,6 +92,12 @@ public class PageTests : AppTest
         main.Live.SaveRecordingCommand.Execute(null);
         await Until(() => dialogs.Saved is not null, "the file");
 
+        // A saved recording can still be looked at, until a new one starts.
+        await Until(() => !main.Live.IsRecording, "the recording to be saved");
+        main.Live.AnalyseCommand.Execute(null);
+        Assert.Same(main.Analyse, main.CurrentPage);
+        Assert.True(main.Analyse.HasData);
+
         var rpm = DataLog.Parse(dialogs.Saved!).Channel("Engine speed")!;
         Assert.Equal(700, rpm.Samples[0]);
         Assert.Equal(2345, rpm.Samples[^1]);

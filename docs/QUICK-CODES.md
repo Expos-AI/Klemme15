@@ -36,7 +36,7 @@ Klemme15 can learn an option by watching what your tool changes.
 
 1. In Klemme15, open **Coding**, pick the module, choose the option in **Teach Klemme15 from another coding tool**, and say whether you'll switch it on or off.
 2. Press **1. Read before**.
-3. With your other tool, change **only that one option**.
+3. Press **Disconnect** in the Garage, because only one program can use the cable. With your other tool, change **only that one option**. Then connect in Klemme15 again, run the quick test and pick the same module: your first reading is still there. Keep Klemme15 open the whole time.
 4. Press **2. Read after**. Klemme15 shows exactly which bytes changed. It refuses if nothing changed, if something outside the coding changed, or if more than 8 bytes changed (that means several options, or a full recode).
 5. Press **3. Save**. The option now works from Klemme15 on this module, with the same backup, read-back and auto-restore. Repeat for other options. Then **Share this map**.
 

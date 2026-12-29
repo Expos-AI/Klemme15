@@ -201,7 +201,7 @@ public sealed class GarageViewModel : PageViewModel
                 DownloadText = Tr.Get("garage.downloadingFaultDbFirst");
                 await FaultDataDownload.DownloadAsync(_session.Database);
             }
-            var progress = new Progress<double>(p =>
+            var progress = new UiProgress<double>(p =>
             {
                 if (!finished) DownloadText = p < 1 ? Tr.F("garage.downloadingFull", p) : Tr.Get("garage.extractingReadings");
             });
@@ -245,7 +245,7 @@ public sealed class GarageViewModel : PageViewModel
         // Progress updates are posted to the UI thread and can arrive after the download has finished;
         // once it's done they're ignored, so the status can't get stuck on "Checking and unpacking...".
         var finished = false;
-        var progress = new Progress<double>(p =>
+        var progress = new UiProgress<double>(p =>
         {
             if (!finished) DownloadText = p < 1 ? Tr.F("garage.downloading", p) : Tr.Get("garage.unpacking");
         });

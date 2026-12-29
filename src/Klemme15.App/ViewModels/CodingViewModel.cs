@@ -276,6 +276,7 @@ public sealed partial class CodingViewModel : PageViewModel
         Refresh(ReadCommand, BackupCommand, RestoreFileCommand, VerifyCommand, ExportCommand);
         ResetLearning();
         UpdateSetup();
+        ResumeLearning();
     }
 
     private void LoadBackups()
@@ -316,7 +317,7 @@ public sealed partial class CodingViewModel : PageViewModel
     /// <summary>Reads the module's coding: the blocks the NCS map names, or every block the module has.</summary>
     private async Task<IReadOnlyList<CodingBlock>> ReadBlocksAsync(CodingModuleItem m)
     {
-        var progress = new Progress<string>(s => Status = s);
+        var progress = new UiProgress<string>(s => Status = s);
         if (_module is { } module && _layout is { } layout)
         {
             var ids = module.Supported.Select(s => layout.Locate(s).Block).Where(CodingProtocol.IsCodingBlock).Distinct().ToList();
@@ -332,7 +333,7 @@ public sealed partial class CodingViewModel : PageViewModel
         await Busy(async () =>
         {
             Status = Tr.Get("coding.reading");
-            _blocks = await CodingProtocol.DiscoverAsync(Raw, m.Ecu, new Progress<string>(s => Status = s));
+            _blocks = await CodingProtocol.DiscoverAsync(Raw, m.Ecu, new UiProgress<string>(s => Status = s));
             _session.Log.Note($"Coding read from {m.Ecu.Name}: {_blocks.Count} blocks");
             RememberForSnapshot(m, _blocks);
             if (_blocks.Count == 0) { Status = Tr.F("coding.noBlocks", m.Name); return 0; }
@@ -434,7 +435,7 @@ public sealed partial class CodingViewModel : PageViewModel
 
     private async Task<CodingBackup> TakeBackupAsync(CodingModuleItem m, string? note)
     {
-        var blocks = _blocks ?? await CodingProtocol.DiscoverAsync(Raw, m.Ecu, new Progress<string>(s => Status = s));
+        var blocks = _blocks ?? await CodingProtocol.DiscoverAsync(Raw, m.Ecu, new UiProgress<string>(s => Status = s));
         if (blocks.Count == 0) throw new DiagnosticException(Tr.F("coding.noBlocks", m.Name));
         var backup = new CodingBackup
         {
@@ -505,7 +506,7 @@ public sealed partial class CodingViewModel : PageViewModel
                 Car = $"{_session.Vehicle?.Id} {_session.Model?.Name}".Trim(), Started = DateTimeOffset.Now, BackupTaken = before.Taken,
             }))
             {
-                try { written = await CodingProtocol.RestoreAsync(Raw, m.Ecu, item.Backup, m.Identity, new Progress<string>(s => Status = s)); }
+                try { written = await CodingProtocol.RestoreAsync(Raw, m.Ecu, item.Backup, m.Identity, new UiProgress<string>(s => Status = s)); }
                 // Any failure mid-restore can leave the module partly written: keep the note so the advice survives a restart.
                 catch (Exception ex) when (ex is DiagnosticException or TimeoutException) { cutOff = true; throw; }
                 finally { if (cutOff) _session.OperationCutOff(); else _session.EndOperation(); }
@@ -537,7 +538,7 @@ public sealed partial class CodingViewModel : PageViewModel
         if (_selected is not { } m) return;
         await Busy(async () =>
         {
-            var now = await CodingProtocol.ReadBlocksAsync(Raw, m.Ecu, item.Backup.Blocks.Select(b => b.Id), new Progress<string>(s => Status = s));
+            var now = await CodingProtocol.ReadBlocksAsync(Raw, m.Ecu, item.Backup.Blocks.Select(b => b.Id), new UiProgress<string>(s => Status = s));
             var diffs = CodingProtocol.Compare(item.Backup.Blocks, now);
             var named = new List<string>();
             if (_module is not null && _layout is not null)
@@ -601,7 +602,7 @@ public sealed partial class CodingViewModel : PageViewModel
         var trace = NcsFiles.ParseTrace(text);
         await Busy(async () =>
         {
-            _blocks = await CodingProtocol.DiscoverAsync(Raw, _selected!.Ecu, new Progress<string>(s => Status = s));
+            _blocks = await CodingProtocol.DiscoverAsync(Raw, _selected!.Ecu, new UiProgress<string>(s => Status = s));
             PickModuleFile(trace);
             if (_module is null) { Verification = Tr.Get("coding.verify.noModule"); return 0; }
             var result = NcsDecoder.Verify(_module, _blocks, trace);
@@ -647,13 +648,13 @@ public sealed partial class CodingViewModel : PageViewModel
             {
                 var changes = p.Item.Toggles.SelectMany(t => CodingToggles.ChangesFor(t, evidence.Module, p.On)).DistinctBy(c => c.Setting.Key).ToList();
                 _session.Log.Note($"Coding {m.Name}: {p.Item.Title} {(p.On ? "on" : "off")} ({string.Join(", ", changes.Select(c => $"{c.Setting.Key}={c.Value}"))})");
-                result = await CodingWriter.ApplyAsync(Raw, m.Ecu, evidence, changes, backup, new Progress<string>(s => Status = s));
+                result = await CodingWriter.ApplyAsync(Raw, m.Ecu, evidence, changes, backup, new UiProgress<string>(s => Status = s));
             }
             else
             {
                 _session.Log.Note($"Coding {m.Name} (community-verified map): {p.Item.Title} {(p.On ? "on" : "off")}");
                 result = await VerifiedWriter.ApplyAsync(Raw, m.Ecu, m.Identity, shared!,
-                    p.Item.Toggles.Select(t => t.Id).Where(shared!.Toggles.ContainsKey).ToList(), p.On, backup, new Progress<string>(s => Status = s));
+                    p.Item.Toggles.Select(t => t.Id).Where(shared!.Toggles.ContainsKey).ToList(), p.On, backup, new UiProgress<string>(s => Status = s));
             }
             // The writers catch a lost connection themselves and try to put the original back. If something was written
             // and the original couldn't be restored, the module may be half-coded: treat it as cut off.
