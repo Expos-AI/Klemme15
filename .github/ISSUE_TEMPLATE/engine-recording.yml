@@ -1,0 +1,36 @@
+name: Share an engine recording
+description: You recorded your engine computer during a cold start? Share it, so its values can be shown without BMW files.
+title: "Engine recording: "
+labels: ["beta"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        In Klemme15, open **Readings**, press **Record for a new map** and follow the steps ([what it does](https://github.com/Expos-AI/Klemme15/blob/main/docs/READING-MAPS.md)).
+        It saves a `.csv` with the engine computer's answers, the temperatures and the engine speed. It's public once you attach it here.
+  - type: textarea
+    id: file
+    attributes:
+      label: Recording
+      description: Drag the .csv file Klemme15 saved into this box.
+    validations:
+      required: true
+  - type: input
+    id: car
+    attributes:
+      label: Car and engine computer
+      description: Klemme15 fills this in. It's the first line of the file. Please don't add your VIN.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What you saw
+      description: Was the engine cold? Anything you could read another way while it ran, such as an oil temperature gauge, helps the most. Also say which faults are stored.
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Sharing
+      options:
+        - label: I recorded this on a car I own or work on, and the values worked out from it can ship with Klemme15 under the project's license.
+          required: true

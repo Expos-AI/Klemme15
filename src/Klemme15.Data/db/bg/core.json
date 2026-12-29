@@ -1283,7 +1283,6 @@
  "Pass what to decode: --recording <file.k15log> or --reply <hex>": "Посочете какво да се разчете: --recording <file.k15log> или --reply <hex>",
  "The recording has no reply these maps describe.": "В записа няма отговор, който тези карти описват.",
  "Reading maps need Klemme15's own connection (not --ediabas).": "Картите за показания искат собствената връзка на Klemme15 (без --ediabas).",
- "No map in that file is for {0}{1}. It has: {2}": "В този файл няма карта за {0}{1}. Има за: {2}",
  "Community map: these values are only as good as the map. Pending field validation.": "Карта от общността: стойностите са толкова точни, колкото е картата. Още не е потвърдено на истинска кола.",
  "no reply": "няма отговор",
  "the module answered {0}, which isn't what the map describes": "модулът отговори {0}, а картата описва друго",
@@ -1555,5 +1554,12 @@
  "Tip: on a phone, \"Add to Home Screen\" makes this a full-screen app.": "Съвет: на телефона „Добавяне към началния екран“ я прави приложение на цял екран.",
  "Loading Klemme15...": "Klemme15 се зарежда...",
  "This page needs JavaScript. The raw values are here:": "Тази страница изисква JavaScript. Необработените стойности са тук:",
- "Klemme15 live data": "Klemme15: данни в реално време"
+ "Klemme15 live data": "Klemme15: данни в реално време",
+ "The module stopped answering.": "Модулът спря да отговаря.",
+ "Worked out on owners' cars (experimental)": "Открито на коли на собственици (експериментално)",
+ "Engine speed (steps of 10)": "Обороти на двигателя (стъпки по 10)",
+ "Worked out from recordings of one car ({0}). Not confirmed on a second car yet, so compare it with the gauges.": "Определено по записи от една кола ({0}). Още не е потвърдено на втора кола, затова сравнете стойността с уредите.",
+ "Not confirmed on a car yet, so compare it with the gauges.": "Още не е потвърдено на кола, затова сравнете стойността с уредите.",
+ "No reading map is for {0}{1}. There are maps for: {2}": "Няма карта за показания за {0}{1}. Има карти за: {2}",
+ "The recording ended early: {0}": "Записът приключи по-рано: {0}"
 }

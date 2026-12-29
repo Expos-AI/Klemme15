@@ -246,6 +246,9 @@ public sealed partial class LiveViewModel : PageViewModel
         {
             // A new car or a lost cable: LoadParameters stops a running live session first, as the Ghost Hunter does.
             if (e.PropertyName == nameof(SessionState.Backend)) OnUi(() => { _catalog = null; Found.Clear(); FindStatus = ""; LoadParameters(); });
+            // The engine computer named its version a moment after connecting: other values can be offered now. A live
+            // session someone already started goes on with what it has.
+            if (e.PropertyName == nameof(SessionState.Readings)) OnUi(() => { _catalog = null; if (!_running) LoadParameters(); });
             if (e.PropertyName is nameof(SessionState.IsWatching) or nameof(SessionState.BusyWith)) OnUi(StartCommand.RaiseCanExecuteChanged);
         };
     }
@@ -472,7 +475,7 @@ public sealed partial class LiveViewModel : PageViewModel
         {
             var source = readings.PinSource(engine, found.Job, v.Name);
             if (_settings.LiveFavorites.Any(f => f.Source == source)) continue;
-            var name = values.Count == 1 ? found.Title : ReadingLabels.ResultLabel(v.Name, v.Comment);
+            var name = values.Count == 1 ? found.Title : ReadingLabels.ResultLabel(v);
             _settings.LiveFavorites.Add(new AppSettings.FavoriteParameter { Id = source, Name = name, Unit = Units.Normalize(v.Unit) ?? "", Source = source });
         }
         _settings.Save();

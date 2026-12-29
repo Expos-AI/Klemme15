@@ -9,6 +9,8 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="db\**\*.json" LogicalName="Klemme15.Data.%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- Reading maps worked out on owners' cars: the same files the docs link to. -->
+    <EmbeddedResource Include="..\..\docs\reading-maps\*.json" LogicalName="Klemme15.ReadingMaps.%(Filename).json" />
     <EmbeddedResource Include="db\glossary-de-en.txt" LogicalName="Klemme15.Data.glossary-de-en.txt" />
   </ItemGroup>
 </Project>

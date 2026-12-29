@@ -147,17 +147,20 @@ internal static class Cli
         return lines > 0 ? 0 : 1;
     }
 
-    /// <summary>klemme15 mapped --map M.json --module ID: reads a module's values with a community map. Read requests only.</summary>
+    /// <summary>
+    /// klemme15 mapped --module ID [--map M.json]: reads a module's values with a community map, or with the ones that
+    /// ship with Klemme15 when no file is given. Read requests only.
+    /// </summary>
     private static async Task<int> Mapped(IDiagnosticBackend backend, VehicleDatabase db, VehicleModel? model, EcuDefinition ecu, Args a, CancellationToken ct)
     {
-        if (LoadMaps(a) is not { } maps) return 2;
+        if ((a.Get("map") is null ? db.ReadingMaps : LoadMaps(a)) is not { } maps) return 2;
         if (backend is not IRawRequests raw) { Console.Error.WriteLine(CoreText.T("Reading maps need Klemme15's own connection (not --ediabas).")); return 2; }
         var identity = await backend.IdentifyAsync(ecu, ct);
         var variant = OfficialLookup.ConfirmedVariant(db.OfficialSources, ecu, identity, model?.EngineCode);
         var mine = ReadingMaps.For(maps, ecu.Id, variant);
         if (mine.Count == 0)
         {
-            Console.Error.WriteLine(CoreText.F($"No map in that file is for {ecu.Id}{(variant is { } v ? $" ({v})" : "")}. It has: {string.Join(", ", maps.Select(m => m.Module).Distinct())}"));
+            Console.Error.WriteLine(CoreText.F($"No reading map is for {ecu.Id}{(variant is { } v ? $" ({v})" : "")}. There are maps for: {string.Join(", ", maps.Select(m => m.Module).Distinct())}"));
             return 1;
         }
         Console.WriteLine(CoreText.T("Community map: these values are only as good as the map. Pending field validation."));
@@ -175,7 +178,7 @@ internal static class Cli
     /// klemme15 explore --module ID: finds where a module keeps values, without BMW files (docs/READING-MAPS.md). Sends
     /// only "21 xx" (read data by local identifier) to the module, and OBD-II reads to the engine for the references.
     /// </summary>
-    private static async Task<int> Explore(IDiagnosticBackend backend, VehicleFamily vehicle, EcuDefinition ecu, Args a, CancellationToken ct)
+    private static async Task<int> Explore(IDiagnosticBackend backend, VehicleDatabase db, VehicleFamily vehicle, VehicleModel? model, EcuDefinition ecu, Args a, CancellationToken ct)
     {
         if (backend is not IRawRequests raw) { Console.Error.WriteLine(CoreText.T("Exploring needs Klemme15's own connection (not --ediabas).")); return 2; }
         if (ecu.Protocol != BusProtocol.BmwFast) { Console.Error.WriteLine(CoreText.F($"{ecu.Name} isn't a D-CAN (KWP2000) module; exploring works on D-CAN modules only.")); return 2; }
@@ -183,13 +186,15 @@ internal static class Cli
 
         Console.WriteLine(CoreText.F($"Exploring {ecu.Name}. Only read requests are sent: '21 xx' to the module, OBD-II to the engine."));
         Console.WriteLine(CoreText.T("Step 1: which local identifiers does it answer?"));
-        var answering = new List<byte>();
-        Task<byte[]?> Ask(byte[] request) => raw.RequestAsync(ecu, request, ct);
-        for (var id = 1; id <= 0xFE && !ct.IsCancellationRequested; id++)
-        {
-            var reply = await ValueExplorer.AskAsync((byte)id, Ask);
-            if (ValueExplorer.IsAnswer((byte)id, reply)) answering.Add((byte)id);
-        }
+        var engine = vehicle.Modules.First(x => x.IsEngine);
+        var references = backend.GetLiveParameters(engine).Where(p => p.Id is "coolant" or "rpm" or "iat").ToList();
+        var identity = await backend.IdentifyAsync(ecu, ct);
+        var run = new ExploreRun(
+            (request, stop) => raw.RequestAsync(ecu, request, stop),
+            async stop => references.Count == 0 ? new Dictionary<string, double>()
+                : (await backend.ReadLiveAsync(engine, references, stop)).Where(v => v.Value is not null).ToDictionary(v => v.Parameter.Id, v => v.Value!.Value));
+        await run.FindAsync(ct: ct);
+        var answering = run.Identifiers;
         if (answering.Count == 0)
         {
             Console.WriteLine(CoreText.F($"{ecu.Name} answered none. It doesn't read values this way, so a map for it needs other requests."));
@@ -197,45 +202,28 @@ internal static class Cli
         }
         Console.WriteLine("  " + CoreText.F($"It answers {answering.Count}: {string.Join(" ", answering.Select(i => i.ToString("X2")))}"));
 
-        var engine = vehicle.Modules.First(x => x.IsEngine);
-        var references = backend.GetLiveParameters(engine).Where(p => p.Id is "coolant" or "rpm" or "iat").ToList();
         Console.WriteLine(CoreText.F($"Step 2: recording for {minutes:0} minutes. Start the engine cold if you can and let it idle, with a few"));
         Console.WriteLine("        " + CoreText.T("revs now and then. Ctrl+C stops early; what's recorded is still analysed."));
-        var samples = new List<ExploreSample>();
-        var clock = System.Diagnostics.Stopwatch.StartNew();
-        var lastNote = -10.0;
-        try
+        var lastNote = -30.0;
+        await run.RecordAsync(TimeSpan.FromMinutes(minutes), sample =>
         {
-            while (clock.Elapsed.TotalMinutes < minutes && !ct.IsCancellationRequested)
-            {
-                var refs = new Dictionary<string, double>();
-                if (references.Count > 0)
-                    foreach (var v in await backend.ReadLiveAsync(engine, references, ct))
-                        if (v.Value is { } value) refs[v.Parameter.Id] = value;
-                var replies = new Dictionary<byte, byte[]>();
-                foreach (var id in answering)
-                    if (await ValueExplorer.AskAsync(id, Ask) is { } reply && ValueExplorer.IsAnswer(id, reply))
-                        replies[id] = reply;
-                var seconds = clock.Elapsed.TotalSeconds;
-                samples.Add(new ExploreSample(seconds, refs, replies));
-                if (seconds - lastNote >= 30)
-                {
-                    lastNote = seconds;
-                    var at = TimeSpan.FromSeconds(seconds).ToString("mm\\:ss", CultureInfo.InvariantCulture);
-                    var coolant = refs.TryGetValue("coolant", out var c) ? $"{c:0} °C" : "--";
-                    var speed = refs.TryGetValue("rpm", out var r) ? CoreText.F($"{r:0} rpm") : "--";
-                    Console.WriteLine("  " + CoreText.F($"{at}  coolant {coolant}  engine {speed}  samples {samples.Count}"));
-                }
-                await Task.Delay(500, ct);
-            }
-        }
-        catch (OperationCanceledException) { }
+            if (sample.Seconds - lastNote < 30) return;
+            lastNote = sample.Seconds;
+            var at = TimeSpan.FromSeconds(sample.Seconds).ToString("mm\\:ss", CultureInfo.InvariantCulture);
+            var coolant = sample.References.TryGetValue("coolant", out var c) ? $"{c:0} °C" : "--";
+            var speed = sample.References.TryGetValue("rpm", out var r) ? CoreText.F($"{r:0} rpm") : "--";
+            Console.WriteLine("  " + CoreText.F($"{at}  coolant {coolant}  engine {speed}  samples {run.Samples.Count}"));
+        }, ct);
+        var samples = run.Samples;
+        if (run.Problem is { } problem) Console.WriteLine("  " + CoreText.F($"The recording ended early: {problem}"));
 
-        var file = a.Get("out") ?? $"explore-{ecu.Id.Replace('.', '-')}-{DateTime.Now:yyyyMMdd-HHmm}.csv";
-        File.WriteAllText(file, ValueExplorer.ToCsv(samples));
+        var demo = a.Has("demo");
+        var file = a.Get("out") ?? ExploreRun.FileName(ecu, DateTime.Now, demo) + ".csv";
+        var variant = OfficialLookup.ConfirmedVariant(db.OfficialSources, ecu, identity, model?.EngineCode);
+        File.WriteAllText(file, run.ToCsv(ExploreRun.About(typeof(Program).Assembly.GetName().Version?.ToString(3) ?? "", vehicle.Id, model?.Name, ecu, variant, identity, demo)));
         Console.WriteLine(CoreText.F($"Saved {samples.Count} samples to {file}. It has no VIN, only the module's replies and the reference values."));
 
-        var missed = ValueExplorer.Unanswered(samples, answering.Count);
+        var missed = run.Missing;
         if (missed >= 0.05) Console.WriteLine(CoreText.F($"{missed:P0} of the module's answers are missing even after asking twice. Please say so when you share the file."));
 
         Console.WriteLine(CoreText.T("Step 3: bytes that moved with a reference value"));
@@ -583,7 +571,7 @@ internal static class Cli
                 "mileage" => await Mileage(backend, codes, vehicle, model, settings.Demo ? null : backend as IModuleReadings, a, cts.Token),
                 "coding" => await Coding(backend, db, vehicle, settings.Demo, real, log, a, cts.Token),
                 "mapped" => await Mapped(backend, db, model, Module(vehicle, a), a, cts.Token),
-                "explore" => await Explore(backend, vehicle, Module(vehicle, a), a, cts.Token),
+                "explore" => await Explore(backend, db, vehicle, model, Module(vehicle, a), a, cts.Token),
                 "jobs" => await Jobs(backend, a, cts.Token),
                 "job" => await Job(backend, vehicle, a, real, cts.Token),
                 _ => throw new UsageException(CoreText.F($"Unknown command '{a.Command}'. Run 'klemme15 help'.")),
@@ -1306,10 +1294,16 @@ internal static class Cli
         var identity = await backend.IdentifyAsync(ecu, ct);
         if (identity is null) { Console.Error.WriteLine(CoreText.F($"{ecu.Name} did not answer.")); return 1; }
         // Without BMW files: Klemme15 reads engine values itself from the downloaded measurement tables.
-        readings ??= backend is IRawRequests raw && db.Measurements is { } tables
-            ? new Klemme15.Protocols.NativeReadings(raw, tables,
-                e => OfficialLookup.ResolveVariant(db.OfficialSources, e, identity, model?.EngineCode, v => tables.Has(v)))
-            : null;
+        // Values from the reading maps that ship with it come on top, when the module settled its version.
+        if (readings is null && backend is IRawRequests raw)
+        {
+            var native = db.Measurements is { } tables
+                ? new Klemme15.Protocols.NativeReadings(raw, tables,
+                    e => OfficialLookup.ResolveVariant(db.OfficialSources, e, identity, model?.EngineCode, v => tables.Has(v)))
+                : null;
+            readings = new Klemme15.Protocols.MappedReadings(raw, db.ReadingMaps,
+                e => OfficialLookup.ConfirmedVariant(db.OfficialSources, e, identity, model?.EngineCode), () => native);
+        }
         if (readings is null || !readings.Supports(ecu))
         {
             Console.Error.WriteLine(CoreText.T("No readings for this module yet. Engine readings without BMW files: run 'klemme15 db download-full'. Every module: add --ediabas <your BMW Ecu folder>."));
@@ -1318,20 +1312,21 @@ internal static class Cli
         var list = await readings.ListReadingsAsync(ecu, ct);
         var filter = a.Get("filter");
         var jobs = list.Where(r => a.Get("job") is { } j ? r.Job.Equals(j, StringComparison.OrdinalIgnoreCase)
-                : filter is null || ReadingLabels.JobTitle(r.Job, r.Comment).Contains(filter, StringComparison.OrdinalIgnoreCase)
+                : filter is null || ReadingLabels.JobTitle(r).Contains(filter, StringComparison.OrdinalIgnoreCase)
                   || r.Job.Contains(filter, StringComparison.OrdinalIgnoreCase)).ToList();
         Console.WriteLine(CoreText.F($"{ecu.Name}, module version {readings.VariantOf(ecu) ?? "?"}: {list.Count} readings{(jobs.Count != list.Count ? CoreText.F($", showing {jobs.Count}") : "")}"));
-        foreach (var group in jobs.GroupBy(r => ReadingLabels.GroupOf(r.Job, r.Comment)).OrderBy(g => ReadingLabels.GroupOrder.ToList().IndexOf(g.Key)))
+        foreach (var group in jobs.GroupBy(ReadingLabels.GroupOf).OrderBy(g => ReadingLabels.GroupOrder.ToList().IndexOf(g.Key)))
         {
             Console.WriteLine();
             Console.WriteLine($"== {CoreText.T(group.Key)}");
             foreach (var r in group)
             {
-                Console.WriteLine($"  {ReadingLabels.JobTitle(r.Job, r.Comment)}  [{r.Job}]");
+                Console.WriteLine($"  {ReadingLabels.JobTitle(r)}  [{r.Job}]");
+                if (ReadingLabels.MapNote(r.Map) is { } note) Console.WriteLine($"      {note}");
                 try
                 {
                     foreach (var v in await readings.ReadAsync(ecu, r.Job, ct))
-                        Console.WriteLine($"      {ReadingLabels.ResultLabel(v.Name, v.Comment),-48} {(v.Number is null ? ReadingLabels.ValueText(v.Text) : v.Text)} {v.Unit}".TrimEnd());
+                        Console.WriteLine($"      {ReadingLabels.ResultLabel(v),-48} {(v.Number is null ? ReadingLabels.ValueText(v.Text) : v.Text)} {v.Unit}".TrimEnd());
                 }
                 catch (DiagnosticException e) { Console.WriteLine($"      ({e.Message})"); }
             }

@@ -141,12 +141,20 @@ public interface IOfficialFaultSource
 /// <summary>One status reading a module offers (an EDIABAS STATUS_ job that needs no arguments).</summary>
 /// <param name="Job">BMW's job name, e.g. STATUS_L_SONDE.</param>
 /// <param name="Comment">BMW's description of the job (usually German), if any.</param>
-public sealed record ModuleReading(string Job, string? Comment);
+public sealed record ModuleReading(string Job, string? Comment)
+{
+    /// <summary>For a value from a reading map: where it sits, and the car it was worked out on. Null for BMW's own readings.</summary>
+    public MapField? Map { get; init; }
+}
 
 /// <summary>One value a reading returned.</summary>
 /// <param name="Name">BMW's result name, e.g. STAT_LAMBDA_SONDE_WERT.</param>
 /// <param name="Comment">BMW's description of the result, if any.</param>
-public sealed record ReadingValue(string Name, string Text, double? Number, string? Unit, string? Comment);
+public sealed record ReadingValue(string Name, string Text, double? Number, string? Unit, string? Comment)
+{
+    /// <summary>For a value from a reading map. Null for BMW's own readings.</summary>
+    public MapField? Map { get; init; }
+}
 
 /// <summary>
 /// Module-specific readings (sensor values, switch states, adaptation values) computed by BMW's own job scripts.

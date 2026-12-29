@@ -107,13 +107,21 @@ public static class ReadingMaps
         maps.Where(m => m.Module.Equals(moduleId, StringComparison.OrdinalIgnoreCase)
                         || (variant is not null && m.Module.Equals(variant, StringComparison.OrdinalIgnoreCase))).ToList();
 
+    /// <summary>
+    /// A mapped value's name in lists and saved live values: the module version the map is for, the request and the
+    /// place in the reply ("MEV9N46L 21 55 byte 2"). It names the version, so a value saved on one engine computer is
+    /// never read from another.
+    /// </summary>
+    public static string IdOf(ReadingMap map, MapField field) =>
+        $"{map.Module.ToUpperInvariant()} {string.Join(" ", map.RequestBytes.Select(b => b.ToString("X2")))} byte {field.Byte}{(field.Bit != 0 || field.Bits % 8 != 0 ? $" bit {field.Bit}" : "")}";
+
     public static string ToJson(IEnumerable<ReadingMap> maps) => JsonSerializer.Serialize(new MapFile(maps.ToList()), Json);
 
     /// <summary>What is wrong with a map, or null when it can be used.</summary>
     public static string? Problem(ReadingMap? map)
     {
         if (map is null) return "it is empty.";
-        if (string.IsNullOrWhiteSpace(map.Module)) return "it doesn't name a module.";
+        if (string.IsNullOrWhiteSpace(map.Module) || map.Module.Contains('/')) return "it doesn't name a module.";
         byte[] request, prefix;
         try { request = map.RequestBytes; prefix = map.ReplyPrefixBytes; }
         catch (Exception e) when (e is FormatException or ArgumentException or NullReferenceException or IndexOutOfRangeException) { return "the request or reply prefix isn't valid hex."; }
@@ -128,6 +136,7 @@ public static class ReadingMaps
             if (f.Bit is < 0 or > 7) return $"{f.Name}: bit must be 0 to 7.";
             if (f.Byte < 0 || f.Byte > 4095) return $"{f.Name}: byte is out of range.";
             if (!double.IsFinite(f.Factor) || !double.IsFinite(f.Offset) || f.Factor == 0) return $"{f.Name}: the factor and offset must be numbers, and the factor can't be 0.";
+            if (map.Fields.Count(o => o is not null && o.Byte == f.Byte && o.Bit == f.Bit) > 1) return $"{f.Name}: two fields start at the same place.";
             if (string.IsNullOrWhiteSpace(f.Observed)) return $"{f.Name}: say how you worked it out (\"observed\").";
         }
         return null;

@@ -58,8 +58,9 @@ Commands
                                 the recipe that lets the function work without BMW files, if it qualifies
   decode --map <map.json> --recording <file.k15log>
                                 Apply a community reading map to a recording (or to one reply: --reply <hex>)
-  mapped --map <map.json> --module <id>
-                                Read a module's values with a community reading map (read-only; pending field validation)
+  mapped --module <id> [--map <map.json>]
+                                Read a module's values with a reading map: the ones that come with Klemme15, or
+                                your own file (read-only; pending field validation)
   explore --module <id> [--minutes 15] [--out file.csv]
                                 Find where a module keeps a value, without BMW files: reads every local
                                 identifier it answers during a warm-up and lists the bytes that follow

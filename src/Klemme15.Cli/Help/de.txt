@@ -61,9 +61,9 @@ Befehle
   decode --map <map.json> --recording <file.k15log>
                                 Eine Messwert-Map der Community auf eine Aufzeichnung anwenden (oder auf eine
                                 einzelne Antwort: --reply <hex>)
-  mapped --map <map.json> --module <id>
-                                Werte eines Steuergeräts mit einer Messwert-Map der Community lesen (nur lesend;
-                                noch nicht am echten Auto bestätigt)
+  mapped --module <id> [--map <map.json>]
+                                Werte eines Steuergeräts mit einer Messwert-Map lesen: den mitgelieferten oder
+                                einer eigenen Datei (nur lesend; noch nicht am echten Auto bestätigt)
   explore --module <id> [--minutes 15] [--out file.csv]
                                 Ohne BMW-Dateien finden, wo ein Steuergerät einen Wert ablegt: liest beim Warmlaufen
                                 jede lokale Kennung, auf die es antwortet, und listet die Bytes auf, die der

@@ -30,7 +30,7 @@ public static class ValueFinder
         if (words.Length == 0) return [];
         return readings
             .DistinctBy(r => r.Job, StringComparer.OrdinalIgnoreCase)
-            .Select(r => new FoundValue(r, ReadingLabels.JobTitle(r.Job, r.Comment), ReadingLabels.GroupOf(r.Job, r.Comment)))
+            .Select(r => new FoundValue(r, ReadingLabels.JobTitle(r), ReadingLabels.GroupOf(r)))
             .Select(f => (f, rank: Rank(f, words)))
             .Where(x => x.rank >= 0)
             .OrderBy(x => x.rank)

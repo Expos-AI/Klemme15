@@ -17,13 +17,13 @@ public readonly record struct PinnedSource(string Ecu, string Job, string Result
 
 /// <summary>
 /// Values an owner added to the Live data page from a module's readings ("native:E9x.DME/STAT_..." without BMW files,
-/// "demo:..." on a demo car). The connection's own live values (OBD-II, or "ediabas:" jobs) are read by the backend;
+/// "map:..." from a reading map, "demo:..." on a demo car). The connection's own live values (OBD-II, or "ediabas:" jobs) are read by the backend;
 /// these are read through the module readings, so anything the Readings page can show can also be watched and recorded.
 /// Read-only, like the readings themselves.
 /// </summary>
 public static class PinnedReadings
 {
-    private static readonly string[] Prefixes = ["native:", "demo:"];
+    private static readonly string[] Prefixes = ["native:", "demo:", "map:"];
 
     /// <summary>True for sources read here rather than by the backend.</summary>
     public static bool IsReadingSource(string source) =>

@@ -41,7 +41,7 @@ public sealed class ReadingValueViewModel : ViewModelBase
     {
         Value = value;
         _pin = pin;
-        Label = ReadingLabels.ResultLabel(value.Name, value.Comment);
+        Label = ReadingLabels.ResultLabel(value);
         PinCommand = new RelayCommand(() => _pin?.Invoke(this));
     }
 
@@ -81,8 +81,9 @@ public sealed class ReadingItemViewModel : ViewModelBase
     {
         Reading = reading;
         _read = read;
-        Title = ReadingLabels.JobTitle(reading.Job, reading.Comment);
-        Group = ReadingLabels.GroupOf(reading.Job, reading.Comment);
+        Title = ReadingLabels.JobTitle(reading);
+        Group = ReadingLabels.GroupOf(reading);
+        Note = ReadingLabels.MapNote(reading.Map);
         ReadCommand = new AsyncCommand(() => _read(this), () => !_busy && (busFree?.Invoke() ?? true));
         Values.CollectionChanged += (_, _) => Raise(nameof(HasValues));
     }
@@ -92,8 +93,12 @@ public sealed class ReadingItemViewModel : ViewModelBase
     public string Title { get; }
     public string Group { get; }
 
+    /// <summary>For a value from a reading map: the car it was worked out on.</summary>
+    public string? Note { get; }
+    public bool HasNote => Note is not null;
+
     /// <summary>BMW's own description, shown as a tooltip.</summary>
-    public string Tooltip => Reading.Comment is { } c ? $"{Reading.Job}: {c}" : Reading.Job;
+    public string Tooltip => Reading.Map is { } map ? $"{Reading.Job}: {map.Observed}" : Reading.Comment is { } c ? $"{Reading.Job}: {c}" : Reading.Job;
 
     public ObservableCollection<ReadingValueViewModel> Values { get; } = [];
     public bool HasValues => Values.Count > 0;
@@ -125,7 +130,8 @@ public sealed class ReadingGroupViewModel(string name, IReadOnlyList<ReadingItem
 
 /// <summary>
 /// Readings: every status value a module offers (sensor values, switch states, adaptation values), computed by
-/// BMW's own job scripts from the user's files, grouped and labelled in English. Read-only: nothing is changed on the car.
+/// BMW's own job scripts from the user's files, read with BMW's measurement tables, or with a reading map from another
+/// owner's car, grouped and labelled in English. Read-only: nothing is changed on the car.
 /// </summary>
 public sealed class ReadingsViewModel : PageViewModel
 {
@@ -140,8 +146,10 @@ public sealed class ReadingsViewModel : PageViewModel
     private Task _refreshLoop = Task.CompletedTask;
     private CancellationTokenSource? _cts;
 
-    public ReadingsViewModel(SessionState session, AppSettings settings)
+    public ReadingsViewModel(SessionState session, AppSettings settings, IDialogService dialogs)
     {
+        Recorder = new MapRecorderViewModel(session, dialogs);
+        Recorder.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(MapRecorderViewModel.IsOpen)) RaiseShown(); };
         _session = session;
         _settings = settings;
         ReadAllCommand = new AsyncCommand(ReadAllAsync, () => _session.Readings is not null && _all.Count > 0 && !_loading && CanRead);
@@ -159,6 +167,19 @@ public sealed class ReadingsViewModel : PageViewModel
 
     public ObservableCollection<ReadingModuleViewModel> Modules { get; } = [];
     public ObservableCollection<ReadingGroupViewModel> Groups { get; } = [];
+
+    /// <summary>Records the engine computer for a new reading map, in place of the list while it's open.</summary>
+    public MapRecorderViewModel Recorder { get; }
+    public bool ShowsList => Available && !Recorder.IsOpen;
+    public bool ShowsUnavailable => !Available && !Recorder.IsOpen;
+    public bool ShowsModule => HasModule && !Recorder.IsOpen;
+
+    private void RaiseShown()
+    {
+        Raise(nameof(ShowsList));
+        Raise(nameof(ShowsUnavailable));
+        Raise(nameof(ShowsModule));
+    }
 
     public bool Available => _session.Readings is not null;
     public bool NotAvailable => _session.IsConnected && !Available;
@@ -178,8 +199,8 @@ public sealed class ReadingsViewModel : PageViewModel
     public string ModuleTitle => _module?.Name ?? "";
     public string VariantText => _module is null || _session.Readings?.VariantOf(_module.Ecu) is not { } v ? ""
         : _session.IsDemo ? Tr.Get("readings.demoValues")
-        : _session.Readings is Klemme15.Protocols.NativeReadings
-            ? Tr.F("readings.variantNative", v)
+        : _session.Readings is Klemme15.Protocols.MappedReadings native
+            ? native.HasTable(_module.Ecu) ? Tr.F("readings.variantNative", v) : Tr.F("readings.variantMap", v)
             : Tr.F("readings.variantEdiabas", v);
 
     public string Filter
@@ -258,6 +279,7 @@ public sealed class ReadingsViewModel : PageViewModel
     public void ShowModule(string ecuId, string? filter = null)
     {
         if (Modules.Count == 0) Reload();
+        Recorder.IsOpen = false;
         if (filter is not null) Filter = filter;
         if (Modules.FirstOrDefault(m => m.Ecu.Id == ecuId) is { } module && module != _module) Select(module);
     }
@@ -271,6 +293,7 @@ public sealed class ReadingsViewModel : PageViewModel
         Raise(nameof(NotAvailableText));
         Raise(nameof(NotConnected));
         Raise(nameof(HasModule));
+        RaiseShown();
     }
 
     private void RebuildModules()
@@ -307,6 +330,7 @@ public sealed class ReadingsViewModel : PageViewModel
         Groups.Clear();
         Error = null;
         Raise(nameof(HasModule));
+        Raise(nameof(ShowsModule));
         Raise(nameof(ModuleTitle));
         Raise(nameof(VariantText));
         if (module is null || _session.Readings is not { } readings) { IsLoading = false; return; }

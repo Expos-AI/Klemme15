@@ -34,6 +34,13 @@ public static class Links
     public static string ShareCodingMap(string title, string json) =>
         $"{Project}/issues/new?template=coding-map.yml&title={Uri.EscapeDataString(title)}&map={Uri.EscapeDataString(json)}";
 
+    /// <summary>
+    /// Opens a new issue for an engine recording (the form "engine-recording.yml", field "car"). Only what the owner sees
+    /// in the form goes in the link: the model, the engine computer's version and part number. Never a VIN.
+    /// </summary>
+    public static string ShareRecording(string car, string about, string? variant) =>
+        $"{Project}/issues/new?template=engine-recording.yml&title={Uri.EscapeDataString($"Engine recording: {car}{(variant is null ? "" : $", {variant}")}")}&car={Uri.EscapeDataString(about)}";
+
     /// <summary>Tips for the project through PayPal. Empty hides the buttons.</summary>
     public const string Coffee = "https://paypal.me/KindricC";
 

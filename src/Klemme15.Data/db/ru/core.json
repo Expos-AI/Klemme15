@@ -1283,7 +1283,6 @@
  "Pass what to decode: --recording <file.k15log> or --reply <hex>": "Укажите, что расшифровать: --recording <file.k15log> или --reply <hex>",
  "The recording has no reply these maps describe.": "В записи нет ответов, которые описывают эти карты.",
  "Reading maps need Klemme15's own connection (not --ediabas).": "Для карт показаний нужно собственное подключение Klemme15 (без --ediabas).",
- "No map in that file is for {0}{1}. It has: {2}": "В этом файле нет карты для {0}{1}. Есть для: {2}",
  "Community map: these values are only as good as the map. Pending field validation.": "Карта сообщества: эти значения точны настолько, насколько точна карта. Еще не подтверждено на реальных машинах.",
  "no reply": "нет ответа",
  "the module answered {0}, which isn't what the map describes": "блок ответил {0}, а карта описывает другое",
@@ -1555,5 +1554,12 @@
  "Tip: on a phone, \"Add to Home Screen\" makes this a full-screen app.": "Совет: на телефоне пункт «На экран „Домой“» превращает страницу в полноэкранное приложение.",
  "Loading Klemme15...": "Загрузка Klemme15...",
  "This page needs JavaScript. The raw values are here:": "Этой странице нужен JavaScript. Исходные значения здесь:",
- "Klemme15 live data": "Klemme15: текущие данные"
+ "Klemme15 live data": "Klemme15: текущие данные",
+ "The module stopped answering.": "Блок перестал отвечать.",
+ "Worked out on owners' cars (experimental)": "Найдено на машинах владельцев (экспериментально)",
+ "Engine speed (steps of 10)": "Обороты двигателя (с шагом 10)",
+ "Worked out from recordings of one car ({0}). Not confirmed on a second car yet, so compare it with the gauges.": "Определено по записям одной машины ({0}). На второй машине еще не подтверждено, поэтому сравните с приборами.",
+ "Not confirmed on a car yet, so compare it with the gauges.": "На машине еще не подтверждено, поэтому сравните с приборами.",
+ "No reading map is for {0}{1}. There are maps for: {2}": "Нет карты показаний для {0}{1}. Есть карты для: {2}",
+ "The recording ended early: {0}": "Запись закончилась раньше времени: {0}"
 }

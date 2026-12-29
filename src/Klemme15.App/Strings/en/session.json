@@ -20,5 +20,6 @@
   "session.busy.live": "live data",
   "session.busy.coding": "coding",
   "session.connecting": "Connecting...",
-  "session.busy.readings": "reading the values"
+  "session.busy.readings": "reading the values",
+  "session.busy.recorder": "the engine recording"
 }

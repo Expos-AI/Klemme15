@@ -37,6 +37,21 @@ public sealed class VehicleDatabase : IFaultCodeDatabase, IFaultCodeDetails, IFa
     /// <summary>Measurement tables from the optional full database download, used for native module readings.</summary>
     public IMeasurementTables? Measurements { get; set; }
 
+    private static readonly Lazy<IReadOnlyList<ReadingMap>> ShippedMaps = new(() =>
+    {
+        var assembly = Assembly.GetExecutingAssembly();
+        var maps = new List<ReadingMap>();
+        foreach (var name in assembly.GetManifestResourceNames().Where(n => n.StartsWith("Klemme15.ReadingMaps.", StringComparison.Ordinal)).Order(StringComparer.Ordinal))
+        {
+            using var reader = new StreamReader(assembly.GetManifestResourceStream(name)!);
+            maps.AddRange(Core.ReadingMaps.Load(reader.ReadToEnd()));
+        }
+        return maps;
+    });
+
+    /// <summary>The reading maps that ship with Klemme15 (docs/reading-maps), each for one module version.</summary>
+    public IReadOnlyList<ReadingMap> ReadingMaps { get; init; } = ShippedMaps.Value;
+
     /// <summary>Klemme15's troubleshooting guides (db/guides.json).</summary>
     public GuideLibrary Guides => _guides ??= GuideLibrary.Load();
 

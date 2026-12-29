@@ -20,5 +20,6 @@
   "session.busy.live": "текущие данные",
   "session.busy.coding": "кодирование",
   "session.connecting": "Подключение...",
-  "session.busy.readings": "чтение показаний"
+  "session.busy.readings": "чтение показаний",
+  "session.busy.recorder": "запись двигателя"
 }

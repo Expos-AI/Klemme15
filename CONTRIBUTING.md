@@ -23,6 +23,7 @@ Field validation on owners' cars is the most valuable contribution right now. Th
 - Checks and connector notes: how you tested a part or where you found a connector: [share a check](https://github.com/Expos-AI/Klemme15/issues/new?template=pin-note.yml).
 - A healthy baseline: car running well? On the Analyse page, **Share as a healthy baseline** prepares a log of a warm drive and opens the form; a workflow checks it and builds your engine's baseline ([how](docs/BASELINES.md#share-yours)).
 - Service captures: have BMW files and EDIABAS mode? After a service function works on your car, **Save what it sent** on the Service page and share the file in a Service capture issue. One capture per module version can let that function work without BMW files for everyone with the same module ([how](docs/CAPTURES.md)).
+- Engine recordings: press **Record for a new map** on the Readings page before a cold start and share the file ([how](docs/READING-MAPS.md)). You don't have to work anything out yourself.
 - Reading maps: worked out on your own car where a module keeps a value? A small JSON map lets Klemme15 show it without BMW files ([how](docs/READING-MAPS.md)). Read requests only, and never copied from BMW software or files.
 - Dash messages: if Klemme15 shows a dash message as unknown, tell us the text your dash showed.
 - Fault meanings: see [docs/CONTRIBUTING-DATA.md](docs/CONTRIBUTING-DATA.md). Never paste text from BMW software or documents.

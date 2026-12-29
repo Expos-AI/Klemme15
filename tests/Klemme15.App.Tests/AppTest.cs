@@ -82,7 +82,7 @@ public abstract class AppTest
 }
 
 /// <summary>A car that answers what the test tells it to, with nothing plugged in.</summary>
-public sealed class FakeCar : IDiagnosticBackend, IConnectionWatch
+public class FakeCar : IDiagnosticBackend, IConnectionWatch
 {
     public static readonly LiveParameter Rpm = new() { Id = "rpm", Name = "Engine speed", Unit = "rpm", Source = "obd:0C" };
     public static readonly LiveParameter Coolant = new() { Id = "coolant", Name = "Coolant", Unit = "°C", Source = "obd:05" };
@@ -128,7 +128,8 @@ public sealed class FakeDialogs : IDialogService
     public Task<string?> PickFolderAsync(string title) => Task.FromResult<string?>(null);
     public async Task<string?> OpenTextAsync(string title, string description, IReadOnlyList<string> patterns) => (await OpenTextFileAsync(title, description, patterns))?.Text;
     public Task<OpenedText?> OpenTextFileAsync(string title, string description, IReadOnlyList<string> patterns) => Task.FromResult(Opens);
-    public Task OpenUrlAsync(string url) => Task.CompletedTask;
+    public string? Opened { get; private set; }
+    public Task OpenUrlAsync(string url) { Opened = url; return Task.CompletedTask; }
     public Task ShowAboutAsync(string version) => Task.CompletedTask;
     public bool Answer { get; set; } = true;
     public int Questions { get; private set; }

@@ -109,6 +109,7 @@ public sealed class SessionState : ViewModelBase
         "Live data" => Tr.Get("session.busy.live"),
         "coding" => Tr.Get("session.busy.coding"),
         "Readings" => Tr.Get("session.busy.readings"),
+        MapRecorderViewModel.BusId => Tr.Get("session.busy.recorder"),
         "Ghost Hunter" => Tr.Get("session.busy.ghost"),
         var other => other,
     };
@@ -135,7 +136,7 @@ public sealed class SessionState : ViewModelBase
         "Reading the mileage" => "faults",
         "Live data" => "live",
         "coding" => "coding",
-        "Readings" => "readings",
+        "Readings" or MapRecorderViewModel.BusId => "readings",
         "Ghost Hunter" => "ghost",
         _ when what == Tr.Get("service.dueBusy") || what == Tr.Get("service.checkBusy") => "service",
         _ when what == Tr.Get("expert.busyName") => "expert",
@@ -240,7 +241,8 @@ public sealed class SessionState : ViewModelBase
             {
                 Raise(nameof(IsConnected));
                 Raise(nameof(SupportsJobs));
-                _demoReadings = null;
+                _demoReadings = _native = null;
+                _mapped = null;
                 Raise(nameof(Readings));
                 Raise(nameof(Measurements));
             }
@@ -330,10 +332,17 @@ public sealed class SessionState : ViewModelBase
     public IModuleReadings? Readings =>
         _backend as IModuleReadings
         ?? (_isDemo && _backend is not null ? _demoReadings ??= new Klemme15.Protocols.Simulation.DemoReadings(_model)
-        : _backend is IRawRequests raw && Database.Measurements is { } tables
-            ? _demoReadings ??= new Klemme15.Protocols.NativeReadings(raw, tables, VariantForReadings, Log)
-            : null);
-    private IModuleReadings? _demoReadings;
+        : Native is not null || Mapped is { } mapped && Vehicle?.Modules.Any(mapped.HasMap) == true ? Mapped : null);
+    private IModuleReadings? _demoReadings, _native;
+    private Klemme15.Protocols.MappedReadings? _mapped;
+
+    /// <summary>Values from the measurement tables the owner downloaded; null without them.</summary>
+    private IModuleReadings? Native => _backend is IRawRequests raw && Database.Measurements is { } tables
+        ? _native ??= new Klemme15.Protocols.NativeReadings(raw, tables, VariantForReadings, Log) : null;
+
+    /// <summary>The same, with the reading maps that ship with Klemme15 for the module versions this car is known to have.</summary>
+    private Klemme15.Protocols.MappedReadings? Mapped => _backend is IRawRequests raw
+        ? _mapped ??= new Klemme15.Protocols.MappedReadings(raw, Database.ReadingMaps, SettledVariant, () => Native) : null;
     private EcuIdentity? _engineIdentity;
 
     /// <summary>BMW measurement values by name (for guided tests): from the user's files, the demo, or the downloaded tables.</summary>
@@ -343,7 +352,7 @@ public sealed class SessionState : ViewModelBase
     /// </summary>
     public bool ObdValuesOnly => !IsDemo && Vehicle?.Cable == "KLine" && Backend is not IMeasurementReader;
 
-    public IMeasurementReader? Measurements => _backend as IMeasurementReader ?? Readings as IMeasurementReader;
+    public IMeasurementReader? Measurements => _backend as IMeasurementReader ?? (_isDemo ? Readings : Native) as IMeasurementReader;
 
     /// <summary>Engine values (rpm, coolant, voltage...) from the connected car, or null when there's no engine computer.</summary>
     public ISignalSource? EngineSignalSource()
@@ -357,11 +366,17 @@ public sealed class SessionState : ViewModelBase
     /// <summary>The module version to read native values for: from its part number when the quick test read it, else the engine.</summary>
     private string? VariantForReadings(EcuDefinition ecu)
     {
-        var identity = _lastScan?.Ecus.FirstOrDefault(e => e.Ecu.Id == ecu.Id)?.Identity
-                       ?? (ecu.IsEngine ? _engineIdentity : null);
-        return Klemme15.Data.OfficialLookup.ResolveVariant(Database.OfficialSources, ecu, identity, _model?.EngineCode,
+        return Klemme15.Data.OfficialLookup.ResolveVariant(Database.OfficialSources, ecu, IdentityOf(ecu), _model?.EngineCode,
             v => Database.Measurements?.Has(v) == true);
     }
+
+    /// <summary>What a module said about itself: in the quick test, or on connecting for the engine computer.</summary>
+    public EcuIdentity? IdentityOf(EcuDefinition ecu) =>
+        _lastScan?.Ecus.FirstOrDefault(e => e.Ecu.Id == ecu.Id)?.Identity ?? (ecu.IsEngine ? _engineIdentity : null);
+
+    /// <summary>The module's version when the module itself settled it, else null: a reading map needs to be sure.</summary>
+    public string? SettledVariant(EcuDefinition ecu) =>
+        OfficialLookup.ConfirmedVariant(Database.OfficialSources, ecu, IdentityOf(ecu), _model?.EngineCode);
 
     /// <summary>
     /// The module version a service function would run on: the name the module reported (EDIABAS mode), else the
@@ -403,7 +418,10 @@ public sealed class SessionState : ViewModelBase
 
     public void PublishScan(VehicleScanResult? scan)
     {
+        var had = Readings is not null;
         LastScan = scan;
+        // A module that settled its version just now can have a reading map where nothing could be read before.
+        if (Readings is not null != had) Raise(nameof(Readings));
         ScanUpdated?.Invoke();
     }
 
@@ -462,6 +480,8 @@ public sealed class SessionState : ViewModelBase
             // The cable came off meanwhile: there's no car to go on with, whatever the late answer said.
             if (!ReferenceEquals(_backend, backend)) throw new DiagnosticException(Tr.Get("session.cableLost"));
             _engineIdentity = identity;
+            // Which readings there are depends on the version it named.
+            Raise(nameof(Readings));
         }
         // A test that drove the water pump was cut off: send the switch-off again, once, and only to the same car model.
         if (!settings.Demo && settings.Replay is null && _interrupted is { StopAction: "pump" } cut && cut.Car == $"{vehicle.Id} {model?.Name}".Trim()

@@ -15,6 +15,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:l="using:Klemme15.App.Services"
              xmlns:vm="using:Klemme15.App.ViewModels"
+             xmlns:v="using:Klemme15.App.Views"
              x:Class="Klemme15.App.Views.ReadingsView"
              x:DataType="vm:ReadingsViewModel">
   <UserControl.Styles>
@@ -33,20 +34,24 @@
 
   <Grid ColumnDefinitions="280,*" Margin="36,26,36,0">
     <!-- Not connected / no module scripts available -->
-    <StackPanel Grid.ColumnSpan="2" Spacing="12" MaxWidth="720" HorizontalAlignment="Left" IsVisible="{Binding !Available}">
+    <StackPanel Grid.ColumnSpan="2" Spacing="12" MaxWidth="720" HorizontalAlignment="Left" IsVisible="{Binding ShowsUnavailable}">
       <TextBlock Classes="title" Text="{l:T readings.title}" />
       <TextBlock TextWrapping="Wrap" IsVisible="{Binding NotConnected}"
                  Text="{l:T readings.notConnected}" />
       <StackPanel Spacing="10" IsVisible="{Binding NotAvailable}">
         <TextBlock TextWrapping="Wrap" Text="{Binding NotAvailableText}" />
       </StackPanel>
+      <Button Content="{l:T readings.rec.open}" Command="{Binding Recorder.OpenCommand}" IsVisible="{Binding Recorder.IsOffered}"
+              ToolTip.Tip="{l:T readings.rec.openTip}" HorizontalAlignment="Left" />
     </StackPanel>
 
     <!-- Module list -->
-    <DockPanel Grid.Column="0" Margin="0,0,24,0" IsVisible="{Binding Available}">
+    <DockPanel Grid.Column="0" Margin="0,0,24,0" IsVisible="{Binding ShowsList}">
       <TextBlock DockPanel.Dock="Top" Classes="title" Text="{l:T readings.title}" Margin="0,0,0,14" />
       <TextBlock DockPanel.Dock="Top" Classes="muted" TextWrapping="Wrap" IsVisible="{Binding NoModules}" Margin="0,0,0,12"
                  Text="{l:T readings.noModules}" />
+      <Button DockPanel.Dock="Bottom" Content="{l:T readings.rec.open}" Command="{Binding Recorder.OpenCommand}" IsVisible="{Binding Recorder.IsOffered}"
+              ToolTip.Tip="{l:T readings.rec.openTip}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,10,0,24" />
       <ScrollViewer Classes="page">
         <ItemsControl ItemsSource="{Binding Modules}" Margin="0,0,0,24">
           <ItemsControl.ItemTemplate>
@@ -64,7 +69,7 @@
     </DockPanel>
 
     <!-- Readings of the selected module -->
-    <DockPanel Grid.Column="1" IsVisible="{Binding HasModule}">
+    <DockPanel Grid.Column="1" IsVisible="{Binding ShowsModule}">
       <StackPanel DockPanel.Dock="Top" Spacing="10" Margin="0,4,0,14">
         <TextBlock Classes="section" Text="{Binding ModuleTitle}" />
         <TextBlock Classes="muted small" Text="{Binding VariantText}" />
@@ -105,6 +110,7 @@
                             <StackPanel Spacing="2" ToolTip.Tip="{Binding Tooltip}">
                               <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
                               <TextBlock Classes="mono muted small" Text="{Binding Job}" />
+                              <TextBlock Classes="muted small" Text="{Binding Note}" IsVisible="{Binding HasNote}" TextWrapping="Wrap" />
                             </StackPanel>
                           </DockPanel>
                           <SelectableTextBlock Classes="error small" Text="{Binding Error}" IsVisible="{Binding HasError}" TextWrapping="Wrap" />
@@ -132,5 +138,8 @@
         </ItemsControl>
       </ScrollViewer>
     </DockPanel>
+
+    <!-- Recording the engine computer for a new reading map, in place of the lists -->
+    <v:MapRecorderView Grid.ColumnSpan="2" DataContext="{Binding Recorder}" IsVisible="{Binding IsOpen}" />
   </Grid>
 </UserControl>

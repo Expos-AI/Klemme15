@@ -20,5 +20,6 @@
   "session.busy.live": "das Lesen der Live-Daten",
   "session.busy.coding": "die Codierung",
   "session.connecting": "Verbindung wird aufgebaut...",
-  "session.busy.readings": "das Lesen der Messwerte"
+  "session.busy.readings": "das Lesen der Messwerte",
+  "session.busy.recorder": "die Motoraufzeichnung"
 }

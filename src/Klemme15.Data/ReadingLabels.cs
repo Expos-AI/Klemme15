@@ -43,7 +43,24 @@ public static class ReadingLabels
 
     public static string OtherGroup { get; } = CoreText.Key("Other readings");
 
-    public static IReadOnlyList<string> GroupOrder { get; } = [.. Groups.Select(g => g.Group), OtherGroup];
+    /// <summary>Values from a reading map get a group of their own, first: they come from owners' cars, not from BMW's tables.</summary>
+    public static string MapGroup { get; } = CoreText.Key("Worked out on owners' cars (experimental)");
+
+    /// <summary>Names used in the maps that ship with Klemme15, so each has a translation.</summary>
+    public static IReadOnlyList<string> MapNames { get; } =
+        [CoreText.Key("Coolant temperature"), CoreText.Key("Engine speed"), CoreText.Key("Engine speed (steps of 10)")];
+
+    public static IReadOnlyList<string> GroupOrder { get; } = [MapGroup, .. Groups.Select(g => g.Group), OtherGroup];
+
+    public static string GroupOf(ModuleReading reading) => reading.Map is null ? GroupOf(reading.Job, reading.Comment) : MapGroup;
+    public static string JobTitle(ModuleReading reading) => reading.Map is { } map ? CoreText.T(map.Name) : JobTitle(reading.Job, reading.Comment);
+    public static string ResultLabel(ReadingValue value) => value.Map is { } map ? CoreText.T(map.Name) : ResultLabel(value.Name, value.Comment);
+
+    /// <summary>Where a mapped value comes from, for the line under its name. Null for BMW's own readings.</summary>
+    public static string? MapNote(MapField? map) => map is null ? null
+        : map.ConfirmedOn is { Length: > 0 } car
+            ? CoreText.F($"Worked out from recordings of one car ({car}). Not confirmed on a second car yet, so compare it with the gauges.")
+            : CoreText.T("Not confirmed on a car yet, so compare it with the gauges.");
 
     public static string GroupOf(string job, string? comment)
     {

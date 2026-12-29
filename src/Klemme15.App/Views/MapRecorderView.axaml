@@ -1,0 +1,69 @@
+<!--
+  Klemme15: open-source BMW diagnostics
+  Copyright (C) 2026 Kindric Castro
+
+  This program is free software: you can redistribute it and/or modify it under the terms of the GNU General
+  Public License as published by the Free Software Foundation, either version 3 of the License, or (at your
+  option) any later version. This program is distributed in the hope that it will be useful, but WITHOUT ANY
+  WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+  General Public License for more details. You should have received a copy of the GNU General Public License
+  along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Klemme15.App.Services"
+             xmlns:vm="using:Klemme15.App.ViewModels"
+             x:Class="Klemme15.App.Views.MapRecorderView"
+             x:DataType="vm:MapRecorderViewModel">
+  <ScrollViewer Classes="page">
+    <StackPanel Spacing="14" MaxWidth="720" HorizontalAlignment="Left" Margin="0,0,12,32">
+      <Button Classes="quiet" Content="{l:T readings.rec.back}" Command="{Binding CloseCommand}" HorizontalAlignment="Left" Padding="0" />
+      <TextBlock Classes="title" Text="{l:T readings.rec.title}" TextWrapping="Wrap" />
+      <TextBlock Text="{l:T readings.rec.intro}" TextWrapping="Wrap" />
+
+      <!-- A cold start can't be repeated today: one that was never saved is offered back -->
+      <Border BorderBrush="{DynamicResource AmberBrush}" BorderThickness="3,0,0,0" Padding="12,2,0,2" IsVisible="{Binding HasLeftover}">
+        <StackPanel Spacing="6">
+          <TextBlock Text="{Binding LeftoverText}" TextWrapping="Wrap" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="{l:T readings.rec.saveLeftover}" Command="{Binding SaveLeftoverCommand}" />
+            <Button Classes="quiet" Content="{l:T readings.rec.deleteLeftover}" Command="{Binding DeleteLeftoverCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <Border BorderBrush="{DynamicResource AmberBrush}" BorderThickness="3,0,0,0" Padding="12,2,0,2" IsVisible="{Binding IsUnavailable}">
+        <TextBlock Text="{Binding Unavailable}" TextWrapping="Wrap" />
+      </Border>
+
+      <StackPanel Spacing="14" IsVisible="{Binding IsAvailable}">
+        <StackPanel Spacing="6">
+          <TextBlock Text="{l:T readings.rec.step1}" TextWrapping="Wrap" />
+          <TextBlock Text="{l:T readings.rec.step2}" TextWrapping="Wrap" />
+          <TextBlock Text="{l:T readings.rec.step3}" TextWrapping="Wrap" />
+          <TextBlock Text="{l:T readings.rec.step4}" TextWrapping="Wrap" />
+        </StackPanel>
+        <TextBlock Classes="muted small" Text="{l:T readings.rec.safe}" TextWrapping="Wrap" />
+        <Border BorderBrush="{DynamicResource LitBrush}" BorderThickness="3,0,0,0" Padding="12,2,0,2" IsVisible="{Binding IsDemo}">
+          <TextBlock Text="{l:T readings.rec.demo}" TextWrapping="Wrap" />
+        </Border>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button Classes="primary" Content="{l:T readings.rec.start}" Command="{Binding StartCommand}" IsVisible="{Binding !IsRunning}" />
+          <Button Content="{l:T readings.rec.stop}" Command="{Binding StopCommand}" IsVisible="{Binding IsRunning}" />
+        </StackPanel>
+      </StackPanel>
+
+      <ProgressBar Value="{Binding Progress, Mode=OneWay}" Maximum="100" Height="6" IsVisible="{Binding IsRunning}" />
+      <TextBlock Text="{Binding Now}" FontWeight="SemiBold" IsVisible="{Binding IsRecording}" TextWrapping="Wrap" />
+      <SelectableTextBlock Text="{Binding Summary}" IsVisible="{Binding IsDone}" TextWrapping="Wrap" />
+      <TextBlock Foreground="{DynamicResource AmberBrush}" Text="{Binding Hint}" IsVisible="{Binding HasHint}" TextWrapping="Wrap" />
+      <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasRecording}">
+        <Button Classes="primary" Content="{l:T readings.rec.share}" Command="{Binding ShareCommand}" IsVisible="{Binding CanShare}" />
+        <Button Content="{l:T readings.rec.save}" Command="{Binding SaveCommand}" />
+      </StackPanel>
+      <TextBlock Classes="muted small" Text="{Binding Status}" TextWrapping="Wrap" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

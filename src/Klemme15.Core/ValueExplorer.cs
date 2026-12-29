@@ -45,6 +45,27 @@ public static class ValueExplorer
     public static async Task<byte[]?> AskAsync(byte localId, Func<byte[], Task<byte[]?>> ask) =>
         await ask([ReadByLocalId, localId]) ?? await ask([ReadByLocalId, localId]);
 
+    /// <summary>
+    /// Whether a reply spells out a VIN: 17 characters in a row that a VIN can hold with a digit among them, or this
+    /// car's own number, whole or its last 7. Recordings are made to be shared, so such a reply is never kept.
+    /// </summary>
+    public static bool HoldsVin(byte[]? reply, string? vin = null)
+    {
+        if (reply is null) return false;
+        var run = 0;
+        var digit = false;
+        foreach (var b in reply)
+        {
+            if (b is >= (byte)'0' and <= (byte)'9' or >= (byte)'A' and <= (byte)'Z' && b is not ((byte)'I' or (byte)'O' or (byte)'Q'))
+            {
+                digit |= b <= (byte)'9';
+                if (++run >= 17 && digit) return true;
+            }
+            else { run = 0; digit = false; }
+        }
+        return vin is { Length: >= 7 } && reply.AsSpan().IndexOf(System.Text.Encoding.ASCII.GetBytes(vin[^7..].ToUpperInvariant())) >= 0;
+    }
+
     /// <summary>The share of expected answers (0 to 1) that never came during the recording.</summary>
     public static double Unanswered(IReadOnlyList<ExploreSample> samples, int identifiers) =>
         samples.Count == 0 || identifiers == 0 ? 0 : 1 - samples.Sum(s => s.Replies.Count) / (double)(samples.Count * identifiers);

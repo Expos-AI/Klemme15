@@ -20,5 +20,6 @@
   "session.busy.live": "четенето на данни в реално време",
   "session.busy.coding": "кодирането",
   "session.connecting": "Свързване...",
-  "session.busy.readings": "четенето на показанията"
+  "session.busy.readings": "четенето на показанията",
+  "session.busy.recorder": "записът на двигателя"
 }

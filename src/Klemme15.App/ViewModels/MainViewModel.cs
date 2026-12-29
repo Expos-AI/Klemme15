@@ -44,7 +44,7 @@ public sealed class MainViewModel : ViewModelBase
             "Metric" => UnitSystem.Metric,
             _ => DisplayUnits.ForRegion(Tr.ComputerRegion),
         };
-        Readings = new ReadingsViewModel(Session, settings);
+        Readings = new ReadingsViewModel(Session, settings, dialogs);
         Faults.FaultData = Garage;
         Faults.OpenReadings = ecu =>
         {
@@ -500,6 +500,7 @@ public sealed class MainViewModel : ViewModelBase
         Ghost.StopWatching();
         Live.Stop();
         Readings.OnHidden();
+        Readings.Recorder.Stop();
         Tests.OnHidden();
         Settings.Save();
         _ = Session.DisconnectAsync();

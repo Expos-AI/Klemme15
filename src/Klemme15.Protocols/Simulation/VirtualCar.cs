@@ -249,6 +249,15 @@ public sealed class VirtualCar : ITransport
                     body.AddRange([(byte)(id >> 8), (byte)id, (byte)(km / 8 >> 8), (byte)(km / 8)]);
                 return [.. body];
             }
+            // Four made-up blocks, so a recording for a reading map can be tried without a car. Not any real module's layout.
+            case 0x21 when req.Length == 2 && ecu.IsEngine && req[1] is >= 0x10 and <= 0x13 && ObdMode01(0x05) is { } warm && ObdMode01(0x0C) is { } speed:
+                return req[1] switch
+                {
+                    0x10 => [0x61, 0x10, speed[2], speed[3]],
+                    0x11 => [0x61, 0x11, warm[2]],
+                    0x12 => [0x61, 0x12, 0x00, 0x2A],
+                    _ => [0x61, 0x13, (byte)(20 + warm[2] / 2)],
+                };
             case 0x2E when req.Length > 3 && req[1] is >= 0x30 and <= 0x3E:
             {
                 var id = (ushort)(req[1] << 8 | req[2]);

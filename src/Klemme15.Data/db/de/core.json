@@ -1283,7 +1283,6 @@
  "Pass what to decode: --recording <file.k15log> or --reply <hex>": "Geben Sie an, was dekodiert werden soll: --recording <file.k15log> oder --reply <hex>",
  "The recording has no reply these maps describe.": "Die Aufzeichnung enthält keine Antwort, die diese Maps beschreiben.",
  "Reading maps need Klemme15's own connection (not --ediabas).": "Messwert-Maps brauchen die eigene Verbindung von Klemme15 (ohne --ediabas).",
- "No map in that file is for {0}{1}. It has: {2}": "Keine Map in dieser Datei ist für {0}{1}. Enthalten sind: {2}",
  "Community map: these values are only as good as the map. Pending field validation.": "Map aus der Community: Diese Werte sind nur so gut wie die Map. Noch nicht am echten Auto bestätigt.",
  "no reply": "keine Antwort",
  "the module answered {0}, which isn't what the map describes": "das Steuergerät hat {0} geantwortet, und das beschreibt die Map nicht",
@@ -1555,5 +1554,12 @@
  "Tip: on a phone, \"Add to Home Screen\" makes this a full-screen app.": "Tipp: Auf dem Handy macht „Zum Home-Bildschirm“ daraus eine App im Vollbild.",
  "Loading Klemme15...": "Klemme15 wird geladen...",
  "This page needs JavaScript. The raw values are here:": "Diese Seite braucht JavaScript. Die Rohwerte finden Sie hier:",
- "Klemme15 live data": "Klemme15 Live-Daten"
+ "Klemme15 live data": "Klemme15 Live-Daten",
+ "The module stopped answering.": "Das Steuergerät antwortet nicht mehr.",
+ "Worked out on owners' cars (experimental)": "An Autos von Besitzern herausgefunden (experimentell)",
+ "Engine speed (steps of 10)": "Motordrehzahl (in 10er-Schritten)",
+ "Worked out from recordings of one car ({0}). Not confirmed on a second car yet, so compare it with the gauges.": "Aus Aufzeichnungen eines Autos ermittelt ({0}). Noch nicht an einem zweiten Auto bestätigt, vergleichen Sie den Wert also mit den Anzeigen.",
+ "Not confirmed on a car yet, so compare it with the gauges.": "Noch nicht am Auto bestätigt, vergleichen Sie den Wert also mit den Anzeigen.",
+ "No reading map is for {0}{1}. There are maps for: {2}": "Keine Messwert-Map ist für {0}{1}. Es gibt Maps für: {2}",
+ "The recording ended early: {0}": "Die Aufzeichnung endete vorzeitig: {0}"
 }
