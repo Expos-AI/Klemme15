@@ -1,0 +1,38 @@
+{
+  "id": "settings",
+  "chapter": "Getting started",
+  "title": "Units, language and theme",
+  "summary": "Make it easy to read, also in the sun.",
+  "note": "Demo car, made-up values",
+  "seconds": 36.6,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Units and language are at the bottom of the car list in the Garage."
+    },
+    {
+      "at": 8.5,
+      "text": "Pick miles and °F, or km and °C."
+    },
+    {
+      "at": 12.7,
+      "text": "Pick a language: English, German, Bulgarian or Russian. Klemme15 changes over when it restarts."
+    },
+    {
+      "at": 18.8,
+      "text": "The half-circle at the bottom left changes the theme. One click for light."
+    },
+    {
+      "at": 24.6,
+      "text": "Another for garage mode: high contrast, for reading a laptop in daylight."
+    },
+    {
+      "at": 30,
+      "text": "And another for dark again."
+    },
+    {
+      "at": 33.2,
+      "text": "Everything is remembered for next time."
+    }
+  ]
+}

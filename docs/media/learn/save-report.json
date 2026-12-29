@@ -1,0 +1,26 @@
+{
+  "id": "save-report",
+  "chapter": "Finding out what's wrong",
+  "title": "Save a report",
+  "summary": "A page to print or keep, or text for a forum.",
+  "note": "Demo car, made-up values",
+  "seconds": 24.3,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "After a quick test, the Vehicle page can save a report."
+    },
+    {
+      "at": 7.5,
+      "text": "HTML opens in any browser and prints well."
+    },
+    {
+      "at": 12.1,
+      "text": "Markdown is plain text with headings. JSON is for other programs."
+    },
+    {
+      "at": 17.2,
+      "text": "Copy for a forum post copies a short summary without the VIN. Paste it into your post."
+    }
+  ]
+}

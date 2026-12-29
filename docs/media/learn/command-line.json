@@ -1,0 +1,34 @@
+{
+  "id": "command-line",
+  "chapter": "Command line and phone dashboard",
+  "title": "First steps on the command line",
+  "summary": "The same tests without the window.",
+  "note": "Real output, demo car",
+  "seconds": 46.8,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "The klemme15 command is in the cli folder of every download. Try it on a demo car first."
+    },
+    {
+      "at": 9.8,
+      "text": "scan is the quick test. Name the car after it, as shown here."
+    },
+    {
+      "at": 16.5,
+      "text": "With a real car, leave out demo and name the cable's port instead."
+    },
+    {
+      "at": 22.3,
+      "text": "test runs a guided test. This one checks the idle, and ends with the same verdict as the app."
+    },
+    {
+      "at": 37.3,
+      "text": "Every command and option is in the help."
+    },
+    {
+      "at": 41.4,
+      "text": "A command you mistype stops there. Nothing is sent to the car."
+    }
+  ]
+}

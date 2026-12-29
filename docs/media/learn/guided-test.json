@@ -1,0 +1,34 @@
+{
+  "id": "guided-test",
+  "chapter": "Testing before you buy parts",
+  "title": "Run a guided test",
+  "summary": "It says what to do and ends with a verdict.",
+  "note": "Demo car, made-up values",
+  "seconds": 43.9,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Pick a test on the left. This one checks a rough idle and the air conditioning."
+    },
+    {
+      "at": 9.2,
+      "text": "Read what it needs before you start: warm engine, in P or neutral, handbrake on."
+    },
+    {
+      "at": 15.6,
+      "text": "Run the engine outside or somewhere well ventilated. Press Start."
+    },
+    {
+      "at": 20.4,
+      "text": "Do what it says, and watch the graph. This part is sped up."
+    },
+    {
+      "at": 29,
+      "text": "At the end it says what it found and where to look."
+    },
+    {
+      "at": 34.5,
+      "text": "It also says if the test has been confirmed on a car like yours. If not, check another way before you buy a part."
+    }
+  ]
+}

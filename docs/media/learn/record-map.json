@@ -1,0 +1,34 @@
+{
+  "id": "record-map",
+  "chapter": "Readings and live data",
+  "title": "Record your engine computer",
+  "summary": "Help Klemme15 learn more values.",
+  "note": "Demo car, made-up values",
+  "seconds": 46.7,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "This records what your engine computer answers as it warms up, so its values can be found for everyone."
+    },
+    {
+      "at": 10.2,
+      "text": "On the Readings page of a D-CAN car, press Record for a new map."
+    },
+    {
+      "at": 16.3,
+      "text": "Start with a cold engine, outside or somewhere well ventilated. Ignition on, engine off."
+    },
+    {
+      "at": 22.4,
+      "text": "Press Start recording. It only sends read requests."
+    },
+    {
+      "at": 26.6,
+      "text": "When it says it's recording, start the engine and let it idle for 15 minutes. Stay with the car. The demo takes a few seconds."
+    },
+    {
+      "at": 36.3,
+      "text": "Save the file, or share it on GitHub. With a real car there's a button for that. An answer that spells out the VIN is left out."
+    }
+  ]
+}

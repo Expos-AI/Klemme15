@@ -1,0 +1,30 @@
+{
+  "id": "car-map",
+  "chapter": "Finding out what's wrong",
+  "title": "Find a module on the drawing",
+  "summary": "What the dots mean, and what each module said.",
+  "note": "Demo car, made-up values",
+  "seconds": 29.4,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Each dot is a module, about where it sits in the car. The legend explains the colours."
+    },
+    {
+      "at": 9.5,
+      "text": "Click a dot to see that module."
+    },
+    {
+      "at": 13.3,
+      "text": "Its address, part number and faults show on the right."
+    },
+    {
+      "at": 18.1,
+      "text": "Some dots mark the part a fault points to. Click one to see that fault."
+    },
+    {
+      "at": 24.6,
+      "text": "Press All faults to go back to the whole list."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "healthy-baseline",
+  "chapter": "Looking at a recording",
+  "title": "Compare with a healthy engine",
+  "summary": "See where your engine leaves the normal range.",
+  "note": "Made-up drive",
+  "seconds": 31.4,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Open a recording that has engine speed and fuel trims in it."
+    },
+    {
+      "at": 7.9,
+      "text": "Under Compare with a healthy baseline, pick one that fits your engine."
+    },
+    {
+      "at": 13.3,
+      "text": "The band is the healthy range. The dots are your engine."
+    },
+    {
+      "at": 18.5,
+      "text": "Here the dots are above the band at idle and inside it higher up. That's typical of a small vacuum leak."
+    },
+    {
+      "at": 26.9,
+      "text": "The line of text says the same in words."
+    }
+  ]
+}

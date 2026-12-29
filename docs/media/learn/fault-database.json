@@ -1,0 +1,34 @@
+{
+  "id": "fault-database",
+  "chapter": "Getting started",
+  "title": "Get BMW's own fault texts",
+  "summary": "A free, optional download.",
+  "note": "Nothing is downloaded in this video",
+  "seconds": 35.2,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Klemme15 has its own explanations. This adds BMW's own text for your exact modules."
+    },
+    {
+      "at": 8.5,
+      "text": "In the Garage, press Download fault database."
+    },
+    {
+      "at": 12.3,
+      "text": "Read where the data comes from. It's a separate free project, not part of Klemme15."
+    },
+    {
+      "at": 18.8,
+      "text": "Press Download it. It's downloaded once and works offline after that."
+    },
+    {
+      "at": 23.9,
+      "text": "Then run the quick test again to see the new texts."
+    },
+    {
+      "at": 29.1,
+      "text": "Add engine readings is a separate download. It adds engine values on newer cars."
+    }
+  ]
+}

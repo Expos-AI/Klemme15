@@ -1,0 +1,34 @@
+{
+  "id": "teach-coding",
+  "chapter": "Coding comfort options",
+  "title": "Teach it an option",
+  "summary": "Klemme15 watches what another tool changes.",
+  "note": "Demo car, made-up values",
+  "seconds": 41,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Use another coding tool already? Klemme15 can learn an option from it."
+    },
+    {
+      "at": 7.9,
+      "text": "Pick the option you're going to change, and if you'll switch it on or off."
+    },
+    {
+      "at": 14.3,
+      "text": "Press Read before."
+    },
+    {
+      "at": 18.3,
+      "text": "Disconnect, change only that one option with your other tool, then connect again."
+    },
+    {
+      "at": 24.1,
+      "text": "Press Read after. Klemme15 compares the two readings and finds the bits that changed. Nothing changed on the demo car, and it says so."
+    },
+    {
+      "at": 33.5,
+      "text": "When it found the change, press Save. The option works here from then on, on this exact module."
+    }
+  ]
+}

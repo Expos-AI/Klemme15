@@ -1,0 +1,30 @@
+{
+  "id": "formulas",
+  "chapter": "Readings and live data",
+  "title": "Work out your own value",
+  "summary": "Boost, air-fuel ratio or anything you can write.",
+  "note": "Demo car, made-up values",
+  "seconds": 30.9,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "A formula works out a value from others, and it's graphed and recorded like the rest."
+    },
+    {
+      "at": 9.2,
+      "text": "Give it a name and a unit."
+    },
+    {
+      "at": 13.9,
+      "text": "Write the formula. Put each value's name in braces, exactly as the page shows it."
+    },
+    {
+      "at": 20.3,
+      "text": "Press Add formula."
+    },
+    {
+      "at": 22.8,
+      "text": "Press Start, and it updates with the others. Values are always in the car's own units, like °C and kPa."
+    }
+  ]
+}

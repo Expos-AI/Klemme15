@@ -1,0 +1,38 @@
+{
+  "id": "service-run",
+  "chapter": "Service functions",
+  "title": "Run a service function",
+  "summary": "Check, confirm, run and follow up.",
+  "note": "Demo car, made-up values",
+  "seconds": 38,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Pick the function. This one registers a new battery."
+    },
+    {
+      "at": 6.9,
+      "text": "A function marked experimental needs the switch at the bottom left. Turn it on."
+    },
+    {
+      "at": 13,
+      "text": "Connect a battery charger if you can. Then press Check the car."
+    },
+    {
+      "at": 18.5,
+      "text": "Fix anything marked NO. Then tick each box, but only when it's true."
+    },
+    {
+      "at": 24.3,
+      "text": "Press Run. Don't touch the key or the cable until it's done."
+    },
+    {
+      "at": 29.7,
+      "text": "The module's answer shows here. If it refuses, Klemme15 says why."
+    },
+    {
+      "at": 34.8,
+      "text": "Follow the steps under Afterwards."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "no-start",
+  "chapter": "Testing before you buy parts",
+  "title": "When it won't start",
+  "summary": "Watch the battery and engine while you crank.",
+  "note": "Demo car, made-up values",
+  "seconds": 28.7,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Ignition on. Pick Why won't it start? on the Tests page."
+    },
+    {
+      "at": 7.5,
+      "text": "Press Start. This test only reads."
+    },
+    {
+      "at": 11,
+      "text": "When it asks, turn the key to start, or press the button with the brake."
+    },
+    {
+      "at": 17.5,
+      "text": "It checks the battery while cranking, the engine speed signal and the faults that can stop a start."
+    },
+    {
+      "at": 24.9,
+      "text": "The verdict says where to look next."
+    }
+  ]
+}

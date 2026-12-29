@@ -1,0 +1,34 @@
+{
+  "id": "own-rule",
+  "chapter": "Problems that come and go",
+  "title": "Make your own rule",
+  "summary": "Say exactly what to watch for.",
+  "note": "Demo car, made-up values",
+  "seconds": 35.8,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Scroll down on the Ghost Hunter page to Make your own rule."
+    },
+    {
+      "at": 7.9,
+      "text": "Give it a name. Or start from a template and change the numbers."
+    },
+    {
+      "at": 13.7,
+      "text": "Pick the value, and above or below. This one is engine speed, above."
+    },
+    {
+      "at": 19.5,
+      "text": "Type the number, and for how many seconds it has to last."
+    },
+    {
+      "at": 24.9,
+      "text": "Add a condition if more than one thing has to happen at once."
+    },
+    {
+      "at": 30.7,
+      "text": "Press Save rule. It's in the list, ready to watch for."
+    }
+  ]
+}

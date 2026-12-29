@@ -1,0 +1,30 @@
+{
+  "id": "add-value",
+  "chapter": "Readings and live data",
+  "title": "Add any value",
+  "summary": "Knock, VANOS, oil temperature and the rest.",
+  "note": "Demo car, made-up values",
+  "seconds": 31.2,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "The engine computer knows far more than the standard values. Type what you're after."
+    },
+    {
+      "at": 8.5,
+      "text": "Press Add next to the one you want."
+    },
+    {
+      "at": 12.7,
+      "text": "It joins the others, already ticked. Press Start to see it move."
+    },
+    {
+      "at": 18.3,
+      "text": "It stays for next time. Press Remove to take it off."
+    },
+    {
+      "at": 23.5,
+      "text": "On a real D-CAN car, press Add engine readings in the Garage once, so Klemme15 knows what yours offers."
+    }
+  ]
+}

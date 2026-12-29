@@ -1,0 +1,34 @@
+{
+  "id": "coding-restore",
+  "chapter": "Coding comfort options",
+  "title": "Compare and restore coding",
+  "summary": "See what changed and put it back.",
+  "note": "Demo car, made-up values",
+  "seconds": 36.8,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Pick the module. Its backups are listed under Back up."
+    },
+    {
+      "at": 7.2,
+      "text": "Compare with car shows what's different now."
+    },
+    {
+      "at": 11,
+      "text": "Restore puts the backup back. It's experimental, so it needs experimental functions switched on, on the Service page."
+    },
+    {
+      "at": 18.5,
+      "text": "Keep the battery above 12.5 V with a charger. The FRM3 footwell module needs 13.0 V."
+    },
+    {
+      "at": 25.2,
+      "text": "Klemme15 saves another backup first, writes, then reads everything back to check it."
+    },
+    {
+      "at": 31,
+      "text": "Restore from a file does the same with a backup saved somewhere else."
+    }
+  ]
+}

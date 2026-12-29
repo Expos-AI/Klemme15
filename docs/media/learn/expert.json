@@ -1,0 +1,38 @@
+{
+  "id": "expert",
+  "chapter": "Used cars and special cases",
+  "title": "Run a BMW job yourself",
+  "summary": "The Expert page, for people who know the job names.",
+  "note": "Greyed out here: it needs your own BMW files",
+  "seconds": 42.6,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Open Expert in the sidebar."
+    },
+    {
+      "at": 5.6,
+      "text": "This page runs any BMW job by name. On a real car it needs your own BMW files."
+    },
+    {
+      "at": 13,
+      "text": "Type the module's file, like D_0012 for the engine computer, and press List jobs."
+    },
+    {
+      "at": 19.1,
+      "text": "Pick a job, add arguments if it needs them, and press Run job."
+    },
+    {
+      "at": 24.9,
+      "text": "The results are listed below. Add to Live data graphs a number from them."
+    },
+    {
+      "at": 31,
+      "text": "A job that changes something asks first. Flashing, keys and mileage changes are never run."
+    },
+    {
+      "at": 37.5,
+      "text": "If you don't know what a job does, don't run it."
+    }
+  ]
+}

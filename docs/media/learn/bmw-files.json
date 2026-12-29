@@ -1,0 +1,34 @@
+{
+  "id": "bmw-files",
+  "chapter": "Getting started",
+  "title": "Use your own BMW files",
+  "summary": "EDIABAS mode, for owners who have ISTA or INPA.",
+  "note": "Nothing is connected in this video",
+  "seconds": 37.2,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "This is optional. If you have ISTA, INPA or EDIABAS, Klemme15 can use its files. It never includes them."
+    },
+    {
+      "at": 10.2,
+      "text": "On Windows it looks for them by itself. On a Mac or Linux, copy the Ecu folder over first."
+    },
+    {
+      "at": 17.9,
+      "text": "Tick Use my own BMW files."
+    },
+    {
+      "at": 21.4,
+      "text": "If it didn't find them, press Browse and pick the Ecu folder, the one with the .prg files."
+    },
+    {
+      "at": 28.9,
+      "text": "Then connect as usual."
+    },
+    {
+      "at": 31.7,
+      "text": "This gives you every module's readings and most of the service functions."
+    }
+  ]
+}

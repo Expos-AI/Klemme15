@@ -1,0 +1,38 @@
+{
+  "id": "wideband",
+  "chapter": "Readings and live data",
+  "title": "Log a wideband",
+  "summary": "An AEM or Spartan controller on the same timeline.",
+  "note": "No wideband is connected in this video",
+  "seconds": 41.6,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "A wideband controller plugs into its own USB or serial port, not into the car's cable."
+    },
+    {
+      "at": 9.2,
+      "text": "Open Presets, formulas and a wideband on the Live data page."
+    },
+    {
+      "at": 14.3,
+      "text": "Pick the wideband's port. Press Refresh if it isn't listed."
+    },
+    {
+      "at": 19.1,
+      "text": "AEM X-Series gauges work with the settings as they are."
+    },
+    {
+      "at": 23.9,
+      "text": "For a 14Point7 Spartan 3, type G in the Send first box."
+    },
+    {
+      "at": 29.4,
+      "text": "Press Connect wideband. Lambda and air-fuel ratio join the values, ticked."
+    },
+    {
+      "at": 34.5,
+      "text": "This hasn't been tried with a real controller yet. If you do, tell us how it went."
+    }
+  ]
+}

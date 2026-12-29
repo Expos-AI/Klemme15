@@ -1,0 +1,30 @@
+{
+  "id": "service-find",
+  "chapter": "Service functions",
+  "title": "Find a service function",
+  "summary": "Search 78 functions and read what one does.",
+  "note": "Demo car, made-up values",
+  "seconds": 30.4,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "The Service page has 78 functions: resets, calibrations, learning and part tests."
+    },
+    {
+      "at": 7.9,
+      "text": "Search for what you're doing."
+    },
+    {
+      "at": 11,
+      "text": "Click one to read what it does and when to use it."
+    },
+    {
+      "at": 16.5,
+      "text": "Before you start lists what has to be true first. Read it all."
+    },
+    {
+      "at": 22.3,
+      "text": "Only my car hides what doesn't fit yours. Untick it to see everything, with the reason a function isn't available."
+    }
+  ]
+}

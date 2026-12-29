@@ -1,0 +1,30 @@
+{
+  "id": "symptom",
+  "chapter": "Testing before you buy parts",
+  "title": "Start from a symptom",
+  "summary": "No code? Start with what the car does.",
+  "note": "Demo car, made-up values",
+  "seconds": 26,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Open Tests in the sidebar."
+    },
+    {
+      "at": 5.6,
+      "text": "On the Tests page, pick what the car does. Here: rough idle."
+    },
+    {
+      "at": 11,
+      "text": "If the car stored faults that fit, they come first."
+    },
+    {
+      "at": 15.8,
+      "text": "Then what to do, in order, with the cheap and easy checks first."
+    },
+    {
+      "at": 21.6,
+      "text": "The button on each step opens it for you."
+    }
+  ]
+}

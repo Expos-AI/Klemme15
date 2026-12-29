@@ -1,0 +1,34 @@
+{
+  "id": "coding-backup",
+  "chapter": "Coding comfort options",
+  "title": "Back up a module's coding",
+  "summary": "Do this before any coding tool touches the car.",
+  "note": "Demo car, made-up values",
+  "seconds": 34.5,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Open Coding in the sidebar."
+    },
+    {
+      "at": 5.6,
+      "text": "Coding is on D-CAN cars. Pick the module on the left. This is the footwell module."
+    },
+    {
+      "at": 12.3,
+      "text": "Press Back up now. It reads the coding and changes nothing."
+    },
+    {
+      "at": 17.5,
+      "text": "The backup is listed with its date and kept on your computer."
+    },
+    {
+      "at": 22.9,
+      "text": "Do this for each module before you use any coding tool, not only Klemme15."
+    },
+    {
+      "at": 29.1,
+      "text": "A backup can hold the VIN, so don't post it in public."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "session-recording",
+  "chapter": "Sharing and getting help",
+  "title": "Record and replay a session",
+  "summary": "Go through the car again without the car.",
+  "note": "Demo car, made-up values",
+  "seconds": 33,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "A session recording keeps everything Klemme15 asked and the car answered."
+    },
+    {
+      "at": 7.5,
+      "text": "Before you connect, tick Record my sessions. Every connection is then saved on your computer."
+    },
+    {
+      "at": 14,
+      "text": "Later, press Play back a recording and pick the file."
+    },
+    {
+      "at": 18.8,
+      "text": "Now use Klemme15 as if the car were connected. It answers what it answered that day."
+    },
+    {
+      "at": 25.6,
+      "text": "A recording contains the VIN. Send it only to people you trust. For a forum, share a snapshot."
+    }
+  ]
+}

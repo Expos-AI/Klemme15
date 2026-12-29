@@ -1,0 +1,26 @@
+{
+  "id": "command-line-files",
+  "chapter": "Command line and phone dashboard",
+  "title": "Snapshots and recordings by command",
+  "summary": "Save, open and compare files.",
+  "note": "Real output, demo car",
+  "seconds": 33.1,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Add snapshot and a file name to a scan to save a file others can open."
+    },
+    {
+      "at": 11.8,
+      "text": "open shows a snapshot, yours or somebody else's."
+    },
+    {
+      "at": 15.9,
+      "text": "diff compares two snapshots, the earlier one first."
+    },
+    {
+      "at": 20.1,
+      "text": "record keeps the whole session, and replay plays it back without the car. A recording contains the VIN."
+    }
+  ]
+}

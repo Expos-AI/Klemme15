@@ -1,0 +1,26 @@
+{
+  "id": "car-story",
+  "chapter": "Finding out what's wrong",
+  "title": "See the car's story",
+  "summary": "Old warnings, with the mileage they came up at.",
+  "note": "Demo car, made-up values",
+  "seconds": 24.2,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "The car remembers its last few dozen warnings, with the mileage."
+    },
+    {
+      "at": 7.5,
+      "text": "Scroll down the Faults page to find them."
+    },
+    {
+      "at": 11.7,
+      "text": "The newest is at the top. Each one says what happened, in plain words."
+    },
+    {
+      "at": 17.8,
+      "text": "Many systems complaining at the same mileage is usually one voltage dip, not many faults."
+    }
+  ]
+}

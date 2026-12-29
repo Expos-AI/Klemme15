@@ -1,0 +1,30 @@
+{
+  "id": "compare-snapshots",
+  "chapter": "Sharing and getting help",
+  "title": "Compare two snapshots",
+  "summary": "What a repair changed.",
+  "note": "Demo car, made-up values",
+  "seconds": 32.9,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Save one snapshot before a repair and one after. Then press Compare two snapshots."
+    },
+    {
+      "at": 8.5,
+      "text": "Pick the earlier one first."
+    },
+    {
+      "at": 11.7,
+      "text": "Then the later one."
+    },
+    {
+      "at": 14.5,
+      "text": "Save the comparison, then open the file in your browser."
+    },
+    {
+      "at": 25.5,
+      "text": "It lists the faults that are gone, new or still there, and modules or dash messages that changed."
+    }
+  ]
+}

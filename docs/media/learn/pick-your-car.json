@@ -1,0 +1,30 @@
+{
+  "id": "pick-your-car",
+  "chapter": "Getting started",
+  "title": "Pick your car",
+  "summary": "Search by year and model, or go by the chassis code.",
+  "note": "Demo car, made-up values",
+  "seconds": 28,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Type the year and model in the search box."
+    },
+    {
+      "at": 6.9,
+      "text": "Click the one that matches your car."
+    },
+    {
+      "at": 10.7,
+      "text": "Know the chassis code? Click its family instead. It's on the sticker in the door jamb."
+    },
+    {
+      "at": 17.5,
+      "text": "Then pick the model."
+    },
+    {
+      "at": 20.3,
+      "text": "The page shows the engine, the drive and the model years, so you can check it's the right one."
+    }
+  ]
+}

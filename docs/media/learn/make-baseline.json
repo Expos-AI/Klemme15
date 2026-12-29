@@ -1,0 +1,30 @@
+{
+  "id": "make-baseline",
+  "chapter": "Looking at a recording",
+  "title": "Share a healthy baseline",
+  "summary": "Turn a good drive into something others can use.",
+  "note": "Made-up drive",
+  "seconds": 35.3,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Has your car got a healthy engine? A recording of a warm drive can help others compare."
+    },
+    {
+      "at": 9.5,
+      "text": "Press Make a baseline from this log. It's kept on your computer, for your own comparisons."
+    },
+    {
+      "at": 16.3,
+      "text": "To share it, type your engine, like N52B30."
+    },
+    {
+      "at": 20.4,
+      "text": "Then press Share as a healthy baseline. It checks the drive is good enough first and says what's missing."
+    },
+    {
+      "at": 28.2,
+      "text": "You save the file and attach it to a form on GitHub yourself. It has no VIN."
+    }
+  ]
+}

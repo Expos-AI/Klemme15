@@ -1,0 +1,34 @@
+{
+  "id": "quick-test",
+  "chapter": "Finding out what's wrong",
+  "title": "Run a quick test",
+  "summary": "Ask every module in the car for its faults.",
+  "note": "Demo car, made-up values",
+  "seconds": 36.8,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Connected, ignition on, engine off. You're on the Vehicle page."
+    },
+    {
+      "at": 7.2,
+      "text": "Press Run quick test. It only reads: nothing is changed on the car."
+    },
+    {
+      "at": 13,
+      "text": "Klemme15 asks every module for its faults. They light up as they answer."
+    },
+    {
+      "at": 18.8,
+      "text": "Done. The top line says how many modules answered, how many faults there are and the battery voltage."
+    },
+    {
+      "at": 26.2,
+      "text": "No answer usually means the car doesn't have that extra. Not every car has every module."
+    },
+    {
+      "at": 33,
+      "text": "For what the faults mean, open Faults."
+    }
+  ]
+}

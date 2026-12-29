@@ -1,0 +1,34 @@
+{
+  "id": "live-data",
+  "chapter": "Readings and live data",
+  "title": "Watch live data",
+  "summary": "Engine values as they change.",
+  "note": "Demo car, made-up values",
+  "seconds": 34.6,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Open Live data in the sidebar."
+    },
+    {
+      "at": 5.9,
+      "text": "Tick the values you want at the top. Fewer values update faster."
+    },
+    {
+      "at": 11.4,
+      "text": "Press Start."
+    },
+    {
+      "at": 15.5,
+      "text": "Each value has its own graph, with the lowest and highest so far."
+    },
+    {
+      "at": 21.3,
+      "text": "A line under some values says what a healthy car shows, where there's a published figure."
+    },
+    {
+      "at": 28.1,
+      "text": "Press Stop when you're done. Other pages have to wait while live data is running."
+    }
+  ]
+}

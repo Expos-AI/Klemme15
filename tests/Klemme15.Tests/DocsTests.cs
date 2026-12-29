@@ -119,6 +119,27 @@ public class DocsTests
     }
 
     [Fact]
+    public void Every_video_tutorial_is_there_and_linked()
+    {
+        var media = Path.Combine(Root(), "docs", "media", "learn");
+        var lessons = Regex.Matches(Read(Path.Combine("tools", "Klemme15.Tutorials", "Lessons.cs")), "(?m)^\\s+new\\(\"([a-z0-9-]+)\", \\w+, \"").Select(m => m.Groups[1].Value).ToList();
+        Assert.True(lessons.Count > 50);
+        var page = Read(Path.Combine("docs", "learn", "index.html"));
+        var list = Read(Path.Combine("docs", "TUTORIALS.md"));
+        foreach (var id in lessons)
+        {
+            Assert.True(File.Exists(Path.Combine(media, id + ".mp4")), $"docs/media/learn/{id}.mp4 is missing");
+            Assert.True(File.Exists(Path.Combine(media, id + ".jpg")), $"docs/media/learn/{id}.jpg is missing");
+            Assert.Contains($"id=\"{id}\"", page);
+            Assert.Contains($"learn/#{id})", list);
+        }
+        // Nothing left behind from a lesson that was renamed or dropped, and the pages that count the videos count right.
+        Assert.Equal(lessons.Order(), Directory.GetFiles(media, "*.mp4").Select(f => Path.GetFileNameWithoutExtension(f)).Order());
+        foreach (var p in new[] { "README.md", "docs/ROADMAP.md", "docs/index.html", "docs/de/index.html", "docs/bg/index.html", "docs/ru/index.html" })
+            Assert.Matches($"\\b{lessons.Count} (short|kurze|кратки|коротких)", Read(p));
+    }
+
+    [Fact]
     public void Every_link_between_the_websites_pages_leads_somewhere()
     {
         var pages = SiteLanguages.SelectMany(l => new[] { Site(l, "index.html"), Site(l, "e46-mac.html"), Site(l, "fault-codes", "index.html"), Site(l, "fault-codes", "e46.html") });

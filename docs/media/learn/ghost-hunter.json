@@ -1,0 +1,34 @@
+{
+  "id": "ghost-hunter",
+  "chapter": "Problems that come and go",
+  "title": "Catch a problem that comes and goes",
+  "summary": "Tick what you're chasing and drive.",
+  "note": "Demo car, made-up values",
+  "seconds": 36.2,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Open Ghost Hunter in the sidebar."
+    },
+    {
+      "at": 5.9,
+      "text": "Some problems are never there when you look. The Ghost Hunter watches while you drive."
+    },
+    {
+      "at": 12.3,
+      "text": "Tick what you're chasing. Each one says how to catch it."
+    },
+    {
+      "at": 17.5,
+      "text": "Press Start watching, then drive the way the problem usually shows up. Nothing to tap while driving."
+    },
+    {
+      "at": 24.6,
+      "text": "Right now says what each rule is waiting for."
+    },
+    {
+      "at": 29.1,
+      "text": "When it happens, the time before and after is saved by itself. Press Stop when you've parked."
+    }
+  ]
+}

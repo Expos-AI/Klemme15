@@ -1,0 +1,30 @@
+{
+  "id": "cut-off",
+  "chapter": "Used cars and special cases",
+  "title": "If a job is cut off",
+  "summary": "What to do when the cable or laptop stops.",
+  "note": "Made-up situation",
+  "seconds": 30.7,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "If the cable comes out or the laptop dies during a job, don't panic."
+    },
+    {
+      "at": 8.5,
+      "text": "Plug back in and open Klemme15. It says which job was cut off and what to do."
+    },
+    {
+      "at": 15.6,
+      "text": "Do what it says. Connect a battery charger if you can."
+    },
+    {
+      "at": 20.8,
+      "text": "When that's done, press Dismiss."
+    },
+    {
+      "at": 23.9,
+      "text": "To avoid it: charger on, laptop plugged in, and don't touch the cable during a job."
+    }
+  ]
+}

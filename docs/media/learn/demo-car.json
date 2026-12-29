@@ -1,0 +1,30 @@
+{
+  "id": "demo-car",
+  "chapter": "Getting started",
+  "title": "Try it without a car",
+  "summary": "The demo cars let you press everything safely.",
+  "note": "Demo car, made-up values",
+  "seconds": 27.7,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "In the Garage, pick any model."
+    },
+    {
+      "at": 5.9,
+      "text": "Press Open demo car. Nothing is sent to a real car."
+    },
+    {
+      "at": 11,
+      "text": "Press Run quick test, as you would with your own car."
+    },
+    {
+      "at": 16.1,
+      "text": "The demo car has faults to find. Look at every page and press what you like."
+    },
+    {
+      "at": 22.9,
+      "text": "To stop, go back to the Garage and press Disconnect."
+    }
+  ]
+}

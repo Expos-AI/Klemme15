@@ -1,0 +1,38 @@
+{
+  "id": "faults",
+  "chapter": "Finding out what's wrong",
+  "title": "Read your faults",
+  "summary": "What to fix now, and what can wait.",
+  "note": "Demo car, made-up values",
+  "seconds": 39.6,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "The Faults page sorts what the car stored, so you know where to start."
+    },
+    {
+      "at": 8.5,
+      "text": "Fix now comes first. Check it is worth a look. Background can usually wait."
+    },
+    {
+      "at": 14.6,
+      "text": "Click a fault to open it."
+    },
+    {
+      "at": 18.1,
+      "text": "You get what it means, a tip, and where to look."
+    },
+    {
+      "at": 23.3,
+      "text": "Show on car takes you to its place on the drawing."
+    },
+    {
+      "at": 29,
+      "text": "When several faults share one cause, like a weak battery, Klemme15 says so near the top."
+    },
+    {
+      "at": 35.8,
+      "text": "Open all opens every fault at once."
+    }
+  ]
+}

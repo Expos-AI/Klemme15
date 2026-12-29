@@ -1,0 +1,34 @@
+{
+  "id": "open-recording",
+  "chapter": "Looking at a recording",
+  "title": "Play back a recording",
+  "summary": "Go through a drive after it happened.",
+  "note": "Made-up drive",
+  "seconds": 39.1,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "On the Analyse page, press Open a datalog. This works without a car."
+    },
+    {
+      "at": 8.2,
+      "text": "Pick a recording you saved on the Live data page."
+    },
+    {
+      "at": 13,
+      "text": "Press Play. Every value moves as it did on the drive."
+    },
+    {
+      "at": 18.1,
+      "text": "The button next to it changes the speed. Drag the slider to jump."
+    },
+    {
+      "at": 23.9,
+      "text": "Over time shows up to four values on one graph. Tick the ones you want."
+    },
+    {
+      "at": 30.4,
+      "text": "Scroll to zoom in, drag to move along and double-click to see it all. Click to read every value at that moment."
+    }
+  ]
+}

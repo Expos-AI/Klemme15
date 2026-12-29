@@ -32,6 +32,7 @@ Things that will catch you out:
 - After a release, the packaging job pushes a commit to `main` (Scoop, winget and the website's download links). Pull before your next push.
 - The tests and screenshots never open the real window. The "The window opens on Linux" step does, on a virtual screen, and "The window opens on Windows and macOS" does on those runners: each fails if the app closes by itself within 30 seconds.
 - Avalonia 11 needs `Tmds.DBus.Protocol` 0.21. Dependabot is told not to move it, and moving it by hand crashes the app on Linux at startup (issue #39).
+- The video tutorials (`docs/learn`, `docs/TUTORIALS.md`, `docs/media/learn`) show the real app. When a page or a button changes, redo the lessons that show it ([how](../tools/Klemme15.Tutorials/README.md)).
 - The promo reel workflow replaces the whole `reel` branch with whatever scenes it recorded. Record every scene from `main` when you need the full set.
 
 ## Signing the Mac app

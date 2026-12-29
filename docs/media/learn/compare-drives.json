@@ -1,0 +1,30 @@
+{
+  "id": "compare-drives",
+  "chapter": "Looking at a recording",
+  "title": "Compare two drives",
+  "summary": "Before and after a repair, on one graph.",
+  "note": "Made-up drives",
+  "seconds": 23.1,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Open the first drive on the Analyse page."
+    },
+    {
+      "at": 6.5,
+      "text": "Press Compare with another recording."
+    },
+    {
+      "at": 9.7,
+      "text": "Pick the second drive."
+    },
+    {
+      "at": 12.5,
+      "text": "The second drive is dashed. Both start at zero, so the same kind of drive compares best."
+    },
+    {
+      "at": 19.6,
+      "text": "Press Stop comparing to remove it."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "cable",
+  "chapter": "Getting started",
+  "title": "Set up the cable",
+  "summary": "Which way the switch goes, and where the plug is.",
+  "note": "Drawing, not to scale",
+  "seconds": 61.1,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "You need a K+DCAN USB cable with a switch and an FTDI chip."
+    },
+    {
+      "at": 8.2,
+      "text": "For an E46, E39, E53, E38, E36, Z4 E85 or E86, or an X3 E83 up to 2006, set the switch to K-line."
+    },
+    {
+      "at": 17.3,
+      "text": "K-line connects pins 7 and 8. Without that only the engine and gearbox answer."
+    },
+    {
+      "at": 23.4,
+      "text": "For the E90 family and newer, set it to D-CAN."
+    },
+    {
+      "at": 28.2,
+      "text": "A 2006 or early 2007 car can need the other position. If nothing answers, try it once."
+    },
+    {
+      "at": 35.3,
+      "text": "Plug the cable into the port under the dashboard."
+    },
+    {
+      "at": 39.8,
+      "text": "Then into the laptop, straight into a USB port rather than through a hub."
+    },
+    {
+      "at": 45.9,
+      "text": "Turn the key to position 2, engine off. With a start button, press it without the brake. The dash lights should be on."
+    },
+    {
+      "at": 55,
+      "text": "To move the switch later, unplug the cable first, then plug it back in."
+    }
+  ]
+}

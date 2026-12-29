@@ -1,0 +1,34 @@
+{
+  "id": "chain",
+  "chapter": "Testing before you buy parts",
+  "title": "Follow a diagnostic chain",
+  "summary": "A test that asks you questions on the way.",
+  "note": "Demo car, made-up values",
+  "seconds": 35.8,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Diagnostic chains are on the Tests page, below the tests. This one hunts a vacuum leak."
+    },
+    {
+      "at": 9.2,
+      "text": "Check what it needs, then press Start."
+    },
+    {
+      "at": 13,
+      "text": "It measures, then asks you something only you can see or hear."
+    },
+    {
+      "at": 18.5,
+      "text": "Answer it. The next step depends on your answer."
+    },
+    {
+      "at": 22.9,
+      "text": "At the end you get the likely cause and how to confirm it."
+    },
+    {
+      "at": 28.7,
+      "text": "When a fault has a matching chain, there's a Run the chain button on that fault too."
+    }
+  ]
+}

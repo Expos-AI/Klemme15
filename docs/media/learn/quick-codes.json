@@ -1,0 +1,38 @@
+{
+  "id": "quick-codes",
+  "chapter": "Coding comfort options",
+  "title": "Set up quick codes",
+  "summary": "What a module needs before one-click options work.",
+  "note": "Demo car, made-up values",
+  "seconds": 47.2,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Quick codes switch comfort options with one click, like LED bulb warnings or folding mirrors."
+    },
+    {
+      "at": 8.9,
+      "text": "Press Read coding. Klemme15 looks for a map of your exact module."
+    },
+    {
+      "at": 14.3,
+      "text": "If there's a map, it says Quick codes are ready. If not, the checklist shows how to get one."
+    },
+    {
+      "at": 22.1,
+      "text": "There are three ways: a map someone shared, your own NCS Expert reading, or teaching Klemme15 with another tool."
+    },
+    {
+      "at": 29.9,
+      "text": "Then press Apply all on a preset, or turn on one option."
+    },
+    {
+      "at": 35.3,
+      "text": "Every change is backed up first and read back after. If anything is off, the original is put back."
+    },
+    {
+      "at": 43.1,
+      "text": "The step-by-step guide has it all in writing."
+    }
+  ]
+}

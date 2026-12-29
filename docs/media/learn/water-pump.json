@@ -1,0 +1,30 @@
+{
+  "id": "water-pump",
+  "chapter": "Testing before you buy parts",
+  "title": "Test the electric water pump",
+  "summary": "Run the pump at different speeds and watch it.",
+  "note": "Demo car, made-up values",
+  "seconds": 31,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Pick the water pump sweep. It drives the pump, so it's marked experimental."
+    },
+    {
+      "at": 8.2,
+      "text": "Engine off, ignition on, cooling system full. Never run the pump dry."
+    },
+    {
+      "at": 13.7,
+      "text": "Press Start and listen for the pump."
+    },
+    {
+      "at": 17.5,
+      "text": "The graph shows the speed that was asked for and the speed the pump reached. They should follow each other."
+    },
+    {
+      "at": 25.6,
+      "text": "There's also a bleed assistant for after you've opened the cooling system."
+    }
+  ]
+}

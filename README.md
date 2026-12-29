@@ -47,6 +47,8 @@ Klemme15 on my own E90, next to a cheap scanner ([3:34 on YouTube](https://www.y
   </tr>
 </table>
 
+**[Video tutorials](https://expos-ai.github.io/Klemme15/learn/)**: 67 short videos, one per task, from the first start to coding. Each step is written next to the picture. The [full list](docs/TUTORIALS.md) links every video.
+
 Every screenshot is from the demo cars, rendered on each change. More are on the [screenshots branch](https://github.com/Expos-AI/Klemme15/tree/screenshots).
 
 ## At a glance
@@ -149,7 +151,7 @@ On a Mac, or if you'd rather do it yourself, **Download** opens the file for you
 3. In Klemme15, pick your car in the Garage (type the model and year, like "2011 328i", if you don't know the chassis code) and press Connect to my car. Choose the cable's port and press Check cable, and fix anything it flags.
 4. Press Connect, then Run quick test on the Vehicle page.
 
-No car nearby? Pick any model and press Open demo car.
+No car nearby? Pick any model and press Open demo car. Rather watch it first? Start with [Connect to your car](https://expos-ai.github.io/Klemme15/learn/#connect) in the video tutorials.
 
 ## What it does
 
@@ -201,7 +203,7 @@ What Klemme15 reads from your car stays on your computer. There's no account, no
 
 ## Getting help
 
-For cable or connection problems, start with the [cable guide](docs/CABLE.md). Ask anything else in [Discussions](https://github.com/Expos-AI/Klemme15/discussions), in English or German. For a bug, [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose); a snapshot of your car (Faults page, Share snapshot) usually shows what happened. Security problems should be reported privately, as described in [SECURITY.md](SECURITY.md).
+To see how something is done, look through the [video tutorials](docs/TUTORIALS.md). For cable or connection problems, start with the [cable guide](docs/CABLE.md). Ask anything else in [Discussions](https://github.com/Expos-AI/Klemme15/discussions), in English or German. For a bug, [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose); a snapshot of your car (Faults page, Share snapshot) usually shows what happened. Security problems should be reported privately, as described in [SECURITY.md](SECURITY.md).
 
 ## Contributing
 

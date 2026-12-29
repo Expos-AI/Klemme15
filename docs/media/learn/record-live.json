@@ -1,0 +1,34 @@
+{
+  "id": "record-live",
+  "chapter": "Readings and live data",
+  "title": "Record a drive",
+  "summary": "Record, save and open it for a closer look.",
+  "note": "Demo car, made-up values",
+  "seconds": 29.9,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Start live data, then press Record."
+    },
+    {
+      "at": 5.9,
+      "text": "Drive with someone else holding the laptop, or leave it alone until you've parked."
+    },
+    {
+      "at": 12,
+      "text": "Press Stop at the end."
+    },
+    {
+      "at": 15.2,
+      "text": "Save recording keeps it as a CSV file, which also opens in a spreadsheet."
+    },
+    {
+      "at": 21.3,
+      "text": "Analyse opens it as graphs."
+    },
+    {
+      "at": 24.4,
+      "text": "If Klemme15 closes while recording, it offers the recording back next time."
+    }
+  ]
+}

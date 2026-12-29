@@ -1,0 +1,26 @@
+{
+  "id": "scatter-map",
+  "chapter": "Looking at a recording",
+  "title": "Scatter plot and map",
+  "summary": "See one value against another.",
+  "note": "Made-up drive",
+  "seconds": 29.5,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "The scatter plot shows one value against another. Pick what goes up and what goes across."
+    },
+    {
+      "at": 9.2,
+      "text": "Each dot is one moment of the drive. A shape or a slope tells you more than one number."
+    },
+    {
+      "at": 17,
+      "text": "The map next to it averages a value across two others, like a tuning table."
+    },
+    {
+      "at": 23.4,
+      "text": "Look for one area that stands out. It tells you when the problem happens."
+    }
+  ]
+}

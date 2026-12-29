@@ -1,0 +1,30 @@
+{
+  "id": "open-capture",
+  "chapter": "Problems that come and go",
+  "title": "Open what it caught",
+  "summary": "The time before and after it happened.",
+  "note": "Demo car, made-up values",
+  "seconds": 29.2,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "What was caught is listed under Captures, with the time it happened."
+    },
+    {
+      "at": 7.9,
+      "text": "Press Open."
+    },
+    {
+      "at": 10.3,
+      "text": "It opens like a snapshot: the car's modules and faults at that moment."
+    },
+    {
+      "at": 16.1,
+      "text": "Analyse shows what the engine did just before and just after."
+    },
+    {
+      "at": 21.2,
+      "text": "Press Close snapshot to go back. A capture is a .k15 file without the VIN, so you can share it."
+    }
+  ]
+}

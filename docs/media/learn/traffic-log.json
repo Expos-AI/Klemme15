@@ -1,0 +1,34 @@
+{
+  "id": "traffic-log",
+  "chapter": "Sharing and getting help",
+  "title": "Save the log for a bug report",
+  "summary": "What was sent and what came back.",
+  "note": "Demo car, made-up values",
+  "seconds": 30.8,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Open Log in the sidebar."
+    },
+    {
+      "at": 5.6,
+      "text": "The Log page shows every request and every answer."
+    },
+    {
+      "at": 10,
+      "text": "If something doesn't work, do it once more, then come straight here."
+    },
+    {
+      "at": 15.5,
+      "text": "Press Save log. The VIN is taken out."
+    },
+    {
+      "at": 19.6,
+      "text": "Attach the file to an issue on GitHub, with your model and what you were doing."
+    },
+    {
+      "at": 26.4,
+      "text": "Pause holds the list still while you read it."
+    }
+  ]
+}

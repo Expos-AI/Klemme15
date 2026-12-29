@@ -1,0 +1,30 @@
+{
+  "id": "check-a-part",
+  "chapter": "Finding out what's wrong",
+  "title": "Check a part with a multimeter",
+  "summary": "Test the connector, ground or coil before you buy one.",
+  "note": "Demo car, made-up values",
+  "seconds": 29,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Open a fault that names a part, a sensor or a wire."
+    },
+    {
+      "at": 7.9,
+      "text": "Press How to check it."
+    },
+    {
+      "at": 11,
+      "text": "It lists what to measure or swap to see if the part is really bad."
+    },
+    {
+      "at": 17.5,
+      "text": "Do this before you order anything. The wiring is often the problem."
+    },
+    {
+      "at": 22.9,
+      "text": "If it is the part, Find this part opens a search in your browser."
+    }
+  ]
+}

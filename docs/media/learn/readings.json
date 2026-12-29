@@ -1,0 +1,38 @@
+{
+  "id": "readings",
+  "chapter": "Readings and live data",
+  "title": "Read a module's values",
+  "summary": "Read them once, keep watching, or search.",
+  "note": "Demo car, made-up values",
+  "seconds": 41,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Open Readings in the sidebar."
+    },
+    {
+      "at": 5.6,
+      "text": "Readings are the values a module knows about itself. Pick the module on the left."
+    },
+    {
+      "at": 12,
+      "text": "Press Read all."
+    },
+    {
+      "at": 14.5,
+      "text": "Looking for one thing? Search for it."
+    },
+    {
+      "at": 18.3,
+      "text": "Tick Watch to keep reading a value, or press Read to read it once more."
+    },
+    {
+      "at": 24.8,
+      "text": "Add to Live data puts a value on the Live data page, where you can graph and record it."
+    },
+    {
+      "at": 32.5,
+      "text": "What's listed depends on the module and on what you've added: engine readings from the Garage, or your own BMW files."
+    }
+  ]
+}

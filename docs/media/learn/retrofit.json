@@ -1,0 +1,30 @@
+{
+  "id": "retrofit",
+  "chapter": "Coding comfort options",
+  "title": "Check a retrofit",
+  "summary": "What a swapped or added part needs.",
+  "note": "Demo car, made-up values",
+  "seconds": 30.4,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Swapped a module or fitted parts from another car? Scroll down on the Coding page to the retrofit checker."
+    },
+    {
+      "at": 10.2,
+      "text": "Pick what you fitted."
+    },
+    {
+      "at": 13,
+      "text": "It says what the job usually needs and what Klemme15 can do."
+    },
+    {
+      "at": 18.5,
+      "text": "Press Check my car to see how the modules look now."
+    },
+    {
+      "at": 23.6,
+      "text": "For steps Klemme15 doesn't do, like changing the vehicle order, it names the tool that does."
+    }
+  ]
+}

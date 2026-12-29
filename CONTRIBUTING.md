@@ -58,7 +58,7 @@ You're free to keep and share a changed copy under the GPL-3.0. Please give it i
 | `docs/` | Guides, and the website (`index.html`, served by GitHub Pages). `scripts/build-code-pages.py` writes its fault code pages from the data |
 | `data/baselines/` | Healthy-engine logs shared by owners |
 | `web/dashboard/` | Phone dashboard source; its build is committed to `src/Klemme15.Dashboard/wwwroot/` |
-| `tools/` | Developer tools: screenshots, logo, the N52 baseline model, research data |
+| `tools/` | Developer tools: screenshots, the [video tutorials](tools/Klemme15.Tutorials/README.md), logo, the N52 baseline model, research data |
 | `scripts/` | EdiabasLib download, license headers, packaging, baseline intake |
 | `bucket/`, `packaging/winget/` | Scoop and winget recipes, updated by CI on each release (winget isn't submitted yet: see docs/PACKAGING.md) |
 | `build/` | MSBuild settings for the optional EDIABAS mode |

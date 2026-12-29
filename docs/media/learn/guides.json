@@ -1,0 +1,26 @@
+{
+  "id": "guides",
+  "chapter": "Testing before you buy parts",
+  "title": "Read the how-to guides",
+  "summary": "Where the modules are, fuses, wiring and more.",
+  "note": "Demo car, made-up values",
+  "seconds": 23.9,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "How-to guides are at the bottom of the list on the Tests page."
+    },
+    {
+      "at": 8.2,
+      "text": "This one says where the modules are in an E90."
+    },
+    {
+      "at": 13,
+      "text": "Others cover fuses and grounds, battery drain, door and trunk wiring, and the footwell module."
+    },
+    {
+      "at": 19.4,
+      "text": "They work without a connection to a real car."
+    }
+  ]
+}

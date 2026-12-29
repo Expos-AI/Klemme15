@@ -1,0 +1,30 @@
+{
+  "id": "service-due",
+  "chapter": "Service functions",
+  "title": "See what's due for service",
+  "summary": "How much of each interval is left.",
+  "note": "Demo car, made-up values",
+  "seconds": 28.7,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Open Service in the sidebar."
+    },
+    {
+      "at": 5.6,
+      "text": "Press What's due for service?"
+    },
+    {
+      "at": 8.7,
+      "text": "The most urgent comes first, with the distance or date that's left."
+    },
+    {
+      "at": 14.2,
+      "text": "It only reads. On a real car it needs your own BMW files, and a car that keeps a service list, like the E90 family."
+    },
+    {
+      "at": 23.9,
+      "text": "Did the job? Look for the reset under service functions."
+    }
+  ]
+}

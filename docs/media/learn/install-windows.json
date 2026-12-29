@@ -1,0 +1,34 @@
+{
+  "id": "install-windows",
+  "chapter": "Getting started",
+  "title": "Install on Windows",
+  "summary": "Download, unzip and open Klemme15 for the first time.",
+  "note": "Drawings, not screenshots",
+  "seconds": 32.8,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Open the releases page and download the file that ends in win-x64.zip."
+    },
+    {
+      "at": 7.9,
+      "text": "Unzip it: right-click the file and choose Extract All."
+    },
+    {
+      "at": 12.3,
+      "text": "Open the folder and double-click Klemme15."
+    },
+    {
+      "at": 15.8,
+      "text": "If a blue box says Windows protected your PC, click More info."
+    },
+    {
+      "at": 21.3,
+      "text": "Then click Run anyway. Windows asks this only once per download."
+    },
+    {
+      "at": 26.4,
+      "text": "Klemme15 opens in the Garage. No cable yet? Press Open demo car and look around."
+    }
+  ]
+}

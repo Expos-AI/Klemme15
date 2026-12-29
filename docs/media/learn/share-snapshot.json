@@ -1,0 +1,38 @@
+{
+  "id": "share-snapshot",
+  "chapter": "Sharing and getting help",
+  "title": "Share your car as one file",
+  "summary": "Everything a helper needs, without the VIN.",
+  "note": "Demo car, made-up values",
+  "seconds": 42.4,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Open Faults in the sidebar."
+    },
+    {
+      "at": 5.6,
+      "text": "Run a quick test first, and any tests that matter. Then press Share snapshot."
+    },
+    {
+      "at": 11.7,
+      "text": "Write what's wrong and what you've tried. Whoever opens it sees this first."
+    },
+    {
+      "at": 17.5,
+      "text": "Tick what to include. The VIN is always taken out."
+    },
+    {
+      "at": 22.3,
+      "text": "Press Save snapshot."
+    },
+    {
+      "at": 26.6,
+      "text": "Attach the .k15 file to a forum post or a GitHub issue. It opens in Klemme15, or in a browser with the viewer on the website."
+    },
+    {
+      "at": 36.6,
+      "text": "The fingerprint shows the file wasn't changed. Post it next to the file."
+    }
+  ]
+}

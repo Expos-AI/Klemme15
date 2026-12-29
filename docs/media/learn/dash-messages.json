@@ -1,0 +1,26 @@
+{
+  "id": "dash-messages",
+  "chapter": "Finding out what's wrong",
+  "title": "Understand a dash message",
+  "summary": "Why the warning triangle is lit.",
+  "note": "Demo car, made-up values",
+  "seconds": 28.5,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Dash messages are on the Vehicle page after a quick test. They can explain a warning when no module has a fault."
+    },
+    {
+      "at": 11.2,
+      "text": "Red is serious, yellow needs attention, and advisory is for information."
+    },
+    {
+      "at": 16.3,
+      "text": "Click the message to see what it means and what to do."
+    },
+    {
+      "at": 21.8,
+      "text": "Messages without a red or yellow dot are older ones the car remembers, with the mileage."
+    }
+  ]
+}

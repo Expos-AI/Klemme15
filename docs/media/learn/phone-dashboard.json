@@ -1,0 +1,38 @@
+{
+  "id": "phone-dashboard",
+  "chapter": "Command line and phone dashboard",
+  "title": "See the car on your phone",
+  "summary": "Run Klemme15 without a window and open the dashboard.",
+  "note": "Real dashboard, demo car",
+  "seconds": 50.8,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Run serve on a laptop or a Raspberry Pi that's plugged into the car. This one uses the demo car."
+    },
+    {
+      "at": 10.5,
+      "text": "On Windows, other devices need permission first. Klemme15 shows the command that allows it."
+    },
+    {
+      "at": 16.6,
+      "text": "Connect the phone to the same network. In its browser, open the computer's address with :8080 at the end."
+    },
+    {
+      "at": 24.4,
+      "text": "The dashboard shows big gauges, a tile for every value, and the engine's faults on their own tab."
+    },
+    {
+      "at": 31.9,
+      "text": "It only reads. In the phone's menu, Add to Home Screen makes it open like an app."
+    },
+    {
+      "at": 39,
+      "text": "It has no password, so use it only on a network you trust."
+    },
+    {
+      "at": 44.8,
+      "text": "Stop it when you park. Reading keeps the car awake and drains the battery."
+    }
+  ]
+}

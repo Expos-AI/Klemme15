@@ -1,0 +1,38 @@
+{
+  "id": "buying-check",
+  "chapter": "Used cars and special cases",
+  "title": "Check a used car",
+  "summary": "Does the mileage add up?",
+  "note": "Demo car, made-up values",
+  "seconds": 42.2,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Open Faults in the sidebar."
+    },
+    {
+      "at": 5.6,
+      "text": "Ask to plug in when you look at a used car. Run a quick test, then press Buying this car?"
+    },
+    {
+      "at": 13.7,
+      "text": "Type what the odometer says."
+    },
+    {
+      "at": 16.8,
+      "text": "Press Read the mileage from every module. Several modules keep their own count."
+    },
+    {
+      "at": 22.6,
+      "text": "If the odometer was wound back or the cluster was swapped, the figures don't add up, and it says so."
+    },
+    {
+      "at": 30.7,
+      "text": "It also flags safety faults, and fault memories that were cleared just before you came."
+    },
+    {
+      "at": 37.2,
+      "text": "Save the buyer's report to keep it or show the seller."
+    }
+  ]
+}

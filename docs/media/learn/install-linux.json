@@ -1,0 +1,30 @@
+{
+  "id": "install-linux",
+  "chapter": "Getting started",
+  "title": "Install on Linux",
+  "summary": "Unzip, make it executable and allow the cable's port.",
+  "note": "Drawings, not screenshots",
+  "seconds": 29.7,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Download the file that ends in linux-x64.zip and unzip it."
+    },
+    {
+      "at": 7.2,
+      "text": "If it doesn't start, make it executable. Do that inside the unzipped folder."
+    },
+    {
+      "at": 13,
+      "text": "If Klemme15 says Linux won't let it open the port, add yourself to the serial port group."
+    },
+    {
+      "at": 20.1,
+      "text": "That's the group on Ubuntu, Debian and Fedora. On Arch it's called uucp."
+    },
+    {
+      "at": 25.9,
+      "text": "Log out and back in, then connect."
+    }
+  ]
+}

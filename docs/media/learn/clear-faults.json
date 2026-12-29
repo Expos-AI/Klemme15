@@ -1,0 +1,38 @@
+{
+  "id": "clear-faults",
+  "chapter": "Finding out what's wrong",
+  "title": "Clear faults",
+  "summary": "One module or all of them, and what comes straight back.",
+  "note": "Demo car, made-up values",
+  "seconds": 40.4,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Before you clear anything, save a report or a snapshot. Clearing removes the clues."
+    },
+    {
+      "at": 8.5,
+      "text": "To clear one module, press Clear fault memory next to it."
+    },
+    {
+      "at": 13.7,
+      "text": "Then Clear. Keep leaves everything as it was."
+    },
+    {
+      "at": 17.8,
+      "text": "Klemme15 reads the module again straight away. A fault that comes right back is marked active now: it still has a cause."
+    },
+    {
+      "at": 26.6,
+      "text": "For the whole car, press Clear all faults on the Vehicle page."
+    },
+    {
+      "at": 32,
+      "text": "Confirm with Clear all."
+    },
+    {
+      "at": 36,
+      "text": "What's left after this is what to work on."
+    }
+  ]
+}

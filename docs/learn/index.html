@@ -1,0 +1,1307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video tutorials | Klemme15</title>
+  <meta name="description" content="How to use Klemme15, one short video per task: 67 videos from the first start to live data, tests, service functions and coding.">
+  <link rel="canonical" href="https://expos-ai.github.io/Klemme15/learn/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://expos-ai.github.io/Klemme15/learn/">
+  <meta property="og:title" content="Klemme15 video tutorials">
+  <meta property="og:description" content="How to use Klemme15, one short video per task: 67 videos from the first start to live data, tests, service functions and coding.">
+  <meta property="og:image" content="https://expos-ai.github.io/Klemme15/brand/klemme15-social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#EDEFEA">
+  <link rel="icon" href="../brand/klemme15-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+  <!-- Written by tools/Klemme15.Tutorials/pages.py. Change that, not this file. -->
+  <style>
+    :root { --paper: #EDEFEA; --paper-deep: #E1E5DD; --ink: #14233A; --ink-soft: #4B576A; --rule: #B9C0BC; --wire15: #1D7546; --wide: "Archivo", system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--wide); font-size: 18px; line-height: 1.55; }
+    a { color: var(--wire15); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--wire15); outline-offset: 2px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    h1, h2 { font-stretch: 125%; font-weight: 800; letter-spacing: -0.01em; line-height: 1.08; margin: 0; overflow-wrap: anywhere; }
+    h1 { font-size: clamp(34px, 5vw, 60px); }
+    h2 { font-size: clamp(23px, 2.6vw, 30px); margin: 52px 0 14px; }
+    p { margin: 0 0 1em; max-width: 70ch; }
+    .lede { font-size: 20px; color: var(--ink-soft); margin-top: 18px; }
+    .small { font-size: 15px; color: var(--ink-soft); margin: 10px 0 0; }
+    header { border-bottom: 2px solid var(--ink); }
+    header .wrap { display: flex; align-items: center; gap: 10px 24px; min-height: 58px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-stretch: 125%; font-weight: 800; font-size: 20px; }
+    header nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 16px; }
+    header nav a { color: var(--ink); text-decoration: none; padding: 6px 0; }
+    header nav a.get { color: var(--wire15); font-weight: 700; }
+    .top { padding-top: 48px; }
+    .parts { columns: 2 300px; column-gap: 32px; list-style: none; margin: 26px 0 0; padding: 16px 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); max-width: 860px; }
+    .parts li { break-inside: avoid; padding: 3px 0; }
+    .find { display: block; margin-top: 28px; font-weight: 700; }
+    .find input { display: block; width: 100%; max-width: 460px; margin-top: 6px; font: inherit; font-weight: 400; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 3px; padding: 9px 12px; }
+    .lesson { border-top: 1px solid var(--rule); }
+    .part .lesson:last-child { border-bottom: 1px solid var(--rule); }
+    summary { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) 48px; gap: 4px 20px; padding: 13px 0; cursor: pointer; list-style: none; align-items: baseline; }
+    summary::-webkit-details-marker { display: none; }
+    summary:hover .name, .lesson[open] .name { color: var(--wire15); }
+    .name { font-weight: 700; }
+    .about { color: var(--ink-soft); font-size: 16px; }
+    .time { color: var(--ink-soft); font-size: 15px; text-align: right; font-variant-numeric: tabular-nums; }
+    .open { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 24px; padding: 4px 0 30px; }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0E141B; border: 2px solid var(--ink); border-radius: 3px; }
+    .open ol { margin: 0; padding-left: 24px; font-size: 16px; line-height: 1.45; }
+    .open li { margin-bottom: 5px; }
+    .open button { font: inherit; color: inherit; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; vertical-align: top; }
+    .open button:hover { color: var(--wire15); }
+    .open li.now { color: var(--wire15); font-weight: 600; }
+    .none { margin-top: 28px; }
+    footer { border-top: 2px solid var(--ink); margin-top: 64px; padding: 28px 0 44px; font-size: 15px; color: var(--ink-soft); }
+    [hidden] { display: none !important; }
+    @media (max-width: 820px) {
+      .open { grid-template-columns: minmax(0, 1fr); }
+      summary { grid-template-columns: minmax(0, 1fr) 48px; }
+      .about { grid-row: 2; }
+    }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"VideoObject","name":"Install on Windows (Klemme15)","description":"Download, unzip and open Klemme15 for the first time.","url":"https://expos-ai.github.io/Klemme15/learn/#install-windows","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/install-windows.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/install-windows.mp4","uploadDate":"2026-12-29","duration":"PT33S"}},{"@type":"ListItem","position":2,"item":{"@type":"VideoObject","name":"Install on a Mac (Klemme15)","description":"Move it to Applications and get past the first warning.","url":"https://expos-ai.github.io/Klemme15/learn/#install-mac","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/install-mac.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/install-mac.mp4","uploadDate":"2026-12-29","duration":"PT32S"}},{"@type":"ListItem","position":3,"item":{"@type":"VideoObject","name":"Install on Linux (Klemme15)","description":"Unzip, make it executable and allow the cable's port.","url":"https://expos-ai.github.io/Klemme15/learn/#install-linux","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/install-linux.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/install-linux.mp4","uploadDate":"2026-12-29","duration":"PT30S"}},{"@type":"ListItem","position":4,"item":{"@type":"VideoObject","name":"Try it without a car (Klemme15)","description":"The demo cars let you press everything safely.","url":"https://expos-ai.github.io/Klemme15/learn/#demo-car","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/demo-car.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/demo-car.mp4","uploadDate":"2026-12-29","duration":"PT28S"}},{"@type":"ListItem","position":5,"item":{"@type":"VideoObject","name":"Pick your car (Klemme15)","description":"Search by year and model, or go by the chassis code.","url":"https://expos-ai.github.io/Klemme15/learn/#pick-your-car","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/pick-your-car.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/pick-your-car.mp4","uploadDate":"2026-12-29","duration":"PT28S"}},{"@type":"ListItem","position":6,"item":{"@type":"VideoObject","name":"Set up the cable (Klemme15)","description":"Which way the switch goes, and where the plug is.","url":"https://expos-ai.github.io/Klemme15/learn/#cable","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/cable.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/cable.mp4","uploadDate":"2026-12-29","duration":"PT61S"}},{"@type":"ListItem","position":7,"item":{"@type":"VideoObject","name":"Connect to your car (Klemme15)","description":"Choose the port, check the cable and connect.","url":"https://expos-ai.github.io/Klemme15/learn/#connect","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/connect.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/connect.mp4","uploadDate":"2026-12-29","duration":"PT40S"}},{"@type":"ListItem","position":8,"item":{"@type":"VideoObject","name":"When it won't connect (Klemme15)","description":"The checks to go through, in order.","url":"https://expos-ai.github.io/Klemme15/learn/#cant-connect","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/cant-connect.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/cant-connect.mp4","uploadDate":"2026-12-29","duration":"PT35S"}},{"@type":"ListItem","position":9,"item":{"@type":"VideoObject","name":"Units, language and theme (Klemme15)","description":"Make it easy to read, also in the sun.","url":"https://expos-ai.github.io/Klemme15/learn/#settings","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/settings.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/settings.mp4","uploadDate":"2026-12-29","duration":"PT37S"}},{"@type":"ListItem","position":10,"item":{"@type":"VideoObject","name":"Get BMW's own fault texts (Klemme15)","description":"A free, optional download.","url":"https://expos-ai.github.io/Klemme15/learn/#fault-database","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/fault-database.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/fault-database.mp4","uploadDate":"2026-12-29","duration":"PT35S"}},{"@type":"ListItem","position":11,"item":{"@type":"VideoObject","name":"Use your own BMW files (Klemme15)","description":"EDIABAS mode, for owners who have ISTA or INPA.","url":"https://expos-ai.github.io/Klemme15/learn/#bmw-files","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/bmw-files.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/bmw-files.mp4","uploadDate":"2026-12-29","duration":"PT37S"}},{"@type":"ListItem","position":12,"item":{"@type":"VideoObject","name":"Update Klemme15 (Klemme15)","description":"Check for a newer version and install it.","url":"https://expos-ai.github.io/Klemme15/learn/#update","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/update.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/update.mp4","uploadDate":"2026-12-29","duration":"PT30S"}},{"@type":"ListItem","position":13,"item":{"@type":"VideoObject","name":"Run a quick test (Klemme15)","description":"Ask every module in the car for its faults.","url":"https://expos-ai.github.io/Klemme15/learn/#quick-test","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/quick-test.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/quick-test.mp4","uploadDate":"2026-12-29","duration":"PT37S"}},{"@type":"ListItem","position":14,"item":{"@type":"VideoObject","name":"Find a module on the drawing (Klemme15)","description":"What the dots mean, and what each module said.","url":"https://expos-ai.github.io/Klemme15/learn/#car-map","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/car-map.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/car-map.mp4","uploadDate":"2026-12-29","duration":"PT29S"}},{"@type":"ListItem","position":15,"item":{"@type":"VideoObject","name":"Read your faults (Klemme15)","description":"What to fix now, and what can wait.","url":"https://expos-ai.github.io/Klemme15/learn/#faults","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/faults.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/faults.mp4","uploadDate":"2026-12-29","duration":"PT40S"}},{"@type":"ListItem","position":16,"item":{"@type":"VideoObject","name":"Follow a fault's steps (Klemme15)","description":"From the code to the checks, one at a time.","url":"https://expos-ai.github.io/Klemme15/learn/#troubleshoot","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/troubleshoot.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/troubleshoot.mp4","uploadDate":"2026-12-29","duration":"PT25S"}},{"@type":"ListItem","position":17,"item":{"@type":"VideoObject","name":"Check a part with a multimeter (Klemme15)","description":"Test the connector, ground or coil before you buy one.","url":"https://expos-ai.github.io/Klemme15/learn/#check-a-part","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/check-a-part.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/check-a-part.mp4","uploadDate":"2026-12-29","duration":"PT29S"}},{"@type":"ListItem","position":18,"item":{"@type":"VideoObject","name":"Clear faults (Klemme15)","description":"One module or all of them, and what comes straight back.","url":"https://expos-ai.github.io/Klemme15/learn/#clear-faults","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/clear-faults.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/clear-faults.mp4","uploadDate":"2026-12-29","duration":"PT40S"}},{"@type":"ListItem","position":19,"item":{"@type":"VideoObject","name":"Understand a dash message (Klemme15)","description":"Why the warning triangle is lit.","url":"https://expos-ai.github.io/Klemme15/learn/#dash-messages","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/dash-messages.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/dash-messages.mp4","uploadDate":"2026-12-29","duration":"PT28S"}},{"@type":"ListItem","position":20,"item":{"@type":"VideoObject","name":"See the car's story (Klemme15)","description":"Old warnings, with the mileage they came up at.","url":"https://expos-ai.github.io/Klemme15/learn/#car-story","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/car-story.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/car-story.mp4","uploadDate":"2026-12-29","duration":"PT24S"}},{"@type":"ListItem","position":21,"item":{"@type":"VideoObject","name":"Your cars and their history (Klemme15)","description":"What changes from one quick test to the next.","url":"https://expos-ai.github.io/Klemme15/learn/#your-cars","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/your-cars.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/your-cars.mp4","uploadDate":"2026-12-29","duration":"PT33S"}},{"@type":"ListItem","position":22,"item":{"@type":"VideoObject","name":"Find other modules (Klemme15)","description":"Look for modules Klemme15 doesn't list.","url":"https://expos-ai.github.io/Klemme15/learn/#other-modules","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/other-modules.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/other-modules.mp4","uploadDate":"2026-12-29","duration":"PT25S"}},{"@type":"ListItem","position":23,"item":{"@type":"VideoObject","name":"Save a report (Klemme15)","description":"A page to print or keep, or text for a forum.","url":"https://expos-ai.github.io/Klemme15/learn/#save-report","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/save-report.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/save-report.mp4","uploadDate":"2026-12-29","duration":"PT24S"}},{"@type":"ListItem","position":24,"item":{"@type":"VideoObject","name":"Start from a symptom (Klemme15)","description":"No code? Start with what the car does.","url":"https://expos-ai.github.io/Klemme15/learn/#symptom","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/symptom.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/symptom.mp4","uploadDate":"2026-12-29","duration":"PT26S"}},{"@type":"ListItem","position":25,"item":{"@type":"VideoObject","name":"Run a guided test (Klemme15)","description":"It says what to do and ends with a verdict.","url":"https://expos-ai.github.io/Klemme15/learn/#guided-test","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/guided-test.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/guided-test.mp4","uploadDate":"2026-12-29","duration":"PT44S"}},{"@type":"ListItem","position":26,"item":{"@type":"VideoObject","name":"When it won't start (Klemme15)","description":"Watch the battery and engine while you crank.","url":"https://expos-ai.github.io/Klemme15/learn/#no-start","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/no-start.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/no-start.mp4","uploadDate":"2026-12-29","duration":"PT29S"}},{"@type":"ListItem","position":27,"item":{"@type":"VideoObject","name":"Follow a diagnostic chain (Klemme15)","description":"A test that asks you questions on the way.","url":"https://expos-ai.github.io/Klemme15/learn/#chain","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/chain.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/chain.mp4","uploadDate":"2026-12-29","duration":"PT36S"}},{"@type":"ListItem","position":28,"item":{"@type":"VideoObject","name":"Test the electric water pump (Klemme15)","description":"Run the pump at different speeds and watch it.","url":"https://expos-ai.github.io/Klemme15/learn/#water-pump","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/water-pump.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/water-pump.mp4","uploadDate":"2026-12-29","duration":"PT31S"}},{"@type":"ListItem","position":29,"item":{"@type":"VideoObject","name":"Read the how-to guides (Klemme15)","description":"Where the modules are, fuses, wiring and more.","url":"https://expos-ai.github.io/Klemme15/learn/#guides","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/guides.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/guides.mp4","uploadDate":"2026-12-29","duration":"PT24S"}},{"@type":"ListItem","position":30,"item":{"@type":"VideoObject","name":"Read a module's values (Klemme15)","description":"Read them once, keep watching, or search.","url":"https://expos-ai.github.io/Klemme15/learn/#readings","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/readings.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/readings.mp4","uploadDate":"2026-12-29","duration":"PT41S"}},{"@type":"ListItem","position":31,"item":{"@type":"VideoObject","name":"Watch live data (Klemme15)","description":"Engine values as they change.","url":"https://expos-ai.github.io/Klemme15/learn/#live-data","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/live-data.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/live-data.mp4","uploadDate":"2026-12-29","duration":"PT35S"}},{"@type":"ListItem","position":32,"item":{"@type":"VideoObject","name":"Live values on the drawing (Klemme15)","description":"The important ones, right on the car.","url":"https://expos-ai.github.io/Klemme15/learn/#live-on-car","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/live-on-car.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/live-on-car.mp4","uploadDate":"2026-12-29","duration":"PT22S"}},{"@type":"ListItem","position":33,"item":{"@type":"VideoObject","name":"Add any value (Klemme15)","description":"Knock, VANOS, oil temperature and the rest.","url":"https://expos-ai.github.io/Klemme15/learn/#add-value","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/add-value.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/add-value.mp4","uploadDate":"2026-12-29","duration":"PT31S"}},{"@type":"ListItem","position":34,"item":{"@type":"VideoObject","name":"Record a drive (Klemme15)","description":"Record, save and open it for a closer look.","url":"https://expos-ai.github.io/Klemme15/learn/#record-live","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/record-live.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/record-live.mp4","uploadDate":"2026-12-29","duration":"PT30S"}},{"@type":"ListItem","position":35,"item":{"@type":"VideoObject","name":"Save a set of values (Klemme15)","description":"Tick once, load it next time.","url":"https://expos-ai.github.io/Klemme15/learn/#presets","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/presets.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/presets.mp4","uploadDate":"2026-12-29","duration":"PT26S"}},{"@type":"ListItem","position":36,"item":{"@type":"VideoObject","name":"Work out your own value (Klemme15)","description":"Boost, air-fuel ratio or anything you can write.","url":"https://expos-ai.github.io/Klemme15/learn/#formulas","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/formulas.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/formulas.mp4","uploadDate":"2026-12-29","duration":"PT31S"}},{"@type":"ListItem","position":37,"item":{"@type":"VideoObject","name":"Log a wideband (Klemme15)","description":"An AEM or Spartan controller on the same timeline.","url":"https://expos-ai.github.io/Klemme15/learn/#wideband","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/wideband.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/wideband.mp4","uploadDate":"2026-12-29","duration":"PT42S"}},{"@type":"ListItem","position":38,"item":{"@type":"VideoObject","name":"Record your engine computer (Klemme15)","description":"Help Klemme15 learn more values.","url":"https://expos-ai.github.io/Klemme15/learn/#record-map","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/record-map.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/record-map.mp4","uploadDate":"2026-12-29","duration":"PT47S"}},{"@type":"ListItem","position":39,"item":{"@type":"VideoObject","name":"Play back a recording (Klemme15)","description":"Go through a drive after it happened.","url":"https://expos-ai.github.io/Klemme15/learn/#open-recording","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/open-recording.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/open-recording.mp4","uploadDate":"2026-12-29","duration":"PT39S"}},{"@type":"ListItem","position":40,"item":{"@type":"VideoObject","name":"Compare two drives (Klemme15)","description":"Before and after a repair, on one graph.","url":"https://expos-ai.github.io/Klemme15/learn/#compare-drives","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/compare-drives.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/compare-drives.mp4","uploadDate":"2026-12-29","duration":"PT23S"}},{"@type":"ListItem","position":41,"item":{"@type":"VideoObject","name":"Compare with a healthy engine (Klemme15)","description":"See where your engine leaves the normal range.","url":"https://expos-ai.github.io/Klemme15/learn/#healthy-baseline","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/healthy-baseline.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/healthy-baseline.mp4","uploadDate":"2026-12-29","duration":"PT31S"}},{"@type":"ListItem","position":42,"item":{"@type":"VideoObject","name":"Scatter plot and map (Klemme15)","description":"See one value against another.","url":"https://expos-ai.github.io/Klemme15/learn/#scatter-map","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/scatter-map.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/scatter-map.mp4","uploadDate":"2026-12-29","duration":"PT30S"}},{"@type":"ListItem","position":43,"item":{"@type":"VideoObject","name":"Share a healthy baseline (Klemme15)","description":"Turn a good drive into something others can use.","url":"https://expos-ai.github.io/Klemme15/learn/#make-baseline","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/make-baseline.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/make-baseline.mp4","uploadDate":"2026-12-29","duration":"PT35S"}},{"@type":"ListItem","position":44,"item":{"@type":"VideoObject","name":"Catch a problem that comes and goes (Klemme15)","description":"Tick what you're chasing and drive.","url":"https://expos-ai.github.io/Klemme15/learn/#ghost-hunter","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/ghost-hunter.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/ghost-hunter.mp4","uploadDate":"2026-12-29","duration":"PT36S"}},{"@type":"ListItem","position":45,"item":{"@type":"VideoObject","name":"Make your own rule (Klemme15)","description":"Say exactly what to watch for.","url":"https://expos-ai.github.io/Klemme15/learn/#own-rule","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/own-rule.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/own-rule.mp4","uploadDate":"2026-12-29","duration":"PT36S"}},{"@type":"ListItem","position":46,"item":{"@type":"VideoObject","name":"Open what it caught (Klemme15)","description":"The time before and after it happened.","url":"https://expos-ai.github.io/Klemme15/learn/#open-capture","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/open-capture.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/open-capture.mp4","uploadDate":"2026-12-29","duration":"PT29S"}},{"@type":"ListItem","position":47,"item":{"@type":"VideoObject","name":"Find a battery drain (Klemme15)","description":"Clues, days until it won't start, and the hunt.","url":"https://expos-ai.github.io/Klemme15/learn/#battery-drain","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/battery-drain.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/battery-drain.mp4","uploadDate":"2026-12-29","duration":"PT33S"}},{"@type":"ListItem","position":48,"item":{"@type":"VideoObject","name":"See what's due for service (Klemme15)","description":"How much of each interval is left.","url":"https://expos-ai.github.io/Klemme15/learn/#service-due","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/service-due.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/service-due.mp4","uploadDate":"2026-12-29","duration":"PT29S"}},{"@type":"ListItem","position":49,"item":{"@type":"VideoObject","name":"Find a service function (Klemme15)","description":"Search 78 functions and read what one does.","url":"https://expos-ai.github.io/Klemme15/learn/#service-find","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/service-find.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/service-find.mp4","uploadDate":"2026-12-29","duration":"PT30S"}},{"@type":"ListItem","position":50,"item":{"@type":"VideoObject","name":"Run a service function (Klemme15)","description":"Check, confirm, run and follow up.","url":"https://expos-ai.github.io/Klemme15/learn/#service-run","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/service-run.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/service-run.mp4","uploadDate":"2026-12-29","duration":"PT38S"}},{"@type":"ListItem","position":51,"item":{"@type":"VideoObject","name":"Back up a module's coding (Klemme15)","description":"Do this before any coding tool touches the car.","url":"https://expos-ai.github.io/Klemme15/learn/#coding-backup","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/coding-backup.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/coding-backup.mp4","uploadDate":"2026-12-29","duration":"PT34S"}},{"@type":"ListItem","position":52,"item":{"@type":"VideoObject","name":"Compare and restore coding (Klemme15)","description":"See what changed and put it back.","url":"https://expos-ai.github.io/Klemme15/learn/#coding-restore","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/coding-restore.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/coding-restore.mp4","uploadDate":"2026-12-29","duration":"PT37S"}},{"@type":"ListItem","position":53,"item":{"@type":"VideoObject","name":"Set up quick codes (Klemme15)","description":"What a module needs before one-click options work.","url":"https://expos-ai.github.io/Klemme15/learn/#quick-codes","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/quick-codes.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/quick-codes.mp4","uploadDate":"2026-12-29","duration":"PT47S"}},{"@type":"ListItem","position":54,"item":{"@type":"VideoObject","name":"Teach it an option (Klemme15)","description":"Klemme15 watches what another tool changes.","url":"https://expos-ai.github.io/Klemme15/learn/#teach-coding","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/teach-coding.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/teach-coding.mp4","uploadDate":"2026-12-29","duration":"PT41S"}},{"@type":"ListItem","position":55,"item":{"@type":"VideoObject","name":"Community coding maps (Klemme15)","description":"Use a map someone shared for your exact module.","url":"https://expos-ai.github.io/Klemme15/learn/#coding-maps","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/coding-maps.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/coding-maps.mp4","uploadDate":"2026-12-29","duration":"PT37S"}},{"@type":"ListItem","position":56,"item":{"@type":"VideoObject","name":"Check a retrofit (Klemme15)","description":"What a swapped or added part needs.","url":"https://expos-ai.github.io/Klemme15/learn/#retrofit","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/retrofit.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/retrofit.mp4","uploadDate":"2026-12-29","duration":"PT30S"}},{"@type":"ListItem","position":57,"item":{"@type":"VideoObject","name":"Share your car as one file (Klemme15)","description":"Everything a helper needs, without the VIN.","url":"https://expos-ai.github.io/Klemme15/learn/#share-snapshot","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/share-snapshot.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/share-snapshot.mp4","uploadDate":"2026-12-29","duration":"PT42S"}},{"@type":"ListItem","position":58,"item":{"@type":"VideoObject","name":"Open someone's snapshot (Klemme15)","description":"Look around their car, read-only.","url":"https://expos-ai.github.io/Klemme15/learn/#open-snapshot","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/open-snapshot.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/open-snapshot.mp4","uploadDate":"2026-12-29","duration":"PT27S"}},{"@type":"ListItem","position":59,"item":{"@type":"VideoObject","name":"Compare two snapshots (Klemme15)","description":"What a repair changed.","url":"https://expos-ai.github.io/Klemme15/learn/#compare-snapshots","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/compare-snapshots.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/compare-snapshots.mp4","uploadDate":"2026-12-29","duration":"PT33S"}},{"@type":"ListItem","position":60,"item":{"@type":"VideoObject","name":"Record and replay a session (Klemme15)","description":"Go through the car again without the car.","url":"https://expos-ai.github.io/Klemme15/learn/#session-recording","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/session-recording.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/session-recording.mp4","uploadDate":"2026-12-29","duration":"PT33S"}},{"@type":"ListItem","position":61,"item":{"@type":"VideoObject","name":"Save the log for a bug report (Klemme15)","description":"What was sent and what came back.","url":"https://expos-ai.github.io/Klemme15/learn/#traffic-log","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/traffic-log.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/traffic-log.mp4","uploadDate":"2026-12-29","duration":"PT31S"}},{"@type":"ListItem","position":62,"item":{"@type":"VideoObject","name":"Check a used car (Klemme15)","description":"Does the mileage add up?","url":"https://expos-ai.github.io/Klemme15/learn/#buying-check","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/buying-check.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/buying-check.mp4","uploadDate":"2026-12-29","duration":"PT42S"}},{"@type":"ListItem","position":63,"item":{"@type":"VideoObject","name":"Run a BMW job yourself (Klemme15)","description":"The Expert page, for people who know the job names.","url":"https://expos-ai.github.io/Klemme15/learn/#expert","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/expert.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/expert.mp4","uploadDate":"2026-12-29","duration":"PT43S"}},{"@type":"ListItem","position":64,"item":{"@type":"VideoObject","name":"If a job is cut off (Klemme15)","description":"What to do when the cable or laptop stops.","url":"https://expos-ai.github.io/Klemme15/learn/#cut-off","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/cut-off.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/cut-off.mp4","uploadDate":"2026-12-29","duration":"PT31S"}},{"@type":"ListItem","position":65,"item":{"@type":"VideoObject","name":"First steps on the command line (Klemme15)","description":"The same tests without the window.","url":"https://expos-ai.github.io/Klemme15/learn/#command-line","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/command-line.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/command-line.mp4","uploadDate":"2026-12-29","duration":"PT47S"}},{"@type":"ListItem","position":66,"item":{"@type":"VideoObject","name":"Snapshots and recordings by command (Klemme15)","description":"Save, open and compare files.","url":"https://expos-ai.github.io/Klemme15/learn/#command-line-files","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/command-line-files.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/command-line-files.mp4","uploadDate":"2026-12-29","duration":"PT33S"}},{"@type":"ListItem","position":67,"item":{"@type":"VideoObject","name":"See the car on your phone (Klemme15)","description":"Run Klemme15 without a window and open the dashboard.","url":"https://expos-ai.github.io/Klemme15/learn/#phone-dashboard","thumbnailUrl":"https://expos-ai.github.io/Klemme15/media/learn/phone-dashboard.jpg","contentUrl":"https://expos-ai.github.io/Klemme15/media/learn/phone-dashboard.mp4","uploadDate":"2026-12-29","duration":"PT51S"}}]}</script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../brand/klemme15-icon.svg" alt="" width="30" height="30">Klemme15</a>
+      <nav aria-label="Main">
+        <a href="../#find">What it does</a>
+        <a href="../fault-codes/">Fault codes</a>
+        <a href="../#download" class="get">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap top">
+      <h1>Video tutorials</h1>
+      <p class="lede">67 short videos, one per task. Every step is written next to the picture, so there's no sound to miss. Click a step to jump to it.</p>
+      <p>They show the real app on its demo cars, in English. You can press the same buttons yourself without a car: open Klemme15 and choose Open demo car.</p>
+      <ul class="parts">
+        <li><a href="#part-getting-started">Getting started</a> (12)</li>
+        <li><a href="#part-finding-out-whats-wrong">Finding out what&#x27;s wrong</a> (11)</li>
+        <li><a href="#part-testing-before-you-buy-parts">Testing before you buy parts</a> (6)</li>
+        <li><a href="#part-readings-and-live-data">Readings and live data</a> (9)</li>
+        <li><a href="#part-looking-at-a-recording">Looking at a recording</a> (5)</li>
+        <li><a href="#part-problems-that-come-and-go">Problems that come and go</a> (4)</li>
+        <li><a href="#part-service-functions">Service functions</a> (3)</li>
+        <li><a href="#part-coding-comfort-options">Coding comfort options</a> (6)</li>
+        <li><a href="#part-sharing-and-getting-help">Sharing and getting help</a> (5)</li>
+        <li><a href="#part-used-cars-and-special-cases">Used cars and special cases</a> (3)</li>
+        <li><a href="#part-command-line-and-phone-dashboard">Command line and phone dashboard</a> (3)</li>
+      </ul>
+      <label class="find" hidden>Find a video <input type="search" placeholder="battery, coding, live data..." autocomplete="off"></label>
+      <p class="none" hidden>No video about that yet. <a href="https://github.com/Expos-AI/Klemme15/discussions">Ask in the discussions</a> and it may become one.</p>
+      <section class="part" id="part-getting-started">
+        <h2>Getting started</h2>
+        <details class="lesson" id="install-windows">
+          <summary><span class="name">Install on Windows</span> <span class="about">Download, unzip and open Klemme15 for the first time.</span> <span class="time">0:32</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/install-windows.jpg" src="../media/learn/install-windows.mp4" aria-label="Install on Windows"></video>
+              <p class="small">Drawings, not screenshots. <a href="#install-windows">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Open the releases page and download the file that ends in win-x64.zip.</button></li>
+              <li><button type="button" data-at="7.9">Unzip it: right-click the file and choose Extract All.</button></li>
+              <li><button type="button" data-at="12.3">Open the folder and double-click Klemme15.</button></li>
+              <li><button type="button" data-at="15.8">If a blue box says Windows protected your PC, click More info.</button></li>
+              <li><button type="button" data-at="21.3">Then click Run anyway. Windows asks this only once per download.</button></li>
+              <li><button type="button" data-at="26.4">Klemme15 opens in the Garage. No cable yet? Press Open demo car and look around.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="install-mac">
+          <summary><span class="name">Install on a Mac</span> <span class="about">Move it to Applications and get past the first warning.</span> <span class="time">0:32</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/install-mac.jpg" src="../media/learn/install-mac.mp4" aria-label="Install on a Mac"></video>
+              <p class="small">Drawings, not screenshots. <a href="#install-mac">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Download the file for your Mac: osx-arm64 for an Apple chip, osx-x64 for Intel.</button></li>
+              <li><button type="button" data-at="8.5">Unzip it, drag Klemme15 to Applications and double-click it.</button></li>
+              <li><button type="button" data-at="13.0">macOS says it can&#x27;t check the app. Click Done.</button></li>
+              <li><button type="button" data-at="17.5">Open System Settings, then Privacy &amp; Security. Scroll down and click Open Anyway next to Klemme15.</button></li>
+              <li><button type="button" data-at="24.3">Klemme15 opens in the Garage. On macOS 14 or older you can also right-click the app and choose Open.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="install-linux">
+          <summary><span class="name">Install on Linux</span> <span class="about">Unzip, make it executable and allow the cable&#x27;s port.</span> <span class="time">0:29</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/install-linux.jpg" src="../media/learn/install-linux.mp4" aria-label="Install on Linux"></video>
+              <p class="small">Drawings, not screenshots. <a href="#install-linux">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Download the file that ends in linux-x64.zip and unzip it.</button></li>
+              <li><button type="button" data-at="7.2">If it doesn&#x27;t start, make it executable. Do that inside the unzipped folder.</button></li>
+              <li><button type="button" data-at="13.0">If Klemme15 says Linux won&#x27;t let it open the port, add yourself to the serial port group.</button></li>
+              <li><button type="button" data-at="20.1">That&#x27;s the group on Ubuntu, Debian and Fedora. On Arch it&#x27;s called uucp.</button></li>
+              <li><button type="button" data-at="25.9">Log out and back in, then connect.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="demo-car">
+          <summary><span class="name">Try it without a car</span> <span class="about">The demo cars let you press everything safely.</span> <span class="time">0:27</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/demo-car.jpg" src="../media/learn/demo-car.mp4" aria-label="Try it without a car"></video>
+              <p class="small">Demo car, made-up values. <a href="#demo-car">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">In the Garage, pick any model.</button></li>
+              <li><button type="button" data-at="5.9">Press Open demo car. Nothing is sent to a real car.</button></li>
+              <li><button type="button" data-at="11.0">Press Run quick test, as you would with your own car.</button></li>
+              <li><button type="button" data-at="16.1">The demo car has faults to find. Look at every page and press what you like.</button></li>
+              <li><button type="button" data-at="22.9">To stop, go back to the Garage and press Disconnect.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="pick-your-car">
+          <summary><span class="name">Pick your car</span> <span class="about">Search by year and model, or go by the chassis code.</span> <span class="time">0:28</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/pick-your-car.jpg" src="../media/learn/pick-your-car.mp4" aria-label="Pick your car"></video>
+              <p class="small">Demo car, made-up values. <a href="#pick-your-car">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Type the year and model in the search box.</button></li>
+              <li><button type="button" data-at="6.9">Click the one that matches your car.</button></li>
+              <li><button type="button" data-at="10.7">Know the chassis code? Click its family instead. It&#x27;s on the sticker in the door jamb.</button></li>
+              <li><button type="button" data-at="17.5">Then pick the model.</button></li>
+              <li><button type="button" data-at="20.3">The page shows the engine, the drive and the model years, so you can check it&#x27;s the right one.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="cable">
+          <summary><span class="name">Set up the cable</span> <span class="about">Which way the switch goes, and where the plug is.</span> <span class="time">1:01</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/cable.jpg" src="../media/learn/cable.mp4" aria-label="Set up the cable"></video>
+              <p class="small">Drawing, not to scale. <a href="#cable">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">You need a K+DCAN USB cable with a switch and an FTDI chip.</button></li>
+              <li><button type="button" data-at="8.2">For an E46, E39, E53, E38, E36, Z4 E85 or E86, or an X3 E83 up to 2006, set the switch to K-line.</button></li>
+              <li><button type="button" data-at="17.3">K-line connects pins 7 and 8. Without that only the engine and gearbox answer.</button></li>
+              <li><button type="button" data-at="23.4">For the E90 family and newer, set it to D-CAN.</button></li>
+              <li><button type="button" data-at="28.2">A 2006 or early 2007 car can need the other position. If nothing answers, try it once.</button></li>
+              <li><button type="button" data-at="35.3">Plug the cable into the port under the dashboard.</button></li>
+              <li><button type="button" data-at="39.8">Then into the laptop, straight into a USB port rather than through a hub.</button></li>
+              <li><button type="button" data-at="45.9">Turn the key to position 2, engine off. With a start button, press it without the brake. The dash lights should be on.</button></li>
+              <li><button type="button" data-at="55.0">To move the switch later, unplug the cable first, then plug it back in.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="connect">
+          <summary><span class="name">Connect to your car</span> <span class="about">Choose the port, check the cable and connect.</span> <span class="time">0:39</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/connect.jpg" src="../media/learn/connect.mp4" aria-label="Connect to your car"></video>
+              <p class="small">A demo car stands in for the real one. <a href="#connect">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Cable in, ignition on, and your car picked in the Garage.</button></li>
+              <li><button type="button" data-at="7.5">Press Connect to my car.</button></li>
+              <li><button type="button" data-at="10.7">Pick the cable&#x27;s port. Not in the list? Press Refresh after plugging it in.</button></li>
+              <li><button type="button" data-at="16.8">Press Check cable. It looks at the cable only, not the car.</button></li>
+              <li><button type="button" data-at="22.3">Fix what it flags. Here the latency is 16 ms, and 1 ms is better. The cable guide shows where to set it.</button></li>
+              <li><button type="button" data-at="31.4">Press Connect.</button></li>
+              <li><button type="button" data-at="34.2">The top right corner shows you&#x27;re connected. Now run a quick test.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="cant-connect">
+          <summary><span class="name">When it won&#x27;t connect</span> <span class="about">The checks to go through, in order.</span> <span class="time">0:34</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/cant-connect.jpg" src="../media/learn/cant-connect.mp4" aria-label="When it won&#x27;t connect"></video>
+              <p class="small">A made-up connection problem. <a href="#cant-connect">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">When the car doesn&#x27;t answer, Klemme15 shows what to check, in order.</button></li>
+              <li><button type="button" data-at="7.9">Ignition first: the dash lights should be on.</button></li>
+              <li><button type="button" data-at="12.0">Then the switch on the cable. Unplug it before you move it.</button></li>
+              <li><button type="button" data-at="17.5">Press Check cable. It says if another program has the port or the cable is a clone.</button></li>
+              <li><button type="button" data-at="24.6">Close INPA, ISTA and NCS Expert. Only one program can use the cable.</button></li>
+              <li><button type="button" data-at="30.4">Still nothing? The cable guide goes through every case.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="settings">
+          <summary><span class="name">Units, language and theme</span> <span class="about">Make it easy to read, also in the sun.</span> <span class="time">0:36</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/settings.jpg" src="../media/learn/settings.mp4" aria-label="Units, language and theme"></video>
+              <p class="small">Demo car, made-up values. <a href="#settings">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Units and language are at the bottom of the car list in the Garage.</button></li>
+              <li><button type="button" data-at="8.5">Pick miles and °F, or km and °C.</button></li>
+              <li><button type="button" data-at="12.7">Pick a language: English, German, Bulgarian or Russian. Klemme15 changes over when it restarts.</button></li>
+              <li><button type="button" data-at="18.8">The half-circle at the bottom left changes the theme. One click for light.</button></li>
+              <li><button type="button" data-at="24.6">Another for garage mode: high contrast, for reading a laptop in daylight.</button></li>
+              <li><button type="button" data-at="30.0">And another for dark again.</button></li>
+              <li><button type="button" data-at="33.2">Everything is remembered for next time.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="fault-database">
+          <summary><span class="name">Get BMW&#x27;s own fault texts</span> <span class="about">A free, optional download.</span> <span class="time">0:35</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/fault-database.jpg" src="../media/learn/fault-database.mp4" aria-label="Get BMW&#x27;s own fault texts"></video>
+              <p class="small">Nothing is downloaded in this video. <a href="#fault-database">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Klemme15 has its own explanations. This adds BMW&#x27;s own text for your exact modules.</button></li>
+              <li><button type="button" data-at="8.5">In the Garage, press Download fault database.</button></li>
+              <li><button type="button" data-at="12.3">Read where the data comes from. It&#x27;s a separate free project, not part of Klemme15.</button></li>
+              <li><button type="button" data-at="18.8">Press Download it. It&#x27;s downloaded once and works offline after that.</button></li>
+              <li><button type="button" data-at="23.9">Then run the quick test again to see the new texts.</button></li>
+              <li><button type="button" data-at="29.1">Add engine readings is a separate download. It adds engine values on newer cars.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="bmw-files">
+          <summary><span class="name">Use your own BMW files</span> <span class="about">EDIABAS mode, for owners who have ISTA or INPA.</span> <span class="time">0:37</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/bmw-files.jpg" src="../media/learn/bmw-files.mp4" aria-label="Use your own BMW files"></video>
+              <p class="small">Nothing is connected in this video. <a href="#bmw-files">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">This is optional. If you have ISTA, INPA or EDIABAS, Klemme15 can use its files. It never includes them.</button></li>
+              <li><button type="button" data-at="10.2">On Windows it looks for them by itself. On a Mac or Linux, copy the Ecu folder over first.</button></li>
+              <li><button type="button" data-at="17.9">Tick Use my own BMW files.</button></li>
+              <li><button type="button" data-at="21.4">If it didn&#x27;t find them, press Browse and pick the Ecu folder, the one with the .prg files.</button></li>
+              <li><button type="button" data-at="28.9">Then connect as usual.</button></li>
+              <li><button type="button" data-at="31.7">This gives you every module&#x27;s readings and most of the service functions.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="update">
+          <summary><span class="name">Update Klemme15</span> <span class="about">Check for a newer version and install it.</span> <span class="time">0:30</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/update.jpg" src="../media/learn/update.mp4" aria-label="Update Klemme15"></video>
+              <p class="small">The newer version is made up. <a href="#update">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">The arrow at the bottom left checks for a newer version.</button></li>
+              <li><button type="button" data-at="7.5">On Windows and Linux, press Update now.</button></li>
+              <li><button type="button" data-at="11.3">Klemme15 downloads it and checks that the file is the right one.</button></li>
+              <li><button type="button" data-at="16.8">Press Restart now, and the new version opens.</button></li>
+              <li><button type="button" data-at="21.0">On a Mac, press Download, unzip it and replace the old app.</button></li>
+              <li><button type="button" data-at="26.4">Your settings, cars and history are kept.</button></li>
+            </ol>
+          </div>
+        </details>
+      </section>
+      <section class="part" id="part-finding-out-whats-wrong">
+        <h2>Finding out what&#x27;s wrong</h2>
+        <details class="lesson" id="quick-test">
+          <summary><span class="name">Run a quick test</span> <span class="about">Ask every module in the car for its faults.</span> <span class="time">0:36</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/quick-test.jpg" src="../media/learn/quick-test.mp4" aria-label="Run a quick test"></video>
+              <p class="small">Demo car, made-up values. <a href="#quick-test">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Connected, ignition on, engine off. You&#x27;re on the Vehicle page.</button></li>
+              <li><button type="button" data-at="7.2">Press Run quick test. It only reads: nothing is changed on the car.</button></li>
+              <li><button type="button" data-at="13.0">Klemme15 asks every module for its faults. They light up as they answer.</button></li>
+              <li><button type="button" data-at="18.8">Done. The top line says how many modules answered, how many faults there are and the battery voltage.</button></li>
+              <li><button type="button" data-at="26.2">No answer usually means the car doesn&#x27;t have that extra. Not every car has every module.</button></li>
+              <li><button type="button" data-at="33.0">For what the faults mean, open Faults.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="car-map">
+          <summary><span class="name">Find a module on the drawing</span> <span class="about">What the dots mean, and what each module said.</span> <span class="time">0:29</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/car-map.jpg" src="../media/learn/car-map.mp4" aria-label="Find a module on the drawing"></video>
+              <p class="small">Demo car, made-up values. <a href="#car-map">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Each dot is a module, about where it sits in the car. The legend explains the colours.</button></li>
+              <li><button type="button" data-at="9.5">Click a dot to see that module.</button></li>
+              <li><button type="button" data-at="13.3">Its address, part number and faults show on the right.</button></li>
+              <li><button type="button" data-at="18.1">Some dots mark the part a fault points to. Click one to see that fault.</button></li>
+              <li><button type="button" data-at="24.6">Press All faults to go back to the whole list.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="faults">
+          <summary><span class="name">Read your faults</span> <span class="about">What to fix now, and what can wait.</span> <span class="time">0:39</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/faults.jpg" src="../media/learn/faults.mp4" aria-label="Read your faults"></video>
+              <p class="small">Demo car, made-up values. <a href="#faults">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">The Faults page sorts what the car stored, so you know where to start.</button></li>
+              <li><button type="button" data-at="8.5">Fix now comes first. Check it is worth a look. Background can usually wait.</button></li>
+              <li><button type="button" data-at="14.6">Click a fault to open it.</button></li>
+              <li><button type="button" data-at="18.1">You get what it means, a tip, and where to look.</button></li>
+              <li><button type="button" data-at="23.3">Show on car takes you to its place on the drawing.</button></li>
+              <li><button type="button" data-at="29.0">When several faults share one cause, like a weak battery, Klemme15 says so near the top.</button></li>
+              <li><button type="button" data-at="35.8">Open all opens every fault at once.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="troubleshoot">
+          <summary><span class="name">Follow a fault&#x27;s steps</span> <span class="about">From the code to the checks, one at a time.</span> <span class="time">0:25</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/troubleshoot.jpg" src="../media/learn/troubleshoot.mp4" aria-label="Follow a fault&#x27;s steps"></video>
+              <p class="small">Demo car, made-up values. <a href="#troubleshoot">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Open a fault.</button></li>
+              <li><button type="button" data-at="4.9">If there are steps for it, press Troubleshoot.</button></li>
+              <li><button type="button" data-at="9.0">Go through the steps in order, from the easy checks to the bigger jobs. If there are safety notes, read them first.</button></li>
+              <li><button type="button" data-at="17.8">Show readings opens the values a step talks about.</button></li>
+              <li><button type="button" data-at="22.3">Hide steps closes them again.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="check-a-part">
+          <summary><span class="name">Check a part with a multimeter</span> <span class="about">Test the connector, ground or coil before you buy one.</span> <span class="time">0:29</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/check-a-part.jpg" src="../media/learn/check-a-part.mp4" aria-label="Check a part with a multimeter"></video>
+              <p class="small">Demo car, made-up values. <a href="#check-a-part">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Open a fault that names a part, a sensor or a wire.</button></li>
+              <li><button type="button" data-at="7.9">Press How to check it.</button></li>
+              <li><button type="button" data-at="11.0">It lists what to measure or swap to see if the part is really bad.</button></li>
+              <li><button type="button" data-at="17.5">Do this before you order anything. The wiring is often the problem.</button></li>
+              <li><button type="button" data-at="22.9">If it is the part, Find this part opens a search in your browser.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="clear-faults">
+          <summary><span class="name">Clear faults</span> <span class="about">One module or all of them, and what comes straight back.</span> <span class="time">0:40</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/clear-faults.jpg" src="../media/learn/clear-faults.mp4" aria-label="Clear faults"></video>
+              <p class="small">Demo car, made-up values. <a href="#clear-faults">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Before you clear anything, save a report or a snapshot. Clearing removes the clues.</button></li>
+              <li><button type="button" data-at="8.5">To clear one module, press Clear fault memory next to it.</button></li>
+              <li><button type="button" data-at="13.7">Then Clear. Keep leaves everything as it was.</button></li>
+              <li><button type="button" data-at="17.8">Klemme15 reads the module again straight away. A fault that comes right back is marked active now: it still has a cause.</button></li>
+              <li><button type="button" data-at="26.6">For the whole car, press Clear all faults on the Vehicle page.</button></li>
+              <li><button type="button" data-at="32.0">Confirm with Clear all.</button></li>
+              <li><button type="button" data-at="36.0">What&#x27;s left after this is what to work on.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="dash-messages">
+          <summary><span class="name">Understand a dash message</span> <span class="about">Why the warning triangle is lit.</span> <span class="time">0:28</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/dash-messages.jpg" src="../media/learn/dash-messages.mp4" aria-label="Understand a dash message"></video>
+              <p class="small">Demo car, made-up values. <a href="#dash-messages">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Dash messages are on the Vehicle page after a quick test. They can explain a warning when no module has a fault.</button></li>
+              <li><button type="button" data-at="11.2">Red is serious, yellow needs attention, and advisory is for information.</button></li>
+              <li><button type="button" data-at="16.3">Click the message to see what it means and what to do.</button></li>
+              <li><button type="button" data-at="21.8">Messages without a red or yellow dot are older ones the car remembers, with the mileage.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="car-story">
+          <summary><span class="name">See the car&#x27;s story</span> <span class="about">Old warnings, with the mileage they came up at.</span> <span class="time">0:24</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/car-story.jpg" src="../media/learn/car-story.mp4" aria-label="See the car&#x27;s story"></video>
+              <p class="small">Demo car, made-up values. <a href="#car-story">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">The car remembers its last few dozen warnings, with the mileage.</button></li>
+              <li><button type="button" data-at="7.5">Scroll down the Faults page to find them.</button></li>
+              <li><button type="button" data-at="11.7">The newest is at the top. Each one says what happened, in plain words.</button></li>
+              <li><button type="button" data-at="17.8">Many systems complaining at the same mileage is usually one voltage dip, not many faults.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="your-cars">
+          <summary><span class="name">Your cars and their history</span> <span class="about">What changes from one quick test to the next.</span> <span class="time">0:33</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/your-cars.jpg" src="../media/learn/your-cars.mp4" aria-label="Your cars and their history"></video>
+              <p class="small">Demo car, made-up values. <a href="#your-cars">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Every quick test leaves a small record on your computer. No VIN, and it&#x27;s never uploaded.</button></li>
+              <li><button type="button" data-at="9.2">On the Faults page, trends show what&#x27;s slowly changing, like a battery that rests lower each week.</button></li>
+              <li><button type="button" data-at="16.3">Your own cars are listed in the Garage under Your cars. This one is made up, because demo cars aren&#x27;t kept.</button></li>
+              <li><button type="button" data-at="24.7">Select picks that car&#x27;s model next time.</button></li>
+              <li><button type="button" data-at="28.5">Forget deletes its history from this computer. It asks first.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="other-modules">
+          <summary><span class="name">Find other modules</span> <span class="about">Look for modules Klemme15 doesn&#x27;t list.</span> <span class="time">0:24</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/other-modules.jpg" src="../media/learn/other-modules.mp4" aria-label="Find other modules"></video>
+              <p class="small">Demo car, made-up values. <a href="#other-modules">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Your car might have a module Klemme15 doesn&#x27;t list. Run a quick test first.</button></li>
+              <li><button type="button" data-at="8.5">Then press Find other modules.</button></li>
+              <li><button type="button" data-at="11.7">It asks every other address whether anyone is there. It only reads.</button></li>
+              <li><button type="button" data-at="17.1">The result shows on the right. Found something new? Tell us in an issue, so it can be added.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="save-report">
+          <summary><span class="name">Save a report</span> <span class="about">A page to print or keep, or text for a forum.</span> <span class="time">0:24</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/save-report.jpg" src="../media/learn/save-report.mp4" aria-label="Save a report"></video>
+              <p class="small">Demo car, made-up values. <a href="#save-report">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">After a quick test, the Vehicle page can save a report.</button></li>
+              <li><button type="button" data-at="7.5">HTML opens in any browser and prints well.</button></li>
+              <li><button type="button" data-at="12.1">Markdown is plain text with headings. JSON is for other programs.</button></li>
+              <li><button type="button" data-at="17.2">Copy for a forum post copies a short summary without the VIN. Paste it into your post.</button></li>
+            </ol>
+          </div>
+        </details>
+      </section>
+      <section class="part" id="part-testing-before-you-buy-parts">
+        <h2>Testing before you buy parts</h2>
+        <details class="lesson" id="symptom">
+          <summary><span class="name">Start from a symptom</span> <span class="about">No code? Start with what the car does.</span> <span class="time">0:26</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/symptom.jpg" src="../media/learn/symptom.mp4" aria-label="Start from a symptom"></video>
+              <p class="small">Demo car, made-up values. <a href="#symptom">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Open Tests in the sidebar.</button></li>
+              <li><button type="button" data-at="5.6">On the Tests page, pick what the car does. Here: rough idle.</button></li>
+              <li><button type="button" data-at="11.0">If the car stored faults that fit, they come first.</button></li>
+              <li><button type="button" data-at="15.8">Then what to do, in order, with the cheap and easy checks first.</button></li>
+              <li><button type="button" data-at="21.6">The button on each step opens it for you.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="guided-test">
+          <summary><span class="name">Run a guided test</span> <span class="about">It says what to do and ends with a verdict.</span> <span class="time">0:43</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/guided-test.jpg" src="../media/learn/guided-test.mp4" aria-label="Run a guided test"></video>
+              <p class="small">Demo car, made-up values. <a href="#guided-test">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Pick a test on the left. This one checks a rough idle and the air conditioning.</button></li>
+              <li><button type="button" data-at="9.2">Read what it needs before you start: warm engine, in P or neutral, handbrake on.</button></li>
+              <li><button type="button" data-at="15.6">Run the engine outside or somewhere well ventilated. Press Start.</button></li>
+              <li><button type="button" data-at="20.4">Do what it says, and watch the graph. This part is sped up.</button></li>
+              <li><button type="button" data-at="29.0">At the end it says what it found and where to look.</button></li>
+              <li><button type="button" data-at="34.5">It also says if the test has been confirmed on a car like yours. If not, check another way before you buy a part.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="no-start">
+          <summary><span class="name">When it won&#x27;t start</span> <span class="about">Watch the battery and engine while you crank.</span> <span class="time">0:28</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/no-start.jpg" src="../media/learn/no-start.mp4" aria-label="When it won&#x27;t start"></video>
+              <p class="small">Demo car, made-up values. <a href="#no-start">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Ignition on. Pick Why won&#x27;t it start? on the Tests page.</button></li>
+              <li><button type="button" data-at="7.5">Press Start. This test only reads.</button></li>
+              <li><button type="button" data-at="11.0">When it asks, turn the key to start, or press the button with the brake.</button></li>
+              <li><button type="button" data-at="17.5">It checks the battery while cranking, the engine speed signal and the faults that can stop a start.</button></li>
+              <li><button type="button" data-at="24.9">The verdict says where to look next.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="chain">
+          <summary><span class="name">Follow a diagnostic chain</span> <span class="about">A test that asks you questions on the way.</span> <span class="time">0:35</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/chain.jpg" src="../media/learn/chain.mp4" aria-label="Follow a diagnostic chain"></video>
+              <p class="small">Demo car, made-up values. <a href="#chain">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Diagnostic chains are on the Tests page, below the tests. This one hunts a vacuum leak.</button></li>
+              <li><button type="button" data-at="9.2">Check what it needs, then press Start.</button></li>
+              <li><button type="button" data-at="13.0">It measures, then asks you something only you can see or hear.</button></li>
+              <li><button type="button" data-at="18.5">Answer it. The next step depends on your answer.</button></li>
+              <li><button type="button" data-at="22.9">At the end you get the likely cause and how to confirm it.</button></li>
+              <li><button type="button" data-at="28.7">When a fault has a matching chain, there&#x27;s a Run the chain button on that fault too.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="water-pump">
+          <summary><span class="name">Test the electric water pump</span> <span class="about">Run the pump at different speeds and watch it.</span> <span class="time">0:31</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/water-pump.jpg" src="../media/learn/water-pump.mp4" aria-label="Test the electric water pump"></video>
+              <p class="small">Demo car, made-up values. <a href="#water-pump">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Pick the water pump sweep. It drives the pump, so it&#x27;s marked experimental.</button></li>
+              <li><button type="button" data-at="8.2">Engine off, ignition on, cooling system full. Never run the pump dry.</button></li>
+              <li><button type="button" data-at="13.7">Press Start and listen for the pump.</button></li>
+              <li><button type="button" data-at="17.5">The graph shows the speed that was asked for and the speed the pump reached. They should follow each other.</button></li>
+              <li><button type="button" data-at="25.6">There&#x27;s also a bleed assistant for after you&#x27;ve opened the cooling system.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="guides">
+          <summary><span class="name">Read the how-to guides</span> <span class="about">Where the modules are, fuses, wiring and more.</span> <span class="time">0:23</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/guides.jpg" src="../media/learn/guides.mp4" aria-label="Read the how-to guides"></video>
+              <p class="small">Demo car, made-up values. <a href="#guides">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">How-to guides are at the bottom of the list on the Tests page.</button></li>
+              <li><button type="button" data-at="8.2">This one says where the modules are in an E90.</button></li>
+              <li><button type="button" data-at="13.0">Others cover fuses and grounds, battery drain, door and trunk wiring, and the footwell module.</button></li>
+              <li><button type="button" data-at="19.4">They work without a connection to a real car.</button></li>
+            </ol>
+          </div>
+        </details>
+      </section>
+      <section class="part" id="part-readings-and-live-data">
+        <h2>Readings and live data</h2>
+        <details class="lesson" id="readings">
+          <summary><span class="name">Read a module&#x27;s values</span> <span class="about">Read them once, keep watching, or search.</span> <span class="time">0:41</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/readings.jpg" src="../media/learn/readings.mp4" aria-label="Read a module&#x27;s values"></video>
+              <p class="small">Demo car, made-up values. <a href="#readings">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Open Readings in the sidebar.</button></li>
+              <li><button type="button" data-at="5.6">Readings are the values a module knows about itself. Pick the module on the left.</button></li>
+              <li><button type="button" data-at="12.0">Press Read all.</button></li>
+              <li><button type="button" data-at="14.5">Looking for one thing? Search for it.</button></li>
+              <li><button type="button" data-at="18.3">Tick Watch to keep reading a value, or press Read to read it once more.</button></li>
+              <li><button type="button" data-at="24.8">Add to Live data puts a value on the Live data page, where you can graph and record it.</button></li>
+              <li><button type="button" data-at="32.5">What&#x27;s listed depends on the module and on what you&#x27;ve added: engine readings from the Garage, or your own BMW files.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="live-data">
+          <summary><span class="name">Watch live data</span> <span class="about">Engine values as they change.</span> <span class="time">0:34</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/live-data.jpg" src="../media/learn/live-data.mp4" aria-label="Watch live data"></video>
+              <p class="small">Demo car, made-up values. <a href="#live-data">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Open Live data in the sidebar.</button></li>
+              <li><button type="button" data-at="5.9">Tick the values you want at the top. Fewer values update faster.</button></li>
+              <li><button type="button" data-at="11.4">Press Start.</button></li>
+              <li><button type="button" data-at="15.5">Each value has its own graph, with the lowest and highest so far.</button></li>
+              <li><button type="button" data-at="21.3">A line under some values says what a healthy car shows, where there&#x27;s a published figure.</button></li>
+              <li><button type="button" data-at="28.1">Press Stop when you&#x27;re done. Other pages have to wait while live data is running.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="live-on-car">
+          <summary><span class="name">Live values on the drawing</span> <span class="about">The important ones, right on the car.</span> <span class="time">0:22</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/live-on-car.jpg" src="../media/learn/live-on-car.mp4" aria-label="Live values on the drawing"></video>
+              <p class="small">Demo car, made-up values. <a href="#live-on-car">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">On the Vehicle page, press Show live values. This is for cars that use D-CAN.</button></li>
+              <li><button type="button" data-at="8.9">Coolant, engine speed, battery and others show on the drawing.</button></li>
+              <li><button type="button" data-at="13.7">The line below says how long ago they were updated.</button></li>
+              <li><button type="button" data-at="18.5">Press Hide live values to stop.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="add-value">
+          <summary><span class="name">Add any value</span> <span class="about">Knock, VANOS, oil temperature and the rest.</span> <span class="time">0:31</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/add-value.jpg" src="../media/learn/add-value.mp4" aria-label="Add any value"></video>
+              <p class="small">Demo car, made-up values. <a href="#add-value">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">The engine computer knows far more than the standard values. Type what you&#x27;re after.</button></li>
+              <li><button type="button" data-at="8.5">Press Add next to the one you want.</button></li>
+              <li><button type="button" data-at="12.7">It joins the others, already ticked. Press Start to see it move.</button></li>
+              <li><button type="button" data-at="18.3">It stays for next time. Press Remove to take it off.</button></li>
+              <li><button type="button" data-at="23.5">On a real D-CAN car, press Add engine readings in the Garage once, so Klemme15 knows what yours offers.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="record-live">
+          <summary><span class="name">Record a drive</span> <span class="about">Record, save and open it for a closer look.</span> <span class="time">0:29</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/record-live.jpg" src="../media/learn/record-live.mp4" aria-label="Record a drive"></video>
+              <p class="small">Demo car, made-up values. <a href="#record-live">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Start live data, then press Record.</button></li>
+              <li><button type="button" data-at="5.9">Drive with someone else holding the laptop, or leave it alone until you&#x27;ve parked.</button></li>
+              <li><button type="button" data-at="12.0">Press Stop at the end.</button></li>
+              <li><button type="button" data-at="15.2">Save recording keeps it as a CSV file, which also opens in a spreadsheet.</button></li>
+              <li><button type="button" data-at="21.3">Analyse opens it as graphs.</button></li>
+              <li><button type="button" data-at="24.4">If Klemme15 closes while recording, it offers the recording back next time.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="presets">
+          <summary><span class="name">Save a set of values</span> <span class="about">Tick once, load it next time.</span> <span class="time">0:26</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/presets.jpg" src="../media/learn/presets.mp4" aria-label="Save a set of values"></video>
+              <p class="small">Demo car, made-up values. <a href="#presets">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Tick the values you want to use together.</button></li>
+              <li><button type="button" data-at="6.5">Open Presets, formulas and a wideband.</button></li>
+              <li><button type="button" data-at="10.0">Type a name and press Save ticked values.</button></li>
+              <li><button type="button" data-at="14.2">Next time, pick it from Load a preset and the same values are ticked.</button></li>
+              <li><button type="button" data-at="20.3">Values this car doesn&#x27;t have are left out, and Klemme15 says how many.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="formulas">
+          <summary><span class="name">Work out your own value</span> <span class="about">Boost, air-fuel ratio or anything you can write.</span> <span class="time">0:30</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/formulas.jpg" src="../media/learn/formulas.mp4" aria-label="Work out your own value"></video>
+              <p class="small">Demo car, made-up values. <a href="#formulas">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">A formula works out a value from others, and it&#x27;s graphed and recorded like the rest.</button></li>
+              <li><button type="button" data-at="9.2">Give it a name and a unit.</button></li>
+              <li><button type="button" data-at="13.9">Write the formula. Put each value&#x27;s name in braces, exactly as the page shows it.</button></li>
+              <li><button type="button" data-at="20.3">Press Add formula.</button></li>
+              <li><button type="button" data-at="22.8">Press Start, and it updates with the others. Values are always in the car&#x27;s own units, like °C and kPa.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="wideband">
+          <summary><span class="name">Log a wideband</span> <span class="about">An AEM or Spartan controller on the same timeline.</span> <span class="time">0:41</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/wideband.jpg" src="../media/learn/wideband.mp4" aria-label="Log a wideband"></video>
+              <p class="small">No wideband is connected in this video. <a href="#wideband">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">A wideband controller plugs into its own USB or serial port, not into the car&#x27;s cable.</button></li>
+              <li><button type="button" data-at="9.2">Open Presets, formulas and a wideband on the Live data page.</button></li>
+              <li><button type="button" data-at="14.3">Pick the wideband&#x27;s port. Press Refresh if it isn&#x27;t listed.</button></li>
+              <li><button type="button" data-at="19.1">AEM X-Series gauges work with the settings as they are.</button></li>
+              <li><button type="button" data-at="23.9">For a 14Point7 Spartan 3, type G in the Send first box.</button></li>
+              <li><button type="button" data-at="29.4">Press Connect wideband. Lambda and air-fuel ratio join the values, ticked.</button></li>
+              <li><button type="button" data-at="34.5">This hasn&#x27;t been tried with a real controller yet. If you do, tell us how it went.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="record-map">
+          <summary><span class="name">Record your engine computer</span> <span class="about">Help Klemme15 learn more values.</span> <span class="time">0:46</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/record-map.jpg" src="../media/learn/record-map.mp4" aria-label="Record your engine computer"></video>
+              <p class="small">Demo car, made-up values. <a href="#record-map">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">This records what your engine computer answers as it warms up, so its values can be found for everyone.</button></li>
+              <li><button type="button" data-at="10.2">On the Readings page of a D-CAN car, press Record for a new map.</button></li>
+              <li><button type="button" data-at="16.3">Start with a cold engine, outside or somewhere well ventilated. Ignition on, engine off.</button></li>
+              <li><button type="button" data-at="22.4">Press Start recording. It only sends read requests.</button></li>
+              <li><button type="button" data-at="26.6">When it says it&#x27;s recording, start the engine and let it idle for 15 minutes. Stay with the car. The demo takes a few seconds.</button></li>
+              <li><button type="button" data-at="36.3">Save the file, or share it on GitHub. With a real car there&#x27;s a button for that. An answer that spells out the VIN is left out.</button></li>
+            </ol>
+          </div>
+        </details>
+      </section>
+      <section class="part" id="part-looking-at-a-recording">
+        <h2>Looking at a recording</h2>
+        <details class="lesson" id="open-recording">
+          <summary><span class="name">Play back a recording</span> <span class="about">Go through a drive after it happened.</span> <span class="time">0:39</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/open-recording.jpg" src="../media/learn/open-recording.mp4" aria-label="Play back a recording"></video>
+              <p class="small">Made-up drive. <a href="#open-recording">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">On the Analyse page, press Open a datalog. This works without a car.</button></li>
+              <li><button type="button" data-at="8.2">Pick a recording you saved on the Live data page.</button></li>
+              <li><button type="button" data-at="13.0">Press Play. Every value moves as it did on the drive.</button></li>
+              <li><button type="button" data-at="18.1">The button next to it changes the speed. Drag the slider to jump.</button></li>
+              <li><button type="button" data-at="23.9">Over time shows up to four values on one graph. Tick the ones you want.</button></li>
+              <li><button type="button" data-at="30.4">Scroll to zoom in, drag to move along and double-click to see it all. Click to read every value at that moment.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="compare-drives">
+          <summary><span class="name">Compare two drives</span> <span class="about">Before and after a repair, on one graph.</span> <span class="time">0:23</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/compare-drives.jpg" src="../media/learn/compare-drives.mp4" aria-label="Compare two drives"></video>
+              <p class="small">Made-up drives. <a href="#compare-drives">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Open the first drive on the Analyse page.</button></li>
+              <li><button type="button" data-at="6.5">Press Compare with another recording.</button></li>
+              <li><button type="button" data-at="9.7">Pick the second drive.</button></li>
+              <li><button type="button" data-at="12.5">The second drive is dashed. Both start at zero, so the same kind of drive compares best.</button></li>
+              <li><button type="button" data-at="19.6">Press Stop comparing to remove it.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="healthy-baseline">
+          <summary><span class="name">Compare with a healthy engine</span> <span class="about">See where your engine leaves the normal range.</span> <span class="time">0:31</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/healthy-baseline.jpg" src="../media/learn/healthy-baseline.mp4" aria-label="Compare with a healthy engine"></video>
+              <p class="small">Made-up drive. <a href="#healthy-baseline">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Open a recording that has engine speed and fuel trims in it.</button></li>
+              <li><button type="button" data-at="7.9">Under Compare with a healthy baseline, pick one that fits your engine.</button></li>
+              <li><button type="button" data-at="13.3">The band is the healthy range. The dots are your engine.</button></li>
+              <li><button type="button" data-at="18.5">Here the dots are above the band at idle and inside it higher up. That&#x27;s typical of a small vacuum leak.</button></li>
+              <li><button type="button" data-at="26.9">The line of text says the same in words.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="scatter-map">
+          <summary><span class="name">Scatter plot and map</span> <span class="about">See one value against another.</span> <span class="time">0:29</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/scatter-map.jpg" src="../media/learn/scatter-map.mp4" aria-label="Scatter plot and map"></video>
+              <p class="small">Made-up drive. <a href="#scatter-map">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">The scatter plot shows one value against another. Pick what goes up and what goes across.</button></li>
+              <li><button type="button" data-at="9.2">Each dot is one moment of the drive. A shape or a slope tells you more than one number.</button></li>
+              <li><button type="button" data-at="17.0">The map next to it averages a value across two others, like a tuning table.</button></li>
+              <li><button type="button" data-at="23.4">Look for one area that stands out. It tells you when the problem happens.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="make-baseline">
+          <summary><span class="name">Share a healthy baseline</span> <span class="about">Turn a good drive into something others can use.</span> <span class="time">0:35</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/make-baseline.jpg" src="../media/learn/make-baseline.mp4" aria-label="Share a healthy baseline"></video>
+              <p class="small">Made-up drive. <a href="#make-baseline">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Has your car got a healthy engine? A recording of a warm drive can help others compare.</button></li>
+              <li><button type="button" data-at="9.5">Press Make a baseline from this log. It&#x27;s kept on your computer, for your own comparisons.</button></li>
+              <li><button type="button" data-at="16.3">To share it, type your engine, like N52B30.</button></li>
+              <li><button type="button" data-at="20.4">Then press Share as a healthy baseline. It checks the drive is good enough first and says what&#x27;s missing.</button></li>
+              <li><button type="button" data-at="28.2">You save the file and attach it to a form on GitHub yourself. It has no VIN.</button></li>
+            </ol>
+          </div>
+        </details>
+      </section>
+      <section class="part" id="part-problems-that-come-and-go">
+        <h2>Problems that come and go</h2>
+        <details class="lesson" id="ghost-hunter">
+          <summary><span class="name">Catch a problem that comes and goes</span> <span class="about">Tick what you&#x27;re chasing and drive.</span> <span class="time">0:36</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/ghost-hunter.jpg" src="../media/learn/ghost-hunter.mp4" aria-label="Catch a problem that comes and goes"></video>
+              <p class="small">Demo car, made-up values. <a href="#ghost-hunter">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Open Ghost Hunter in the sidebar.</button></li>
+              <li><button type="button" data-at="5.9">Some problems are never there when you look. The Ghost Hunter watches while you drive.</button></li>
+              <li><button type="button" data-at="12.3">Tick what you&#x27;re chasing. Each one says how to catch it.</button></li>
+              <li><button type="button" data-at="17.5">Press Start watching, then drive the way the problem usually shows up. Nothing to tap while driving.</button></li>
+              <li><button type="button" data-at="24.6">Right now says what each rule is waiting for.</button></li>
+              <li><button type="button" data-at="29.1">When it happens, the time before and after is saved by itself. Press Stop when you&#x27;ve parked.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="own-rule">
+          <summary><span class="name">Make your own rule</span> <span class="about">Say exactly what to watch for.</span> <span class="time">0:35</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/own-rule.jpg" src="../media/learn/own-rule.mp4" aria-label="Make your own rule"></video>
+              <p class="small">Demo car, made-up values. <a href="#own-rule">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Scroll down on the Ghost Hunter page to Make your own rule.</button></li>
+              <li><button type="button" data-at="7.9">Give it a name. Or start from a template and change the numbers.</button></li>
+              <li><button type="button" data-at="13.7">Pick the value, and above or below. This one is engine speed, above.</button></li>
+              <li><button type="button" data-at="19.5">Type the number, and for how many seconds it has to last.</button></li>
+              <li><button type="button" data-at="24.9">Add a condition if more than one thing has to happen at once.</button></li>
+              <li><button type="button" data-at="30.7">Press Save rule. It&#x27;s in the list, ready to watch for.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="open-capture">
+          <summary><span class="name">Open what it caught</span> <span class="about">The time before and after it happened.</span> <span class="time">0:29</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/open-capture.jpg" src="../media/learn/open-capture.mp4" aria-label="Open what it caught"></video>
+              <p class="small">Demo car, made-up values. <a href="#open-capture">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">What was caught is listed under Captures, with the time it happened.</button></li>
+              <li><button type="button" data-at="7.9">Press Open.</button></li>
+              <li><button type="button" data-at="10.3">It opens like a snapshot: the car&#x27;s modules and faults at that moment.</button></li>
+              <li><button type="button" data-at="16.1">Analyse shows what the engine did just before and just after.</button></li>
+              <li><button type="button" data-at="21.2">Press Close snapshot to go back. A capture is a .k15 file without the VIN, so you can share it.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="battery-drain">
+          <summary><span class="name">Find a battery drain</span> <span class="about">Clues, days until it won&#x27;t start, and the hunt.</span> <span class="time">0:32</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/battery-drain.jpg" src="../media/learn/battery-drain.mp4" aria-label="Find a battery drain"></video>
+              <p class="small">Demo car, made-up values. <a href="#battery-drain">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Open Faults in the sidebar.</button></li>
+              <li><button type="button" data-at="5.6">On the Faults page, press Battery going flat?</button></li>
+              <li><button type="button" data-at="9.7">Klemme15 lists what the car itself recorded about its battery.</button></li>
+              <li><button type="button" data-at="14.5">If you&#x27;ve measured the parked current, type it in. Wait until the car is asleep first.</button></li>
+              <li><button type="button" data-at="21.3">It works out how long until the car won&#x27;t start.</button></li>
+              <li><button type="button" data-at="26.1">Find the circuit walks you through it, fuse by fuse. Tick each step as you go.</button></li>
+            </ol>
+          </div>
+        </details>
+      </section>
+      <section class="part" id="part-service-functions">
+        <h2>Service functions</h2>
+        <details class="lesson" id="service-due">
+          <summary><span class="name">See what&#x27;s due for service</span> <span class="about">How much of each interval is left.</span> <span class="time">0:28</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/service-due.jpg" src="../media/learn/service-due.mp4" aria-label="See what&#x27;s due for service"></video>
+              <p class="small">Demo car, made-up values. <a href="#service-due">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Open Service in the sidebar.</button></li>
+              <li><button type="button" data-at="5.6">Press What&#x27;s due for service?</button></li>
+              <li><button type="button" data-at="8.7">The most urgent comes first, with the distance or date that&#x27;s left.</button></li>
+              <li><button type="button" data-at="14.2">It only reads. On a real car it needs your own BMW files, and a car that keeps a service list, like the E90 family.</button></li>
+              <li><button type="button" data-at="23.9">Did the job? Look for the reset under service functions.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="service-find">
+          <summary><span class="name">Find a service function</span> <span class="about">Search 78 functions and read what one does.</span> <span class="time">0:30</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/service-find.jpg" src="../media/learn/service-find.mp4" aria-label="Find a service function"></video>
+              <p class="small">Demo car, made-up values. <a href="#service-find">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">The Service page has 78 functions: resets, calibrations, learning and part tests.</button></li>
+              <li><button type="button" data-at="7.9">Search for what you&#x27;re doing.</button></li>
+              <li><button type="button" data-at="11.0">Click one to read what it does and when to use it.</button></li>
+              <li><button type="button" data-at="16.5">Before you start lists what has to be true first. Read it all.</button></li>
+              <li><button type="button" data-at="22.3">Only my car hides what doesn&#x27;t fit yours. Untick it to see everything, with the reason a function isn&#x27;t available.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="service-run">
+          <summary><span class="name">Run a service function</span> <span class="about">Check, confirm, run and follow up.</span> <span class="time">0:38</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/service-run.jpg" src="../media/learn/service-run.mp4" aria-label="Run a service function"></video>
+              <p class="small">Demo car, made-up values. <a href="#service-run">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Pick the function. This one registers a new battery.</button></li>
+              <li><button type="button" data-at="6.9">A function marked experimental needs the switch at the bottom left. Turn it on.</button></li>
+              <li><button type="button" data-at="13.0">Connect a battery charger if you can. Then press Check the car.</button></li>
+              <li><button type="button" data-at="18.5">Fix anything marked NO. Then tick each box, but only when it&#x27;s true.</button></li>
+              <li><button type="button" data-at="24.3">Press Run. Don&#x27;t touch the key or the cable until it&#x27;s done.</button></li>
+              <li><button type="button" data-at="29.7">The module&#x27;s answer shows here. If it refuses, Klemme15 says why.</button></li>
+              <li><button type="button" data-at="34.8">Follow the steps under Afterwards.</button></li>
+            </ol>
+          </div>
+        </details>
+      </section>
+      <section class="part" id="part-coding-comfort-options">
+        <h2>Coding comfort options</h2>
+        <details class="lesson" id="coding-backup">
+          <summary><span class="name">Back up a module&#x27;s coding</span> <span class="about">Do this before any coding tool touches the car.</span> <span class="time">0:34</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/coding-backup.jpg" src="../media/learn/coding-backup.mp4" aria-label="Back up a module&#x27;s coding"></video>
+              <p class="small">Demo car, made-up values. <a href="#coding-backup">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Open Coding in the sidebar.</button></li>
+              <li><button type="button" data-at="5.6">Coding is on D-CAN cars. Pick the module on the left. This is the footwell module.</button></li>
+              <li><button type="button" data-at="12.3">Press Back up now. It reads the coding and changes nothing.</button></li>
+              <li><button type="button" data-at="17.5">The backup is listed with its date and kept on your computer.</button></li>
+              <li><button type="button" data-at="22.9">Do this for each module before you use any coding tool, not only Klemme15.</button></li>
+              <li><button type="button" data-at="29.1">A backup can hold the VIN, so don&#x27;t post it in public.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="coding-restore">
+          <summary><span class="name">Compare and restore coding</span> <span class="about">See what changed and put it back.</span> <span class="time">0:36</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/coding-restore.jpg" src="../media/learn/coding-restore.mp4" aria-label="Compare and restore coding"></video>
+              <p class="small">Demo car, made-up values. <a href="#coding-restore">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Pick the module. Its backups are listed under Back up.</button></li>
+              <li><button type="button" data-at="7.2">Compare with car shows what&#x27;s different now.</button></li>
+              <li><button type="button" data-at="11.0">Restore puts the backup back. It&#x27;s experimental, so it needs experimental functions switched on, on the Service page.</button></li>
+              <li><button type="button" data-at="18.5">Keep the battery above 12.5 V with a charger. The FRM3 footwell module needs 13.0 V.</button></li>
+              <li><button type="button" data-at="25.2">Klemme15 saves another backup first, writes, then reads everything back to check it.</button></li>
+              <li><button type="button" data-at="31.0">Restore from a file does the same with a backup saved somewhere else.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="quick-codes">
+          <summary><span class="name">Set up quick codes</span> <span class="about">What a module needs before one-click options work.</span> <span class="time">0:47</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/quick-codes.jpg" src="../media/learn/quick-codes.mp4" aria-label="Set up quick codes"></video>
+              <p class="small">Demo car, made-up values. <a href="#quick-codes">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Quick codes switch comfort options with one click, like LED bulb warnings or folding mirrors.</button></li>
+              <li><button type="button" data-at="8.9">Press Read coding. Klemme15 looks for a map of your exact module.</button></li>
+              <li><button type="button" data-at="14.3">If there&#x27;s a map, it says Quick codes are ready. If not, the checklist shows how to get one.</button></li>
+              <li><button type="button" data-at="22.1">There are three ways: a map someone shared, your own NCS Expert reading, or teaching Klemme15 with another tool.</button></li>
+              <li><button type="button" data-at="29.9">Then press Apply all on a preset, or turn on one option.</button></li>
+              <li><button type="button" data-at="35.3">Every change is backed up first and read back after. If anything is off, the original is put back.</button></li>
+              <li><button type="button" data-at="43.1">The step-by-step guide has it all in writing.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="teach-coding">
+          <summary><span class="name">Teach it an option</span> <span class="about">Klemme15 watches what another tool changes.</span> <span class="time">0:41</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/teach-coding.jpg" src="../media/learn/teach-coding.mp4" aria-label="Teach it an option"></video>
+              <p class="small">Demo car, made-up values. <a href="#teach-coding">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Use another coding tool already? Klemme15 can learn an option from it.</button></li>
+              <li><button type="button" data-at="7.9">Pick the option you&#x27;re going to change, and if you&#x27;ll switch it on or off.</button></li>
+              <li><button type="button" data-at="14.3">Press Read before.</button></li>
+              <li><button type="button" data-at="18.3">Disconnect, change only that one option with your other tool, then connect again.</button></li>
+              <li><button type="button" data-at="24.1">Press Read after. Klemme15 compares the two readings and finds the bits that changed. Nothing changed on the demo car, and it says so.</button></li>
+              <li><button type="button" data-at="33.5">When it found the change, press Save. The option works here from then on, on this exact module.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="coding-maps">
+          <summary><span class="name">Community coding maps</span> <span class="about">Use a map someone shared for your exact module.</span> <span class="time">0:37</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/coding-maps.jpg" src="../media/learn/coding-maps.mp4" aria-label="Community coding maps"></video>
+              <p class="small">Nothing is downloaded in this video. <a href="#coding-maps">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">A coding map says where an option sits on one exact module.</button></li>
+              <li><button type="button" data-at="7.9">Get the latest community maps downloads the ones owners have shared. It shows what&#x27;s new and asks before using them.</button></li>
+              <li><button type="button" data-at="16.0">Import a map file opens one somebody sent you.</button></li>
+              <li><button type="button" data-at="20.4">Fits your car marks the ones for your modules. The rest are never used on your car.</button></li>
+              <li><button type="button" data-at="27.5">The library is new, so there may be nothing for your module yet. Once you&#x27;ve set yours up, Share this map lets you add it.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="retrofit">
+          <summary><span class="name">Check a retrofit</span> <span class="about">What a swapped or added part needs.</span> <span class="time">0:30</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/retrofit.jpg" src="../media/learn/retrofit.mp4" aria-label="Check a retrofit"></video>
+              <p class="small">Demo car, made-up values. <a href="#retrofit">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Swapped a module or fitted parts from another car? Scroll down on the Coding page to the retrofit checker.</button></li>
+              <li><button type="button" data-at="10.2">Pick what you fitted.</button></li>
+              <li><button type="button" data-at="13.0">It says what the job usually needs and what Klemme15 can do.</button></li>
+              <li><button type="button" data-at="18.5">Press Check my car to see how the modules look now.</button></li>
+              <li><button type="button" data-at="23.6">For steps Klemme15 doesn&#x27;t do, like changing the vehicle order, it names the tool that does.</button></li>
+            </ol>
+          </div>
+        </details>
+      </section>
+      <section class="part" id="part-sharing-and-getting-help">
+        <h2>Sharing and getting help</h2>
+        <details class="lesson" id="share-snapshot">
+          <summary><span class="name">Share your car as one file</span> <span class="about">Everything a helper needs, without the VIN.</span> <span class="time">0:42</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/share-snapshot.jpg" src="../media/learn/share-snapshot.mp4" aria-label="Share your car as one file"></video>
+              <p class="small">Demo car, made-up values. <a href="#share-snapshot">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Open Faults in the sidebar.</button></li>
+              <li><button type="button" data-at="5.6">Run a quick test first, and any tests that matter. Then press Share snapshot.</button></li>
+              <li><button type="button" data-at="11.7">Write what&#x27;s wrong and what you&#x27;ve tried. Whoever opens it sees this first.</button></li>
+              <li><button type="button" data-at="17.5">Tick what to include. The VIN is always taken out.</button></li>
+              <li><button type="button" data-at="22.3">Press Save snapshot.</button></li>
+              <li><button type="button" data-at="26.6">Attach the .k15 file to a forum post or a GitHub issue. It opens in Klemme15, or in a browser with the viewer on the website.</button></li>
+              <li><button type="button" data-at="36.6">The fingerprint shows the file wasn&#x27;t changed. Post it next to the file.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="open-snapshot">
+          <summary><span class="name">Open someone&#x27;s snapshot</span> <span class="about">Look around their car, read-only.</span> <span class="time">0:27</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/open-snapshot.jpg" src="../media/learn/open-snapshot.mp4" aria-label="Open someone&#x27;s snapshot"></video>
+              <p class="small">Demo car, made-up values. <a href="#open-snapshot">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">In the Garage, press Open a snapshot. You don&#x27;t need a cable.</button></li>
+              <li><button type="button" data-at="7.9">Pick the .k15 file someone sent you.</button></li>
+              <li><button type="button" data-at="11.7">The banner shows the owner&#x27;s note. Now look around as if you were at their car.</button></li>
+              <li><button type="button" data-at="18.5">Faults, modules, tests and recorded live data are all there, read-only.</button></li>
+              <li><button type="button" data-at="23.6">Press Close snapshot when you&#x27;re done.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="compare-snapshots">
+          <summary><span class="name">Compare two snapshots</span> <span class="about">What a repair changed.</span> <span class="time">0:32</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/compare-snapshots.jpg" src="../media/learn/compare-snapshots.mp4" aria-label="Compare two snapshots"></video>
+              <p class="small">Demo car, made-up values. <a href="#compare-snapshots">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Save one snapshot before a repair and one after. Then press Compare two snapshots.</button></li>
+              <li><button type="button" data-at="8.5">Pick the earlier one first.</button></li>
+              <li><button type="button" data-at="11.7">Then the later one.</button></li>
+              <li><button type="button" data-at="14.5">Save the comparison, then open the file in your browser.</button></li>
+              <li><button type="button" data-at="25.5">It lists the faults that are gone, new or still there, and modules or dash messages that changed.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="session-recording">
+          <summary><span class="name">Record and replay a session</span> <span class="about">Go through the car again without the car.</span> <span class="time">0:33</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/session-recording.jpg" src="../media/learn/session-recording.mp4" aria-label="Record and replay a session"></video>
+              <p class="small">Demo car, made-up values. <a href="#session-recording">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">A session recording keeps everything Klemme15 asked and the car answered.</button></li>
+              <li><button type="button" data-at="7.5">Before you connect, tick Record my sessions. Every connection is then saved on your computer.</button></li>
+              <li><button type="button" data-at="14.0">Later, press Play back a recording and pick the file.</button></li>
+              <li><button type="button" data-at="18.8">Now use Klemme15 as if the car were connected. It answers what it answered that day.</button></li>
+              <li><button type="button" data-at="25.6">A recording contains the VIN. Send it only to people you trust. For a forum, share a snapshot.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="traffic-log">
+          <summary><span class="name">Save the log for a bug report</span> <span class="about">What was sent and what came back.</span> <span class="time">0:30</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/traffic-log.jpg" src="../media/learn/traffic-log.mp4" aria-label="Save the log for a bug report"></video>
+              <p class="small">Demo car, made-up values. <a href="#traffic-log">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Open Log in the sidebar.</button></li>
+              <li><button type="button" data-at="5.6">The Log page shows every request and every answer.</button></li>
+              <li><button type="button" data-at="10.0">If something doesn&#x27;t work, do it once more, then come straight here.</button></li>
+              <li><button type="button" data-at="15.5">Press Save log. The VIN is taken out.</button></li>
+              <li><button type="button" data-at="19.6">Attach the file to an issue on GitHub, with your model and what you were doing.</button></li>
+              <li><button type="button" data-at="26.4">Pause holds the list still while you read it.</button></li>
+            </ol>
+          </div>
+        </details>
+      </section>
+      <section class="part" id="part-used-cars-and-special-cases">
+        <h2>Used cars and special cases</h2>
+        <details class="lesson" id="buying-check">
+          <summary><span class="name">Check a used car</span> <span class="about">Does the mileage add up?</span> <span class="time">0:42</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/buying-check.jpg" src="../media/learn/buying-check.mp4" aria-label="Check a used car"></video>
+              <p class="small">Demo car, made-up values. <a href="#buying-check">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Open Faults in the sidebar.</button></li>
+              <li><button type="button" data-at="5.6">Ask to plug in when you look at a used car. Run a quick test, then press Buying this car?</button></li>
+              <li><button type="button" data-at="13.7">Type what the odometer says.</button></li>
+              <li><button type="button" data-at="16.8">Press Read the mileage from every module. Several modules keep their own count.</button></li>
+              <li><button type="button" data-at="22.6">If the odometer was wound back or the cluster was swapped, the figures don&#x27;t add up, and it says so.</button></li>
+              <li><button type="button" data-at="30.7">It also flags safety faults, and fault memories that were cleared just before you came.</button></li>
+              <li><button type="button" data-at="37.2">Save the buyer&#x27;s report to keep it or show the seller.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="expert">
+          <summary><span class="name">Run a BMW job yourself</span> <span class="about">The Expert page, for people who know the job names.</span> <span class="time">0:42</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/expert.jpg" src="../media/learn/expert.mp4" aria-label="Run a BMW job yourself"></video>
+              <p class="small">Greyed out here: it needs your own BMW files. <a href="#expert">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Open Expert in the sidebar.</button></li>
+              <li><button type="button" data-at="5.6">This page runs any BMW job by name. On a real car it needs your own BMW files.</button></li>
+              <li><button type="button" data-at="13.0">Type the module&#x27;s file, like D_0012 for the engine computer, and press List jobs.</button></li>
+              <li><button type="button" data-at="19.1">Pick a job, add arguments if it needs them, and press Run job.</button></li>
+              <li><button type="button" data-at="24.9">The results are listed below. Add to Live data graphs a number from them.</button></li>
+              <li><button type="button" data-at="31.0">A job that changes something asks first. Flashing, keys and mileage changes are never run.</button></li>
+              <li><button type="button" data-at="37.5">If you don&#x27;t know what a job does, don&#x27;t run it.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="cut-off">
+          <summary><span class="name">If a job is cut off</span> <span class="about">What to do when the cable or laptop stops.</span> <span class="time">0:30</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/cut-off.jpg" src="../media/learn/cut-off.mp4" aria-label="If a job is cut off"></video>
+              <p class="small">Made-up situation. <a href="#cut-off">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">If the cable comes out or the laptop dies during a job, don&#x27;t panic.</button></li>
+              <li><button type="button" data-at="8.5">Plug back in and open Klemme15. It says which job was cut off and what to do.</button></li>
+              <li><button type="button" data-at="15.6">Do what it says. Connect a battery charger if you can.</button></li>
+              <li><button type="button" data-at="20.8">When that&#x27;s done, press Dismiss.</button></li>
+              <li><button type="button" data-at="23.9">To avoid it: charger on, laptop plugged in, and don&#x27;t touch the cable during a job.</button></li>
+            </ol>
+          </div>
+        </details>
+      </section>
+      <section class="part" id="part-command-line-and-phone-dashboard">
+        <h2>Command line and phone dashboard</h2>
+        <details class="lesson" id="command-line">
+          <summary><span class="name">First steps on the command line</span> <span class="about">The same tests without the window.</span> <span class="time">0:46</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/command-line.jpg" src="../media/learn/command-line.mp4" aria-label="First steps on the command line"></video>
+              <p class="small">Real output, demo car. <a href="#command-line">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">The klemme15 command is in the cli folder of every download. Try it on a demo car first.</button></li>
+              <li><button type="button" data-at="9.8">scan is the quick test. Name the car after it, as shown here.</button></li>
+              <li><button type="button" data-at="16.5">With a real car, leave out demo and name the cable&#x27;s port instead.</button></li>
+              <li><button type="button" data-at="22.3">test runs a guided test. This one checks the idle, and ends with the same verdict as the app.</button></li>
+              <li><button type="button" data-at="37.3">Every command and option is in the help.</button></li>
+              <li><button type="button" data-at="41.4">A command you mistype stops there. Nothing is sent to the car.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="command-line-files">
+          <summary><span class="name">Snapshots and recordings by command</span> <span class="about">Save, open and compare files.</span> <span class="time">0:33</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/command-line-files.jpg" src="../media/learn/command-line-files.mp4" aria-label="Snapshots and recordings by command"></video>
+              <p class="small">Real output, demo car. <a href="#command-line-files">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Add snapshot and a file name to a scan to save a file others can open.</button></li>
+              <li><button type="button" data-at="11.8">open shows a snapshot, yours or somebody else&#x27;s.</button></li>
+              <li><button type="button" data-at="15.9">diff compares two snapshots, the earlier one first.</button></li>
+              <li><button type="button" data-at="20.1">record keeps the whole session, and replay plays it back without the car. A recording contains the VIN.</button></li>
+            </ol>
+          </div>
+        </details>
+        <details class="lesson" id="phone-dashboard">
+          <summary><span class="name">See the car on your phone</span> <span class="about">Run Klemme15 without a window and open the dashboard.</span> <span class="time">0:50</span></summary>
+          <div class="open">
+            <div>
+              <video controls muted playsinline preload="none" width="1600" height="900" data-poster="../media/learn/phone-dashboard.jpg" src="../media/learn/phone-dashboard.mp4" aria-label="See the car on your phone"></video>
+              <p class="small">Real dashboard, demo car. <a href="#phone-dashboard">Link to this video</a></p>
+            </div>
+            <ol>
+              <li><button type="button" data-at="2.4">Run serve on a laptop or a Raspberry Pi that&#x27;s plugged into the car. This one uses the demo car.</button></li>
+              <li><button type="button" data-at="10.5">On Windows, other devices need permission first. Klemme15 shows the command that allows it.</button></li>
+              <li><button type="button" data-at="16.6">Connect the phone to the same network. In its browser, open the computer&#x27;s address with :8080 at the end.</button></li>
+              <li><button type="button" data-at="24.4">The dashboard shows big gauges, a tile for every value, and the engine&#x27;s faults on their own tab.</button></li>
+              <li><button type="button" data-at="31.9">It only reads. In the phone&#x27;s menu, Add to Home Screen makes it open like an app.</button></li>
+              <li><button type="button" data-at="39.0">It has no password, so use it only on a network you trust.</button></li>
+              <li><button type="button" data-at="44.8">Stop it when you park. Reading keeps the car awake and drains the battery.</button></li>
+            </ol>
+          </div>
+        </details>
+      </section>
+      <h2>What the videos don't cover</h2>
+      <p>The 78 service functions all run the same way, so there's one video for how to run them, and the app shows what each one needs. The same goes for the guided tests. Videos can't show your own car: follow the safety notes in the app, and use a battery charger for anything that writes to a module.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/TUTORIALS.md">This list on GitHub</a>. <a href="https://github.com/Expos-AI/Klemme15">Source code</a>. <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/LEGAL.md">Safety and legal</a>.</p>
+      <p>Copyright © 2026 Kindric Castro. GPL-3.0. Klemme15 is an independent open-source project, not affiliated with or endorsed by BMW AG. BMW is a trademark of BMW AG.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var lessons = [].slice.call(document.querySelectorAll(".lesson"));
+      lessons.forEach(function (lesson) {
+        var video = lesson.querySelector("video"), steps = [].slice.call(lesson.querySelectorAll("li"));
+        lesson.addEventListener("toggle", function () {
+          if (!lesson.open) { video.pause(); return; }
+          video.poster = video.dataset.poster;
+          lessons.forEach(function (other) { if (other !== lesson) other.open = false; });
+        });
+        steps.forEach(function (step) {
+          var button = step.firstElementChild;
+          button.addEventListener("click", function () {
+            var go = function () { video.currentTime = +button.dataset.at + 0.05; video.play(); };
+            if (video.readyState > 0) go(); else { video.addEventListener("loadedmetadata", go, { once: true }); video.load(); }
+          });
+        });
+        video.addEventListener("timeupdate", function () {
+          var now = -1;
+          steps.forEach(function (step, i) { if (video.currentTime >= +step.firstElementChild.dataset.at) now = i; });
+          steps.forEach(function (step, i) { step.className = i === now ? "now" : ""; });
+        });
+      });
+      function openLinked() {
+        var lesson = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (!lesson || !lesson.classList.contains("lesson")) return;
+        lesson.open = true;
+        setTimeout(function () { lesson.scrollIntoView(); }, 60);
+      }
+      addEventListener("hashchange", openLinked);
+      openLinked();
+      var find = document.querySelector(".find"), none = document.querySelector(".none");
+      find.hidden = false;
+      find.querySelector("input").addEventListener("input", function (ev) {
+        var words = ev.target.value.toLowerCase().split(/\s+/).filter(Boolean), any = false;
+        lessons.forEach(function (lesson) {
+          var text = lesson.textContent.toLowerCase(), fits = words.every(function (w) { return text.indexOf(w) >= 0; });
+          lesson.hidden = !fits; any = any || fits;
+        });
+        document.querySelectorAll(".part").forEach(function (part) { part.hidden = !part.querySelector(".lesson:not([hidden])"); });
+        none.hidden = any;
+      });
+    })();
+  </script>
+</body>
+</html>

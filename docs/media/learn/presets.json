@@ -1,0 +1,30 @@
+{
+  "id": "presets",
+  "chapter": "Readings and live data",
+  "title": "Save a set of values",
+  "summary": "Tick once, load it next time.",
+  "note": "Demo car, made-up values",
+  "seconds": 26.1,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Tick the values you want to use together."
+    },
+    {
+      "at": 6.5,
+      "text": "Open Presets, formulas and a wideband."
+    },
+    {
+      "at": 10,
+      "text": "Type a name and press Save ticked values."
+    },
+    {
+      "at": 14.2,
+      "text": "Next time, pick it from Load a preset and the same values are ticked."
+    },
+    {
+      "at": 20.3,
+      "text": "Values this car doesn't have are left out, and Klemme15 says how many."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "troubleshoot",
+  "chapter": "Finding out what's wrong",
+  "title": "Follow a fault's steps",
+  "summary": "From the code to the checks, one at a time.",
+  "note": "Demo car, made-up values",
+  "seconds": 25.4,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Open a fault."
+    },
+    {
+      "at": 4.9,
+      "text": "If there are steps for it, press Troubleshoot."
+    },
+    {
+      "at": 9,
+      "text": "Go through the steps in order, from the easy checks to the bigger jobs. If there are safety notes, read them first."
+    },
+    {
+      "at": 17.8,
+      "text": "Show readings opens the values a step talks about."
+    },
+    {
+      "at": 22.3,
+      "text": "Hide steps closes them again."
+    }
+  ]
+}

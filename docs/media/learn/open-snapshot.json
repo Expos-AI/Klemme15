@@ -1,0 +1,30 @@
+{
+  "id": "open-snapshot",
+  "chapter": "Sharing and getting help",
+  "title": "Open someone's snapshot",
+  "summary": "Look around their car, read-only.",
+  "note": "Demo car, made-up values",
+  "seconds": 27,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "In the Garage, press Open a snapshot. You don't need a cable."
+    },
+    {
+      "at": 7.9,
+      "text": "Pick the .k15 file someone sent you."
+    },
+    {
+      "at": 11.7,
+      "text": "The banner shows the owner's note. Now look around as if you were at their car."
+    },
+    {
+      "at": 18.5,
+      "text": "Faults, modules, tests and recorded live data are all there, read-only."
+    },
+    {
+      "at": 23.6,
+      "text": "Press Close snapshot when you're done."
+    }
+  ]
+}

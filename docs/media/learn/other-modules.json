@@ -1,0 +1,26 @@
+{
+  "id": "other-modules",
+  "chapter": "Finding out what's wrong",
+  "title": "Find other modules",
+  "summary": "Look for modules Klemme15 doesn't list.",
+  "note": "Demo car, made-up values",
+  "seconds": 24.9,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Your car might have a module Klemme15 doesn't list. Run a quick test first."
+    },
+    {
+      "at": 8.5,
+      "text": "Then press Find other modules."
+    },
+    {
+      "at": 11.7,
+      "text": "It asks every other address whether anyone is there. It only reads."
+    },
+    {
+      "at": 17.1,
+      "text": "The result shows on the right. Found something new? Tell us in an issue, so it can be added."
+    }
+  ]
+}

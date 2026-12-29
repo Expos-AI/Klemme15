@@ -1,0 +1,30 @@
+{
+  "id": "install-mac",
+  "chapter": "Getting started",
+  "title": "Install on a Mac",
+  "summary": "Move it to Applications and get past the first warning.",
+  "note": "Drawings, not screenshots",
+  "seconds": 32,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Download the file for your Mac: osx-arm64 for an Apple chip, osx-x64 for Intel."
+    },
+    {
+      "at": 8.5,
+      "text": "Unzip it, drag Klemme15 to Applications and double-click it."
+    },
+    {
+      "at": 13,
+      "text": "macOS says it can't check the app. Click Done."
+    },
+    {
+      "at": 17.5,
+      "text": "Open System Settings, then Privacy & Security. Scroll down and click Open Anyway next to Klemme15."
+    },
+    {
+      "at": 24.3,
+      "text": "Klemme15 opens in the Garage. On macOS 14 or older you can also right-click the app and choose Open."
+    }
+  ]
+}

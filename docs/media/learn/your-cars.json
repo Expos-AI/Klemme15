@@ -1,0 +1,30 @@
+{
+  "id": "your-cars",
+  "chapter": "Finding out what's wrong",
+  "title": "Your cars and their history",
+  "summary": "What changes from one quick test to the next.",
+  "note": "Demo car, made-up values",
+  "seconds": 33.3,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Every quick test leaves a small record on your computer. No VIN, and it's never uploaded."
+    },
+    {
+      "at": 9.2,
+      "text": "On the Faults page, trends show what's slowly changing, like a battery that rests lower each week."
+    },
+    {
+      "at": 16.3,
+      "text": "Your own cars are listed in the Garage under Your cars. This one is made up, because demo cars aren't kept."
+    },
+    {
+      "at": 24.7,
+      "text": "Select picks that car's model next time."
+    },
+    {
+      "at": 28.5,
+      "text": "Forget deletes its history from this computer. It asks first."
+    }
+  ]
+}

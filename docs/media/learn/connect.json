@@ -1,0 +1,38 @@
+{
+  "id": "connect",
+  "chapter": "Getting started",
+  "title": "Connect to your car",
+  "summary": "Choose the port, check the cable and connect.",
+  "note": "A demo car stands in for the real one",
+  "seconds": 39.6,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Cable in, ignition on, and your car picked in the Garage."
+    },
+    {
+      "at": 7.5,
+      "text": "Press Connect to my car."
+    },
+    {
+      "at": 10.7,
+      "text": "Pick the cable's port. Not in the list? Press Refresh after plugging it in."
+    },
+    {
+      "at": 16.8,
+      "text": "Press Check cable. It looks at the cable only, not the car."
+    },
+    {
+      "at": 22.3,
+      "text": "Fix what it flags. Here the latency is 16 ms, and 1 ms is better. The cable guide shows where to set it."
+    },
+    {
+      "at": 31.4,
+      "text": "Press Connect."
+    },
+    {
+      "at": 34.2,
+      "text": "The top right corner shows you're connected. Now run a quick test."
+    }
+  ]
+}

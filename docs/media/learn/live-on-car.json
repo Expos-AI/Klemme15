@@ -1,0 +1,26 @@
+{
+  "id": "live-on-car",
+  "chapter": "Readings and live data",
+  "title": "Live values on the drawing",
+  "summary": "The important ones, right on the car.",
+  "note": "Demo car, made-up values",
+  "seconds": 22,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "On the Vehicle page, press Show live values. This is for cars that use D-CAN."
+    },
+    {
+      "at": 8.9,
+      "text": "Coolant, engine speed, battery and others show on the drawing."
+    },
+    {
+      "at": 13.7,
+      "text": "The line below says how long ago they were updated."
+    },
+    {
+      "at": 18.5,
+      "text": "Press Hide live values to stop."
+    }
+  ]
+}

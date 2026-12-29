@@ -2,6 +2,11 @@
 
 Every Klemme15 release, newest first. The downloads are on the [Releases page](https://github.com/Expos-AI/Klemme15/releases).
 
+## 0.99.89
+
+- Video tutorials: 67 short videos, one per task, from installing Klemme15 to reading faults, testing parts, service functions and coding. They show the real app on its demo cars, in English, with each step written next to the picture ([watch them](https://expos-ai.github.io/Klemme15/learn/), or see [the list](https://github.com/Expos-AI/Klemme15/blob/main/docs/TUTORIALS.md)).
+- **Watch the video tutorials** on the Garage's Start here card and **Video tutorials** in the About window open them in your browser.
+
 ## 0.99.88
 
 - Fixed: teaching Klemme15 a coding option from another tool didn't work in the app. The first reading was thrown away as soon as it finished, so **Read after** never became available. The first reading is now also kept while you disconnect, change the option with the other tool and connect again.
