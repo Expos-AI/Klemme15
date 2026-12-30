@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Klemme15: kostenlose Diagnose für ältere BMW</title>
-  <meta name="description" content="Kostenlose, quelloffene Offline-Diagnose für ältere BMW (E46, E90-Familie und mehr) mit einem K+DCAN-Kabel. Fehler und Check-Control-Meldungen aller Steuergeräte in klaren Worten auf Deutsch, Englisch, Bulgarisch oder Russisch, grafische Tests, Servicefunktionen und Codierungs-Backups.">
+  <title>Kostenlose BMW-Diagnosesoftware für E46, E90, E60 | Klemme15</title>
+  <meta name="description" content="Fehlercodes aller Steuergeräte Ihres E46, E90 oder E60 in klaren Worten auslesen. Kostenlos, Open Source und offline, für Windows, Mac und Linux mit K+DCAN-Kabel.">
   <link rel="canonical" href="https://expos-ai.github.io/Klemme15/de/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://expos-ai.github.io/Klemme15/de/">
-  <meta property="og:title" content="Klemme15: kostenlose Diagnose für ältere BMW">
+  <meta property="og:title" content="Kostenlose BMW-Diagnosesoftware für E46, E90, E60 | Klemme15">
   <meta property="og:description" content="Kostenlos und Open Source. Ihren BMW der E-Reihe auslesen, verstehen und testen, mit einem K+DCAN-Kabel und Ihrem eigenen Laptop.">
   <meta property="og:image" content="https://raw.githubusercontent.com/Expos-AI/Klemme15/main/docs/brand/klemme15-social.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -632,7 +632,7 @@
         <h2>Ihr Auto, ein Kabel, zehn Minuten</h2>
         <p class="lede">Klemme15 spricht mit BMW der E-Reihe über ein K+DCAN-Kabel, das günstige USB-Kabel, das für INPA und NCS Expert verkauft wird.</p>
         <ol class="steps">
-          <li><h3>Kabel besorgen</h3><p>Ein K+DCAN-USB-Kabel mit FTDI-Chip und K-Line-/D-CAN-Schalter: K-Line für den E46 und ältere, D-CAN für die E90-Familie und neuere. Bestätigt ist Klemme15 mit dem <a href="https://www.amazon.com/dp/B079KC43WG">AntiBreak-Kabel mit Schalter</a>.</p></li>
+          <li><h3>Kabel besorgen</h3><p>Ein K+DCAN-USB-Kabel mit FTDI-Chip und K-Line-/D-CAN-Schalter: K-Line für den E46 und ältere sowie die E60-Familie bis Februar 2007, D-CAN für die E90-Familie und neuere. Bestätigt ist Klemme15 mit dem <a href="https://www.amazon.com/dp/B079KC43WG">AntiBreak-Kabel mit Schalter</a>.</p></li>
           <li><h3>Klemme15 installieren</h3><p>Die .zip für Windows, macOS oder Linux herunterladen und starten, oder unter Windows nach dem Hinzufügen des Buckets oben: <code>scoop install klemme15</code>. Kein Installer, kein Konto. Jeder Download hat Prüfsummen und einen signierten Build-Nachweis, damit Sie <a href="https://github.com/Expos-AI/Klemme15/blob/main/SECURITY.md#verifying-your-download">ihn prüfen können</a>.</p></li>
           <li><h3>Kurztest starten</h3><p>Zündung an, in der Garage Ihr Modell wählen und auf „Mit meinem Auto verbinden“ klicken. Kabel prüfen, verbinden und den Kurztest starten. Kein Auto in der Nähe? Öffnen Sie ein Demo-Auto.</p></li>
         </ol>
@@ -661,7 +661,7 @@
         <div class="points">
           <div><h3>Brauche ich INPA, ISTA oder EDIABAS?</h3><p>Nein. Klemme15 spricht selbst mit dem Auto. Wenn Sie BMWs Dateien schon haben, kann es sie für die Messwerte aller Steuergeräte, weitere Servicefunktionen und BMWs eigene Fehlertexte nutzen.</p></div>
           <div><h3>Läuft es auf einem Mac?</h3><p>Ja, auf Macs mit Apple-Chip oder Intel-Prozessor, und auch unter Linux. Sie brauchen weder Windows noch eine virtuelle Maschine. <a href="e46-mac.html">Einen E46 am Mac auslesen</a>.</p></div>
-          <div><h3>Geht mein Bluetooth-OBD-Adapter?</h3><p>Ein ELM327-Adapter funktioniert grundsätzlich mit D-CAN-Autos (E90-Familie und neuer). Das ist neu, und noch niemand hat von einem echten Auto berichtet. Mit einem E46 oder älter kann er nicht sprechen, dafür brauchen Sie ein K+DCAN-Kabel. <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/CABLE.md#elm327-adapters">So richten Sie ihn ein</a> (auf Englisch).</p></div>
+          <div><h3>Geht mein Bluetooth-OBD-Adapter?</h3><p>Ein ELM327-Adapter funktioniert grundsätzlich mit D-CAN-Autos (E90-Familie und neuer). Das ist neu, und noch niemand hat von einem echten Auto berichtet. Mit einem E46 oder älter und einem E60 bis Februar 2007 kann er nicht sprechen, dafür brauchen Sie ein K+DCAN-Kabel. <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/CABLE.md#elm327-adapters">So richten Sie ihn ein</a> (auf Englisch).</p></div>
           <div><h3>Gibt es eine Handy-App?</h3><p>Nein, Klemme15 läuft auf einem Laptop. Ein Modus ohne Fenster kann Live-Werte auf Ihrem Handy zeigen, während der Laptop oder ein kleiner Computer angeschlossen bleibt.</p></div>
           <div><h3>Kann es meinem Auto schaden?</h3><p>Ein Kurztest stellt nur Fragen. Vor dem Löschen von Fehlern werden Sie gefragt, und alles, was in ein Steuergerät schreibt oder ein Bauteil bewegt, ist als experimentell markiert und prüft vorher das Auto. Es gibt keine Garantie, lesen Sie deshalb <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/de/LEGAL.md">die Sicherheitshinweise</a>.</p></div>
           <div><h3>Wo ist der Haken?</h3><p>Es gibt keinen: kein Konto, keine Werbung, keine Bezahlversion, und der Quellcode ist öffentlich. Klemme15 entsteht in der Freizeit, und manche Fahrer und Werkstätten geben ein Trinkgeld.</p></div>

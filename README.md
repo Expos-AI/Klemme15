@@ -22,7 +22,7 @@
 
 ![Klemme15 after a quick test of an E90 325i demo car: every module on a top view of the car, its faults and the dash message history](https://github.com/Expos-AI/Klemme15/raw/screenshots/11-e90-325i-vehicle.png)
 
-Klemme15 is free, open-source diagnostics for older BMWs. You plug a K+DCAN cable into the car, run it on your own Windows, Mac or Linux laptop, and it reads the faults and dash warnings from every module and tells you what they mean. It also runs graphed tests, does service jobs like battery registration, and backs up and codes comfort modules. There's no account and no subscription, and nothing you read from the car leaves your computer.
+Klemme15 is free BMW diagnostic software for the E-series: the E46, E90, E60, E70 and more. You plug a K+DCAN cable into the car, run it on your own Windows, Mac or Linux laptop, and it reads the faults and dash warnings from every module and tells you what they mean. It also runs graphed tests, does service jobs like battery registration, and backs up and codes comfort modules. There's no account and no subscription, and nothing you read from the car leaves your computer.
 
 The name comes from terminal 15 (Klemme 15 in BMW's wiring diagrams), the wire that goes live when you turn the key. That's when the car can be asked what's wrong.
 
@@ -147,7 +147,7 @@ On a Mac, or if you'd rather do it yourself, **Download** opens the file for you
 
 ## Quick start
 
-1. Plug the cable into the OBD port under the dashboard and set its switch: K-line for the E46, E39, E53, E38, Z4 E85/E86, X3 E83 (to 2006) and E36, D-CAN for the E90 family and newer.
+1. Plug the cable into the OBD port under the dashboard and set its switch: K-line for the E46, E39, E53, E38, Z4 E85/E86, X3 E83 (to 2006), E36 and the E60 family built before March 2007, D-CAN for the E90 family and newer.
 2. Switch the ignition on (key position 2, engine off).
 3. In Klemme15, pick your car in the Garage (type the model and year, like "2011 328i", if you don't know the chassis code) and press Connect to my car. Choose the cable's port and press Check cable, and fix anything it flags.
 4. Press Connect, then Run quick test on the Vehicle page.

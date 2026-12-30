@@ -48,18 +48,18 @@ data = json.dumps({"@context": "https://schema.org", "@type": "ItemList", "itemL
         "uploadDate": dates[l["id"]], "duration": f'PT{round(l["seconds"])}S'}}
     for n, l in enumerate(lessons)]}, ensure_ascii=False, separators=(",", ":"))
 
-text = f"How to use Klemme15, one short video per task: {len(lessons)} videos from the first start to live data, tests, service functions and coding."
+text = f"How to use Klemme15 on your BMW, one short video per task: {len(lessons)} videos from the first start to live data, tests, service functions and coding."
 page = f'''<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Video tutorials | Klemme15</title>
+  <title>BMW diagnostics video tutorials | Klemme15</title>
   <meta name="description" content="{e(text)}">
   <link rel="canonical" href="{site}learn/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{site}learn/">
-  <meta property="og:title" content="Klemme15 video tutorials">
+  <meta property="og:title" content="BMW diagnostics video tutorials | Klemme15">
   <meta property="og:description" content="{e(text)}">
   <meta property="og:image" content="{site}brand/klemme15-social.png">
   <meta name="twitter:card" content="summary_large_image">

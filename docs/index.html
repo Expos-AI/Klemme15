@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Klemme15: free diagnostics for older BMWs</title>
-  <meta name="description" content="Free, open-source, offline diagnostics for older BMWs (E46, E90 family and more) with a K+DCAN cable. Read every module's faults and dash warnings in plain words, in English, German, Bulgarian or Russian, run graphed tests, do service jobs and back up your coding.">
+  <title>Free BMW diagnostic software for E46, E90 and E60 | Klemme15</title>
+  <meta name="description" content="Read every module's fault codes on your E46, E90 or E60 BMW in plain words. Free, open source and offline, on Windows, Mac and Linux with a K+DCAN cable.">
   <meta name="google-site-verification" content="DIeALKCdwNqp4hsY_ADudamED1yThSZLOuZDbcsgZ2A">
   <link rel="canonical" href="https://expos-ai.github.io/Klemme15/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://expos-ai.github.io/Klemme15/">
-  <meta property="og:title" content="Klemme15: free diagnostics for older BMWs">
+  <meta property="og:title" content="Free BMW diagnostic software for E46, E90 and E60 | Klemme15">
   <meta property="og:description" content="Free and open source. Read, understand and test your E-series BMW with a K+DCAN cable and your own laptop.">
   <meta property="og:image" content="https://raw.githubusercontent.com/Expos-AI/Klemme15/main/docs/brand/klemme15-social.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -633,7 +633,7 @@
         <h2>Your car, a cable, ten minutes</h2>
         <p class="lede">Klemme15 talks to E-series BMWs through a K+DCAN cable, the inexpensive USB cable sold for INPA and NCS Expert.</p>
         <ol class="steps">
-          <li><h3>Get the cable</h3><p>A K+DCAN USB cable with an FTDI chip and a K-line / D-CAN switch: K-line for the E46 and older, D-CAN for the E90 family and newer. The <a href="https://www.amazon.com/dp/B079KC43WG">AntiBreak cable with switch</a> is the one Klemme15 is validated with.</p></li>
+          <li><h3>Get the cable</h3><p>A K+DCAN USB cable with an FTDI chip and a K-line / D-CAN switch: K-line for the E46 and older and for the E60 family built before March 2007, D-CAN for the E90 family and newer. The <a href="https://www.amazon.com/dp/B079KC43WG">AntiBreak cable with switch</a> is the one Klemme15 is validated with.</p></li>
           <li><h3>Install Klemme15</h3><p>Download the .zip for Windows, macOS or Linux and run it, or on Windows: <code>scoop install klemme15</code> after adding the bucket above. No installer, no account. Every download comes with checksums and a signed build record, so you can <a href="https://github.com/Expos-AI/Klemme15/blob/main/SECURITY.md#verifying-your-download">check it</a>.</p></li>
           <li><h3>Run a quick test</h3><p>Ignition on, pick your model in the Garage and press Connect to my car. Check cable, connect, and run the quick test. No car nearby? Open a demo car.</p></li>
         </ol>
@@ -662,7 +662,7 @@
         <div class="points">
           <div><h3>Do I need INPA, ISTA or EDIABAS?</h3><p>No. Klemme15 talks to the car itself. If you already have BMW's files, it can use them for every module's readings, more service functions and BMW's own fault texts.</p></div>
           <div><h3>Does it run on a Mac?</h3><p>Yes, on Macs with an Apple chip or an Intel processor, and on Linux. You don't need Windows or a virtual machine. <a href="e46-mac.html">Reading an E46 on a Mac</a>.</p></div>
-          <div><h3>Can I use my Bluetooth OBD adapter?</h3><p>An ELM327 adapter works with D-CAN cars (the E90 family and newer) in principle: it's new and nobody has reported on a real car yet. It can't talk to an E46 or older, which need a K+DCAN cable. <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/CABLE.md#elm327-adapters">How to set it up</a>.</p></div>
+          <div><h3>Can I use my Bluetooth OBD adapter?</h3><p>An ELM327 adapter works with D-CAN cars (the E90 family and newer) in principle: it's new and nobody has reported on a real car yet. It can't talk to an E46 or older, or an E60 built before March 2007, which need a K+DCAN cable. <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/CABLE.md#elm327-adapters">How to set it up</a>.</p></div>
           <div><h3>Is there a phone app?</h3><p>No, it runs on a laptop. A headless mode can show live values on your phone while the laptop or a small computer stays plugged in.</p></div>
           <div><h3>Can it harm my car?</h3><p>A quick test only asks questions. Clearing faults asks you first, and anything that writes to a module or moves a part is marked experimental and checks the car beforehand. It comes with no warranty, so read <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/LEGAL.md">the safety notes</a>.</p></div>
           <div><h3>What's the catch with free?</h3><p>There isn't one: no account, no ads, no paid version, and the code is public. It's built in spare time and some owners and shops leave a tip.</p></div>
