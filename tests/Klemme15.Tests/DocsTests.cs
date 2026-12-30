@@ -135,8 +135,9 @@ public class DocsTests
         }
         // Nothing left behind from a lesson that was renamed or dropped, and the pages that count the videos count right.
         Assert.Equal(lessons.Order(), Directory.GetFiles(media, "*.mp4").Select(f => Path.GetFileNameWithoutExtension(f)).Order());
+        // Russian takes the singular after 101 ("101 короткий"), the plural after 67 ("67 коротких").
         foreach (var p in new[] { "README.md", "docs/ROADMAP.md", "docs/index.html", "docs/de/index.html", "docs/bg/index.html", "docs/ru/index.html" })
-            Assert.Matches($"\\b{lessons.Count} (short|kurze|кратки|коротких)", Read(p));
+            Assert.Matches($"\\b{lessons.Count} (short|kurze|кратки|коротких|короткий)", Read(p));
     }
 
     [Fact]
