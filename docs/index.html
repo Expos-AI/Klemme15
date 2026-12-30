@@ -415,16 +415,16 @@
           <figcaption><b>Why the name.</b> Klemme 15 (terminal 15) is BMW's name for the wire that goes live when you turn the key. That's when the car's modules wake up and can be asked what's wrong, and that's when Klemme15 does its work.</figcaption>
         </figure>
 
-        <div class="news" data-news="0.99.90">
+        <div class="news" data-news="0.99.91">
           <p class="small">New lately:</p>
           <ul class="small">
+            <li>The quick test reads 5 and 6 Series cars built before March 2007 without BMW files (0.99.91).</li>
             <li>The quick test reads the later E46 engine computer (MS45) and brake computer (MK60), which stayed silent before (0.99.90).</li>
             <li><a href="learn/">Video tutorials</a>: 67 short videos, one per task, also linked in the app (0.99.89).</li>
             <li>Fixed: teaching Klemme15 a coding option from another tool works in the app now, and Find other modules shows what it found (0.99.88).</li>
             <li>The Readings page shows values worked out on other owners' cars, without BMW files, and can record your engine computer so more can be found (0.99.87).</li>
             <li>The first reading map from a real car: coolant temperature and engine speed from an E91 318i's engine computer without BMW files (0.99.86).</li>
             <li>The phone dashboard speaks German, Bulgarian and Russian too (0.99.85).</li>
-            <li>A download for the Raspberry Pi (64-bit), to show live data from the car on your phone (0.99.84).</li>
           </ul>
           <p class="small"><a href="https://github.com/Expos-AI/Klemme15/blob/main/CHANGELOG.md">Everything that changed</a></p>
         </div>
@@ -454,6 +454,7 @@
             <tr><th scope="row">E90/E91/E92/E93<span>3 Series</span></th><td class="years">2006-2013</td><td class="models">316i-335i, 325xi-335xi and xDrive, 335is, 335d, M3, 316d-330d</td><td><span class="switch">D-CAN</span></td><td class="status good">Validated</td></tr>
             <tr><th scope="row">E81/E82/E87/E88<span>1 Series</span></th><td class="years">2007-2013</td><td class="models">116i-130i, 135i, 135is, 1M, 116d-123d</td><td><span class="switch">D-CAN</span></td><td class="status">Like the E90 family, validation in progress</td></tr>
             <tr><th scope="row">E60/E61/E63/E64<span>5 Series, 6 Series</span></th><td class="years">2007-2010</td><td class="models">523i-550i, 525xi-535xi and xDrive, 520d-535d, 630i, 650i, 635d, M5, M6</td><td><span class="switch">D-CAN</span></td><td class="status">Like the E90 family, validation in progress</td></tr>
+            <tr><th scope="row">E60/E61/E63/E64<span>5 Series, 6 Series</span></th><td class="years">2003-2/2007</td><td class="models">520i-550i, 645Ci, 650i, 520d-535d, M5, M6</td><td><span class="switch">K-line</span></td><td class="status">Every module's faults, read only for now, not tried on a car yet</td></tr>
             <tr><th scope="row">E70/E71<span>X5, X6</span></th><td class="years">2007-2014</td><td class="models">X5 3.0si-xDrive50i, xDrive30d-40d, X5 M, X6 35i-50i, 30d-40d, X6 M</td><td><span class="switch">D-CAN</span></td><td class="status">Like the E90 family, validation in progress</td></tr>
             <tr><th scope="row">E84<span>X1</span></th><td class="years">2009-2015</td><td class="models">sDrive18i-xDrive35i, 20i, 18d-23d</td><td><span class="switch">D-CAN</span></td><td class="status">Like the E90 family, validation in progress</td></tr>
             <tr><th scope="row">E89<span>Z4</span></th><td class="years">2009-2016</td><td class="models">sDrive18i-35is</td><td><span class="switch">D-CAN</span></td><td class="status">Like the E90 family, validation in progress</td></tr>
@@ -468,7 +469,7 @@
         </table>
         <ul class="notes">
           <li>Without BMW files, D-CAN cars (2006 on) get every module's faults and dash messages, live data, the guided tests, coding backups and battery registration. K-line cars (E46 and older) get every module's fault memory, engine faults and live data. Your own BMW files (EDIABAS mode) add every module's readings, more service functions and BMW's fault texts.</li>
-          <li>E60, E61, E63, E64 and E8x built before March 2007 have no D-CAN and need EDIABAS mode. F- and G-series cars (Ethernet) aren't supported yet.</li>
+          <li>The 1 Series (E8x) built before March 2007 has no D-CAN and needs EDIABAS mode. F- and G-series cars (Ethernet) aren't supported yet.</li>
         </ul>
       </div>
     </section>

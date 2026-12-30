@@ -236,7 +236,7 @@ public class ModelTests
     {
         var model = Db.FindModel(modelId)!;
         var family = Db.FamilyOf(model)!;
-        var mode = family.Cable == "KLine" ? CableMode.KLine : CableMode.DCan;
+        var mode = Enum.Parse<CableMode>(family.Cable);
         await using var backend = new NativeBackend(VirtualCar.ForModel(model, family.Modules),
             new NativeBackendOptions { Mode = mode, ProbeTimeout = TimeSpan.FromMilliseconds(60) });
         await backend.ConnectAsync();
@@ -249,7 +249,7 @@ public class ModelTests
 
         // Every demo fault the native backend can read shows up, described and locatable.
         var found = scan.Ecus.SelectMany(e => e.Faults.Select(f => (e.Ecu, f))).ToList();
-        foreach (var demo in model.DemoFaults.Where(d => d.IsObd || mode == CableMode.DCan))
+        foreach (var demo in model.DemoFaults.Where(d => d.IsObd || mode != CableMode.KLine))
         {
             var (ecu, fault) = Assert.Single(found, x => x.Ecu.Id == demo.ModuleId && x.f.Code == demo.Code);
             Assert.False(string.IsNullOrWhiteSpace(fault.Description));

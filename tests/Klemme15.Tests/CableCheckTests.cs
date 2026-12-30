@@ -107,6 +107,19 @@ public class CableCheckTests
     }
 
     [Fact]
+    public void Everything_but_the_engine_answering_suggests_the_other_switch_position()
+    {
+        // Issue #52: a 2005 330i's body modules and ABS answered, its engine computer didn't.
+        var help = CableCheck.KLineNoEngineHelp(E46Scan("E46.DSC", "E46.IKE", "E46.GM5", "E46.LCM"));
+        Assert.Contains("pin 7", help);
+        Assert.Contains("other position", help);
+        Assert.Null(CableCheck.KLineNoEngineHelp(E46Scan("E46.DME", "E46.IKE", "E46.GM5", "E46.LCM")));
+        Assert.Null(CableCheck.KLineNoEngineHelp(E46Scan("E46.EGS", "E46.IKE", "E46.GM5", "E46.LCM")));   // pin 7 works
+        Assert.Null(CableCheck.KLineNoEngineHelp(E46Scan("E46.IKE")));
+        Assert.Null(CableCheck.KLineNoEngineHelp(E46Scan()));
+    }
+
+    [Fact]
     public void A_K_line_car_where_body_modules_answer_gets_no_pin_hint()
     {
         Assert.Null(CableCheck.KLinePartialHelp(E46Scan("E46.DME", "E46.EGS", "E46.IKE")));

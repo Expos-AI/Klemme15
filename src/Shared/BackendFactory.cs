@@ -66,7 +66,7 @@ public static class BackendFactory
 
     public static IDiagnosticBackend Create(ConnectionSettings settings, VehicleFamily vehicle, TrafficLog log, VehicleModel? model = null)
     {
-        var mode = vehicle.Cable.Equals("KLine", StringComparison.OrdinalIgnoreCase) ? CableMode.KLine : CableMode.DCan;
+        var mode = vehicle.Cable switch { "KLine" => CableMode.KLine, "KLineFast" => CableMode.KLineFast, _ => CableMode.DCan };
 
         if (settings.Replay is { Info.Cable: EdiabasCable } ediabasRecording)
         {
@@ -151,7 +151,7 @@ public static class BackendFactory
         {
             try
             {
-                var info = new K15LogInfo(AppVersion, vehicle.Id, model?.Id, mode == CableMode.KLine ? "KLine" : "DCan", DateTimeOffset.Now);
+                var info = new K15LogInfo(AppVersion, vehicle.Id, model?.Id, mode.ToString(), DateTimeOffset.Now);
                 transport = new RecordingTransport(transport, StartRecording(file, info, log));
             }
             catch (DiagnosticException)

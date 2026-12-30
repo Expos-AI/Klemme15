@@ -245,7 +245,7 @@ public static class NcsFiles
     {
         "E8X" or "E9X" or "E84" or "E89" => ["E89", "E90", "E87"],
         "E70" => ["E70"],
-        "E60" => ["E60"],
+        "E60" or "E60E" => ["E60"],
         "E46" => ["E46"],
         _ => [family],
     };

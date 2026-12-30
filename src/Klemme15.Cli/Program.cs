@@ -452,7 +452,7 @@ internal static class Cli
             case "vehicles":
                 foreach (var v in db.Vehicles)
                 {
-                    Console.WriteLine($"{v.Id,-5} {v.Name} {v.Years}  ({CoreText.F($"cable switch: {v.Cable}")})");
+                    Console.WriteLine($"{v.Id,-5} {v.Name} {v.Years}  ({CoreText.F($"cable switch: {(v.Cable == "DCan" ? "DCan" : "KLine")}")})");
                     if (v.Note is { } vnote) Console.WriteLine($"      {vnote}");
                     foreach (var m in v.Models)
                         Console.WriteLine($"      {CoreText.T("model")} {m.Name,-7} {m.Years,-10} {m.Engine}, {m.Drive}");

@@ -47,13 +47,18 @@ public sealed class VehicleScanner(IDiagnosticBackend backend, IFaultCodeDatabas
         }
 
         string? vin = null;
-        if (!cancelled && backend.Capabilities.HasFlag(BackendCapabilities.ReadVin))
+        async Task ReadVin(int done)
         {
-            progress?.Report(new ScanProgress(0, ecus.Count, null, "Reading VIN"));
+            if (cancelled || !backend.Capabilities.HasFlag(BackendCapabilities.ReadVin)) return;
+            progress?.Report(new ScanProgress(done, ecus.Count, null, "Reading VIN"));
             try { vin = await backend.ReadVinAsync(ct); }
             catch (OperationCanceledException) { cancelled = true; }
             catch (Exception) { /* VIN is optional */ }
         }
+        // On DS2 cars the VIN comes over OBD-II, whose wake-up leaves the engine computer waiting for OBD-II requests, and
+        // the engine is the first module asked. So there it comes last (issue #52).
+        var vinLast = ecus.Any(e => e.Protocol == BusProtocol.Ds2);
+        if (!vinLast) await ReadVin(0);
 
         foreach (var ecu in cancelled ? Array.Empty<EcuDefinition>() : ecus)
         {
@@ -71,6 +76,22 @@ public sealed class VehicleScanner(IDiagnosticBackend backend, IFaultCodeDatabas
             }
             results.Add(result);
             progress?.Report(new ScanProgress(results.Count, ecus.Count, result, $"{ecu.Name}: {result.Status}"));
+        }
+
+        if (vinLast)
+        {
+            await ReadVin(results.Count);
+            // The wake-up may have reached an engine computer that was silent before.
+            var silent = results.FindIndex(r => r.Ecu.IsEngine && r.Status == EcuScanStatus.NoResponse);
+            if (!cancelled && silent >= 0)
+            {
+                try
+                {
+                    results[silent] = await ScanEcuAsync(results[silent].Ecu, ct);
+                    progress?.Report(new ScanProgress(results.Count, ecus.Count, results[silent], $"{results[silent].Ecu.Name}: {results[silent].Status}"));
+                }
+                catch (OperationCanceledException) { cancelled = true; }
+            }
         }
 
         IReadOnlyList<CheckControlMessage> cc = [];

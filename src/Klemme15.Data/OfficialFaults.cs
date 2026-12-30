@@ -65,6 +65,9 @@ public static class OfficialLookup
     public static string? ConfirmedVariant(IReadOnlyList<IOfficialFaultSource> sources, EcuDefinition ecu, EcuIdentity? identity, string? engine) =>
         Candidates(sources, ecu, identity, engine) is ({ Count: 1 } only, true) ? only[0].ToUpperInvariant() : null;
 
+    private static bool IsM54Computer(string variant) =>
+        variant.StartsWith("ms43", StringComparison.Ordinal) || variant.StartsWith("ms45", StringComparison.Ordinal);
+
     /// <summary>
     /// E46-era versions known to answer DS2: the MS41, MS42, MS43 and the M cars' MSS5x engine computers, and the brake
     /// computers before the MK60.
@@ -89,6 +92,10 @@ public static class OfficialLookup
         var candidates = ecu.Variants.Select(v => v.ToLowerInvariant()).Where(Has).ToList();
         // It answered KWP2000 after staying silent in DS2, so it can't be a version that speaks DS2 (issue #52).
         if (identity?.Raw.ContainsKey(EcuIdentity.KwpOnKLine) == true) candidates.RemoveAll(SpeaksDs2);
+
+        // BMW fitted the M54 with the Siemens MS43 and MS45 only, so another family's texts never apply to one.
+        if (ecu.IsEngine && engine?.StartsWith("M54", StringComparison.OrdinalIgnoreCase) == true && candidates.Any(IsM54Computer))
+            candidates.RemoveAll(v => !IsM54Computer(v));
 
         // The variant index the module gave when it identified itself: BMW's group files pick the variant with it.
         // It only narrows: when no candidate lists the index, the list stays as it was.

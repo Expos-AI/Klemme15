@@ -26,6 +26,12 @@ public sealed class BmwFastChannel(ITransport transport)
     public const int BaudRate = 115200;
     public byte TesterAddress { get; init; } = 0xF1;
 
+    /// <summary>
+    /// The cable's DTR line. On for cars that speak this over the K-line (E60 before March 2007): that's how BMW's own
+    /// software and EdiabasLib hold it there, and the recorded exchanges with such cars were made that way (issue #53).
+    /// </summary>
+    public bool Dtr { get; init; }
+
     /// <summary>Normal wait for an answer.</summary>
     public TimeSpan ResponseTimeout { get; set; } = TimeSpan.FromMilliseconds(1000);
 
@@ -48,7 +54,7 @@ public sealed class BmwFastChannel(ITransport transport)
     {
         if (!transport.IsOpen) transport.Open();
         transport.Configure(BaudRate, SerialParity.None);
-        transport.SetDtr(false);
+        transport.SetDtr(Dtr);
         transport.SetRts(false);
         transport.DiscardInput();
         _pacer.Opened();

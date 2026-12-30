@@ -94,6 +94,7 @@ Nobody has reported on an E39, E53, E85, E83, E38 or E36 yet. If you own one and
 |---|---|---|---|
 | E90/E91/E92/E93 3 Series (2006-2013) | D-CAN | Every module's faults and dash messages, engine readings, live data, tests, coding backups, battery registration (most engine computers), Valvetronic learning (N52 engines only) | Every module's readings and service functions, BMW fault texts |
 | E81/E82/E87/E88 1 Series, E60/E61 5 Series, E63/E64 6 Series (2007 on), E70 X5 / E71 X6, E84 X1, E89 Z4 | D-CAN | Like the E90 family | Like the E90 family |
+| E60/E61 5 Series, E63/E64 6 Series (2003 to February 2007) | K-line | Every module's faults and engine live data, read only for now (not tried on a car yet) | Every module's faults, readings and service functions |
 | E46 3 Series (1999-2006), E39 5 Series, E53 X5, E38 7 Series, E85/E86 Z4 | K-line | Module identification, engine faults and live data (OBD-II, plus BMW's own fault codes on the MS42, MS43 and MS45), every module's fault memory (layouts confirmed on six modules so far), the airbag module's own fault meanings (early and late E46 modules told apart), meanings for the E46 body module and the MS42 engine computer, fix guides for common E46 faults, health history, the fuel trim test | Every module's faults, readings and service functions |
 | E36 3 Series (1996-1999), E83 X3 (2004-2006), both in beta | K-line | Engine faults, live data and the fuel trim test (OBD-II), and the other modules' fault memory read as on the E46 (not tried on these cars yet) | Not tried yet |
 
@@ -101,7 +102,7 @@ Your chassis code is on the sticker in the door jamb. All-wheel-drive models, th
 
 The E90 family has been tested on a car the furthest. On the E46, owners' logs have confirmed the fault memory layouts of six modules and the airbag module's meanings against a shop's report ([#40](https://github.com/Expos-AI/Klemme15/issues/40)). The rest is built from BMW's module data and checked against simulated cars, and each [test report](docs/BETA.md) moves one closer to confirmed. The E36 and E83 are still being mapped from owner reports ([E36 tester guide](docs/E36-BETA.md)).
 
-Not supported: cars built before 1996 (E30, E32, E34, E31 and early E36), the 7 Series E65/E66, X3s built from late 2006 on, the Mini, and F- and G-series cars, which use an Ethernet cable. E60 and E87-family cars built before March 2007 have no D-CAN and need EDIABAS mode.
+Not supported: cars built before 1996 (E30, E32, E34, E31 and early E36), the 7 Series E65/E66, X3s built from late 2006 on, the Mini, and F- and G-series cars, which use an Ethernet cable. 1 Series cars (E87 family) built before March 2007 have no D-CAN and need EDIABAS mode.
 
 ## What you need
 

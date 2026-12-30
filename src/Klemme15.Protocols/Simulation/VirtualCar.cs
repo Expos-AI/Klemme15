@@ -48,7 +48,7 @@ public sealed class VirtualEcu
     /// </summary>
     public bool KwpOnKLine { get; init; }
 
-    /// <summary>With <see cref="KwpOnKLine"/>: answers to specific requests, both in hex, so a test can replay a real module.</summary>
+    /// <summary>With <see cref="KwpOnKLine"/>: answers to specific requests, both in hex, so a test can replay a real module. Empty: no answer.</summary>
     public Dictionary<string, string> KwpReplies { get; init; } = new();
 
     /// <summary>OBD-II codes as raw 16-bit values, e.g. 0x0171 for P0171.</summary>
@@ -353,7 +353,7 @@ public sealed class VirtualCar : ITransport
             var i = 0;
             if (!_ecus.TryGetValue(target, out var star) || !star.KwpOnKLine || KwpStarFrame.Find(data, KwpStarFrame.Tester, target, ref i) is not { } req) return null;
             var answer = star.KwpReplies.TryGetValue(Convert.ToHexString(req), out var hex) ? Convert.FromHexString(hex) : KwpService(star, req, canStyleObd: false);
-            return answer is null ? null : KwpStarFrame.Build(KwpStarFrame.Tester, target, answer);
+            return answer is null or { Length: 0 } ? null : KwpStarFrame.Build(KwpStarFrame.Tester, target, answer);
         }
         var frames = Ds2Frame.ParseAll(data);
         if (frames.Count == 0 || !_ecus.TryGetValue(frames[0].Address, out var ecu) || ecu.KwpOnKLine) return null;

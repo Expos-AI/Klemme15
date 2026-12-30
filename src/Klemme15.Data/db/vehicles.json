@@ -2214,6 +2214,468 @@
       ]
     },
     {
+      "id": "E60E",
+      "name": "5 Series E60 / E61 and 6 Series E63 / E64 (before March 2007)",
+      "years": "2003-2007",
+      "cable": "KLineFast",
+      "verified": false,
+      "modules": [
+        "E60.ACSM",
+        "E60.SZL",
+        "E60.DME",
+        "E60.AFS",
+        "E60.EKPS",
+        "E60.EGS",
+        "E60.VGSG",
+        "E60.LDM",
+        "E60.RDC",
+        "E60.ACC",
+        "E60.ARS",
+        "E60.CVM",
+        "E60.RSE",
+        "E60.PGS",
+        "E60.DSC",
+        "E60.SVS",
+        "E60.TEL",
+        "E60.AMP",
+        "E60.EHC",
+        "E60.EDC",
+        "E60.NAV",
+        "E60.CDC",
+        "E60.HUD",
+        "E60.ASK",
+        "E60.CAS",
+        "E60.DWA",
+        "E60.SHD",
+        "E60.ANTTU",
+        "E60.SINE",
+        "E60.SDARS",
+        "E60.DAB",
+        "E60.GWS",
+        "E60.FLA",
+        "E60.KOMBI",
+        "E60.MOSTGW",
+        "E60.CIC",
+        "E60.PDC",
+        "E60.ZBE",
+        "E60.HKL",
+        "E60.SMFA",
+        "E60.SMBF",
+        "E60.LM",
+        "E60.AHM",
+        "E60.KBM",
+        "E60.CID",
+        "E60.IHKA",
+        "E60.SHZH",
+        "E60.CCCA"
+      ],
+      "models": [
+        {
+          "id": "E60E-520i",
+          "name": "520i",
+          "body": "Sedan, touring",
+          "years": "2003-2005",
+          "engine": "M54 2.2 L inline-6",
+          "drive": "Rear-wheel drive",
+          "modules": [
+            "E60.DME",
+            "E60.EGS",
+            "E60.DSC",
+            "E60.CAS",
+            "E60.KOMBI",
+            "E60.IHKA",
+            "E60.SZL",
+            "E60.LM"
+          ],
+          "demo": {
+            "idle": 700,
+            "faults": [
+              {
+                "code": "P0171",
+                "module": "E60.DME",
+                "present": true
+              }
+            ],
+            "checkControl": [
+              67
+            ]
+          }
+        },
+        {
+          "id": "E60E-525i",
+          "name": "525i",
+          "body": "Sedan, touring",
+          "years": "2003-2005",
+          "engine": "M54 2.5 L inline-6",
+          "drive": "Rear-wheel drive",
+          "modules": [
+            "E60.DME",
+            "E60.EGS",
+            "E60.DSC",
+            "E60.CAS",
+            "E60.KOMBI",
+            "E60.IHKA",
+            "E60.SZL",
+            "E60.LM"
+          ],
+          "demo": {
+            "idle": 700,
+            "faults": [
+              {
+                "code": "P0171",
+                "module": "E60.DME",
+                "present": true
+              }
+            ],
+            "checkControl": [
+              67
+            ]
+          }
+        },
+        {
+          "id": "E60E-530i",
+          "name": "530i",
+          "body": "Sedan, touring",
+          "years": "2003-2005",
+          "engine": "M54 3.0 L inline-6",
+          "drive": "Rear-wheel drive",
+          "modules": [
+            "E60.DME",
+            "E60.EGS",
+            "E60.DSC",
+            "E60.CAS",
+            "E60.KOMBI",
+            "E60.IHKA",
+            "E60.SZL",
+            "E60.LM"
+          ],
+          "demo": {
+            "idle": 700,
+            "faults": [
+              {
+                "code": "P0171",
+                "module": "E60.DME",
+                "present": true
+              }
+            ],
+            "checkControl": [
+              67
+            ]
+          }
+        },
+        {
+          "id": "E60E-530i-n52",
+          "name": "525i / 530i",
+          "body": "Sedan, touring",
+          "years": "2005-2007",
+          "engine": "N52 3.0 L inline-6",
+          "drive": "Rear-wheel drive",
+          "modules": [
+            "E60.DME",
+            "E60.EGS",
+            "E60.DSC",
+            "E60.CAS",
+            "E60.KOMBI",
+            "E60.IHKA",
+            "E60.SZL",
+            "E60.LM"
+          ],
+          "demo": {
+            "idle": 700,
+            "faults": [
+              {
+                "code": "P0171",
+                "module": "E60.DME",
+                "present": true
+              }
+            ],
+            "checkControl": [
+              67
+            ]
+          }
+        },
+        {
+          "id": "E60E-545i",
+          "name": "545i",
+          "body": "Sedan, touring",
+          "years": "2003-2005",
+          "engine": "N62 4.4 L V8",
+          "drive": "Rear-wheel drive",
+          "modules": [
+            "E60.DME",
+            "E60.EGS",
+            "E60.DSC",
+            "E60.CAS",
+            "E60.KOMBI",
+            "E60.IHKA",
+            "E60.SZL",
+            "E60.LM"
+          ],
+          "demo": {
+            "idle": 700,
+            "faults": [
+              {
+                "code": "P0171",
+                "module": "E60.DME",
+                "present": true
+              }
+            ],
+            "checkControl": [
+              67
+            ]
+          }
+        },
+        {
+          "id": "E60E-550i",
+          "name": "550i",
+          "body": "Sedan, touring",
+          "years": "2005-2007",
+          "engine": "N62 4.8 L V8",
+          "drive": "Rear-wheel drive",
+          "modules": [
+            "E60.DME",
+            "E60.EGS",
+            "E60.DSC",
+            "E60.CAS",
+            "E60.KOMBI",
+            "E60.IHKA",
+            "E60.SZL",
+            "E60.LM"
+          ],
+          "demo": {
+            "idle": 700,
+            "faults": [
+              {
+                "code": "P0171",
+                "module": "E60.DME",
+                "present": true
+              }
+            ],
+            "checkControl": [
+              67
+            ]
+          }
+        },
+        {
+          "id": "E60E-645ci",
+          "name": "645Ci",
+          "body": "Coupe, convertible",
+          "years": "2003-2005",
+          "engine": "N62 4.4 L V8",
+          "drive": "Rear-wheel drive",
+          "modules": [
+            "E60.DME",
+            "E60.EGS",
+            "E60.DSC",
+            "E60.CAS",
+            "E60.KOMBI",
+            "E60.IHKA",
+            "E60.SZL",
+            "E60.LM"
+          ],
+          "demo": {
+            "idle": 700,
+            "faults": [
+              {
+                "code": "P0171",
+                "module": "E60.DME",
+                "present": true
+              }
+            ],
+            "checkControl": [
+              67
+            ]
+          }
+        },
+        {
+          "id": "E60E-650i",
+          "name": "650i",
+          "body": "Coupe, convertible",
+          "years": "2005-2007",
+          "engine": "N62 4.8 L V8",
+          "drive": "Rear-wheel drive",
+          "modules": [
+            "E60.DME",
+            "E60.EGS",
+            "E60.DSC",
+            "E60.CAS",
+            "E60.KOMBI",
+            "E60.IHKA",
+            "E60.SZL",
+            "E60.LM"
+          ],
+          "demo": {
+            "idle": 700,
+            "faults": [
+              {
+                "code": "P0171",
+                "module": "E60.DME",
+                "present": true
+              }
+            ],
+            "checkControl": [
+              67
+            ]
+          }
+        },
+        {
+          "id": "E60E-520d",
+          "name": "520d",
+          "body": "Sedan, touring",
+          "years": "2005-2007",
+          "engine": "M47 2.0 L diesel inline-4",
+          "drive": "Rear-wheel drive",
+          "modules": [
+            "E60.DME",
+            "E60.EGS",
+            "E60.DSC",
+            "E60.CAS",
+            "E60.KOMBI",
+            "E60.IHKA",
+            "E60.SZL",
+            "E60.LM"
+          ],
+          "demo": {
+            "idle": 700,
+            "faults": [
+              {
+                "code": "P0401",
+                "module": "E60.DME",
+                "present": true
+              }
+            ],
+            "checkControl": [
+              67
+            ]
+          }
+        },
+        {
+          "id": "E60E-530d",
+          "name": "525d / 530d",
+          "body": "Sedan, touring",
+          "years": "2003-2007",
+          "engine": "M57 3.0 L diesel inline-6",
+          "drive": "Rear-wheel drive",
+          "modules": [
+            "E60.DME",
+            "E60.EGS",
+            "E60.DSC",
+            "E60.CAS",
+            "E60.KOMBI",
+            "E60.IHKA",
+            "E60.SZL",
+            "E60.LM"
+          ],
+          "demo": {
+            "idle": 700,
+            "faults": [
+              {
+                "code": "P0401",
+                "module": "E60.DME",
+                "present": true
+              }
+            ],
+            "checkControl": [
+              67
+            ]
+          }
+        },
+        {
+          "id": "E60E-535d",
+          "name": "535d",
+          "body": "Sedan, touring",
+          "years": "2004-2007",
+          "engine": "M57 3.0 L twin-turbo diesel inline-6",
+          "drive": "Rear-wheel drive",
+          "modules": [
+            "E60.DME",
+            "E60.EGS",
+            "E60.DSC",
+            "E60.CAS",
+            "E60.KOMBI",
+            "E60.IHKA",
+            "E60.SZL",
+            "E60.LM"
+          ],
+          "demo": {
+            "idle": 700,
+            "faults": [
+              {
+                "code": "P0401",
+                "module": "E60.DME",
+                "present": true
+              }
+            ],
+            "checkControl": [
+              67
+            ]
+          }
+        },
+        {
+          "id": "E60E-m5",
+          "name": "M5",
+          "body": "Sedan, touring",
+          "years": "2005-2007",
+          "engine": "S85 5.0 L V10",
+          "drive": "Rear-wheel drive",
+          "modules": [
+            "E60.DME",
+            "E60.EGS",
+            "E60.DSC",
+            "E60.CAS",
+            "E60.KOMBI",
+            "E60.IHKA",
+            "E60.SZL",
+            "E60.LM"
+          ],
+          "demo": {
+            "idle": 700,
+            "faults": [
+              {
+                "code": "P0171",
+                "module": "E60.DME",
+                "present": true
+              }
+            ],
+            "checkControl": [
+              67
+            ]
+          }
+        },
+        {
+          "id": "E60E-m6",
+          "name": "M6",
+          "body": "Coupe, convertible",
+          "years": "2005-2007",
+          "engine": "S85 5.0 L V10",
+          "drive": "Rear-wheel drive",
+          "modules": [
+            "E60.DME",
+            "E60.EGS",
+            "E60.DSC",
+            "E60.CAS",
+            "E60.KOMBI",
+            "E60.IHKA",
+            "E60.SZL",
+            "E60.LM"
+          ],
+          "demo": {
+            "idle": 700,
+            "faults": [
+              {
+                "code": "P0171",
+                "module": "E60.DME",
+                "present": true
+              }
+            ],
+            "checkControl": [
+              67
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "E70",
       "name": "X5 E70 / X6 E71",
       "years": "2007-2014",

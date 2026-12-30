@@ -29,7 +29,7 @@ public static partial class PartSearch
         // Where it sits ("front of cylinder head", "cylinders 1-3") helps find it on the car, not in a shop.
         part = Place().Replace(part, " ");
         part = Spaces().Replace(part.Replace(",", " "), " ").Trim();
-        var chassis = family?.Id switch { "E9x" => "E90", "E8x" => "E87", { } id => id, null => "" };
+        var chassis = family?.Id switch { "E9x" => "E90", "E8x" => "E87", "E60E" => "E60", { } id => id, null => "" };
         var name = model is null ? "" : Regex.Match(model.Name, @"^[A-Za-z0-9]+(\s?[A-Z]?\d\.\d[a-z]*)?").Value;
         return Spaces().Replace($"BMW {chassis} {name} {model?.EngineCode} {part}", " ").Trim();
     }

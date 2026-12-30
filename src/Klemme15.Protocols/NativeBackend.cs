@@ -24,6 +24,11 @@ public enum CableMode
     KLine,
     /// <summary>E9x and other 2007+ E-series: D-CAN. Cable switch in D-CAN position.</summary>
     DCan,
+    /// <summary>
+    /// E60 family before March 2007: the same messages as on D-CAN at the same speed, but over the K-line on OBD pin 7
+    /// (EDIABAS calls it BMW-FAST). Cable switch in K-line position.
+    /// </summary>
+    KLineFast,
 }
 
 public sealed record NativeBackendOptions
@@ -104,7 +109,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
     {
         _transport = transport;
         _options = options ?? new NativeBackendOptions();
-        _fast = new BmwFastChannel(transport);
+        _fast = new BmwFastChannel(transport) { Dtr = _options.Mode == CableMode.KLineFast };
         _ds2 = new Ds2Channel(transport);
         _obd = new KLineObdChannel(transport);
         if (_options.ResponseTimeout is { } wait)
@@ -138,7 +143,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
         }
         if (_options.RequireIgnition && _transport.IgnitionOn == false)
             throw new DiagnosticException(CoreText.T("Ignition appears to be OFF (cable reports no terminal 15). Turn the key to position 2 and try again."));
-        if (_options.Mode == CableMode.DCan) UseFast();
+        if (Fast) UseFast();
         else UseDs2();
         return true;
     }, ct);
@@ -147,7 +152,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
 
     public Task<string?> ReadVinAsync(CancellationToken ct = default) => OnBus(() =>
     {
-        if (_options.Mode == CableMode.DCan)
+        if (Fast)
         {
             UseFast();
             // KWP2000 readEcuIdentification option 0x90 = VIN, asked of the engine ECU.
@@ -159,7 +164,9 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
             return obd is null ? null : Obd2.DecodeVin([obd]);
         }
         UseObd();
-        return Obd2.DecodeVin(_obd.Request([0x09, 0x02], ct));
+        var answers = _obd.Request([0x09, 0x02], ct);
+        _obdSpoke = true;   // it throws when the wake-up fails
+        return Obd2.DecodeVin(answers);
     }, ct);
 
     /// <summary>
@@ -169,6 +176,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
     public Task<IReadOnlySet<byte>?> ProbePresentAsync(CancellationToken ct = default) => OnBus<IReadOnlySet<byte>?>(() =>
     {
         _present = null;
+        // Not on the K-line, where every module shares one wire: answers sent at the same time would garble each other.
         if (_options.Mode != CableMode.DCan) return null;
         UseFast();
         var answers = _fast.RequestFunctional([Kwp2000.TesterPresent], TimeSpan.FromMilliseconds(700), ct);
@@ -215,6 +223,8 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
     private readonly HashSet<string> _kwpOnly = [];
     /// <summary>Modules that could speak either, and answered DS2.</summary>
     private readonly HashSet<string> _ds2Only = [];
+    /// <summary>The engine computer took the OBD-II wake-up on the K-line.</summary>
+    private bool _obdSpoke;
 
     /// <summary>
     /// Asks a K-line module who it is: in DS2 and, when it stays silent and later versions of it are known to speak KWP2000
@@ -230,9 +240,11 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
             if (!Busy(r)) _ds2Parts[ecu.Address] = identity.PartNumber;
             return identity;
         }
-        if (ecu.KwpAddress is not { } address || _ds2Only.Contains(ecu.Id)) return null;
+        if (ecu.KwpAddress is not { } address || _ds2Only.Contains(ecu.Id)) return OverObd();
         var answer = _ds2.RequestKwp(address, [Kwp2000.ReadEcuIdentification, 0x80], _options.ProbeTimeout, ct);
-        if (answer is null) return null;
+        // The engine computer matters most, so one lost answer isn't the last word (issue #52).
+        if (ecu.IsEngine) answer ??= _ds2.RequestKwp(address, [Kwp2000.ReadEcuIdentification, 0x80], _options.ProbeTimeout, ct);
+        if (answer is null) return OverObd();
         _kwpOnly.Add(ecu.Id);
         var kwp = answer[0] == 0x7F
             ? new EcuIdentity { Raw = new Dictionary<string, string> { ["negative"] = Convert.ToHexString(answer) } }
@@ -242,6 +254,10 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
         var raw = kwp.Raw.Where(p => p.Key != "variantIndex").ToDictionary(p => p.Key, p => p.Value);
         raw[EcuIdentity.KwpOnKLine] = $"{address:X2}";
         return kwp with { Raw = raw };
+
+        // An engine computer that only answers OBD-II is there all the same, and its standard codes can be read.
+        EcuIdentity? OverObd() => ecu.IsEngine && _obdSpoke
+            ? new EcuIdentity { Variant = "OBD-II", Raw = new Dictionary<string, string> { ["protocol"] = "OBD-II" } } : null;
     }
 
     /// <summary>Whether this module speaks KWP2000 on the DS2 line; asks it when nothing has yet.</summary>
@@ -471,6 +487,8 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
         return new CheckControlReading(ids, CheckControlParser.ParseHistory(history), CheckControlParser.Hex(active), history is null ? null : CheckControlParser.Hex(history));
     }, ct);
 
+    private static readonly byte[] ReadServices = [0x01, 0x03, 0x07, 0x09, 0x17, 0x18, 0x19, 0x1A, 0x21, 0x22, Kwp2000.TesterPresent];
+
     /// <summary>One raw request to a BMW-FAST (D-CAN or KWP on K-line) module; the reply as received, or null on no reply.</summary>
     public Task<byte[]?> RequestAsync(EcuDefinition ecu, byte[] request, CancellationToken ct = default) => OnBus<byte[]?>(() =>
     {
@@ -478,6 +496,9 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
         if (JobPolicy.RequestRefusal(ecu, request) is { } refusal) throw new DiagnosticException(refusal);
         if (ProtocolFor(ecu) != BusProtocol.BmwFast)
             throw new NotSupportedException(CoreText.F($"{ecu.Name} uses the older DS2 protocol; module readings for it need EDIABAS mode for now."));
+        // Nobody has written to one of these cars with Klemme15 yet, so it only reads from them.
+        if (_options.Mode == CableMode.KLineFast && !(request.Length > 0 && ReadServices.Contains(request[0])))
+            throw new NotSupportedException(CoreText.T("On an E60 or E61 built before March 2007, Klemme15 only reads for now. Service functions and coding need EDIABAS mode."));
         UseFast();
         return _fast.Request(ecu.Address, request, TimeSpan.FromMilliseconds(400), ct);
     }, ct);
@@ -611,7 +632,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
 
     private IEnumerable<byte[]> ObdRequest(EcuDefinition ecu, byte[] request, CancellationToken ct)
     {
-        if (_options.Mode == CableMode.DCan)
+        if (Fast)
         {
             UseFast();
             var r = _fast.Request(ecu.Address, request, TimeSpan.FromMilliseconds(300), ct);
@@ -660,7 +681,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
             var address = addresses[i];
             var identity = await OnBus<EcuIdentity?>(() =>
             {
-                if (_options.Mode == CableMode.DCan)
+                if (Fast)
                 {
                     UseFast();
                     var r = _fast.Request(address, [Kwp2000.ReadEcuIdentification, 0x80], timeout, ct);
@@ -694,10 +715,13 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
 
     // ---------------------------------------------------------------- helpers
 
+    /// <summary>The car speaks BMW-FAST, over D-CAN or the K-line.</summary>
+    private bool Fast => _options.Mode is CableMode.DCan or CableMode.KLineFast;
+
     private BusProtocol ProtocolFor(EcuDefinition ecu)
     {
         // An ECU defined for one cable mode may be reached by OBD-II in the other.
-        if (_options.Mode == CableMode.DCan) return BusProtocol.BmwFast;
+        if (Fast) return BusProtocol.BmwFast;
         return ecu.Protocol == BusProtocol.BmwFast ? BusProtocol.Obd2 : ecu.Protocol;
     }
 

@@ -23,11 +23,11 @@ public sealed class FamilyOption(VehicleFamily family) : ViewModelBase
 {
     private bool _isSelected;
     public VehicleFamily Family { get; } = family;
-    public string Name => Family.Id == "E9x" ? "E90 / E91 / E92 / E93" : Family.IsBeta ? Tr.F("garage.familyBeta", Family.Id) : Family.Id;
+    public string Name => Family.Id == "E9x" ? "E90 / E91 / E92 / E93" : Family.Id == "E60E" ? "E60 (2003–2/2007)" : Family.IsBeta ? Tr.F("garage.familyBeta", Family.Id) : Family.Id;
     public string Years => Family.Years;
 
     /// <summary>The short label on the family's chip; 13 full-width rows pushed the model list off small screens.</summary>
-    public string ChipName => Family.Id == "E9x" ? "E90–E93" : Family.IsBeta ? Tr.F("garage.familyBeta", Family.Id) : Family.Id;
+    public string ChipName => Family.Id == "E9x" ? "E90–E93" : Family.Id == "E60E" ? "E60 (2003–2/2007)" : Family.IsBeta ? Tr.F("garage.familyBeta", Family.Id) : Family.Id;
     public string Tip => $"{Family.Name}, {Family.Years}";
     public bool IsSelected { get => _isSelected; set => Set(ref _isSelected, value); }
     public RelayCommand? SelectCommand { get; set; }
@@ -403,7 +403,7 @@ public sealed class GarageViewModel : PageViewModel
     public string? FamilyNote => _family.Family.Note;
     public bool HasFamilyNote => _family.Family.Note is not null;
 
-    public string CableHint => _family.Family.Cable == "KLine"
+    public string CableHint => _family.Family.Cable != "DCan"
         ? Tr.Get("garage.cableHintKLine")
         : Tr.Get("garage.cableHintDCan");
 
@@ -611,7 +611,7 @@ public sealed class GarageViewModel : PageViewModel
 
     /// <summary>Three steps for someone new, until they've scanned a real car or closed it.</summary>
     public bool ShowStartHere => !_settings.HideStartHere && !HasCars && !_session.IsConnected;
-    public string StartCableStep => _family.Family.Cable == "KLine" ? Tr.Get("garage.startStep2KLine") : Tr.Get("garage.startStep2DCan");
+    public string StartCableStep => _family.Family.Cable != "DCan" ? Tr.Get("garage.startStep2KLine") : Tr.Get("garage.startStep2DCan");
     public RelayCommand HideStartHereCommand => _hideStartHere ??= new RelayCommand(() =>
     {
         _settings.HideStartHere = true;
@@ -624,7 +624,7 @@ public sealed class GarageViewModel : PageViewModel
     public IReadOnlyList<string> ConnectHelp =>
     [
         Tr.Get("garage.helpIgnition"),
-        _family.Family.Cable == "KLine"
+        _family.Family.Cable != "DCan"
             ? Tr.Get("garage.helpSwitchKLine")
             : Tr.Get("garage.helpSwitchDCan"),
         Tr.Get("garage.helpCheckCable"),

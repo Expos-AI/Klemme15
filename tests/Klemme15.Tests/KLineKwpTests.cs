@@ -140,6 +140,48 @@ public class KLineKwpTests
         await Assert.ThrowsAsync<DiagnosticException>(() => backend.ReadFaultsAsync(Module("E46.DSC")));
     }
 
+    /// <summary>Notes the order in which the scanner asks, and lets the engine answer only after the OBD-II wake-up.</summary>
+    private sealed class Order : IDiagnosticBackend
+    {
+        public List<string> Asked { get; } = [];
+        public string Name => "order";
+        public BackendCapabilities Capabilities => BackendCapabilities.Identify | BackendCapabilities.ReadVin;
+        public bool? IgnitionOn => true;
+        public Task ConnectAsync(CancellationToken ct = default) => Task.CompletedTask;
+        public Task<string?> ReadVinAsync(CancellationToken ct = default) { Asked.Add("VIN"); return Task.FromResult<string?>(null); }
+        public Task<EcuIdentity?> IdentifyAsync(EcuDefinition ecu, CancellationToken ct = default)
+        {
+            Asked.Add(ecu.Id);
+            return Task.FromResult(ecu.IsEngine && !Asked.Contains("VIN") ? null : new EcuIdentity());
+        }
+        public Task<IReadOnlyList<Fault>> ReadFaultsAsync(EcuDefinition ecu, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<Fault>>([]);
+        public Task ClearFaultsAsync(EcuDefinition ecu, CancellationToken ct = default) => Task.CompletedTask;
+        public IReadOnlyList<LiveParameter> GetLiveParameters(EcuDefinition ecu) => [];
+        public Task<IReadOnlyList<LiveValue>> ReadLiveAsync(EcuDefinition ecu, IReadOnlyList<LiveParameter> parameters, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<LiveValue>>([]);
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+    }
+
+    [Fact]
+    public async Task The_engine_is_asked_before_the_OBD_wake_up_and_once_more_after_it()
+    {
+        var order = new Order();
+        var scan = await new VehicleScanner(order).ScanAsync([Module("E46.DME"), Module("E46.IKE")], "E46");
+        Assert.Equal(["E46.DME", "E46.IKE", "VIN", "E46.DME"], order.Asked);
+        Assert.Equal(2, scan.RespondingEcus);
+    }
+
+    [Fact]
+    public async Task An_engine_computer_that_only_speaks_OBD_is_still_found()
+    {
+        await using var backend = Connect(new VirtualEcu { Address = 0x12, IsEngine = true, AnswersObd = true, KwpOnKLine = true, Ident = "x", ObdCodes = [0x0171], KwpReplies = { ["1A80"] = "" } });
+        await backend.ConnectAsync();
+        var dme = Module("E46.DME");
+        Assert.Null(await backend.IdentifyAsync(dme));
+        await backend.ReadVinAsync();
+        Assert.Equal("OBD-II", (await backend.IdentifyAsync(dme))!.Variant);
+        Assert.Equal(["P0171"], (await backend.ReadFaultsAsync(dme)).Select(f => f.Code));
+    }
+
     private sealed class Texts(params string[] variants) : IOfficialFaultSource
     {
         public string Name => "test";

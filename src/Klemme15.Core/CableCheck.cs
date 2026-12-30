@@ -147,7 +147,19 @@ public static class CableCheck
         var answered = scan.Ecus.Where(Answered).ToList();
         if (answered.Count == 0 || answered.Any(r => r.Ecu.Category != "Powertrain")) return null;
         if (scan.Ecus.Count(r => r.Ecu.Category != "Powertrain" && r.Status == EcuScanStatus.NoResponse) < 3) return null;
-        return CoreText.T("Only the engine and gearbox answered. On K-line cars like the E46 those two use OBD pin 7 and the rest of the car uses pin 8, so the cable has to connect pins 7 and 8. Put the cable's switch in the K-line position (on some cables it's labelled for the E46 era, or pins 7 and 8), unplug the cable and plug it back in, then run the quick test again. If that changes nothing and your car has a round 20-pin plug under the bonnet, try that plug with a 20-pin adapter: on some early cars it's the only way to reach every module.");
+        return CoreText.T("Only the engine and gearbox answered. On K-line cars like the E46 those two use OBD pin 7 and the rest of the car uses pin 8, so the cable has to connect pins 7 and 8. Put the cable's switch in the K-line position (on some cables it's labelled for the E46 era, or pins 7 and 8), unplug the cable and plug it back in, then run the quick test again. If that changes nothing and your car has a round 20-pin plug under the bonnet, try that plug with a 20-pin adapter: on some early cars it's the only way to reach every module. If one switch position reaches the engine and another reaches everything else, the cable connects only one of the two pins at a time: run the quick test once in each position.");
+    }
+
+    /// <summary>
+    /// After a quick test on a K-line car where the modules on pin 8 answered and the engine computer on pin 7 stayed
+    /// silent in every way it can be asked (issue #52). Null when the result doesn't look like that.
+    /// </summary>
+    public static string? KLineNoEngineHelp(VehicleScanResult scan)
+    {
+        if (!scan.Ecus.Any(r => r.Ecu.IsEngine && r.Status == EcuScanStatus.NoResponse)) return null;
+        static bool Answered(EcuScanResult r) => r.Status is EcuScanStatus.Ok or EcuScanStatus.Faults;
+        if (scan.Ecus.Any(r => Answered(r) && r.Ecu.Category == "Powertrain") || scan.Ecus.Count(Answered) < 3) return null;
+        return CoreText.T("The rest of the car answered, but not the engine. On K-line cars like the E46 the engine computer uses OBD pin 7 and most other modules use pin 8, so the cable may reach only pin 8 with its switch where it is now. Unplug the cable, move the switch to the other position, plug it back in and run the quick test again. If the engine answers there, use that position for the engine and this one for the rest of the car.");
     }
 
     public static string NoAnswerHelp(bool dcan) => dcan

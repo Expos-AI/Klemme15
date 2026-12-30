@@ -123,7 +123,7 @@ public sealed partial class CodingViewModel
     private string NcsChassis => (_session.Vehicle?.Id ?? "") switch
     {
         "E9x" or "E8x" or "E89" => "E89",
-        "E60" => "E60",
+        "E60" or "E60E" => "E60",
         "E70" => "E70",
         var other => other,
     };

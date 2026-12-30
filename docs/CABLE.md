@@ -6,7 +6,7 @@ Most "it won't connect" problems are the cable or its settings, not the car or t
 
 A **K+DCAN USB cable with a K-line / D-CAN switch and an FTDI chip**, the kind sold for INPA and NCS Expert.
 
-- The switch matters. K-line for the E46, E39, E53, E38, Z4 E85/E86, X3 E83 (to 2006) and E36; D-CAN for the E90 family and newer. On K-line cars the cable has to connect OBD pins 7 and 8, and on D-CAN cars it mustn't, which is what the switch does. Cheap cables without a switch often have pins 7 and 8 bridged permanently: they work on K-line cars and not on D-CAN cars.
+- The switch matters. K-line for the E46, E39, E53, E38, Z4 E85/E86, X3 E83 (to 2006), E36 and the E60 family built before March 2007; D-CAN for the E90 family and newer. On K-line cars the cable has to connect OBD pins 7 and 8, and on D-CAN cars it mustn't, which is what the switch does. Cheap cables without a switch often have pins 7 and 8 bridged permanently: they work on K-line cars and not on D-CAN cars.
 - FTDI is what Klemme15 is tested with. Cables with other chips (CH340, PL2303, CP210x) can work on K-line cars, but their timing is less dependable.
 - Used for every real-car test so far: the [AntiBreak K+DCAN cable with switch](https://www.amazon.com/dp/B079KC43WG). Klemme15 isn't affiliated with any seller.
 
@@ -45,12 +45,20 @@ If another program has the port open (INPA, ISTA, NCS Expert, a terminal), close
 
 ## No module answers
 
-1. Switch position: K-line for the E46, E39, E53, E38, Z4 E85/E86, X3 E83 (to 2006) and E36; D-CAN for the E90 family and newer. Unplug, move the switch, plug back in.
+1. Switch position: K-line for the E46, E39, E53, E38, Z4 E85/E86, X3 E83 (to 2006), E36 and the E60 family built before March 2007; D-CAN for the E90 family and newer. Unplug, move the switch, plug back in.
 2. Ignition: key position 2 (or Start once without the brake on push-button cars), engine off.
 3. The right port: the cable's port, not a Bluetooth or built-in one. Press **Refresh** after plugging in.
 4. Battery: below about 12 V many modules don't answer reliably. Put a charger on.
 5. Pins 7 and 8: on a D-CAN car, if moving the switch changes nothing, the cable may have them bridged permanently. Try another cable.
 6. Still nothing: save the traffic log (Log page) and [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose).
+
+## Everything but the engine answers
+
+This is the reverse of the next section: the cable reaches pin 8 but not pin 7. It's the likely reason when the body modules of an E46 answer and the engine doesn't ([#52](https://github.com/Expos-AI/Klemme15/issues/52)).
+
+1. Unplug the cable, move the switch to the other position, plug it back in and run the quick test again.
+2. If the engine answers there, the cable connects only one of the two pins at a time. Use that position for the engine and the first one for the rest of the car.
+3. If the engine is silent in both positions, save the traffic log (Log page) and [open an issue](https://github.com/Expos-AI/Klemme15/issues/new/choose).
 
 ## Only the engine and gearbox answer
 

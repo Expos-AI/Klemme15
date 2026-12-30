@@ -538,8 +538,8 @@ public sealed class VehicleViewModel : PageViewModel
                        scan.Ecus.Count(r => CableCheck.IsNoFile(r.Error))) is { } partial)
                 Warning = partial;
             else if (!scan.Cancelled && !_session.IsDemo && scan.RespondingEcus == 0)
-                Warning = CableCheck.NoAnswerHelp(dcan: vehicle.Cable != "KLine");
-            else if (!scan.Cancelled && !_session.IsDemo && vehicle.Cable == "KLine" && CableCheck.KLinePartialHelp(scan) is { } pins)
+                Warning = CableCheck.NoAnswerHelp(dcan: vehicle.Cable == "DCan");
+            else if (!scan.Cancelled && !_session.IsDemo && vehicle.Cable == "KLine" && (CableCheck.KLinePartialHelp(scan) ?? CableCheck.KLineNoEngineHelp(scan)) is { } pins)
                 Warning = pins;
             _session.RecordHealth(final, _engineReadings);
             _session.PublishScan(_session.WithHealth(final));
