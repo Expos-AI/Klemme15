@@ -47,7 +47,7 @@ Klemme15 on my own E90, next to a cheap scanner ([3:34 on YouTube](https://www.y
   </tr>
 </table>
 
-**[Video tutorials](https://expos-ai.github.io/Klemme15/learn/)**: 67 short videos, one per task, from the first start to coding. Each step is written next to the picture. The [full list](docs/TUTORIALS.md) links every video.
+**[Video tutorials](https://expos-ai.github.io/Klemme15/learn/)**: 101 short videos, one per task, from the first start to coding, with one for every guided test. Each step is written next to the picture. The [full list](docs/TUTORIALS.md) links every video.
 
 Every screenshot is from the demo cars, rendered on each change. More are on the [screenshots branch](https://github.com/Expos-AI/Klemme15/tree/screenshots).
 

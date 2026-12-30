@@ -19,7 +19,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - Battery: the battery drain finder (the car's own clues, days until it won't start, the fuse-pull hunt).
 - EDIABAS mode on a real car: named group files, a broadcast before the quick test, service items read and reset in the module that keeps them; validated on a 2006 E90 325i for the quick test and three cluster resets.
 - One timeline, and fingerprints: faults placed on the car's story by the mileage stored with them (EDIABAS mode); a short fingerprint on every snapshot to show the file wasn't changed.
-- Video tutorials: 67 short videos, one per task, recorded from the real app on its demo cars, on the website and linked from the app.
+- Video tutorials: 101 short videos, one per task, recorded from the real app on its demo cars, on the website and linked from the app.
 - Compare two snapshots: faults gone, new, changed and unchanged, modules lost or replaced, coding differences; in the Garage and as `klemme15 diff`.
 - Checkable promises: tests for the privacy policy's host list, no analytics, no BMW files in the repository; an SBOM with every release; a guard against mislabelled releases.
 - Garage mode: a high-contrast theme for daylight, next to dark and light.
