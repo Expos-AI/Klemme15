@@ -1,0 +1,38 @@
+{
+  "id": "e36-beta",
+  "chapter": "Finding out what's wrong",
+  "title": "Help test the E36 beta",
+  "summary": "What to try on a 1996 to 1999 E36, and what to send.",
+  "note": "Demo car, made-up values",
+  "seconds": 43.2,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "1996 to 1999 E36s have the OBD-II port under the dashboard. Set the cable's switch to K-line."
+    },
+    {
+      "at": 9.5,
+      "text": "In the Garage, pick E36, then your model."
+    },
+    {
+      "at": 13.7,
+      "text": "Connect and press Run quick test."
+    },
+    {
+      "at": 17.1,
+      "text": "The engine is the part most likely to answer. For the other modules Klemme15 tries the E46's addresses, and nobody has confirmed those on an E36 yet."
+    },
+    {
+      "at": 27.6,
+      "text": "Press Find other modules too. It only reads."
+    },
+    {
+      "at": 31.7,
+      "text": "Then save the log and send it with your model year. \"Nothing answered\" helps just as much."
+    },
+    {
+      "at": 38.8,
+      "text": "The E36 tester guide on GitHub has every step."
+    }
+  ]
+}

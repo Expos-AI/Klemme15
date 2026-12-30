@@ -1,0 +1,30 @@
+{
+  "id": "water-pump-health",
+  "chapter": "Testing before you buy parts",
+  "title": "Check the water pump while it runs",
+  "summary": "Does the pump keep up with what's asked?",
+  "note": "Demo car, made-up values",
+  "seconds": 31.8,
+  "steps": [
+    {
+      "at": 3.2,
+      "text": "An electric water pump can get weak before the engine overheats. This test only reads."
+    },
+    {
+      "at": 9.7,
+      "text": "Warm engine, idling, in P or neutral, handbrake on. Press Start."
+    },
+    {
+      "at": 14.8,
+      "text": "Let it idle, then hold 3,000 rpm when it asks."
+    },
+    {
+      "at": 19.6,
+      "text": "One line is the speed the engine asks for, the other is what the pump reports."
+    },
+    {
+      "at": 26.4,
+      "text": "They should stay together. A pump that falls behind is wearing out."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Video tutorials
 
-67 short videos, one per task, about 38 minutes in all. Each one shows the real app on a demo car, with the steps written next to the picture (no sound, in English). They play on the website, where you can also [search them and jump to a step](https://expos-ai.github.io/Klemme15/learn/).
+101 short videos, one per task, about 63 minutes in all. Each one shows the real app on a demo car, with the steps written next to the picture (no sound, in English). They play on the website, where you can also [search them and jump to a step](https://expos-ai.github.io/Klemme15/learn/).
 
 You can follow along without a car: open Klemme15 and choose **Open demo car**.
 
@@ -14,6 +14,8 @@ You can follow along without a car: open Klemme15 and choose **Open demo car**.
 | [Try it without a car](https://expos-ai.github.io/Klemme15/learn/#demo-car) | The demo cars let you press everything safely. | 0:27 |
 | [Pick your car](https://expos-ai.github.io/Klemme15/learn/#pick-your-car) | Search by year and model, or go by the chassis code. | 0:28 |
 | [Set up the cable](https://expos-ai.github.io/Klemme15/learn/#cable) | Which way the switch goes, and where the plug is. | 1:01 |
+| [Use a Bluetooth or USB adapter](https://expos-ai.github.io/Klemme15/learn/#bluetooth-adapter) | An ELM327 instead of a cable, on D-CAN cars. | 0:42 |
+| [Use a cable over Wi-Fi](https://expos-ai.github.io/Klemme15/learn/#wifi-cable) | For a K+DCAN cable behind a Raspberry Pi or an ESP32. | 0:30 |
 | [Connect to your car](https://expos-ai.github.io/Klemme15/learn/#connect) | Choose the port, check the cable and connect. | 0:39 |
 | [When it won't connect](https://expos-ai.github.io/Klemme15/learn/#cant-connect) | The checks to go through, in order. | 0:34 |
 | [Units, language and theme](https://expos-ai.github.io/Klemme15/learn/#settings) | Make it easy to read, also in the sun. | 0:36 |
@@ -26,6 +28,8 @@ You can follow along without a car: open Klemme15 and choose **Open demo car**.
 | Video | What it shows | Length |
 |---|---|---|
 | [Run a quick test](https://expos-ai.github.io/Klemme15/learn/#quick-test) | Ask every module in the car for its faults. | 0:36 |
+| [Test an E46, E39 or X5 E53](https://expos-ai.github.io/Klemme15/learn/#older-cars) | What's different on cars that use the K-line. | 0:45 |
+| [Help test the E36 beta](https://expos-ai.github.io/Klemme15/learn/#e36-beta) | What to try on a 1996 to 1999 E36, and what to send. | 0:43 |
 | [Find a module on the drawing](https://expos-ai.github.io/Klemme15/learn/#car-map) | What the dots mean, and what each module said. | 0:29 |
 | [Read your faults](https://expos-ai.github.io/Klemme15/learn/#faults) | What to fix now, and what can wait. | 0:39 |
 | [Follow a fault's steps](https://expos-ai.github.io/Klemme15/learn/#troubleshoot) | From the code to the checks, one at a time. | 0:25 |
@@ -43,9 +47,20 @@ You can follow along without a car: open Klemme15 and choose **Open demo car**.
 |---|---|---|
 | [Start from a symptom](https://expos-ai.github.io/Klemme15/learn/#symptom) | No code? Start with what the car does. | 0:26 |
 | [Run a guided test](https://expos-ai.github.io/Klemme15/learn/#guided-test) | It says what to do and ends with a verdict. | 0:43 |
+| [Find out why it runs lean or rich](https://expos-ai.github.io/Klemme15/learn/#fuel-trims) | The fuel trim test, at idle and at 2,500 rpm. | 0:44 |
+| [Test the VANOS](https://expos-ai.github.io/Klemme15/learn/#vanos-test) | Do the camshafts go where the engine asks? | 0:39 |
+| [Compare the cylinders](https://expos-ai.github.io/Klemme15/learn/#roughness) | Find the one that runs unevenly. | 0:35 |
 | [When it won't start](https://expos-ai.github.io/Klemme15/learn/#no-start) | Watch the battery and engine while you crank. | 0:28 |
 | [Follow a diagnostic chain](https://expos-ai.github.io/Klemme15/learn/#chain) | A test that asks you questions on the way. | 0:35 |
+| [Track down a misfire](https://expos-ai.github.io/Klemme15/learn/#misfire) | Coil, plug, injector, mixture or compression. | 0:48 |
+| [Check the battery and alternator](https://expos-ai.github.io/Klemme15/learn/#charging) | Resting, charging, and with everything switched on. | 0:40 |
+| [Check a thermostat](https://expos-ai.github.io/Klemme15/learn/#warm-up) | For an engine that runs cold. | 0:33 |
+| [Look into low boost](https://expos-ai.github.io/Klemme15/learn/#low-boost) | For the N54 and N55, before anyone quotes for turbos. | 0:49 |
+| [Before you buy a catalytic converter](https://expos-ai.github.io/Klemme15/learn/#catalyst) | Rule out the cheaper causes of P0420. | 0:38 |
+| [Check the crankcase vent valve](https://expos-ai.github.io/Klemme15/learn/#crankcase-vent) | For blue smoke, oil use or a whistle. | 0:34 |
 | [Test the electric water pump](https://expos-ai.github.io/Klemme15/learn/#water-pump) | Run the pump at different speeds and watch it. | 0:31 |
+| [Check the water pump while it runs](https://expos-ai.github.io/Klemme15/learn/#water-pump-health) | Does the pump keep up with what's asked? | 0:31 |
+| [Bleed the cooling system](https://expos-ai.github.io/Klemme15/learn/#cooling-bleed) | After new coolant, a pump or a thermostat. | 0:47 |
 | [Read the how-to guides](https://expos-ai.github.io/Klemme15/learn/#guides) | Where the modules are, fuses, wiring and more. | 0:23 |
 
 ## Readings and live data
@@ -88,6 +103,25 @@ You can follow along without a car: open Klemme15 and choose **Open demo car**.
 | [See what's due for service](https://expos-ai.github.io/Klemme15/learn/#service-due) | How much of each interval is left. | 0:28 |
 | [Find a service function](https://expos-ai.github.io/Klemme15/learn/#service-find) | Search 78 functions and read what one does. | 0:30 |
 | [Run a service function](https://expos-ai.github.io/Klemme15/learn/#service-run) | Check, confirm, run and follow up. | 0:38 |
+| [Reset a service reminder](https://expos-ai.github.io/Klemme15/learn/#service-reset) | Brake fluid, spark plugs, coolant or the vehicle check. | 0:38 |
+| [Reset what the engine has learned](https://expos-ai.github.io/Klemme15/learn/#engine-adaptations) | After a new sensor, injector or throttle body. | 0:48 |
+| [Learn the Valvetronic end stops](https://expos-ai.github.io/Klemme15/learn/#valvetronic) | After a new motor, sensor or engine computer. | 0:47 |
+| [Switch off one cylinder at a time](https://expos-ai.github.io/Klemme15/learn/#cylinder-cutout) | Which one isn't doing its share? | 0:46 |
+| [Run the fuel tank leak test](https://expos-ai.github.io/Klemme15/learn/#fuel-tank-leak) | For evaporative system faults, or after a new cap. | 0:45 |
+| [Make a part run](https://expos-ai.github.io/Klemme15/learn/#test-a-part) | The radiator fan, as an example. | 0:44 |
+| [After work on a diesel particulate filter](https://expos-ai.github.io/Klemme15/learn/#diesel-filter) | Tell the engine computer what was done. | 0:46 |
+| [Enter a new injector's code](https://expos-ai.github.io/Klemme15/learn/#injector-code) | For diesels, after replacing an injector. | 0:42 |
+| [Reset the automatic gearbox](https://expos-ai.github.io/Klemme15/learn/#gearbox-reset) | After a fluid change, or when shifts turn harsh. | 0:40 |
+| [Teach the SMG its clutch](https://expos-ai.github.io/Klemme15/learn/#smg-clutch) | After a clutch or pump job. | 0:40 |
+| [Relearn the xDrive transfer case](https://expos-ai.github.io/Klemme15/learn/#transfer-case) | What to check first, and why it can refuse. | 0:52 |
+| [Calibrate the steering angle sensor](https://expos-ai.github.io/Klemme15/learn/#steering-angle) | After a wheel alignment or steering repair. | 0:47 |
+| [Bleed the ABS unit](https://expos-ai.github.io/Klemme15/learn/#abs-bleed) | For a pedal that stays spongy after a normal bleed. | 0:56 |
+| [Reset the flat tyre monitor](https://expos-ai.github.io/Klemme15/learn/#flat-tyre) | After you set the pressures or change tyres. | 0:41 |
+| [Get one-touch windows back](https://expos-ai.github.io/Klemme15/learn/#windows) | After the battery was disconnected. | 0:41 |
+| [Initialise the sunroof](https://expos-ai.github.io/Klemme15/learn/#sunroof) | When it stops partway or won't do one-touch. | 0:43 |
+| [Calibrate the air flaps](https://expos-ai.github.io/Klemme15/learn/#climate-flaps) | When air comes out of the wrong vents. | 0:41 |
+| [Restart a frozen module](https://expos-ai.github.io/Klemme15/learn/#restart-a-module) | The iDrive screen, as an example. | 0:45 |
+| [Clear the steering lock counters](https://expos-ai.github.io/Klemme15/learn/#steering-lock) | For the red steering wheel on an early E90. | 0:54 |
 
 ## Coding comfort options
 
@@ -128,4 +162,4 @@ You can follow along without a car: open Klemme15 and choose **Open demo car**.
 
 ## Something missing?
 
-The 78 service functions share one video, because they all run the same way, and so do the guided tests. If you got stuck somewhere no video covers, [say so in the discussions](https://github.com/Expos-AI/Klemme15/discussions). How the videos are made: [tools/Klemme15.Tutorials](../tools/Klemme15.Tutorials/README.md).
+Every guided test has a video, and so do the service functions people need most. The others, mostly restarting a module or testing a single part, run the same way as one of these. If you got stuck somewhere no video covers, [say so in the discussions](https://github.com/Expos-AI/Klemme15/discussions). How the videos are made: [tools/Klemme15.Tutorials](../tools/Klemme15.Tutorials/README.md).

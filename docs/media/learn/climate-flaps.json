@@ -1,0 +1,34 @@
+{
+  "id": "climate-flaps",
+  "chapter": "Service functions",
+  "title": "Calibrate the air flaps",
+  "summary": "When air comes out of the wrong vents.",
+  "note": "Demo car. Experimental, and a real car needs your own BMW files",
+  "seconds": 41.8,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Air from the wrong vents, or a clicking dashboard? The climate control may have lost track of its flaps."
+    },
+    {
+      "at": 10.2,
+      "text": "On the Service page, search for flap and pick it. It's marked experimental, so the switch at the bottom left has to be on."
+    },
+    {
+      "at": 19.6,
+      "text": "This drives every flap to its end stops. It takes about 30 seconds."
+    },
+    {
+      "at": 25.4,
+      "text": "Press Check the car, then tick what's true."
+    },
+    {
+      "at": 29.5,
+      "text": "Press Run and leave the key and the cable alone until it's done."
+    },
+    {
+      "at": 35.3,
+      "text": "Listen while it runs. A flap motor that keeps clicking or doesn't move is faulty."
+    }
+  ]
+}

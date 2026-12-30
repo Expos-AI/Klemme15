@@ -1,0 +1,38 @@
+{
+  "id": "fuel-tank-leak",
+  "chapter": "Service functions",
+  "title": "Run the fuel tank leak test",
+  "summary": "For evaporative system faults, or after a new cap.",
+  "note": "Demo car. Experimental, and a real car needs your own BMW files",
+  "seconds": 45.2,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "For evaporative system faults, or to check a new fuel cap. The car tests its own tank."
+    },
+    {
+      "at": 9.5,
+      "text": "On the Service page, search for tank and pick it. It's marked experimental, so the switch at the bottom left has to be on."
+    },
+    {
+      "at": 18.9,
+      "text": "Tank between a quarter and three quarters full, cap closed, engine off, ignition on."
+    },
+    {
+      "at": 25.1,
+      "text": "Press Check the car, then tick what's true."
+    },
+    {
+      "at": 29.2,
+      "text": "Press Run and leave the key and the cable alone until it's done."
+    },
+    {
+      "at": 35,
+      "text": "It takes several minutes by itself. Leave the ignition on."
+    },
+    {
+      "at": 39.8,
+      "text": "Then read the engine's faults. A leak shows up as a fault."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "roughness",
+  "chapter": "Testing before you buy parts",
+  "title": "Compare the cylinders",
+  "summary": "Find the one that runs unevenly.",
+  "note": "Demo car, made-up values",
+  "seconds": 35.6,
+  "steps": [
+    {
+      "at": 3.2,
+      "text": "Each cylinder should do the same work. This test puts them side by side."
+    },
+    {
+      "at": 9.3,
+      "text": "Warm engine, idling, in P or neutral. Switch off the lights and the air conditioning. Press Start."
+    },
+    {
+      "at": 16.4,
+      "text": "Don't touch the pedal while it measures."
+    },
+    {
+      "at": 20.4,
+      "text": "One cylinder that stands out is the one to look at: its coil, plug and injector."
+    },
+    {
+      "at": 27.2,
+      "text": "Swap the coil with another cylinder and run the test again. If the uneven cylinder moves with it, it's the coil."
+    }
+  ]
+}

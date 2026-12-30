@@ -1,0 +1,34 @@
+{
+  "id": "catalyst",
+  "chapter": "Testing before you buy parts",
+  "title": "Before you buy a catalytic converter",
+  "summary": "Rule out the cheaper causes of P0420.",
+  "note": "Demo car, made-up values",
+  "seconds": 38,
+  "steps": [
+    {
+      "at": 3.2,
+      "text": "Code P0420 blames the catalytic converter, but something cheaper can cause it. Run this check first."
+    },
+    {
+      "at": 10,
+      "text": "Straight after a 15 minute drive, idling outdoors, handbrake on. Press Start."
+    },
+    {
+      "at": 15.5,
+      "text": "A misfire has to be fixed first."
+    },
+    {
+      "at": 19.3,
+      "text": "So does an exhaust leak."
+    },
+    {
+      "at": 22.4,
+      "text": "Hold 2,500 rpm for about a minute and a half. Here it's sped up."
+    },
+    {
+      "at": 28.5,
+      "text": "It watches the oxygen sensor behind the converter. A steady reading is a good sign. One that swings widely points to a worn converter."
+    }
+  ]
+}

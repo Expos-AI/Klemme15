@@ -1,0 +1,42 @@
+{
+  "id": "transfer-case",
+  "chapter": "Service functions",
+  "title": "Relearn the xDrive transfer case",
+  "summary": "What to check first, and why it can refuse.",
+  "note": "Demo car. Experimental, and a real car needs your own BMW files",
+  "seconds": 52.4,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "After a new transfer case motor, transfer case or fluid, the clutch has to be learned again."
+    },
+    {
+      "at": 9.5,
+      "text": "On the Service page, search for transfer and pick it. It's marked experimental, so the switch at the bottom left has to be on."
+    },
+    {
+      "at": 18.9,
+      "text": "Read the transfer case's faults first, on the Faults page. Some faults make it refuse."
+    },
+    {
+      "at": 25.4,
+      "text": "Level ground, car standing still, ignition on, engine off."
+    },
+    {
+      "at": 29.9,
+      "text": "The job deletes the old calibration first. If it refuses, find out why before you try again."
+    },
+    {
+      "at": 37,
+      "text": "Press Check the car, then tick what's true."
+    },
+    {
+      "at": 41.1,
+      "text": "Press Run and leave the key and the cable alone until it's done."
+    },
+    {
+      "at": 46.9,
+      "text": "Clear the transfer case and DSC faults, then take a test drive."
+    }
+  ]
+}

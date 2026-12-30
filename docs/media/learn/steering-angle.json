@@ -1,0 +1,38 @@
+{
+  "id": "steering-angle",
+  "chapter": "Service functions",
+  "title": "Calibrate the steering angle sensor",
+  "summary": "After a wheel alignment or steering repair.",
+  "note": "Demo car. Experimental, and a real car needs your own BMW files",
+  "seconds": 47.6,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "After a wheel alignment or a steering repair, stability control has to learn where straight ahead is."
+    },
+    {
+      "at": 9.5,
+      "text": "On the Service page, search for steering and pick it. It's marked experimental, so the switch at the bottom left has to be on."
+    },
+    {
+      "at": 18.9,
+      "text": "Level ground, wheels exactly straight, steering wheel centred. Nobody touches it during the job."
+    },
+    {
+      "at": 25.1,
+      "text": "Press Check the car, then tick what's true."
+    },
+    {
+      "at": 29.2,
+      "text": "Press Run and leave the key and the cable alone until it's done."
+    },
+    {
+      "at": 35,
+      "text": "Look at the steering angle on the Readings page. It should be close to zero."
+    },
+    {
+      "at": 41.4,
+      "text": "Clear the DSC faults and test drive carefully. The DSC light should stay off."
+    }
+  ]
+}

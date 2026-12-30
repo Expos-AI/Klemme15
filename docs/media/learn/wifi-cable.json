@@ -1,0 +1,30 @@
+{
+  "id": "wifi-cable",
+  "chapter": "Getting started",
+  "title": "Use a cable over Wi-Fi",
+  "summary": "For a K+DCAN cable behind a Raspberry Pi or an ESP32.",
+  "note": "Nothing is connected in this video",
+  "seconds": 30.6,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "A K+DCAN cable plugged into a Raspberry Pi or an ESP32 can be used over Wi-Fi."
+    },
+    {
+      "at": 9.2,
+      "text": "Press Connect to my car."
+    },
+    {
+      "at": 13.2,
+      "text": "Instead of picking a port, type the bridge's address. This one is only an example."
+    },
+    {
+      "at": 19.7,
+      "text": "Press Connect."
+    },
+    {
+      "at": 21.8,
+      "text": "It's best on D-CAN cars. K-line timing over Wi-Fi is less dependable, and those cars need an address that starts with rfc2217."
+    }
+  ]
+}

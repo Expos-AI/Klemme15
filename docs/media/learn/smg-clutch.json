@@ -1,0 +1,34 @@
+{
+  "id": "smg-clutch",
+  "chapter": "Service functions",
+  "title": "Teach the SMG its clutch",
+  "summary": "After a clutch or pump job.",
+  "note": "Demo car. Experimental, and a real car needs your own BMW files",
+  "seconds": 40.1,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "After a new clutch or work on the SMG pump, the gearbox has to learn where the clutch bites."
+    },
+    {
+      "at": 10.2,
+      "text": "On the Service page, search for SMG and pick it. It's marked experimental, so the switch at the bottom left has to be on."
+    },
+    {
+      "at": 19.6,
+      "text": "Warm engine, idling, in neutral, foot on the brake, doors closed."
+    },
+    {
+      "at": 24.7,
+      "text": "Press Check the car, then tick what's true."
+    },
+    {
+      "at": 28.9,
+      "text": "Press Run and leave the key and the cable alone until it's done."
+    },
+    {
+      "at": 34.7,
+      "text": "Switch the ignition off for at least a minute, then drive gently."
+    }
+  ]
+}

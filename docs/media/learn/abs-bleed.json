@@ -1,0 +1,46 @@
+{
+  "id": "abs-bleed",
+  "chapter": "Service functions",
+  "title": "Bleed the ABS unit",
+  "summary": "For a pedal that stays spongy after a normal bleed.",
+  "note": "Demo car. Experimental, and a real car needs your own BMW files",
+  "seconds": 56.5,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "If the brake pedal stays spongy after a normal bleed, there may be air inside the ABS unit."
+    },
+    {
+      "at": 9.8,
+      "text": "On the Service page, search for bleed and pick it. It's marked experimental, so the switch at the bottom left has to be on."
+    },
+    {
+      "at": 19.3,
+      "text": "Do a normal bleed first. Have a pressure bleeder or a helper ready, and keep the reservoir full."
+    },
+    {
+      "at": 26.7,
+      "text": "Fit a hose and bottle to the bleed screw, and open it just before you run this."
+    },
+    {
+      "at": 33.8,
+      "text": "Pick the circuit."
+    },
+    {
+      "at": 36.3,
+      "text": "Press Check the car, then tick what's true."
+    },
+    {
+      "at": 40.5,
+      "text": "Press Run and leave the key and the cable alone until it's done."
+    },
+    {
+      "at": 46.2,
+      "text": "Close the screw, check the fluid and bleed that wheel normally again. Do every circuit."
+    },
+    {
+      "at": 52.7,
+      "text": "Don't drive until the pedal is firm."
+    }
+  ]
+}

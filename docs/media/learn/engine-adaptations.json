@@ -1,0 +1,38 @@
+{
+  "id": "engine-adaptations",
+  "chapter": "Service functions",
+  "title": "Reset what the engine has learned",
+  "summary": "After a new sensor, injector or throttle body.",
+  "note": "Demo car. Experimental, and a real car needs your own BMW files",
+  "seconds": 48.6,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "The engine computer learns small corrections. After a new sensor, injector or throttle body, the old ones can get in the way."
+    },
+    {
+      "at": 11.2,
+      "text": "On the Service page, search for adaptations and pick it. It's marked experimental, so the switch at the bottom left has to be on."
+    },
+    {
+      "at": 20.6,
+      "text": "Fix the cause first. A reset doesn't repair anything."
+    },
+    {
+      "at": 25.1,
+      "text": "Press Check the car, then tick what's true."
+    },
+    {
+      "at": 29.2,
+      "text": "Press Run and leave the key and the cable alone until it's done."
+    },
+    {
+      "at": 35,
+      "text": "Start the engine and let it idle for 5 minutes, with the air conditioning off."
+    },
+    {
+      "at": 41.4,
+      "text": "Then drive for 20 to 30 minutes. It can feel slightly off until it has learned again."
+    }
+  ]
+}

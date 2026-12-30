@@ -1,0 +1,38 @@
+{
+  "id": "diesel-filter",
+  "chapter": "Service functions",
+  "title": "After work on a diesel particulate filter",
+  "summary": "Tell the engine computer what was done.",
+  "note": "Demo car. Experimental, and a real car needs your own BMW files",
+  "seconds": 46.2,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "After work on the particulate filter, the engine computer has to know, so its soot figures start from the right place."
+    },
+    {
+      "at": 10.8,
+      "text": "On the Service page, search for particulate and pick it. It's marked experimental, so the switch at the bottom left has to be on."
+    },
+    {
+      "at": 20.3,
+      "text": "Only report work that was really done. Saying the filter is new when it isn't hides a blocked one."
+    },
+    {
+      "at": 28,
+      "text": "Pick what was done."
+    },
+    {
+      "at": 30.8,
+      "text": "Press Check the car, then tick what's true."
+    },
+    {
+      "at": 35,
+      "text": "Press Run and leave the key and the cable alone until it's done."
+    },
+    {
+      "at": 40.8,
+      "text": "Drive at a steady speed on a main road for 20 minutes."
+    }
+  ]
+}

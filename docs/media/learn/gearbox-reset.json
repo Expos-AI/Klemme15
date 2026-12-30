@@ -1,0 +1,34 @@
+{
+  "id": "gearbox-reset",
+  "chapter": "Service functions",
+  "title": "Reset the automatic gearbox",
+  "summary": "After a fluid change, or when shifts turn harsh.",
+  "note": "Demo car. Experimental, and a real car needs your own BMW files",
+  "seconds": 40.1,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "The automatic gearbox learns how to shift. After a fluid change or a repair it can start fresh."
+    },
+    {
+      "at": 9.8,
+      "text": "On the Service page, search for gearbox and pick it. It's marked experimental, so the switch at the bottom left has to be on."
+    },
+    {
+      "at": 19.3,
+      "text": "Engine off, selector in P."
+    },
+    {
+      "at": 22.4,
+      "text": "Press Check the car, then tick what's true."
+    },
+    {
+      "at": 26.6,
+      "text": "Press Run and leave the key and the cable alone until it's done."
+    },
+    {
+      "at": 32.4,
+      "text": "Shifts can feel firm or soft for a while. Drive gently through all the gears so it learns again."
+    }
+  ]
+}

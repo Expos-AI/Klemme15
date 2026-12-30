@@ -1,0 +1,38 @@
+{
+  "id": "bluetooth-adapter",
+  "chapter": "Getting started",
+  "title": "Use a Bluetooth or USB adapter",
+  "summary": "An ELM327 instead of a cable, on D-CAN cars.",
+  "note": "Nothing is connected in this video",
+  "seconds": 42,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Already have a Bluetooth or USB ELM327 adapter? It works on cars with D-CAN: the E90 family, and the E60 and E87 families from March 2007."
+    },
+    {
+      "at": 12.5,
+      "text": "Pair a Bluetooth adapter in Windows first."
+    },
+    {
+      "at": 16.3,
+      "text": "In the Garage, press Connect to my car."
+    },
+    {
+      "at": 20.4,
+      "text": "Tick It's an ELM327 adapter."
+    },
+    {
+      "at": 23.6,
+      "text": "Pick its port. For Bluetooth that's the outgoing COM port."
+    },
+    {
+      "at": 28.4,
+      "text": "Press Connect. The quick test takes longer than with a cable, and live data updates less often."
+    },
+    {
+      "at": 35.5,
+      "text": "It can't talk to an E46 or other K-line cars. Those need a K+DCAN cable."
+    }
+  ]
+}

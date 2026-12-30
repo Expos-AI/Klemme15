@@ -1,0 +1,42 @@
+{
+  "id": "cylinder-cutout",
+  "chapter": "Service functions",
+  "title": "Switch off one cylinder at a time",
+  "summary": "Which one isn't doing its share?",
+  "note": "Demo car. Experimental, and a real car needs your own BMW files",
+  "seconds": 46.4,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "For a misfire that doesn't point at one cylinder. This switches one off for 10 seconds."
+    },
+    {
+      "at": 9.2,
+      "text": "On the Service page, search for cylinder and pick it. It's marked experimental, so the switch at the bottom left has to be on."
+    },
+    {
+      "at": 18.6,
+      "text": "Warm engine, idling, in P or neutral, handbrake on."
+    },
+    {
+      "at": 23.1,
+      "text": "Pick a cylinder."
+    },
+    {
+      "at": 25.6,
+      "text": "Press Check the car, then tick what's true."
+    },
+    {
+      "at": 29.7,
+      "text": "Press Run and leave the key and the cable alone until it's done."
+    },
+    {
+      "at": 35.5,
+      "text": "Listen. A healthy cylinder makes the idle drop and shake."
+    },
+    {
+      "at": 40.3,
+      "text": "Do each one in turn. The one that changes little is the weak one."
+    }
+  ]
+}

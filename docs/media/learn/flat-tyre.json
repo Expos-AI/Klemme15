@@ -1,0 +1,34 @@
+{
+  "id": "flat-tyre",
+  "chapter": "Service functions",
+  "title": "Reset the flat tyre monitor",
+  "summary": "After you set the pressures or change tyres.",
+  "note": "Demo car. Experimental, and a real car needs your own BMW files",
+  "seconds": 41.8,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "The flat tyre monitor compares how fast the wheels turn. Reset it after you change tyres or set the pressures."
+    },
+    {
+      "at": 10.5,
+      "text": "On the Service page, search for tyre and pick it. It's marked experimental, so the switch at the bottom left has to be on."
+    },
+    {
+      "at": 19.9,
+      "text": "Set all four tyres to the pressure on the sticker in the door pillar first."
+    },
+    {
+      "at": 26.4,
+      "text": "Press Check the car, then tick what's true."
+    },
+    {
+      "at": 30.5,
+      "text": "Press Run and leave the key and the cable alone until it's done."
+    },
+    {
+      "at": 36.3,
+      "text": "It learns on the next drive. Until then it can't warn you."
+    }
+  ]
+}
