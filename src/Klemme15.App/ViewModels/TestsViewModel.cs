@@ -463,7 +463,7 @@ public sealed class TestsViewModel : PageViewModel, IChainPrompt
             // The battery check talked to the car without holding the cable: make sure nothing started meanwhile.
             if (_session.IsWatching || _session.BusyWith is not null) { Instruction = Tr.F("tests.drives.busy", _session.BusyName ?? ""); return; }
         }
-        var demoSignals = _session.IsDemo && _session.Measurements is { } demo ? new Klemme15.Protocols.Simulation.DemoSignals(demo, engine) { IdleCheck = test.Info.Id == "idle-ac" } : null;
+        var demoSignals = _session.IsDemo && _session.Measurements is { } demo ? new Klemme15.Protocols.Simulation.DemoSignals(demo, engine) { IdleCheck = test.Info.Id == "idle-ac", Bleeding = test.Info.Id == "cooling-bleed", ReadTime = TimeSpan.FromMilliseconds(30 / Math.Max(1, Speed)) } : null;
         ISignalSource signals = demoSignals is not null ? demoSignals : new EngineSignals(backend, engine, _session.Measurements);
         IActuator? actuator = !test.Info.DrivesParts ? null
             : demoSignals is not null ? new Klemme15.App.Services.DemoPumpActuator(demoSignals)

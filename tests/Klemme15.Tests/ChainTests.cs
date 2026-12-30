@@ -70,6 +70,42 @@ public class ChainTests
         Assert.Contains(problems, p => p.Contains("isn't measured"));
     }
 
+    private sealed class NoMeasurements : IMeasurementReader
+    {
+        public Task<IReadOnlyDictionary<string, double>> ReadMeasurementsAsync(EcuDefinition ecu, IReadOnlyList<string> resultNames, CancellationToken ct = default) =>
+            Task.FromResult<IReadOnlyDictionary<string, double>>(new Dictionary<string, double>());
+    }
+
+    private sealed class PickFirst(int index) : IChainPrompt
+    {
+        public Task<string> AskAsync(string question, IReadOnlyList<ChainChoice> choices, CancellationToken ct) => Task.FromResult(choices[Math.Min(index, choices.Count - 1)].Value);
+    }
+
+    private static Klemme15.Protocols.Simulation.DemoSignals DemoCar(bool bleeding = false) =>
+        new(new NoMeasurements(), Db.Vehicles.SelectMany(v => v.Modules).First(m => m.IsEngine)) { ReadTime = TimeSpan.Zero, Bleeding = bleeding };
+
+    [Fact]
+    public async Task EveryChainReachesAVerdictOnADemoCar()
+    {
+        // The demo driver used to idle or hold 2,500 rpm only, so a chain that wants the engine off, 2,000 rpm or a hard
+        // pull gave up with "Not enough steady readings".
+        foreach (var chain in Db.Chains)
+            for (var answer = 0; answer < 3; answer++)
+            {
+                var report = await ChainRunner.RunAsync(chain, DemoCar(), new PickFirst(answer), null, CancellationToken.None, speed: 100000, displacement: 3.0);
+                Assert.DoesNotContain(report.Findings, f => f.Title.Contains("steady readings") || f.Title.Contains("can't be read") || f.Title.Contains("didn't report"));
+                Assert.Contains(report.Findings, f => f.Severity != TestSeverity.Unknown);
+            }
+    }
+
+    [Fact]
+    public async Task TheBleedAssistantRunsOnADemoCar()
+    {
+        var report = await GuidedTests.RunAsync("cooling-bleed", DemoCar(bleeding: true), null, CancellationToken.None, 100000);
+        Assert.Equal(TestSeverity.Ok, report.Findings[0].Severity);
+        Assert.DoesNotContain(report.Findings, f => f.Title.Contains("battery dropped"));
+    }
+
     [Fact]
     public async Task VacuumLeakIsFoundAndTheCrankcaseValveNamed()
     {

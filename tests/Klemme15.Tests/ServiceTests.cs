@@ -380,6 +380,8 @@ public class ServiceTests
     {
         foreach (var f in Library.All)
             Assert.DoesNotContain(ServiceRunner.Evaluate(f.Checks, ServiceRunner.DemoState(f.Checks)), c => c.State == CheckState.Fail);
+        // The footwell module's functions ask for a charger (13.0 V), and the demo car has one connected.
+        Assert.True(ServiceRunner.DemoState(Library.All[0].Checks).Voltage >= 13.0);
     }
 
     private sealed class FakeCar(Func<byte[], byte[]?> answer) : IDiagnosticBackend, IRawRequests, IJobRunner

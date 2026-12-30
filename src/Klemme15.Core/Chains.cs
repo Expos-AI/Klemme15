@@ -175,6 +175,13 @@ public interface IChainPrompt
     Task<string> AskAsync(string question, IReadOnlyList<ChainChoice> choices, CancellationToken ct);
 }
 
+/// <summary>A pretend car whose driver does what a chain asks (the demo car). A real car has a real driver.</summary>
+public interface IDemoDriver
+{
+    /// <summary>The engine speed the chain wants now: 0 to 100 means "engine off".</summary>
+    void Aim(double? minRpm, double? maxRpm);
+}
+
 public static class ChainRunner
 {
     private static readonly TimeSpan Tick = TimeSpan.FromMilliseconds(500);
@@ -185,10 +192,10 @@ public static class ChainRunner
         CancellationToken ct, double speed = 1, double displacement = 0)
     {
         var watched = new CheckedSignals(signals);
-        return watched.Judge(await StepsAsync(chain, watched, prompt, progress, ct, speed, displacement));
+        return watched.Judge(await StepsAsync(chain, watched, signals as IDemoDriver, prompt, progress, ct, speed, displacement));
     }
 
-    private static async Task<TestReport> StepsAsync(DiagnosticChain chain, ISignalSource signals, IChainPrompt? prompt, IProgress<TestProgress>? progress,
+    private static async Task<TestReport> StepsAsync(DiagnosticChain chain, ISignalSource signals, IDemoDriver? driver, IChainPrompt? prompt, IProgress<TestProgress>? progress,
         CancellationToken ct, double speed, double displacement)
     {
         var vars = new Dictionary<string, double>(StringComparer.Ordinal) { ["displacement"] = displacement };
@@ -234,6 +241,7 @@ public static class ChainRunner
                     var all = step.Signals.Concat(step.Optional).ToList();
                     var required = step.Signals.Count;
                     var gate = step.While ?? "rpm";
+                    if (gate == "rpm") driver?.Aim(step.Min, step.Max);
                     var needed = all.SelectMany(x => x.Split('+')).Select(x => x.Trim()).Append(gate).Distinct().ToList();
                     var sums = new double[all.Count];
                     var counts = new int[all.Count];

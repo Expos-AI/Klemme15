@@ -54,6 +54,9 @@ public sealed class Lessons(MainWindow window, Func<Stage> stage)
         }
     }
 
+    /// <summary>Under the videos of functions that run BMW's own jobs.</summary>
+    private const string MostlyFiles = "Demo car. Experimental, and a real car needs your own BMW files", Tried = "Demo car. Experimental on a real one";
+
     private const string Start = "Getting started", Wrong = "Finding out what's wrong", Test = "Testing before you buy parts", Live = "Readings and live data", Log = "Looking at a recording",
         Sometimes = "Problems that come and go", Work = "Service functions", Code = "Coding comfort options", Share = "Sharing and getting help", Cable = "Used cars and special cases", Command = "Command line and phone dashboard";
 
@@ -65,6 +68,8 @@ public sealed class Lessons(MainWindow window, Func<Stage> stage)
         new("demo-car", Start, "Try it without a car", "The demo cars let you press everything safely.", DemoCar),
         new("pick-your-car", Start, "Pick your car", "Search by year and model, or go by the chassis code.", PickYourCar),
         new("cable", Start, "Set up the cable", "Which way the switch goes, and where the plug is.", TheCable, "Drawing, not to scale"),
+        new("bluetooth-adapter", Start, "Use a Bluetooth or USB adapter", "An ELM327 instead of a cable, on D-CAN cars.", BluetoothAdapter, "Nothing is connected in this video"),
+        new("wifi-cable", Start, "Use a cable over Wi-Fi", "For a K+DCAN cable behind a Raspberry Pi or an ESP32.", WifiCable, "Nothing is connected in this video"),
         new("connect", Start, "Connect to your car", "Choose the port, check the cable and connect.", Connect, "A demo car stands in for the real one"),
         new("cant-connect", Start, "When it won't connect", "The checks to go through, in order.", CantConnect, "A made-up connection problem"),
         new("settings", Start, "Units, language and theme", "Make it easy to read, also in the sun.", Settings),
@@ -73,6 +78,8 @@ public sealed class Lessons(MainWindow window, Func<Stage> stage)
         new("update", Start, "Update Klemme15", "Check for a newer version and install it.", Update, "The newer version is made up"),
 
         new("quick-test", Wrong, "Run a quick test", "Ask every module in the car for its faults.", QuickTest),
+        new("older-cars", Wrong, "Test an E46, E39 or X5 E53", "What's different on cars that use the K-line.", OlderCars),
+        new("e36-beta", Wrong, "Help test the E36 beta", "What to try on a 1996 to 1999 E36, and what to send.", E36Beta),
         new("car-map", Wrong, "Find a module on the drawing", "What the dots mean, and what each module said.", CarMap),
         new("faults", Wrong, "Read your faults", "What to fix now, and what can wait.", Faults),
         new("troubleshoot", Wrong, "Follow a fault's steps", "From the code to the checks, one at a time.", Troubleshoot),
@@ -86,9 +93,20 @@ public sealed class Lessons(MainWindow window, Func<Stage> stage)
 
         new("symptom", Test, "Start from a symptom", "No code? Start with what the car does.", Symptom),
         new("guided-test", Test, "Run a guided test", "It says what to do and ends with a verdict.", GuidedTest),
+        new("fuel-trims", Test, "Find out why it runs lean or rich", "The fuel trim test, at idle and at 2,500 rpm.", FuelTrims),
+        new("vanos-test", Test, "Test the VANOS", "Do the camshafts go where the engine asks?", VanosTest),
+        new("roughness", Test, "Compare the cylinders", "Find the one that runs unevenly.", Roughness),
         new("no-start", Test, "When it won't start", "Watch the battery and engine while you crank.", NoStart),
         new("chain", Test, "Follow a diagnostic chain", "A test that asks you questions on the way.", Chain),
+        new("misfire", Test, "Track down a misfire", "Coil, plug, injector, mixture or compression.", Misfire),
+        new("charging", Test, "Check the battery and alternator", "Resting, charging, and with everything switched on.", Charging),
+        new("warm-up", Test, "Check a thermostat", "For an engine that runs cold.", WarmUp),
+        new("low-boost", Test, "Look into low boost", "For the N54 and N55, before anyone quotes for turbos.", LowBoost),
+        new("catalyst", Test, "Before you buy a catalytic converter", "Rule out the cheaper causes of P0420.", Catalyst),
+        new("crankcase-vent", Test, "Check the crankcase vent valve", "For blue smoke, oil use or a whistle.", CrankcaseVent),
         new("water-pump", Test, "Test the electric water pump", "Run the pump at different speeds and watch it.", WaterPump),
+        new("water-pump-health", Test, "Check the water pump while it runs", "Does the pump keep up with what's asked?", WaterPumpHealth),
+        new("cooling-bleed", Test, "Bleed the cooling system", "After new coolant, a pump or a thermostat.", CoolingBleed),
         new("guides", Test, "Read the how-to guides", "Where the modules are, fuses, wiring and more.", Guides),
 
         new("readings", Live, "Read a module's values", "Read them once, keep watching, or search.", Readings),
@@ -115,6 +133,25 @@ public sealed class Lessons(MainWindow window, Func<Stage> stage)
         new("service-due", Work, "See what's due for service", "How much of each interval is left.", ServiceDue),
         new("service-find", Work, "Find a service function", "Search 78 functions and read what one does.", ServiceFind),
         new("service-run", Work, "Run a service function", "Check, confirm, run and follow up.", ServiceRun),
+        new("service-reset", Work, "Reset a service reminder", "Brake fluid, spark plugs, coolant or the vehicle check.", ServiceResetJob, MostlyFiles),
+        new("engine-adaptations", Work, "Reset what the engine has learned", "After a new sensor, injector or throttle body.", EngineAdaptationsJob, MostlyFiles),
+        new("valvetronic", Work, "Learn the Valvetronic end stops", "After a new motor, sensor or engine computer.", ValvetronicJob, Tried),
+        new("cylinder-cutout", Work, "Switch off one cylinder at a time", "Which one isn't doing its share?", CylinderCutoutJob, MostlyFiles),
+        new("fuel-tank-leak", Work, "Run the fuel tank leak test", "For evaporative system faults, or after a new cap.", FuelTankLeakJob, MostlyFiles),
+        new("test-a-part", Work, "Make a part run", "The radiator fan, as an example.", TestAPartJob, MostlyFiles),
+        new("diesel-filter", Work, "After work on a diesel particulate filter", "Tell the engine computer what was done.", DieselFilterJob, MostlyFiles),
+        new("injector-code", Work, "Enter a new injector's code", "For diesels, after replacing an injector.", InjectorCodeJob, MostlyFiles),
+        new("gearbox-reset", Work, "Reset the automatic gearbox", "After a fluid change, or when shifts turn harsh.", GearboxResetJob, MostlyFiles),
+        new("smg-clutch", Work, "Teach the SMG its clutch", "After a clutch or pump job.", SmgClutchJob, MostlyFiles),
+        new("transfer-case", Work, "Relearn the xDrive transfer case", "What to check first, and why it can refuse.", TransferCaseJob, MostlyFiles),
+        new("steering-angle", Work, "Calibrate the steering angle sensor", "After a wheel alignment or steering repair.", SteeringAngleJob, MostlyFiles),
+        new("abs-bleed", Work, "Bleed the ABS unit", "For a pedal that stays spongy after a normal bleed.", AbsBleedJob, MostlyFiles),
+        new("flat-tyre", Work, "Reset the flat tyre monitor", "After you set the pressures or change tyres.", FlatTyreJob, MostlyFiles),
+        new("windows", Work, "Get one-touch windows back", "After the battery was disconnected.", WindowsJob, MostlyFiles),
+        new("sunroof", Work, "Initialise the sunroof", "When it stops partway or won't do one-touch.", SunroofJob, MostlyFiles),
+        new("climate-flaps", Work, "Calibrate the air flaps", "When air comes out of the wrong vents.", ClimateFlapsJob, MostlyFiles),
+        new("restart-a-module", Work, "Restart a frozen module", "The iDrive screen, as an example.", RestartAModuleJob, MostlyFiles),
+        new("steering-lock", Work, "Clear the steering lock counters", "For the red steering wheel on an early E90.", SteeringLockJob, MostlyFiles),
 
         new("coding-backup", Code, "Back up a module's coding", "Do this before any coding tool touches the car.", CodingBackup),
         new("coding-restore", Code, "Compare and restore coding", "See what changed and put it back.", CodingRestore),
@@ -319,6 +356,44 @@ public sealed class Lessons(MainWindow window, Func<Stage> stage)
         c.Say("Unplug before you move the switch");
     }
 
+    private void BluetoothAdapter()
+    {
+        vm.Garage.SelectModel("E9x-325i");
+        vm.Garage.Ports.Clear();
+        vm.Garage.Ports.Add(new("COM7", "Standard Serial over Bluetooth link", false));
+        vm.Garage.Port = vm.Garage.Ports[0];
+        S.Idle(200);
+        S.Step("Already have a Bluetooth or USB ELM327 adapter? It works on cars with D-CAN: the E90 family, and the E60 and E87 families from March 2007.");
+        S.Step("Pair a Bluetooth adapter in Windows first.");
+        S.Step("In the Garage, press Connect to my car.");
+        S.Press("Connect to my car");
+        S.LookAt("Connect the K+DCAN cable");
+        S.Step("Tick It's an ELM327 adapter.");
+        S.Press("It's an ELM327 adapter*");
+        S.Step("Pick its port. For Bluetooth that's the outgoing COM port.");
+        S.Hover(S.Find<ComboBox>(b => ReferenceEquals(b.ItemsSource, vm.Garage.Ports))!);
+        S.Step("Press Connect. The quick test takes longer than with a cable, and live data updates less often.");
+        S.Hover(S.Find<Button>(b => ReferenceEquals(b.Command, vm.Garage.ConnectCarCommand))!);
+        S.Step("It can't talk to an E46 or other K-line cars. Those need a K+DCAN cable.");
+        S.LookAll();
+    }
+
+    private void WifiCable()
+    {
+        vm.Garage.SelectModel("E9x-325i");
+        S.Idle(200);
+        S.Step("A K+DCAN cable plugged into a Raspberry Pi or an ESP32 can be used over Wi-Fi.");
+        S.Step("Press Connect to my car.");
+        S.Press("Connect to my car");
+        S.LookAt("Connect the K+DCAN cable");
+        S.Step("Instead of picking a port, type the bridge's address. This one is only an example.");
+        S.Type("Or a Wi-Fi cable*", "rfc2217://192.168.4.1:2217", 45);
+        S.Step("Press Connect.");
+        S.Hover(S.Find<Button>(b => ReferenceEquals(b.Command, vm.Garage.ConnectCarCommand))!);
+        S.Step("It's best on D-CAN cars. K-line timing over Wi-Fi is less dependable, and those cars need an address that starts with rfc2217.");
+        S.LookAll();
+    }
+
     private void ShowCableFindings()
     {
         vm.Garage.CableFindings.Clear();
@@ -468,6 +543,48 @@ public sealed class Lessons(MainWindow window, Func<Stage> stage)
         S.Step("No answer usually means the car doesn't have that extra. Not every car has every module.");
         S.Step("For what the faults mean, open Faults.");
         Go(vm.Faults);
+    }
+
+    private void OlderCars()
+    {
+        Demo("E46-330i", scan: false);
+        S.Step("The E46, E39, E53, E38 and the Z4 E85 and E86 use the K-line. Set the switch on the cable to K-line before you plug it in.");
+        S.Step("Ignition on, engine off. Press Run quick test.");
+        S.Press("Run quick test");
+        S.Until(() => vm.Vehicle.IsScanning, "the test starting");
+        S.Step("Klemme15 reads each module's fault memory, without BMW files.");
+        S.Speed = 1.5;
+        S.Until(() => !vm.Vehicle.IsScanning && vm.Vehicle.HasScan, "the result");
+        S.Speed = 1;
+        S.Step("Only the engine and gearbox answered? Then the switch isn't on K-line. Unplug the cable before you move it.");
+        S.Step("Open Faults for what they mean.");
+        Go(vm.Faults);
+        S.Step("Live data works too. The engine computer can take about six seconds to wake up.");
+        Go(vm.Live);
+        S.Step("Other modules' readings and most service functions need your own BMW files on these cars.");
+    }
+
+    private void E36Beta()
+    {
+        S.Step("1996 to 1999 E36s have the OBD-II port under the dashboard. Set the cable's switch to K-line.");
+        S.Step("In the Garage, pick E36, then your model.");
+        vm.Garage.SelectModel("E36-328i");
+        S.Run(1200);
+        Demo("E36-328i", scan: false);
+        S.Step("Connect and press Run quick test.");
+        S.Press("Run quick test");
+        S.Speed = 1.5;
+        S.Until(() => !vm.Vehicle.IsScanning && vm.Vehicle.HasScan, "the result");
+        S.Speed = 1;
+        S.Step("The engine is the part most likely to answer. For the other modules Klemme15 tries the E46's addresses, and nobody has confirmed those on an E36 yet.");
+        S.Step("Press Find other modules too. It only reads.");
+        S.Press("Find other modules");
+        S.Speed = 3;
+        S.Quietly(() => vm.Session.BusyWith is null, "the search", 60000);
+        S.Speed = 1;
+        S.Step("Then save the log and send it with your model year. \"Nothing answered\" helps just as much.");
+        Go(vm.Log);
+        S.Step("The E36 tester guide on GitHub has every step.");
     }
 
     private void CarMap()
@@ -703,6 +820,197 @@ public sealed class Lessons(MainWindow window, Func<Stage> stage)
         S.Step("At the end it says what it found and where to look.");
         if (S.Find<ItemsControl>(i => ReferenceEquals(i.ItemsSource, vm.Tests.Findings)) is { } findings) { S.ScrollTo(findings); S.Look(findings); }
         S.Step("It also says if the test has been confirmed on a car like yours. If not, check another way before you buy a part.");
+        S.LookAll();
+    }
+
+    /// <summary>A test or chain, picked and ready before the video starts.</summary>
+    private void Ready(string model, string id)
+    {
+        Demo(model);
+        On(vm.Tests);
+        vm.Tests.SelectById(id);
+        S.Idle(300);
+        if (S.Find<Button>(b => ReferenceEquals(b.DataContext, vm.Tests.Tests.Concat(vm.Tests.Chains).First(t => t.Info.Id == id))) is { } entry) S.ScrollTo(entry, onlyIfHidden: true);
+    }
+
+    private void Begin(double speed)
+    {
+        vm.Tests.Speed = speed;
+        S.Press("Start");
+    }
+
+    /// <summary>Waits for the chain's next question and answers it.</summary>
+    private void Answer(string step, string answer)
+    {
+        S.Speed = 3;
+        S.Until(() => vm.Tests.IsAsking || vm.Tests.HasResult, "the question", 180000);
+        S.Speed = 1;
+        if (!vm.Tests.IsAsking) throw new InvalidOperationException($"the test ended before it asked: {step}");
+        S.Step(step);
+        var choice = vm.Tests.Choices.First(c => c.Label == answer);
+        S.Pick(choice);
+        S.Until(() => !vm.Tests.Choices.Contains(choice), "the answer being taken");
+    }
+
+    private void Verdict(double speed)
+    {
+        S.Speed = speed;
+        S.Until(() => vm.Tests.HasResult && !vm.Tests.IsRunning, "the verdict", 240000);
+        S.Speed = 1;
+        if (S.Find<ItemsControl>(i => ReferenceEquals(i.ItemsSource, vm.Tests.Findings)) is { } findings) { S.ScrollTo(findings); S.Look(findings); }
+    }
+
+    private void FuelTrims()
+    {
+        Ready("E9x-325i", "fuel-trims");
+        S.Step("A lean or rich code doesn't name a part. This test narrows it down. Pick Fuel trim test on the Tests page.");
+        S.Step("Warm engine, idling outside, in P or neutral, handbrake on.");
+        S.Step("Press Start.");
+        Begin(3);
+        S.Step("Leave the pedal alone first, then hold 2,500 rpm when it asks. This part is sped up.");
+        Verdict(2);
+        S.Step("The verdict compares the two. Lean at idle but fine at 2,500 rpm usually means a vacuum leak.");
+        S.Step("Lean at both points more to fuel delivery or the air mass meter.");
+        S.Step("Run it again after the repair to see if it helped.");
+        S.LookAll();
+    }
+
+    private void VanosTest()
+    {
+        Ready("E9x-325i", "vanos");
+        S.Step("VANOS turns the camshafts. This test compares where the engine wants them with where they are.");
+        S.Step("Warm engine, idling, in P or neutral, handbrake on. Press Start.");
+        Begin(2);
+        S.Step("Blip the throttle a few times when it asks.");
+        S.Step("The two lines should follow each other.");
+        Verdict(2);
+        S.Step("A camshaft that lags or never gets there shows up here, often before there's a fault.");
+        S.Step("On an E46 and other K-line cars this test needs your own BMW files.");
+        S.LookAll();
+    }
+
+    private void Roughness()
+    {
+        Ready("E9x-325i", "roughness");
+        S.Step("Each cylinder should do the same work. This test puts them side by side.");
+        S.Step("Warm engine, idling, in P or neutral. Switch off the lights and the air conditioning. Press Start.");
+        Begin(2);
+        S.Step("Don't touch the pedal while it measures.");
+        Verdict(2);
+        S.Step("One cylinder that stands out is the one to look at: its coil, plug and injector.");
+        S.Step("Swap the coil with another cylinder and run the test again. If the uneven cylinder moves with it, it's the coil.");
+        S.LookAll();
+    }
+
+    private void Misfire()
+    {
+        Ready("E9x-325i", "misfire-triage");
+        S.Step("Run the quick test first, so you know which cylinders the misfire faults name. Then pick Misfire triage on the Tests page.");
+        S.Step("Warm engine, idling, in P or neutral, handbrake on. Press Start.");
+        Begin(8);
+        Answer("Is the engine light flashing? If it is, stop driving: that can ruin the catalytic converter.", "No");
+        Answer("Say which cylinders the faults name.", "One cylinder");
+        Answer("It asks what you've already swapped. Here the misfire moved with the coil.", "Yes, the misfire moved with the coil");
+        S.Step("Then it checks the mixture. Let it idle, and hold 2,500 rpm when it asks.");
+        Verdict(2);
+        S.Step("The verdict names the likely part. Not swapped anything yet? Answer Not yet, and it tells you what to try first.");
+        S.LookAll();
+    }
+
+    private void Charging()
+    {
+        Ready("E9x-325i", "charging-check");
+        S.Step("A weak battery sets faults all over the car. This check tells a tired battery from a bad alternator.");
+        S.Step("Engine off, ignition on. Pick Charging system check and press Start.");
+        Begin(5);
+        S.Step("It measures the battery at rest, then asks you to start the engine.");
+        S.Step("Then switch on the headlights, the blower and the rear window heater, and hold about 2,000 rpm.");
+        Verdict(2);
+        S.Step("A healthy system holds about 13.8 to 14.8 volts with everything on.");
+        S.Step("If it doesn't, check the belt and the wiring before you buy an alternator.");
+        S.LookAll();
+    }
+
+    private void WarmUp()
+    {
+        Ready("E9x-325i", "warm-up-check");
+        S.Step("For an engine that runs cold, a lukewarm heater or code P0128.");
+        S.Step("Drive for at least 15 minutes, then leave the engine running and press Start.");
+        Begin(12);
+        Answer("Say how long the engine has been running.", "15 minutes or more of driving");
+        S.Step("Let it idle, then hold about 2,000 rpm when it asks. It takes about four minutes. Here it's sped up.");
+        Verdict(3);
+        S.Step("An engine that only gets warm when it's revved usually has a thermostat that's stuck open.");
+        S.LookAll();
+    }
+
+    private void LowBoost()
+    {
+        Ready("E9x-335i", "boost-check");
+        S.Step("For an N54 or N55 that feels flat or stores a low-boost fault. You need a passenger to hold the computer.");
+        S.Step("Warm engine, then engine off and ignition on, near a clear, dry road. Press Start.");
+        Begin(8);
+        Answer("Other faults come first. With one of these stored, the engine can hold boost back on purpose.", "No");
+        Answer("With the engine off, look at the turbo pipes and the thin vacuum hoses.", "No");
+        Answer("Say what you hear when driving.", "Neither, or just a slight rattle");
+        S.Step("One full pull from about 2,000 rpm, within the speed limit. The passenger watches the screen, not the driver.");
+        Verdict(3);
+        S.Step("It says whether the boost got there, and what to check before anyone quotes for turbochargers.");
+        S.LookAll();
+    }
+
+    private void Catalyst()
+    {
+        Ready("E9x-325i", "catalyst-check");
+        S.Step("Code P0420 blames the catalytic converter, but something cheaper can cause it. Run this check first.");
+        S.Step("Straight after a 15 minute drive, idling outdoors, handbrake on. Press Start.");
+        Begin(15);
+        Answer("A misfire has to be fixed first.", "No");
+        Answer("So does an exhaust leak.", "No");
+        S.Step("Hold 2,500 rpm for about a minute and a half. Here it's sped up.");
+        Verdict(3);
+        S.Step("It watches the oxygen sensor behind the converter. A steady reading is a good sign. One that swings widely points to a worn converter.");
+        S.LookAll();
+    }
+
+    private void CrankcaseVent()
+    {
+        Ready("E46-330i", "crankcase-vent-check");
+        S.Step("For blue smoke, oil use or a whistle on an M52, M54, N51 or N52.");
+        S.Step("Warm engine, idling, handbrake on. Keep hair and sleeves away from the belts and fans. Press Start.");
+        Begin(6);
+        Answer("Loosen the oil filler cap and lift it slowly. Say what you feel.", "It's sucked down hard, or a whistle stops when I lift it");
+        Answer("If you have a low-pressure gauge, it asks for the reading.", "Clearly more vacuum");
+        Verdict(2);
+        S.Step("The cap only gives a rough idea. Confirm it with a gauge before you buy the valve.");
+        S.LookAll();
+    }
+
+    private void WaterPumpHealth()
+    {
+        Ready("E9x-335i", "water-pump");
+        S.Step("An electric water pump can get weak before the engine overheats. This test only reads.");
+        S.Step("Warm engine, idling, in P or neutral, handbrake on. Press Start.");
+        Begin(3);
+        S.Step("Let it idle, then hold 3,000 rpm when it asks.");
+        S.Step("One line is the speed the engine asks for, the other is what the pump reports.");
+        Verdict(2);
+        S.Step("They should stay together. A pump that falls behind is wearing out.");
+        S.LookAll();
+    }
+
+    private void CoolingBleed()
+    {
+        Ready("E9x-335i", "cooling-bleed");
+        S.Step("After new coolant, a pump or a thermostat, the air has to come out. This is for engines with an electric water pump.");
+        S.Step("Never open the cap on a hot engine. Fill the expansion tank to MAX.");
+        S.Step("Connect a battery charger. Engine off, ignition on, heater on hottest, blower on lowest.");
+        S.Step("Press Start.");
+        Begin(60);
+        S.Step("Hold the accelerator to the floor when it asks. The car then runs the pump by itself.");
+        S.Step("It takes about 12 minutes. Leave the ignition on. Here it's sped up a lot.");
+        Verdict(4);
+        S.Step("Klemme15 tells you if the cycle ran. Let the engine cool, check the level and top it up.");
         S.LookAll();
     }
 
@@ -1236,6 +1544,222 @@ public sealed class Lessons(MainWindow window, Func<Stage> stage)
         S.Until(() => vm.Service.HasResult, "the result", 60000);
         S.Step("The module's answer shows here. If it refuses, Klemme15 says why.");
         S.Step("Follow the steps under Afterwards.");
+    }
+
+    /// <summary>Finds a service function on the page, with the experimental switch already on.</summary>
+    private void Function(string model, string id, string search, string why)
+    {
+        Demo(model);
+        On(vm.Service);
+        vm.Service.Experimental = true;
+        S.Idle(300);
+        S.Step(why);
+        S.Step($"On the Service page, search for {search} and pick it. It's marked experimental, so the switch at the bottom left has to be on.");
+        S.Type("Search (oil*", search);
+        S.Run(400);
+        var item = vm.Service.Groups.SelectMany(g => g.Items).FirstOrDefault(i => i.Function.Id == id) ?? throw new InvalidOperationException($"{id} isn't offered on {model}, or \"{search}\" doesn't find it");
+        if (!item.IsAvailable) throw new InvalidOperationException($"{id} can't run on {model}: {item.Availability.Reason}");
+        S.Pick(item);
+        S.Run(400);
+    }
+
+    /// <summary>Picks or types one of the things a function asks for.</summary>
+    private void Set(string input, string value)
+    {
+        var i = vm.Service.Inputs.First(x => x.Input.Id == input);
+        if (i.IsChoice) S.Choose(b => ReferenceEquals(b.ItemsSource, i.Choices), i.Choices.First(c => c.Label == value));
+        else S.Type(S.Find<TextBox>(t => ReferenceEquals(t.DataContext, i))!, value);
+    }
+
+    private void CheckAndRun()
+    {
+        S.Step("Press Check the car, then tick what's true.");
+        S.Press("1. Check the car");
+        S.Until(() => vm.Service.HasChecks, "the checks");
+        foreach (var c in vm.Service.Checks.Where(c => c.Unknown).ToList()) S.Press("I've checked this myself", c);
+        foreach (var c in vm.Service.Confirms.ToList()) S.Click(S.Find<CheckBox>(b => ReferenceEquals(b.DataContext, c))!);
+        S.Step("Press Run and leave the key and the cable alone until it's done.");
+        S.Press("2. Run");
+        S.Until(() => vm.Service.HasResult, "the result", 60000);
+        if (!vm.Service.ResultOk) throw new InvalidOperationException("the function failed: " + vm.Service.Result);
+    }
+
+    private void ServiceResetJob()
+    {
+        Function("E9x-325i", "service-reset", "reminder", "Do the work first, then reset the reminder.");
+        S.Step("Pick what you did. Engine oil, brake pads and the microfilter have their own reset on cars like the E90.");
+        Set("item", "Brake fluid");
+        CheckAndRun();
+        S.Step("The dash should show the full interval again.");
+    }
+
+    private void EngineAdaptationsJob()
+    {
+        Function("E9x-325i", "engine-adaptation-reset", "adaptations", "The engine computer learns small corrections. After a new sensor, injector or throttle body, the old ones can get in the way.");
+        S.Step("Fix the cause first. A reset doesn't repair anything.");
+        CheckAndRun();
+        S.Step("Start the engine and let it idle for 5 minutes, with the air conditioning off.");
+        S.Step("Then drive for 20 to 30 minutes. It can feel slightly off until it has learned again.");
+    }
+
+    private void ValvetronicJob()
+    {
+        Function("E9x-325i", "valvetronic-learn", "Valvetronic", "After a new Valvetronic motor, sensor or engine computer, the engine has to find the end stops again.");
+        S.Step("Engine off, ignition on. You may hear the motor buzz at the front of the engine.");
+        CheckAndRun();
+        S.Step("Clear the engine's faults, start it and check that it idles smoothly.");
+        S.Step("On most N52 engines this works without BMW files. Other engines need them.");
+    }
+
+    private void CylinderCutoutJob()
+    {
+        Function("E9x-325i", "cylinder-cutout", "cylinder", "For a misfire that doesn't point at one cylinder. This switches one off for 10 seconds.");
+        S.Step("Warm engine, idling, in P or neutral, handbrake on.");
+        S.Step("Pick a cylinder.");
+        Set("cyl", "Cylinder 2");
+        CheckAndRun();
+        S.Step("Listen. A healthy cylinder makes the idle drop and shake.");
+        S.Step("Do each one in turn. The one that changes little is the weak one.");
+    }
+
+    private void FuelTankLeakJob()
+    {
+        Function("E9x-325i", "evap-leak-test", "tank", "For evaporative system faults, or to check a new fuel cap. The car tests its own tank.");
+        S.Step("Tank between a quarter and three quarters full, cap closed, engine off, ignition on.");
+        CheckAndRun();
+        S.Step("It takes several minutes by itself. Leave the ignition on.");
+        S.Step("Then read the engine's faults. A leak shows up as a fault.");
+    }
+
+    private void TestAPartJob()
+    {
+        Function("E9x-325i", "test-radiator-fan", "fan", "Before you buy a part, see if it runs. This one switches the radiator fan on for 10 seconds.");
+        S.Step("Keep hands, tools and clothing away from the fan.");
+        CheckAndRun();
+        S.Step("Didn't run? Check its fuse, plug and wiring first.");
+        S.Step("The fuel pump, water pump, throttle and others have a test like this too.");
+    }
+
+    private void DieselFilterJob()
+    {
+        Function("E9x-335d", "dpf-service", "particulate", "After work on the particulate filter, the engine computer has to know, so its soot figures start from the right place.");
+        S.Step("Only report work that was really done. Saying the filter is new when it isn't hides a blocked one.");
+        S.Step("Pick what was done.");
+        Set("case", "Differential pressure sensor replaced");
+        CheckAndRun();
+        S.Step("Drive at a steady speed on a main road for 20 minutes.");
+    }
+
+    private void InjectorCodeJob()
+    {
+        Function("E9x-335d", "injector-code-program", "injector", "A new diesel injector has a code printed on it. The engine computer needs it to dose that injector correctly.");
+        S.Step("Pick the cylinder.");
+        Set("cyl", "Cylinder 3");
+        S.Step("Type the code exactly as it's printed. This one is made up.");
+        Set("code", "ABC1234");
+        CheckAndRun();
+        S.Step("Check that the code shown for that cylinder matches the injector.");
+    }
+
+    private void GearboxResetJob()
+    {
+        Function("E9x-325i", "gearbox-adaptation-reset", "gearbox", "The automatic gearbox learns how to shift. After a fluid change or a repair it can start fresh.");
+        S.Step("Engine off, selector in P.");
+        CheckAndRun();
+        S.Step("Shifts can feel firm or soft for a while. Drive gently through all the gears so it learns again.");
+    }
+
+    private void SmgClutchJob()
+    {
+        Function("E60-m5", "smg-clutch-learn", "SMG", "After a new clutch or work on the SMG pump, the gearbox has to learn where the clutch bites.");
+        S.Step("Warm engine, idling, in neutral, foot on the brake, doors closed.");
+        CheckAndRun();
+        S.Step("Switch the ignition off for at least a minute, then drive gently.");
+    }
+
+    private void TransferCaseJob()
+    {
+        Function("E9x-328xi", "transfer-case-relearn", "transfer", "After a new transfer case motor, transfer case or fluid, the clutch has to be learned again.");
+        S.Step("Read the transfer case's faults first, on the Faults page. Some faults make it refuse.");
+        S.Step("Level ground, car standing still, ignition on, engine off.");
+        S.Step("The job deletes the old calibration first. If it refuses, find out why before you try again.");
+        CheckAndRun();
+        S.Step("Clear the transfer case and DSC faults, then take a test drive.");
+    }
+
+    private void SteeringAngleJob()
+    {
+        Function("E9x-325i", "steering-angle-calibration", "steering", "After a wheel alignment or a steering repair, stability control has to learn where straight ahead is.");
+        S.Step("Level ground, wheels exactly straight, steering wheel centred. Nobody touches it during the job.");
+        CheckAndRun();
+        S.Step("Look at the steering angle on the Readings page. It should be close to zero.");
+        S.Step("Clear the DSC faults and test drive carefully. The DSC light should stay off.");
+    }
+
+    private void AbsBleedJob()
+    {
+        Function("E9x-325i", "abs-bleed", "bleed", "If the brake pedal stays spongy after a normal bleed, there may be air inside the ABS unit.");
+        S.Step("Do a normal bleed first. Have a pressure bleeder or a helper ready, and keep the reservoir full.");
+        S.Step("Fit a hose and bottle to the bleed screw, and open it just before you run this.");
+        S.Step("Pick the circuit.");
+        Set("circuit", "Front axle");
+        CheckAndRun();
+        S.Step("Close the screw, check the fluid and bleed that wheel normally again. Do every circuit.");
+        S.Step("Don't drive until the pedal is firm.");
+    }
+
+    private void FlatTyreJob()
+    {
+        Function("E9x-325i", "flat-tyre-reset", "tyre", "The flat tyre monitor compares how fast the wheels turn. Reset it after you change tyres or set the pressures.");
+        S.Step("Set all four tyres to the pressure on the sticker in the door pillar first.");
+        CheckAndRun();
+        S.Step("It learns on the next drive. Until then it can't warn you.");
+    }
+
+    private void WindowsJob()
+    {
+        Function("E9x-325i", "window-initialisation", "window", "After the battery was disconnected or flat, the windows can forget one-touch.");
+        S.Step("Close all doors. The windows move by themselves, so keep hands and pets out of the way.");
+        S.Step("Pick which windows.");
+        Set("window", "Both front windows");
+        CheckAndRun();
+        S.Step("Try one-touch up and down on each window.");
+    }
+
+    private void SunroofJob()
+    {
+        Function("E9x-325i", "sunroof-initialisation", "sunroof", "For a sunroof that stops partway or won't do one-touch, often after the battery was disconnected.");
+        S.Step("It opens and closes by itself. Keep hands out of the opening.");
+        CheckAndRun();
+        S.Step("Wait about a minute until it has stopped before you switch the ignition off.");
+        S.Step("Then try one-touch open and close.");
+    }
+
+    private void ClimateFlapsJob()
+    {
+        Function("E9x-325i", "climate-flap-calibration", "flap", "Air from the wrong vents, or a clicking dashboard? The climate control may have lost track of its flaps.");
+        S.Step("This drives every flap to its end stops. It takes about 30 seconds.");
+        CheckAndRun();
+        S.Step("Listen while it runs. A flap motor that keeps clicking or doesn't move is faulty.");
+    }
+
+    private void RestartAModuleJob()
+    {
+        Function("E9x-335i", "restart-cic", "restart", "A black or stuck iDrive screen can often be restarted over the cable, without disconnecting the battery.");
+        S.Step("The screen goes dark for a few seconds. Leave the ignition on.");
+        CheckAndRun();
+        S.Step("Give it up to a minute. If it stays dead, check its power and its faults.");
+        S.Step("The other modules on the list restart the same way.");
+    }
+
+    private void SteeringLockJob()
+    {
+        Function("E9x-325i", "steering-lock-counter-reset", "steering lock", "A red steering wheel on an early E90 with a key slot can come from the steering lock's fault counters.");
+        S.Step("Charge the battery first. A weak battery is the most common reason the lock doesn't open.");
+        S.Step("This only clears counters. It never touches keys or the immobiliser, and it doesn't repair the lock.");
+        CheckAndRun();
+        S.Step("Ignition off, wait a minute, then try to start.");
+        S.Step("If the red steering wheel comes back soon, the lock needs replacing.");
     }
 
     // ------------------------------------------------------------ coding
