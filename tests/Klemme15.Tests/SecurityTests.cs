@@ -69,6 +69,27 @@ public class SecurityTests
         Assert.DoesNotContain(Spaced(Vin[^4..]), scrubbed);
     }
 
+    [Theory]
+    [InlineData("PT99999", "E2")]
+    [InlineData("A999999", "E2")]   // one letter and six digits, as an early E60's engine computer answers
+    [InlineData("A999999", "41")]   // a checksum that looks like one more letter
+    [InlineData(Vin, "41")]
+    public void The_answer_to_read_the_vin_is_removed(string vin, string checksum)
+    {
+        var all = $"82 12 F1 1A 90 2F 89 F1 12 5A 90 {Spaced(vin)} {checksum}";
+        foreach (var cut in new[] { all.Length, 17, 41 })   // in one piece, and handed over in two
+        {
+            var log = cut == all.Length ? $"17:14:10.496 RX {all}" : $"17:14:10.496 RX {all[..cut]}\n17:14:10.497 RX {all[(cut + 1)..]}";
+            var scrubbed = SnapshotFile.Scrub(log, vin: null);
+            var left = string.Concat(scrubbed.Split('\n').SelectMany(l => l.Split(' ').Skip(2)).Select(h => (char)Convert.ToByte(h, 16)));
+            Assert.DoesNotContain(vin[^4..], left);
+            Assert.DoesNotContain(vin[..4], left);
+            Assert.Contains("RX 82 12 F1 1A 90", scrubbed);
+        }
+        Assert.DoesNotContain(vin, SnapshotFile.Scrub($"chassis {vin} read", vin: null));
+        Assert.DoesNotContain(vin, ReportWriter.Scrub($"chassis {vin} read"));
+    }
+
     [Fact]
     public void Ordinary_traffic_is_left_as_it_was()
     {

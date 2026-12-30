@@ -11,6 +11,6 @@ These people's reports and ideas made Klemme15 better. They're listed by GitHub 
 | [danihristov06](https://github.com/danihristov06) | Suggested changing the language without a restart ([#47](https://github.com/Expos-AI/Klemme15/pull/47)) and updating with one click ([#49](https://github.com/Expos-AI/Klemme15/issues/49)) |
 | [gitickle](https://github.com/gitickle) | Found that the VANOS test read the wrong camshaft's target on an N54, with the readings to prove it, and gave the idea for the Raspberry Pi download ([#50](https://github.com/Expos-AI/Klemme15/issues/50)) |
 | [Tommyf](https://github.com/Tommyf) | Tested a 2005 E46 330i on a Mac and reported that its engine and brake computers stayed silent, then confirmed that both are found and sent the logs behind the live data fix ([#52](https://github.com/Expos-AI/Klemme15/issues/52)) |
-| Denver ([daodevinc](https://github.com/daodevinc)) | Asked for the E60 520i from 2004, tested it in EDIABAS mode and found that choosing the main ISTA or INPA folder did nothing ([#53](https://github.com/Expos-AI/Klemme15/issues/53)) |
+| Denver ([daodevinc](https://github.com/daodevinc)) | Asked for the E60 520i from 2004, tested it both with BMW files and without them, the first early E60 read by Klemme15 alone, and found that choosing the main ISTA or INPA folder did nothing ([#53](https://github.com/Expos-AI/Klemme15/issues/53)) |
 
 Shops and people who support the project are in the [README](README.md#supporters). Have an idea of your own? [CONTRIBUTING.md](CONTRIBUTING.md) says how to send it.

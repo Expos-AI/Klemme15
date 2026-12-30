@@ -248,9 +248,9 @@ public static class ReportWriter
     }
 
     private static readonly System.Text.RegularExpressions.Regex VinPattern =
-        new(@"\b[A-HJ-NPR-Z0-9]{17}\b|\b[A-HJ-NPR-Z]{2}[0-9]{5}\b", System.Text.RegularExpressions.RegexOptions.Compiled);
+        new(@"\b[A-HJ-NPR-Z0-9]{17}\b|\b[A-HJ-NPR-Z][A-HJ-NPR-Z0-9][0-9]{5}\b", System.Text.RegularExpressions.RegexOptions.Compiled);
 
-    /// <summary>Removes full VINs and BMW's 7-character short VIN ("PT12345") from text.</summary>
+    /// <summary>Removes full VINs and BMW's 7-character short VIN ("PT12345" or "A123456") from text.</summary>
     public static string Scrub(string text) => VinPattern.Replace(text, "[VIN removed]");
 
     private static void HtmlCheckControl(StringBuilder sb, VehicleScanResult scan, Func<string?, string> H)

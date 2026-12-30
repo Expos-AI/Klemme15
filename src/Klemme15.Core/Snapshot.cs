@@ -289,7 +289,7 @@ public static class SnapshotFile
     // ---------------------------------------------------------------- helpers
 
     private static readonly Regex VinPattern = new(@"\b[A-HJ-NPR-Z0-9]{17}\b", RegexOptions.Compiled);
-    private static readonly Regex ShortVinPattern = new(@"\b[A-HJ-NPR-Z]{2}[0-9]{5}\b", RegexOptions.Compiled);
+    private static readonly Regex ShortVinPattern = new(@"\b[A-HJ-NPR-Z][A-HJ-NPR-Z0-9][0-9]{5}\b", RegexOptions.Compiled);
 
     /// <summary>Removes the car's VIN (and anything shaped like one, and BMW's short VIN) from text.</summary>
     public static string Scrub(string text, string? vin)

@@ -2,6 +2,12 @@
 
 Every Klemme15 release, newest first. The downloads are on the [Releases page](https://github.com/Expos-AI/Klemme15/releases).
 
+## 0.99.93
+
+- 5 and 6 Series cars built before March 2007 (E60, E61, E63, E64): the quick test without BMW files is now confirmed on a real car, a 2004 E60 520i. It found the same 14 modules and the same faults as BMW's own files did in EDIABAS mode, and took 15 seconds instead of two and a half minutes. It also read the dash messages, which EDIABAS mode couldn't on that car. One background entry from the steering column module only shows in EDIABAS mode.
+- Privacy fix: the traffic log in a snapshot, or saved on the Log page, could still hold the last seven characters of the VIN when they are one letter and six digits. They are now removed, in reports and forum posts too. If you shared a traffic log before, check it and take it down if you mind.
+- Thanks to Denver ([daodevinc](https://github.com/daodevinc)) for running both tests ([#53](https://github.com/Expos-AI/Klemme15/issues/53)).
+
 ## 0.99.92
 
 - Privacy fix: the traffic log in a snapshot, or saved on the Log page, could still hold the VIN on E46-era cars, because the engine computer sends it in several short messages. All of it is now removed. If you shared a traffic log from one of these cars before, check it and take it down if you mind.

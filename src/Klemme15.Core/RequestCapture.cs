@@ -108,13 +108,34 @@ public static class Telegram
 
     /// <summary>
     /// Zeroes anything in the bytes that reads as a VIN: 17 ASCII letters and digits from the VIN alphabet (with at
-    /// least one of each), or BMW's short VIN (two letters, five digits). Returns how many were removed.
+    /// least one of each), or BMW's short VIN (two letters and five digits, or one letter and six digits). Also whatever
+    /// a module answers when it's asked for its VIN. Returns how many were removed.
     /// </summary>
     public static int RemoveVins(byte[] bytes)
     {
-        var removed = 0;
+        var removed = RemoveVinAnswers(bytes);
         removed += ZeroRuns(bytes, 17, run => run.Any(IsLetter) && run.Any(IsDigit));
-        removed += ZeroRuns(bytes, 7, run => IsLetter(run[0]) && IsLetter(run[1]) && run[2..].All(IsDigit));
+        removed += ZeroRuns(bytes, 7, run => IsLetter(run[0]) && (IsLetter(run[1]) || IsDigit(run[1])) && run[2..].All(IsDigit));
+        return removed;
+    }
+
+    /// <summary>
+    /// The answer to KWP2000 "read the VIN" (1A 90, answered 5A 90): the full or the short VIN. The checksum behind it can
+    /// look like one more letter or digit, so the length isn't relied on.
+    /// </summary>
+    private static int RemoveVinAnswers(byte[] bytes)
+    {
+        var removed = 0;
+        for (var i = 0; i + 9 <= bytes.Length; i++)
+        {
+            if (bytes[i] != 0x5A || bytes[i + 1] != 0x90) continue;
+            var rest = bytes.AsSpan(i + 2, Math.Min(18, bytes.Length - i - 2));
+            var length = rest.IndexOfAnyExcept(VinChars);
+            if (length < 0) length = rest.Length;
+            if (length < 7) continue;
+            rest[..length].Clear();
+            removed++;
+        }
         return removed;
     }
 
