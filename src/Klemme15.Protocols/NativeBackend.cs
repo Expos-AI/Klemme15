@@ -188,6 +188,18 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
         return _present;
     }, ct);
 
+    /// <summary>
+    /// The fitted modules for EDIABAS mode, which waits seconds on each absent one: whoever answers the broadcast, plus
+    /// whoever answers when asked by address. Fitted modules can ignore the broadcast: a 2006 E90's head unit, junction
+    /// box and seat module did. Null when the broadcast isn't supported on this car.
+    /// </summary>
+    public async Task<IReadOnlySet<byte>?> FindFittedAsync(IReadOnlyList<byte> addresses, CancellationToken ct = default)
+    {
+        if (await ProbePresentAsync(ct).ConfigureAwait(false) is not { } heard) return null;
+        var asked = await DiscoverAsync(addresses.Distinct().Where(a => !heard.Contains(a)).ToList(), ct: ct).ConfigureAwait(false);
+        return heard.Concat(asked.Select(m => m.Address)).ToHashSet();
+    }
+
     public Task<EcuIdentity?> IdentifyAsync(EcuDefinition ecu, CancellationToken ct = default) => OnBus(() =>
     {
         switch (ProtocolFor(ecu))
@@ -772,7 +784,9 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
         var basic = ParseIdent(data);
         var raw = new Dictionary<string, string>(basic.Raw)
         {
-            ["variantIndex"] = data[9].ToString("X2"),
+            // Two bytes: 06F0 is a CCC, 0900 the plain radio at the same address. All 14 modules of a 2004 E60 520i matched
+            // the version EDIABAS named this way (issue #53).
+            ["variantIndex"] = (data[8] << 8 | data[9]).ToString("X2"),
         };
         return new EcuIdentity
         {

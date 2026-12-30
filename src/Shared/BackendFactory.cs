@@ -117,14 +117,14 @@ public static class BackendFactory
                 ComPort = settings.Port ?? throw new DiagnosticException(CoreText.T("Choose the cable's port")),
                 Elm327 = settings.Elm327,
                 VinSgbds = engine?.Sgbd ?? [],
-                // One native broadcast first, so EDIABAS doesn't wait several seconds on each module the car doesn't have.
+                // Klemme15 asks which modules are fitted first, so EDIABAS doesn't wait several seconds on each module the car doesn't have.
                 // Not through an ELM327: Klemme15's own connection needs a K+DCAN cable.
                 PresenceProbe = mode == CableMode.DCan && !settings.Elm327 ? async ct =>
                 {
                     await using var native = new NativeBackend(new LoggingTransport(new SerialPortTransport(settings.Port!), log),
                         new NativeBackendOptions { Mode = CableMode.DCan, ProbeTimeout = TimeSpan.FromMilliseconds(300) });
                     await native.ConnectAsync(ct);
-                    return await native.ProbePresentAsync(ct);
+                    return await native.FindFittedAsync(vehicle.Modules.Select(m => m.Address).ToList(), ct);
                 } : null,
                 LiveFavorites = settings.LiveFavorites,
                 Log = log,

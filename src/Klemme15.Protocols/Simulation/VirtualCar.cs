@@ -104,6 +104,9 @@ public sealed class VirtualCar : ITransport
     /// <summary>Whether modules answer the functional (broadcast) address 0xDF.</summary>
     public bool AnswersFunctional { get; set; } = true;
 
+    /// <summary>Fitted modules that ignore the broadcast and only answer when asked by address.</summary>
+    public IReadOnlyCollection<byte> IgnoreFunctional { get; set; } = [];
+
     /// <summary>Idle speed of the simulated engine.</summary>
     public int IdleRpm { get; set; } = 750;
 
@@ -201,7 +204,7 @@ public sealed class VirtualCar : ITransport
         {
             // Functional request: every module answers in turn.
             var all = new List<byte>();
-            foreach (var e in _ecus.Values.OrderBy(e => e.Address))
+            foreach (var e in _ecus.Values.Where(e => !IgnoreFunctional.Contains(e.Address)).OrderBy(e => e.Address))
                 if (KwpService(e, frames[0].Data, canStyleObd: true) is { } r)
                     all.AddRange(KwpFrame.Build(frames[0].Source, e.Address, r));
             return all.Count > 0 ? all.ToArray() : null;

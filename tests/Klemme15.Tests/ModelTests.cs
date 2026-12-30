@@ -230,6 +230,25 @@ public class ModelTests
         }
     }
 
+    [Fact]
+    public async Task AModuleThatIgnoresTheBroadcastIsStillFoundForEdiabasMode()
+    {
+        // A 2006 E90's head unit, junction box and seat module did, so EDIABAS mode never asked them.
+        var model = Db.FindModel("E9x-325i")!;
+        var family = Db.FamilyOf(model)!;
+        var car = VirtualCar.ForModel(model, family.Modules);
+        car.AnswersFunctional = true;
+        byte[] quiet = [0x00, 0x63];
+        car.IgnoreFunctional = quiet;
+        await using var backend = new NativeBackend(car, new NativeBackendOptions { Mode = CableMode.DCan, ProbeTimeout = TimeSpan.FromMilliseconds(80) });
+        await backend.ConnectAsync();
+        Assert.DoesNotContain((byte)0x63, (await backend.ProbePresentAsync())!);
+        var fitted = await backend.FindFittedAsync(family.Modules.Select(m => m.Address).ToList());
+        Assert.Equal(car.Ecus.Select(e => e.Address).Order(), fitted!.Order());
+        car.AnswersFunctional = false;
+        Assert.Null(await backend.FindFittedAsync([0x63]));   // unknown: EDIABAS mode asks every module, as before
+    }
+
     [Theory]
     [MemberData(nameof(AllModels))]
     public async Task EveryModelHasAWorkingDemoCar(string modelId)

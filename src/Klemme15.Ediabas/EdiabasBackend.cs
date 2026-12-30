@@ -28,8 +28,8 @@ public sealed record EdiabasOptions
     public bool Elm327 { get; init; }
 
     /// <summary>
-    /// Asks the car, before EdiabasLib takes the cable, which module addresses are fitted (one broadcast, a second
-    /// or two). The quick test then asks only those modules: a module that isn't there costs EDIABAS about four
+    /// Asks the car, before EdiabasLib takes the cable, which module addresses are fitted (one broadcast, then
+    /// each silent address on its own, about ten seconds in all). The quick test then asks only those modules: a module that isn't there costs EDIABAS about four
     /// seconds of waiting, and a car has thirty of them. Null, or a failed probe, means every module is asked.
     /// </summary>
     public Func<CancellationToken, Task<IReadOnlySet<byte>?>>? PresenceProbe { get; init; }
@@ -137,9 +137,9 @@ public sealed class EdiabasBackend(EdiabasOptions options) : IDiagnosticBackend,
                 if (found is { Count: >= 4 })
                 {
                     _present = found;
-                    options.Log?.Note($"{found.Count} modules answered the broadcast ({string.Join(" ", found.Order().Select(a => a.ToString("X2")))}); EDIABAS will ask only those");
+                    options.Log?.Note($"{found.Count} modules answered ({string.Join(" ", found.Order().Select(a => a.ToString("X2")))}); EDIABAS will ask only those");
                 }
-                else options.Log?.Note("The broadcast didn't show which modules are fitted; EDIABAS will ask every module");
+                else options.Log?.Note("Couldn't tell which modules are fitted; EDIABAS will ask every module");
             }
             catch (OperationCanceledException) { throw; }
             catch (Exception e)

@@ -197,7 +197,7 @@ public static class OfficialLookup
 /// </summary>
 public sealed class UnifiedDbSource(string folder) : IOfficialFaultSource
 {
-    private sealed record Variant(Dictionary<int, OfficialEntry> Codes, HashSet<string> Engines, HashSet<string> Parts);
+    private sealed record Variant(Dictionary<int, OfficialEntry> Codes, HashSet<string> Engines, HashSet<string> Parts, HashSet<int> Indexes);
     private readonly Dictionary<string, Variant?> _cache = new(StringComparer.OrdinalIgnoreCase);
     private readonly object _lock = new();
 
@@ -214,7 +214,7 @@ public sealed class UnifiedDbSource(string folder) : IOfficialFaultSource
 
     private Dictionary<string, HashSet<int>>? _indexes;
 
-    /// <summary>Variant indexes from the database's ecu-index.json, kept with the download.</summary>
+    /// <summary>Variant indexes from the variant's own file and the database's ecu-index.json (missing from older downloads).</summary>
     public IReadOnlyCollection<int> IndexesOf(string variant)
     {
         lock (_lock)
@@ -244,7 +244,7 @@ public sealed class UnifiedDbSource(string folder) : IOfficialFaultSource
                 }
                 catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { }
             }
-            return (IReadOnlyCollection<int>?)_indexes.GetValueOrDefault(variant) ?? [];
+            return [.. (Load(variant)?.Indexes ?? []).Union(_indexes.GetValueOrDefault(variant) ?? [])];
         }
     }
 
@@ -312,7 +312,11 @@ public sealed class UnifiedDbSource(string folder) : IOfficialFaultSource
                     if (root.TryGetProperty("hardware_numbers", out var hw))
                         foreach (var h in hw.EnumerateArray())
                             if (OfficialLookup.PartDigits(Str(h, "hwnr")) is { } p) parts.Add(p);
-                    v = new Variant(codes, engines, parts);
+                    var indexes = new HashSet<int>();
+                    if (root.TryGetProperty("routes", out var routes) && routes.ValueKind == JsonValueKind.Array)
+                        foreach (var r in routes.EnumerateArray())
+                            if (OfficialLookup.TryParseCode(Str(r, "sgbd_index") ?? "", out var i)) indexes.Add(i);
+                    v = new Variant(codes, engines, parts, indexes);
                 }
             }
             catch (Exception) { v = null; }   // a damaged file must never break a scan

@@ -63,6 +63,40 @@ public class OfficialFaultTests
     }
 
     [Fact]
+    public void A_head_unit_gets_the_texts_of_its_own_kind()
+    {
+        // An owner's CCC got the text of a plain radio, which answers at the same address and numbers its faults differently.
+        var unit = Dsc with { Id = "E9x.CIC", Address = 0x63, Variants = ["radio", "ccc"] };
+        var s = new FakeSource();
+        s.Codes["radio"] = new() { [0xE1CF] = new("Text of the radio", null) };
+        s.Codes["ccc"] = new() { [0xE1CF] = new("Text of the CCC", null) };
+        s.Indexes["radio"] = [0x900];
+        s.Indexes["ccc"] = [0x6F0];
+        byte[] answer = [0x00, 0x00, 0x09, 0x12, 0x34, 0x56, 0x00, 0x13, 0x06, 0xF0, 0x00, 0x00, 0x20, 0x10, 0x06, 0x11, 0x00];
+        var m = OfficialLookup.Find([s], unit, Klemme15.Protocols.NativeBackend.ParseKwpIdent(answer), null, "E1CF")!;
+        Assert.Equal("CCC", m.Variant);
+        Assert.True(m.VariantConfirmed);
+        Assert.Empty(m.Alternatives);
+
+        s.Codes["ccc"].Clear();   // no text of its own: none, rather than the radio's
+        Assert.Null(OfficialLookup.Find([s], unit, Klemme15.Protocols.NativeBackend.ParseKwpIdent(answer), null, "E1CF"));
+    }
+
+    [Fact]
+    public void The_variant_index_is_read_from_the_variants_own_file()
+    {
+        var dir = Directory.CreateTempSubdirectory("k15-index").FullName;
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(dir, "variants"));
+            File.WriteAllText(Path.Combine(dir, "variants", "ccc.json"), """{"dtcs":[],"routes":[{"sgbd_index":"0x6F0"},{"sgbd_index":null}]}""");
+            Assert.Equal([0x6F0], new UnifiedDbSource(dir).IndexesOf("ccc"));   // no ecu-index.json in older downloads
+            Assert.Empty(new UnifiedDbSource(dir).IndexesOf("other"));
+        }
+        finally { Directory.Delete(dir, recursive: true); }
+    }
+
+    [Fact]
     public void Part_number_from_the_module_confirms_the_variant()
     {
         var m = OfficialLookup.Find([TwoDscs()], Dsc, new EcuIdentity { PartNumber = "6 789 012" }, null, "5E1A")!;
