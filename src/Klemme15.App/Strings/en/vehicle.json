@@ -7,6 +7,8 @@
   "vehicle.saveReport": "Save report",
   "vehicle.copyForum": "Copy for a forum post",
   "vehicle.copyForumTip": "A short summary with the VIN removed, ready to paste into E90Post, Reddit or Bimmerforums",
+  "vehicle.tellUs": "Tell us how it went",
+  "vehicle.tellUsTip": "Opens a form on GitHub in your browser with your model, the Klemme15 version and which modules answered already filled in, without the VIN. You see it all and send it yourself. It shows other owners what works on this car.",
   "vehicle.connectFirst": "Connect a car in the garage first.",
   "vehicle.beforeScan": "Run a quick test to ask every module for its faults.",
   "vehicle.details": "Details",

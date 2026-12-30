@@ -141,6 +141,39 @@ public class DocsTests
     }
 
     [Fact]
+    public void The_confirmed_cars_page_says_what_its_list_says()
+    {
+        var list = JsonDocument.Parse(Read(Path.Combine("docs", "confirmed", "cars.json"))).RootElement;
+        var html = Read(Path.Combine("docs", "confirmed", "index.html"));
+        var page = System.Net.WebUtility.HtmlDecode(html);
+        var cars = list.GetProperty("cars").EnumerateArray().ToList();
+        Assert.Equal(cars.Count, Regex.Matches(html, "<article class=\"car\">").Count);
+        foreach (var text in cars.SelectMany(c => new[] { c.GetProperty("car"), c.GetProperty("by"), c.GetProperty("link") }
+                     .Concat(c.GetProperty("confirmed").EnumerateArray()).Concat(c.GetProperty("waiting").EnumerateArray()))
+                     .Concat(list.GetProperty("wanted").EnumerateArray().Select(w => w.GetProperty("family"))))
+            Assert.True(page.Contains(text.GetString()!), $"docs/confirmed is out of date, run python3 scripts/build-confirmed-page.py: {text}");
+        // Every claim but the maintainer's own car points at the report behind it, and nobody's VIN is on the page.
+        Assert.All(cars.Where(c => c.GetProperty("by").GetString() != "Kindric Castro"), c => Assert.StartsWith("https://", c.GetProperty("link").GetString()));
+        Assert.DoesNotMatch(@"\b[A-HJ-NPR-Z0-9]{17}\b", page);
+        // A guided test the app calls confirmed is on a car in the list.
+        Assert.All(Klemme15.Core.GuidedTests.Confirmed, t => Assert.Contains(cars, c => c.GetProperty("car").GetString() == t.Car && c.GetProperty("engineComputer").GetString() == t.EngineComputer));
+        string[] words = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+        Assert.Contains($"lists {(cars.Count <= 12 ? words[cars.Count - 1] : cars.Count.ToString(System.Globalization.CultureInfo.InvariantCulture))} BMWs", Read("README.md"));
+        Assert.Contains("/confirmed/</loc>", Read(Path.Combine("docs", "sitemap.xml")));
+    }
+
+    [Fact]
+    public void The_report_form_has_the_boxes_the_app_fills_in()
+    {
+        // GitHub silently drops a value for a box that isn't there.
+        var form = Read(Path.Combine(".github", "ISSUE_TEMPLATE", "beta-report.yml"));
+        var url = Klemme15.Core.CarReport.Url(new() { Started = default, Backend = "", Ecus = [] }, "E46 330i", "1.0", "Mac", false, []);
+        var boxes = Regex.Matches(url, @"&([a-z]+)=").Select(m => m.Groups[1].Value).Where(b => b != "title").ToList();
+        Assert.Equal(["car", "version", "cable", "saw"], boxes);
+        Assert.All(boxes, b => Assert.Contains($"id: {b}\n", form.Replace("\r\n", "\n")));
+    }
+
+    [Fact]
     public void Every_link_between_the_websites_pages_leads_somewhere()
     {
         var pages = SiteLanguages.SelectMany(l => new[] { Site(l, "index.html"), Site(l, "e46-mac.html"), Site(l, "fault-codes", "index.html"), Site(l, "fault-codes", "e46.html") });

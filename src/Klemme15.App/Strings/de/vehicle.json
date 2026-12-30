@@ -7,6 +7,8 @@
   "vehicle.saveReport": "Bericht speichern",
   "vehicle.copyForum": "Für Forenbeitrag kopieren",
   "vehicle.copyForumTip": "Eine kurze Zusammenfassung ohne FIN, fertig zum Einfügen bei E90Post, Reddit oder Bimmerforums",
+  "vehicle.tellUs": "Sagen Sie uns, wie es lief",
+  "vehicle.tellUsTip": "Öffnet im Browser ein Formular auf GitHub, in dem Modell, Klemme15-Version und die antwortenden Steuergeräte schon eingetragen sind, ohne FIN. Sie sehen alles und schicken es selbst ab. So sehen andere Besitzer, was an diesem Auto funktioniert.",
   "vehicle.connectFirst": "Verbinden Sie zuerst in der Garage ein Auto.",
   "vehicle.beforeScan": "Starten Sie einen Kurztest, um alle Steuergeräte nach ihren Fehlern zu fragen.",
   "vehicle.details": "Details",

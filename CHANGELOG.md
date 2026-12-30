@@ -2,6 +2,12 @@
 
 Every Klemme15 release, newest first. The downloads are on the [Releases page](https://github.com/Expos-AI/Klemme15/releases).
 
+## 0.99.96
+
+- [Confirmed on real cars](https://expos-ai.github.io/Klemme15/confirmed/) is a new page that lists the BMWs owners have tested Klemme15 on, what works on each, what's still to be tried, and the report behind it. Seven cars so far. It also lists the families nobody has reported on yet.
+- **Tell us how it went**, under the result of a quick test, opens a test report on GitHub with your model, version and which modules answered already filled in. The form is shorter too. You see everything before you send it, and it never includes your VIN, fault codes or mileage.
+- Klemme15's name and logo now have [their own page](https://github.com/Expos-AI/Klemme15/blob/main/docs/NAME-AND-LOGO.md). You can still use, change and share the code under the GPL, but a changed version needs its own name and logo, so owners always know which download is the real one.
+
 ## 0.99.95
 
 - Video tutorials for nearly everything: 34 new ones make 101. Every guided test now has its own video, and so do the service functions people need most, such as the flat tyre monitor, the steering angle sensor, one-touch windows, the sunroof, bleeding the ABS unit and relearning the transfer case. There are also videos for a Bluetooth adapter, a cable over Wi-Fi, the E46, E39 and X5 E53, and the E36 beta. They're on the [tutorials page](https://expos-ai.github.io/Klemme15/learn/).

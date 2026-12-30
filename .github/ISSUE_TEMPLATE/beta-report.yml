@@ -1,25 +1,25 @@
 name: Test report
-description: You tried Klemme15 on your car. Tell us what you tried, what worked and what broke.
+description: You tried Klemme15 on your car. Tell us how it went, good or bad.
 title: "Test: "
 labels: ["beta"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for testing! The [tester guide](https://github.com/Expos-AI/Klemme15/blob/main/docs/BETA.md) lists what to try.
-        Attach the `.k15` snapshot (with the traffic log ticked) at the bottom: it shows us exactly what happened. The VIN is removed (skim the traffic log if that matters to you).
+        Thanks for testing! If you came here from **Tell us how it went** in the app, most of this is filled in. Check it, answer the one question and send it.
+        Everything here is public. Please don't add your VIN.
   - type: input
     id: car
     attributes:
       label: Car
-      description: Chassis, model, engine and year, e.g. "E46 330i M54 2003" or "E60 535d M57 2008".
+      description: Chassis, model, engine and year, e.g. "E46 330i M54 2003".
     validations:
       required: true
   - type: input
     id: cable
     attributes:
-      label: Cable and computer
-      description: Cable brand, what the Garage's "Check cable" said (FTDI or not, latency), operating system, and whether you used EDIABAS mode.
+      label: Computer and cable
+      description: Operating system, whether EDIABAS mode was on, and the brand of your cable.
     validations:
       required: true
   - type: input
@@ -29,36 +29,28 @@ body:
       description: Shown at the bottom of the left rail.
     validations:
       required: true
-  - type: checkboxes
-    id: tried
+  - type: textarea
+    id: saw
     attributes:
-      label: What you tried
+      label: What Klemme15 found
+      description: Which modules answered, and what tests said. The app fills this in.
+  - type: dropdown
+    id: right
+    attributes:
+      label: Does that match your car?
       options:
-        - label: Quick test
-        - label: Faults and their meanings
-        - label: Ghost Hunter on a drive
-        - label: Live data and Analyse
-        - label: Guided tests
-        - label: Battery drain finder
-        - label: Pulling the cable mid-test on purpose
-  - type: textarea
-    id: worked
-    attributes:
-      label: What worked well
-  - type: textarea
-    id: broke
-    attributes:
-      label: What broke or confused you
-      description: What you did, what you expected, what happened. Screenshots welcome.
+        - "Yes, as far as I can tell"
+        - "Partly, something is missing or wrong"
+        - "No, it didn't work"
     validations:
       required: true
   - type: textarea
-    id: drive
+    id: broke
     attributes:
-      label: Long drive (if you ran the Ghost Hunter)
-      description: How long, did the app stay responsive, did the laptop stay awake, how many captures.
+      label: Anything else
+      description: What worked, what was missing, wrong or confusing, and how you checked it (gauges, another tool, a shop's report). Screenshots welcome.
   - type: textarea
     id: files
     attributes:
       label: Snapshot and traffic log
-      description: Put the .k15 file(s) in a .zip (GitHub only accepts certain file types) and drag the zip here.
+      description: Only needed if something went wrong. On the Faults page press Share snapshot, tick Traffic log, put the .k15 file in a .zip and drag it here. The VIN is removed (skim the traffic log if that matters to you).

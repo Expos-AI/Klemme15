@@ -67,6 +67,8 @@ Dies ist eine einfache Zusammenfassung der Regeln, nach denen Klemme15 gebaut is
 
 BMW, ISTA, INPA, NCS Expert und EDIABAS sind Marken der BMW AG. Klemme15 ist ein unabhängiges Projekt. Es ist nicht mit der BMW AG verbunden und wird von ihr weder empfohlen noch unterstützt, und BMWs Namen erscheinen nur, um zu sagen, mit welchen Autos und Werkzeugen Klemme15 funktioniert.
 
+Der Name „Klemme15“ und das Logo gehören zu diesem Projekt. Die Lizenz erlaubt es, den Code zu ändern und weiterzugeben, aber eine geänderte Version braucht einen eigenen Namen und ein eigenes Logo ([Name und Logo, auf Englisch](../NAME-AND-LOGO.md)).
+
 ## Wie gut die Angaben sind
 
 Fehlerbedeutungen, Tipps, Anleitungen und Prüfketten stammen aus öffentlicher Recherche von Autobesitzern und Mechanikern, in eigenen Worten von Klemme15 geschrieben, mit Quellen, und jede sagt, wie sicher sie ist. Sie können für Ihr Auto falsch sein. Nehmen Sie sie als gut informierten Ausgangspunkt, prüfen Sie die Quellen und bestätigen Sie eine Diagnose, bevor Sie Teile kaufen. Testergebnisse sind Hinweise nach den Faustregeln von Klemme15, keine Garantie.

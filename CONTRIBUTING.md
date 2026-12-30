@@ -46,7 +46,7 @@ dotnet run --project src/Klemme15.Cli -- scan --demo
 
 For EDIABAS mode on Windows, run `scripts\get-ediabaslib.ps1` once (it downloads EdiabasLib into `external/ediabaslib`); the next build includes EDIABAS mode. On macOS and Linux, build `Klemme15.CrossPlatform.slnf` rather than `Klemme15.sln`, which includes the Windows-only EDIABAS project.
 
-You're free to keep and share a changed copy under the GPL-3.0. Please give it its own name, so nobody mistakes it for this project. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the code is laid out.
+You're free to keep and share a changed copy under the GPL-3.0. It needs its own name and logo, so nobody mistakes it for this project ([the name and the logo](docs/NAME-AND-LOGO.md)). [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the code is laid out.
 
 ### Where things are
 
