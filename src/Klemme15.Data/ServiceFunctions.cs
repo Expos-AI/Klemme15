@@ -249,7 +249,7 @@ public static class ServiceRunner
     }
 
     /// <summary>A made-up car state for the demo car that meets the function's requirements.</summary>
-    public static VehicleState DemoState(ServiceChecks checks) => new(12.6, checks.EngineRunning ? 760 : 0, 0, true);
+    public static VehicleState DemoState(ServiceChecks checks) => new(13.4, checks.EngineRunning ? 760 : 0, 0, true);
 
     /// <summary>Evaluates the measurable requirements. Unknown means the user has to confirm it by hand.</summary>
     public static IReadOnlyList<CheckResult> Evaluate(ServiceChecks checks, VehicleState s)
