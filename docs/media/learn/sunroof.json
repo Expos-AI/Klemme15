@@ -1,0 +1,38 @@
+{
+  "id": "sunroof",
+  "chapter": "Service functions",
+  "title": "Initialise the sunroof",
+  "summary": "When it stops partway or won't do one-touch.",
+  "note": "Demo car. Experimental, and a real car needs your own BMW files",
+  "seconds": 43.6,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "For a sunroof that stops partway or won't do one-touch, often after the battery was disconnected."
+    },
+    {
+      "at": 9.2,
+      "text": "On the Service page, search for sunroof and pick it. It's marked experimental, so the switch at the bottom left has to be on."
+    },
+    {
+      "at": 18.6,
+      "text": "It opens and closes by itself. Keep hands out of the opening."
+    },
+    {
+      "at": 24.1,
+      "text": "Press Check the car, then tick what's true."
+    },
+    {
+      "at": 28.2,
+      "text": "Press Run and leave the key and the cable alone until it's done."
+    },
+    {
+      "at": 34,
+      "text": "Wait about a minute until it has stopped before you switch the ignition off."
+    },
+    {
+      "at": 40.1,
+      "text": "Then try one-touch open and close."
+    }
+  ]
+}

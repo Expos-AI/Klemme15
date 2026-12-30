@@ -1,0 +1,34 @@
+{
+  "id": "vanos-test",
+  "chapter": "Testing before you buy parts",
+  "title": "Test the VANOS",
+  "summary": "Do the camshafts go where the engine asks?",
+  "note": "Demo car, made-up values",
+  "seconds": 39,
+  "steps": [
+    {
+      "at": 3.2,
+      "text": "VANOS turns the camshafts. This test compares where the engine wants them with where they are."
+    },
+    {
+      "at": 10,
+      "text": "Warm engine, idling, in P or neutral, handbrake on. Press Start."
+    },
+    {
+      "at": 15.1,
+      "text": "Blip the throttle a few times when it asks."
+    },
+    {
+      "at": 19.6,
+      "text": "The two lines should follow each other."
+    },
+    {
+      "at": 26.1,
+      "text": "A camshaft that lags or never gets there shows up here, often before there's a fault."
+    },
+    {
+      "at": 32.9,
+      "text": "On an E46 and other K-line cars this test needs your own BMW files."
+    }
+  ]
+}

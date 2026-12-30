@@ -1,0 +1,34 @@
+{
+  "id": "service-reset",
+  "chapter": "Service functions",
+  "title": "Reset a service reminder",
+  "summary": "Brake fluid, spark plugs, coolant or the vehicle check.",
+  "note": "Demo car. Experimental, and a real car needs your own BMW files",
+  "seconds": 38.2,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Do the work first, then reset the reminder."
+    },
+    {
+      "at": 6.5,
+      "text": "On the Service page, search for reminder and pick it. It's marked experimental, so the switch at the bottom left has to be on."
+    },
+    {
+      "at": 16,
+      "text": "Pick what you did. Engine oil, brake pads and the microfilter have their own reset on cars like the E90."
+    },
+    {
+      "at": 24.1,
+      "text": "Press Check the car, then tick what's true."
+    },
+    {
+      "at": 28.2,
+      "text": "Press Run and leave the key and the cable alone until it's done."
+    },
+    {
+      "at": 34,
+      "text": "The dash should show the full interval again."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "older-cars",
+  "chapter": "Finding out what's wrong",
+  "title": "Test an E46, E39 or X5 E53",
+  "summary": "What's different on cars that use the K-line.",
+  "note": "Demo car, made-up values",
+  "seconds": 45.6,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "The E46, E39, E53, E38 and the Z4 E85 and E86 use the K-line. Set the switch on the cable to K-line before you plug it in."
+    },
+    {
+      "at": 12.8,
+      "text": "Ignition on, engine off. Press Run quick test."
+    },
+    {
+      "at": 17,
+      "text": "Klemme15 reads each module's fault memory, without BMW files."
+    },
+    {
+      "at": 21.4,
+      "text": "Only the engine and gearbox answered? Then the switch isn't on K-line. Unplug the cable before you move it."
+    },
+    {
+      "at": 29.2,
+      "text": "Open Faults for what they mean."
+    },
+    {
+      "at": 32.7,
+      "text": "Live data works too. The engine computer can take about six seconds to wake up."
+    },
+    {
+      "at": 39.1,
+      "text": "Other modules' readings and most service functions need your own BMW files on these cars."
+    }
+  ]
+}

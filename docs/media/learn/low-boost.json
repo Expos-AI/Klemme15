@@ -1,0 +1,38 @@
+{
+  "id": "low-boost",
+  "chapter": "Testing before you buy parts",
+  "title": "Look into low boost",
+  "summary": "For the N54 and N55, before anyone quotes for turbos.",
+  "note": "Demo car, made-up values",
+  "seconds": 49.4,
+  "steps": [
+    {
+      "at": 3.2,
+      "text": "For an N54 or N55 that feels flat or stores a low-boost fault. You need a passenger to hold the computer."
+    },
+    {
+      "at": 11.6,
+      "text": "Warm engine, then engine off and ignition on, near a clear, dry road. Press Start."
+    },
+    {
+      "at": 18.1,
+      "text": "Other faults come first. With one of these stored, the engine can hold boost back on purpose."
+    },
+    {
+      "at": 25.2,
+      "text": "With the engine off, look at the turbo pipes and the thin vacuum hoses."
+    },
+    {
+      "at": 31.3,
+      "text": "Say what you hear when driving."
+    },
+    {
+      "at": 34.8,
+      "text": "One full pull from about 2,000 rpm, within the speed limit. The passenger watches the screen, not the driver."
+    },
+    {
+      "at": 42.6,
+      "text": "It says whether the boost got there, and what to check before anyone quotes for turbochargers."
+    }
+  ]
+}

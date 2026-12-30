@@ -1,0 +1,38 @@
+{
+  "id": "test-a-part",
+  "chapter": "Service functions",
+  "title": "Make a part run",
+  "summary": "The radiator fan, as an example.",
+  "note": "Demo car. Experimental, and a real car needs your own BMW files",
+  "seconds": 44.6,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "Before you buy a part, see if it runs. This one switches the radiator fan on for 10 seconds."
+    },
+    {
+      "at": 10.2,
+      "text": "On the Service page, search for fan and pick it. It's marked experimental, so the switch at the bottom left has to be on."
+    },
+    {
+      "at": 19.6,
+      "text": "Keep hands, tools and clothing away from the fan."
+    },
+    {
+      "at": 24.1,
+      "text": "Press Check the car, then tick what's true."
+    },
+    {
+      "at": 28.2,
+      "text": "Press Run and leave the key and the cable alone until it's done."
+    },
+    {
+      "at": 34,
+      "text": "Didn't run? Check its fuse, plug and wiring first."
+    },
+    {
+      "at": 38.5,
+      "text": "The fuel pump, water pump, throttle and others have a test like this too."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "warm-up",
+  "chapter": "Testing before you buy parts",
+  "title": "Check a thermostat",
+  "summary": "For an engine that runs cold.",
+  "note": "Demo car, made-up values",
+  "seconds": 33.8,
+  "steps": [
+    {
+      "at": 3.2,
+      "text": "For an engine that runs cold, a lukewarm heater or code P0128."
+    },
+    {
+      "at": 8.7,
+      "text": "Drive for at least 15 minutes, then leave the engine running and press Start."
+    },
+    {
+      "at": 14.8,
+      "text": "Say how long the engine has been running."
+    },
+    {
+      "at": 18.9,
+      "text": "Let it idle, then hold about 2,000 rpm when it asks. It takes about four minutes. Here it's sped up."
+    },
+    {
+      "at": 27,
+      "text": "An engine that only gets warm when it's revved usually has a thermostat that's stuck open."
+    }
+  ]
+}

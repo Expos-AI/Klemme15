@@ -1,0 +1,30 @@
+{
+  "id": "crankcase-vent",
+  "chapter": "Testing before you buy parts",
+  "title": "Check the crankcase vent valve",
+  "summary": "For blue smoke, oil use or a whistle.",
+  "note": "Demo car, made-up values",
+  "seconds": 34.8,
+  "steps": [
+    {
+      "at": 3.2,
+      "text": "For blue smoke, oil use or a whistle on an M52, M54, N51 or N52."
+    },
+    {
+      "at": 9.7,
+      "text": "Warm engine, idling, handbrake on. Keep hair and sleeves away from the belts and fans. Press Start."
+    },
+    {
+      "at": 16.8,
+      "text": "Loosen the oil filler cap and lift it slowly. Say what you feel."
+    },
+    {
+      "at": 22.6,
+      "text": "If you have a low-pressure gauge, it asks for the reading."
+    },
+    {
+      "at": 27.7,
+      "text": "The cap only gives a rough idea. Confirm it with a gauge before you buy the valve."
+    }
+  ]
+}

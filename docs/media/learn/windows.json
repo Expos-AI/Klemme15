@@ -1,0 +1,38 @@
+{
+  "id": "windows",
+  "chapter": "Service functions",
+  "title": "Get one-touch windows back",
+  "summary": "After the battery was disconnected.",
+  "note": "Demo car. Experimental, and a real car needs your own BMW files",
+  "seconds": 41,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "After the battery was disconnected or flat, the windows can forget one-touch."
+    },
+    {
+      "at": 7.9,
+      "text": "On the Service page, search for window and pick it. It's marked experimental, so the switch at the bottom left has to be on."
+    },
+    {
+      "at": 17.3,
+      "text": "Close all doors. The windows move by themselves, so keep hands and pets out of the way."
+    },
+    {
+      "at": 24.4,
+      "text": "Pick which windows."
+    },
+    {
+      "at": 26.9,
+      "text": "Press Check the car, then tick what's true."
+    },
+    {
+      "at": 31,
+      "text": "Press Run and leave the key and the cable alone until it's done."
+    },
+    {
+      "at": 36.8,
+      "text": "Try one-touch up and down on each window."
+    }
+  ]
+}

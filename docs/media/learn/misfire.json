@@ -1,0 +1,38 @@
+{
+  "id": "misfire",
+  "chapter": "Testing before you buy parts",
+  "title": "Track down a misfire",
+  "summary": "Coil, plug, injector, mixture or compression.",
+  "note": "Demo car, made-up values",
+  "seconds": 48,
+  "steps": [
+    {
+      "at": 3.2,
+      "text": "Run the quick test first, so you know which cylinders the misfire faults name. Then pick Misfire triage on the Tests page."
+    },
+    {
+      "at": 12,
+      "text": "Warm engine, idling, in P or neutral, handbrake on. Press Start."
+    },
+    {
+      "at": 17.1,
+      "text": "Is the engine light flashing? If it is, stop driving: that can ruin the catalytic converter."
+    },
+    {
+      "at": 23.9,
+      "text": "Say which cylinders the faults name."
+    },
+    {
+      "at": 27.4,
+      "text": "It asks what you've already swapped. Here the misfire moved with the coil."
+    },
+    {
+      "at": 33.2,
+      "text": "Then it checks the mixture. Let it idle, and hold 2,500 rpm when it asks."
+    },
+    {
+      "at": 39.6,
+      "text": "The verdict names the likely part. Not swapped anything yet? Answer Not yet, and it tells you what to try first."
+    }
+  ]
+}

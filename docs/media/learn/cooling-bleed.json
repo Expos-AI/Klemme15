@@ -1,0 +1,38 @@
+{
+  "id": "cooling-bleed",
+  "chapter": "Testing before you buy parts",
+  "title": "Bleed the cooling system",
+  "summary": "After new coolant, a pump or a thermostat.",
+  "note": "Demo car, made-up values",
+  "seconds": 47.7,
+  "steps": [
+    {
+      "at": 3.2,
+      "text": "After new coolant, a pump or a thermostat, the air has to come out. This is for engines with an electric water pump."
+    },
+    {
+      "at": 12.3,
+      "text": "Never open the cap on a hot engine. Fill the expansion tank to MAX."
+    },
+    {
+      "at": 18.4,
+      "text": "Connect a battery charger. Engine off, ignition on, heater on hottest, blower on lowest."
+    },
+    {
+      "at": 24.5,
+      "text": "Press Start."
+    },
+    {
+      "at": 26.7,
+      "text": "Hold the accelerator to the floor when it asks. The car then runs the pump by itself."
+    },
+    {
+      "at": 33.8,
+      "text": "It takes about 12 minutes. Leave the ignition on. Here it's sped up a lot."
+    },
+    {
+      "at": 40.3,
+      "text": "Klemme15 tells you if the cycle ran. Let the engine cool, check the level and top it up."
+    }
+  ]
+}

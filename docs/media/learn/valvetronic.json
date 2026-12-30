@@ -1,0 +1,38 @@
+{
+  "id": "valvetronic",
+  "chapter": "Service functions",
+  "title": "Learn the Valvetronic end stops",
+  "summary": "After a new motor, sensor or engine computer.",
+  "note": "Demo car. Experimental on a real one",
+  "seconds": 47.2,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "After a new Valvetronic motor, sensor or engine computer, the engine has to find the end stops again."
+    },
+    {
+      "at": 9.8,
+      "text": "On the Service page, search for Valvetronic and pick it. It's marked experimental, so the switch at the bottom left has to be on."
+    },
+    {
+      "at": 19.3,
+      "text": "Engine off, ignition on. You may hear the motor buzz at the front of the engine."
+    },
+    {
+      "at": 26,
+      "text": "Press Check the car, then tick what's true."
+    },
+    {
+      "at": 30.2,
+      "text": "Press Run and leave the key and the cable alone until it's done."
+    },
+    {
+      "at": 36,
+      "text": "Clear the engine's faults, start it and check that it idles smoothly."
+    },
+    {
+      "at": 41.4,
+      "text": "On most N52 engines this works without BMW files. Other engines need them."
+    }
+  ]
+}

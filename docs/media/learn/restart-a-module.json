@@ -1,0 +1,38 @@
+{
+  "id": "restart-a-module",
+  "chapter": "Service functions",
+  "title": "Restart a frozen module",
+  "summary": "The iDrive screen, as an example.",
+  "note": "Demo car. Experimental, and a real car needs your own BMW files",
+  "seconds": 45.9,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "A black or stuck iDrive screen can often be restarted over the cable, without disconnecting the battery."
+    },
+    {
+      "at": 9.5,
+      "text": "On the Service page, search for restart and pick it. It's marked experimental, so the switch at the bottom left has to be on."
+    },
+    {
+      "at": 18.9,
+      "text": "The screen goes dark for a few seconds. Leave the ignition on."
+    },
+    {
+      "at": 24.4,
+      "text": "Press Check the car, then tick what's true."
+    },
+    {
+      "at": 28.5,
+      "text": "Press Run and leave the key and the cable alone until it's done."
+    },
+    {
+      "at": 34.3,
+      "text": "Give it up to a minute. If it stays dead, check its power and its faults."
+    },
+    {
+      "at": 41.1,
+      "text": "The other modules on the list restart the same way."
+    }
+  ]
+}

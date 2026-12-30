@@ -1,0 +1,42 @@
+{
+  "id": "steering-lock",
+  "chapter": "Service functions",
+  "title": "Clear the steering lock counters",
+  "summary": "For the red steering wheel on an early E90.",
+  "note": "Demo car. Experimental, and a real car needs your own BMW files",
+  "seconds": 54,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "A red steering wheel on an early E90 with a key slot can come from the steering lock's fault counters."
+    },
+    {
+      "at": 10.5,
+      "text": "On the Service page, search for steering lock and pick it. It's marked experimental, so the switch at the bottom left has to be on."
+    },
+    {
+      "at": 20.3,
+      "text": "Charge the battery first. A weak battery is the most common reason the lock doesn't open."
+    },
+    {
+      "at": 27,
+      "text": "This only clears counters. It never touches keys or the immobiliser, and it doesn't repair the lock."
+    },
+    {
+      "at": 34.1,
+      "text": "Press Check the car, then tick what's true."
+    },
+    {
+      "at": 38.3,
+      "text": "Press Run and leave the key and the cable alone until it's done."
+    },
+    {
+      "at": 44.1,
+      "text": "Ignition off, wait a minute, then try to start."
+    },
+    {
+      "at": 48.6,
+      "text": "If the red steering wheel comes back soon, the lock needs replacing."
+    }
+  ]
+}

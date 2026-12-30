@@ -1,0 +1,38 @@
+{
+  "id": "injector-code",
+  "chapter": "Service functions",
+  "title": "Enter a new injector's code",
+  "summary": "For diesels, after replacing an injector.",
+  "note": "Demo car. Experimental, and a real car needs your own BMW files",
+  "seconds": 42.9,
+  "steps": [
+    {
+      "at": 2.4,
+      "text": "A new diesel injector has a code printed on it. The engine computer needs it to dose that injector correctly."
+    },
+    {
+      "at": 10.5,
+      "text": "On the Service page, search for injector and pick it. It's marked experimental, so the switch at the bottom left has to be on."
+    },
+    {
+      "at": 19.9,
+      "text": "Pick the cylinder."
+    },
+    {
+      "at": 22.4,
+      "text": "Type the code exactly as it's printed. This one is made up."
+    },
+    {
+      "at": 27.9,
+      "text": "Press Check the car, then tick what's true."
+    },
+    {
+      "at": 32,
+      "text": "Press Run and leave the key and the cable alone until it's done."
+    },
+    {
+      "at": 37.8,
+      "text": "Check that the code shown for that cylinder matches the injector."
+    }
+  ]
+}

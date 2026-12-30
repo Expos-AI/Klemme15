@@ -1,0 +1,38 @@
+{
+  "id": "fuel-trims",
+  "chapter": "Testing before you buy parts",
+  "title": "Find out why it runs lean or rich",
+  "summary": "The fuel trim test, at idle and at 2,500 rpm.",
+  "note": "Demo car, made-up values",
+  "seconds": 44.4,
+  "steps": [
+    {
+      "at": 3.2,
+      "text": "A lean or rich code doesn't name a part. This test narrows it down. Pick Fuel trim test on the Tests page."
+    },
+    {
+      "at": 12,
+      "text": "Warm engine, idling outside, in P or neutral, handbrake on."
+    },
+    {
+      "at": 16.8,
+      "text": "Press Start."
+    },
+    {
+      "at": 18.9,
+      "text": "Leave the pedal alone first, then hold 2,500 rpm when it asks. This part is sped up."
+    },
+    {
+      "at": 26.1,
+      "text": "The verdict compares the two. Lean at idle but fine at 2,500 rpm usually means a vacuum leak."
+    },
+    {
+      "at": 33.5,
+      "text": "Lean at both points more to fuel delivery or the air mass meter."
+    },
+    {
+      "at": 39.3,
+      "text": "Run it again after the repair to see if it helped."
+    }
+  ]
+}

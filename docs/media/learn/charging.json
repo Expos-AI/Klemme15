@@ -1,0 +1,34 @@
+{
+  "id": "charging",
+  "chapter": "Testing before you buy parts",
+  "title": "Check the battery and alternator",
+  "summary": "Resting, charging, and with everything switched on.",
+  "note": "Demo car, made-up values",
+  "seconds": 40.6,
+  "steps": [
+    {
+      "at": 3.2,
+      "text": "A weak battery sets faults all over the car. This check tells a tired battery from a bad alternator."
+    },
+    {
+      "at": 11,
+      "text": "Engine off, ignition on. Pick Charging system check and press Start."
+    },
+    {
+      "at": 16.1,
+      "text": "It measures the battery at rest, then asks you to start the engine."
+    },
+    {
+      "at": 21.9,
+      "text": "Then switch on the headlights, the blower and the rear window heater, and hold about 2,000 rpm."
+    },
+    {
+      "at": 29,
+      "text": "A healthy system holds about 13.8 to 14.8 volts with everything on."
+    },
+    {
+      "at": 34.5,
+      "text": "If it doesn't, check the belt and the wiring before you buy an alternator."
+    }
+  ]
+}
