@@ -8,6 +8,12 @@ if [ ! -d "$DIR/.git" ]; then
   git init -q "$DIR"
   git -C "$DIR" remote add origin https://github.com/uholeschak/ediabaslib.git
 fi
-git -C "$DIR" fetch -q --depth 1 origin "$COMMIT"
+# GitHub sometimes refuses one request, so try a few times before giving up.
+try=1
+until git -C "$DIR" fetch -q --depth 1 origin "$COMMIT"; do
+  [ "$try" -lt 4 ] || { echo "EdiabasLib could not be downloaded after $try tries"; exit 1; }
+  sleep $((try * 10))
+  try=$((try + 1))
+done
 git -C "$DIR" checkout -q FETCH_HEAD
 echo "EdiabasLib ready at $DIR ($COMMIT)"
