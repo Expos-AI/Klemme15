@@ -1,0 +1,47 @@
+# The vertical video about the tutorials (tools/Klemme15.Reel/tutorials-video). Lives on its own branch.
+name: tutorials-video
+on:
+  push:
+    branches: [video/tutorials]
+permissions:
+  contents: read
+concurrency:
+  group: tutorials-video
+  cancel-in-progress: true
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          python3 -m venv "$RUNNER_TEMP/env"
+          "$RUNNER_TEMP/env/bin/pip" -q install numpy scipy pillow playwright
+      - name: Make it
+        working-directory: tools/Klemme15.Reel/tutorials-video
+        run: |
+          set -euo pipefail
+          py="$RUNNER_TEMP/env/bin/python"; work="$RUNNER_TEMP/work"; out="$RUNNER_TEMP/out"; mkdir -p "$work" "$out"
+          docs="$GITHUB_WORKSPACE/docs"
+          $py page.py "$docs" "$work/page"
+          $py sound.py "$work/page/page.json" "$work" & sound=$!
+          $py video.py "$docs" "$work/page" "$work/silent.mp4"
+          wait $sound
+          cp "$work/page/page.json" "$out/"
+          cut() { ffmpeg -y -v error -i "$work/silent.mp4" "${@:2}" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart "$out/$1"; }
+          cut tutorials-music-and-effects.mp4 -i "$work/music.wav" -i "$work/effects.wav" -filter_complex "[1:a][2:a]amix=inputs=2:normalize=0,loudnorm=I=-19:TP=-2:LRA=9,aresample=48000[a]"
+          cut tutorials-effects-only.mp4 -i "$work/effects.wav" -filter_complex "[1:a]alimiter=limit=0.8,aresample=48000[a]"
+          ffmpeg -y -v error -i "$work/silent.mp4" -vf "fps=1/1.25,scale=270:-2,tile=10x4" -frames:v 1 -q:v 3 "$out/sheet.jpg"
+          ffmpeg -y -v error -i "$work/music.wav" -i "$work/effects.wav" -filter_complex "[0:a]showspectrumpic=s=1400x360:legend=0[m];[1:a]showspectrumpic=s=1400x360:legend=0[e];[m][e]vstack" "$out/sound.png"
+          ffmpeg -i "$out/tutorials-music-and-effects.mp4" -af ebur128 -f null - 2>&1 | tail -12
+          ls -la "$out"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: video
+          path: ${{ runner.temp }}/out
+          retention-days: 14

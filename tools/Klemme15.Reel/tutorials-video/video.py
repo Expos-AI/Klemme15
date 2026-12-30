@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+# Klemme15: open-source BMW diagnostics
+# Copyright (C) 2026 Kindric Castro
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""
+The tutorials video, 1080 x 1920, in the look of the earlier ones: dark canvas, app in a thin frame, nothing written in the
+bottom fifth, where TikTok's captions go. video.py <docs folder> <page folder> <out.mp4>
+"""
+import glob
+import json
+import os
+import subprocess
+import sys
+
+from PIL import Image, ImageDraw, ImageFont
+
+from plan import BAR, DEMO, END, FPS, HOOK, JOBS, JOBS_CLIPS, LENGTH, PAGE, TESTS, TESTS_CLIPS
+
+docs, pagedir, out = sys.argv[1:4]
+learn = os.path.join(docs, "media", "learn")
+root = os.path.dirname(os.path.abspath(docs))
+FONTS = os.path.join(root, "src", "Klemme15.App", "Assets", "Fonts")
+W, H, X = 1080, 1920, 60
+BG, CARD, LINE = (18, 26, 35), (24, 36, 48), (45, 62, 78)
+WHITE, INK, MUTED, BLUE = (255, 255, 255), (220, 227, 234), (135, 150, 165), (140, 203, 234)
+TOP = 392                                     # where the framed picture starts
+logo = Image.open(os.path.join(root, "src", "Klemme15.App", "Assets", "Logo", "klemme15-256.png")).convert("RGBA")
+
+
+def font(size, bold=700, wide=False):
+    return ImageFont.truetype(os.path.join(FONTS, {700: "BarlowSemiCondensed_700Bold.ttf", 600: "BarlowSemiCondensed_600SemiBold.ttf",
+                                                   500: "Barlow_500Medium.ttf"}[bold]), size)
+
+
+def ease(x):
+    x = max(0.0, min(1.0, x))
+    return 1 - (1 - x) ** 3
+
+
+def text(canvas, xy, words, fnt, colour, k=1.0, rise=34):
+    """Words that slide up into place as k goes from 0 to 1."""
+    if k <= 0:
+        return
+    k = ease(k)
+    box = fnt.getbbox(words)
+    mask = Image.new("L", (int(box[2]) + 8, int(box[3]) + 12), 0)
+    ImageDraw.Draw(mask).text((0, 0), words, font=fnt, fill=int(255 * k))
+    canvas.paste(Image.new("RGB", mask.size, colour), (int(xy[0]), int(xy[1] + (1 - k) * rise)), mask)
+
+
+def brand(canvas, k=1.0, y=176):
+    small = logo.resize((58, 58), Image.LANCZOS)
+    if k > 0:
+        small.putalpha(small.getchannel("A").point(lambda a: int(a * ease(k))))
+        canvas.paste(small, (X, y), small)
+        text(canvas, (X + 76, y + 4), "Klemme15", font(42, 600), INK, k, 0)
+
+
+def framed(canvas, picture, x, y, border=LINE):
+    canvas.paste(picture, (int(x), int(y)))
+    ImageDraw.Draw(canvas).rectangle((int(x) - 2, int(y) - 2, int(x) + picture.width + 1, int(y) + picture.height + 1), outline=border, width=2)
+
+
+def cursor(canvas, x, y, ring=None):
+    d = ImageDraw.Draw(canvas)
+    if ring is not None and ring < 1:
+        r = 16 + 52 * ring
+        c = tuple(int(a + (b - a) * ring) for a, b in zip((60, 140, 180), BG))
+        d.ellipse((x - r, y - r, x + r, y + r), outline=c, width=6)
+    shape = [(0, 0), (0, 34), (9, 26), (15, 40), (21, 37), (15, 24), (27, 24)]
+    s = 4
+    img = Image.new("RGBA", (34 * s, 46 * s), (0, 0, 0, 0))
+    ImageDraw.Draw(img).polygon([(a * s + 3 * s, b * s + 3 * s) for a, b in shape], fill=(255, 255, 255, 255), outline=(0, 0, 0, 255), width=2 * s)
+    img = img.resize((61, 83), Image.LANCZOS)
+    canvas.paste(img, (int(x - 5), int(y - 5)), img)
+
+
+class Clip:
+    """A stretch of one tutorial, cut to the part of the app that matters."""
+
+    def __init__(self, lesson, step, seconds, crop, speed=1.6, size=(960, 1060)):
+        with open(os.path.join(learn, lesson + ".json"), encoding="utf-8") as fh:
+            self.info = json.load(fh)
+        at = self.info["steps"][step]["at"] - 0.6
+        at = max(0, min(at, self.info["seconds"] - seconds * speed - 0.2))
+        x, y, w, h = crop
+        self.size = size
+        self.pipe = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{at:.2f}", "-i", os.path.join(learn, lesson + ".mp4"), "-vf",
+                                      f"crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},setpts=PTS/{speed},fps={FPS},scale={size[0]}:{size[1]}:flags=lanczos",
+                                      "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        self.frame = None
+
+    def next(self):
+        raw = self.pipe.stdout.read(self.size[0] * self.size[1] * 3)
+        if len(raw) == self.size[0] * self.size[1] * 3:
+            self.frame = Image.frombytes("RGB", self.size, raw)
+        return self.frame
+
+    def close(self):
+        self.pipe.stdout.close()
+        self.pipe.wait()
+
+
+# The right-hand side of the app, where a test's graphs and a function's card are; other crops for lessons that zoom in.
+PANE = (0.505, 0.03, 0.4757, 0.9336)
+CROPS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "crops.json"), encoding="utf-8"))
+
+posters = sorted(glob.glob(os.path.join(learn, "*.jpg")))
+total = len(posters)
+tw, th, gap = 312, 176, 12
+wall = Image.new("RGB", (960, (total + 2) // 3 * (th + gap)), BG)
+for i, p in enumerate(posters):
+    pic = Image.open(p).convert("RGB").resize((tw, th), Image.LANCZOS)
+    wall.paste(pic, (i % 3 * (tw + gap), i // 3 * (th + gap)))
+with open(os.path.join(pagedir, "page.json"), encoding="utf-8") as fh:
+    page = json.load(fh)
+
+
+def hook(canvas, f, s):
+    brand(canvas, s / 0.3)
+    k = 1 - (1 - min(1, max(0, s - 0.35) / 1.7)) ** 3
+    n = max(1, round(total * k))
+    big = font(330)
+    text(canvas, (X - 10, 220), str(n), big, WHITE, s / 0.35)
+    after = X + big.getlength(str(total)) + 26
+    text(canvas, (after, 352), "free BMW", font(92), BLUE, (s - 0.15) / 0.4)
+    text(canvas, (after, 446), "tutorials", font(92), BLUE, (s - 0.3) / 0.4)
+    y = int(s * 150 + 120 * ease(s / 1.5))
+    h = 850
+    k = ease((s - 0.1) / 0.6)
+    canvas.paste(Image.blend(Image.new("RGB", (960, h), BG), wall.crop((0, y, 960, y + h)), k * 0.92), (X, 640))
+
+
+def heading(canvas, words, sub, s, sub_colour=MUTED):
+    brand(canvas, 1, 150)
+    text(canvas, (X, 222), words, font(74 if len(words) < 30 else 66), WHITE, s / 0.3)
+    if sub:
+        text(canvas, (X, 318), sub, font(40, 500), sub_colour, (s - 0.12) / 0.3)
+
+
+def search(canvas, f, s):
+    typed = next((e["f"] for e in page["events"] if e["t"] == "key"), 0)
+    opened = [e["f"] for e in page["events"] if e["t"] == "click"]
+    line = "Search your problem" if f < opened[1] else "Every step is written down" if f < opened[2] else "Click a step to jump to it"
+    since = f - (0 if f < opened[1] else opened[1] if f < opened[2] else opened[2])
+    heading(canvas, line, "expos-ai.github.io/Klemme15/learn", 9, BLUE)
+    if since < 9:
+        ImageDraw.Draw(canvas).rectangle((X, 222, W, 316), fill=BG)
+        text(canvas, (X, 222), line, font(74), WHITE, since / 9)
+    shot = Image.open(os.path.join(pagedir, f"{min(f, page['frames'] - 1):04d}.jpg")).convert("RGB")
+    rise = int((1 - ease(s / 0.35)) * 120)
+    framed(canvas, shot, X, TOP + rise)
+    at, ring = None, None
+    for e in page["events"]:
+        if "x" not in e:
+            continue
+        travel = 14
+        begin = e["f"] - (travel if e["t"] == "click" and (at is None or abs(at[0] - e["x"]) + abs(at[1] - e["y"]) > 4) else 0)
+        if f >= begin:
+            k = ease((f - begin) / travel)
+            old = at or (e["x"] + 220, e["y"] + 260)
+            at = (old[0] + (e["x"] - old[0]) * k, old[1] + (e["y"] - old[1]) * k)
+            if e["t"] == "click" and 0 <= f - e["f"] < 16:
+                ring = (f - e["f"]) / 16
+    if at:
+        cursor(canvas, X + at[0], TOP + rise + at[1], ring)
+
+
+state = {}
+
+
+def montage(clips, title, note):
+    def play(canvas, f, s):
+        i = min(len(clips) - 1, int(s / BAR))
+        if state.get("clip") != (title, i):
+            if "open" in state:
+                state["open"].close()
+            lesson, step, _ = clips[i]
+            state["old"] = state.get("last")
+            state["open"] = Clip(lesson, step, BAR, CROPS.get(lesson, PANE))
+            state["clip"] = (title, i)
+        here = s - i * BAR
+        pic = state["open"].next()
+        state["last"] = pic
+        brand(canvas, 1, 150)
+        text(canvas, (X, 222), title, font(74), WHITE, s / 0.3)
+        k = ease(here / 0.32)
+        if i and k < 1 and state.get("old"):
+            canvas.paste(state["old"], (int(X - k * 1040), TOP + 76))
+        framed(canvas, pic, X + (1 - k) * 1040, TOP + 76)
+        text(canvas, (X + 24, TOP - 58), clips[i][2], font(56, 600), BLUE, (here + 0.02) / 0.25)
+        ImageDraw.Draw(canvas).rectangle((X, TOP - 50, X + 6, TOP + 14), fill=BLUE)
+        for n in range(len(clips)):           # which one of the four this is
+            x0 = X + n * 243
+            d = ImageDraw.Draw(canvas)
+            d.rectangle((x0, TOP + 44, x0 + 231, TOP + 49), fill=LINE)
+            if n <= i:
+                d.rectangle((x0, TOP + 44, x0 + 231 * (1 if n < i else min(1, here / BAR)), TOP + 49), fill=BLUE)
+        text(canvas, (X, TOP + 76 + 1060 + 14), note, font(30, 500), MUTED, 1)
+    return play
+
+
+def demo(canvas, f, s):
+    if state.get("clip") != "demo":
+        if "open" in state:
+            state["open"].close()
+        state["open"] = Clip("demo-car", 1, END - DEMO, CROPS["demo-car"], 2.6, (960, 720))
+        state["clip"] = "demo"
+    heading(canvas, "No car? Practice on the demo car", None, s)
+    text(canvas, (X, 318), "Same buttons, nothing sent to a real car", font(40, 500), BLUE, (s - 0.12) / 0.3)
+    framed(canvas, state["open"].next(), X, TOP + (1 - ease(s / 0.35)) * 120)
+
+
+def end(canvas, f, s):
+    brand(canvas, s / 0.3, 380)
+    text(canvas, (X, 480), "Get it free", font(150), WHITE, (s - 0.1) / 0.35)
+    text(canvas, (X, 668), "expos-ai.github.io/Klemme15", font(62, 600), BLUE, (s - 0.35) / 0.35)
+    text(canvas, (X, 772), f"The app and all {total} tutorials. Link in my bio.", font(42, 500), INK, (s - 0.6) / 0.35)
+    text(canvas, (X, 836), "Windows, Mac and Linux, with a K+DCAN cable", font(38, 500), MUTED, (s - 0.8) / 0.35)
+    k = (s - 2.4) / 0.35
+    if k > 0:
+        ImageDraw.Draw(canvas).rectangle((X, 1010, X + 6, 1010 + int(160 * ease(k))), fill=BLUE)
+        text(canvas, (X + 32, 1004), "What should I make", font(66), WHITE, k)
+        text(canvas, (X + 32, 1086), "a video about next?", font(66), WHITE, k - 0.2)
+
+
+scenes = [(HOOK, hook), (PAGE, search), (TESTS, montage(TESTS_CLIPS, "One for every guided test", "Demo car shown, sped up")),
+          (JOBS, montage(JOBS_CLIPS, "And the jobs people need most", "Demo car shown. Some are experimental or need your own BMW files.")), (DEMO, demo), (END, end)]
+encoder = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                            "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
+for frame in range(int(LENGTH * FPS)):
+    now = frame / FPS
+    begin, draw = [x for x in scenes if now >= x[0] - 1e-6][-1]
+    canvas = Image.new("RGB", (W, H), BG)
+    f = frame - round(begin * FPS)
+    draw(canvas, f, f / FPS)
+    encoder.stdin.write(canvas.tobytes())
+encoder.stdin.close()
+if encoder.wait():
+    sys.exit("ffmpeg failed")
+print(f"{int(LENGTH * FPS)} frames, {total} tutorials")

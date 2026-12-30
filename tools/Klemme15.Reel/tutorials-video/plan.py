@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+# Klemme15: open-source BMW diagnostics
+# Copyright (C) 2026 Kindric Castro
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""When everything happens in the tutorials video. 96 beats a minute: a beat is 0.625 s, a bar 2.5 s, and every cut is on a bar."""
+FPS = 30
+BAR = 2.5
+LENGTH = 47.5
+HOOK, PAGE, TESTS, JOBS, DEMO, END = 0.0, 5.0, 15.0, 25.0, 35.0, 40.0
+
+# (lesson, seconds into its last steps, label on screen): from which step to start, then how fast to play it.
+TESTS_CLIPS = [("chain", 4, "Vacuum leaks"), ("vanos-test", -2, "VANOS"), ("low-boost", -1, "Low boost"), ("water-pump-health", -2, "The electric water pump")]
+JOBS_CLIPS = [("service-run", 3, "Register a new battery"), ("steering-angle", -3, "Calibrate the steering angle"),
+              ("windows", -2, "Get one-touch windows back"), ("transfer-case", -3, "Relearn the transfer case")]
+MISFIRE = "misfire"
