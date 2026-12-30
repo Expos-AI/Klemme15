@@ -41,6 +41,9 @@ public interface ITransport : IDisposable
     int Read(Span<byte> buffer, TimeSpan timeout);
 
     void DiscardInput();
+
+    /// <summary>A remark for the traffic log, for what no byte shows (a wake-up held on the line).</summary>
+    void Note(string text) { }
 }
 
 /// <summary>Records every byte through a transport into the session's <see cref="TrafficLog"/>.</summary>
@@ -57,6 +60,7 @@ public sealed class LoggingTransport(ITransport inner, TrafficLog log) : ITransp
     public void SetDtr(bool on) => inner.SetDtr(on);
     public void SetRts(bool on) => inner.SetRts(on);
     public void DiscardInput() => inner.DiscardInput();
+    public void Note(string text) => log.Note(text);
     public void Dispose() => inner.Dispose();
 
     public void Write(ReadOnlySpan<byte> data)

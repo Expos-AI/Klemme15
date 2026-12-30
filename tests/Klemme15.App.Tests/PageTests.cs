@@ -23,6 +23,36 @@ public class PageTests : AppTest
     // ---------------------------------------------------------------- settings
 
     [Fact]
+    public Task OnAnE46TheEngineIsAskedBeforeTheBatteryIsRead() => OnUi(async () =>
+    {
+        // The battery comes over OBD-II, whose slow wake-up used to be cut off halfway before every quick test (issue #52).
+        var main = Main();
+        main.Garage.SelectModel("E46-330i");
+        main.Garage.OpenDemoCommand.Execute(null);
+        await Until(() => main.Session.IsConnected && main.Session.BusyWith is null, "the demo car");
+        main.Vehicle.RunCommand.Execute(null);
+        await Until(() => main.Vehicle.HasScan && !main.Vehicle.IsScanning && main.Session.BusyWith is null, "the quick test");
+        Assert.NotNull(main.Session.LastScan!.BatteryVoltage);
+        var log = main.Session.Log.Export();
+        Assert.InRange(log.IndexOf("TX 12 04 00 16", StringComparison.Ordinal), 0, log.IndexOf("Line 10400", StringComparison.Ordinal));
+    });
+
+    [Fact]
+    public void TheMainFolderOfABmwProgramLeadsToItsEcuFolder()
+    {
+        var root = Directory.CreateTempSubdirectory("k15-ecu").FullName;
+        try
+        {
+            var ecu = Directory.CreateDirectory(Path.Combine(root, "EDIABAS", "Ecu")).FullName;
+            Assert.Equal(root, EdiabasLocator.EcuFolderIn(root));   // nothing in it yet
+            File.WriteAllText(Path.Combine(ecu, "D_MOTOR.prg"), "");
+            Assert.Equal(ecu, EdiabasLocator.EcuFolderIn(root));
+            Assert.Equal(ecu, EdiabasLocator.EcuFolderIn(ecu));
+        }
+        finally { Directory.Delete(root, recursive: true); }
+    }
+
+    [Fact]
     public void SettingsSurviveADamagedFile()
     {
         var settings = new AppSettings { Theme = "Light" };

@@ -42,7 +42,7 @@ public static class OfficialSetup
     /// <param name="ecuFolder">The user's EDIABAS Ecu folder; null to auto-detect ISTA/INPA/EDIABAS installs.</param>
     public static OfficialStatus Apply(VehicleDatabase db, string? ecuFolder = null, bool autoDetect = true)
     {
-        var folder = ecuFolder ?? (autoDetect ? EdiabasLocator.Find()?.Path : null);
+        var folder = ecuFolder is not null ? EdiabasLocator.EcuFolderIn(ecuFolder) : (autoDetect ? EdiabasLocator.Find()?.Path : null);
         var files = folder is not null && Directory.Exists(folder) ? new SgbdFolderSource(folder) : null;
         if (files is { VariantCount: 0 }) files = null;
 

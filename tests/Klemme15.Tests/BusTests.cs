@@ -321,6 +321,26 @@ public class BusTests
         Assert.Equal(KLineObdProtocol.Iso14230, channel.Protocol);
     }
 
+    [Fact]
+    public void An_engine_computer_that_took_the_slow_wake_up_gets_it_straight_away_next_time()
+    {
+        // The 2005 E46 330i of issue #52: silent to the fast wake-up, then 55 08 08 and ISO 9141-2.
+        var fast = 0;
+        var car = new ScriptedCar((sent, _) =>
+        {
+            if (sent.Length == 5 && sent[3] == 0x81) fast++;
+            return sent.Length == 1 ? [(1, sent), (30, [0xCC])] : [(1, sent)];
+        });
+        using var wake = new WakingCar(car, [0x55, 0x08, 0x08]);
+        var channel = new KLineObdChannel(wake);
+        Assert.True(channel.Connect());
+        Assert.Equal(KLineObdProtocol.Iso9141, channel.Protocol);
+        Assert.Equal(1, fast);
+        channel.Invalidate();
+        Assert.True(channel.Connect());
+        Assert.Equal(1, fast);
+    }
+
     [Theory]
     [InlineData(1)]   // the fast wake-up got no answer, and it's waiting for the bus to go quiet
     [InlineData(3)]   // in the middle of the address

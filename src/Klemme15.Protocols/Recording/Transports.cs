@@ -28,6 +28,7 @@ public sealed class RecordingTransport(ITransport inner, K15LogRecorder recorder
     public void SetDtr(bool on) => inner.SetDtr(on);
     public void SetRts(bool on) => inner.SetRts(on);
     public void DiscardInput() => inner.DiscardInput();
+    public void Note(string text) => inner.Note(text);
 
     public void Configure(int baudRate, SerialParity parity)
     {

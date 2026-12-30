@@ -73,6 +73,7 @@
   "garage.extractingReadings": "Checking and extracting engine tables (this takes a minute)...",
   "garage.downloadStarting": "Starting download...",
   "garage.pickEcuFolder": "Choose your BMW Ecu folder (from ISTA, INPA or EDIABAS: the one with .prg files)",
+  "garage.noPrgHere": "There are no .prg files in {0}. Choose the folder called Ecu, for example C:\\EDIABAS\\Ecu.",
   "garage.ediabasLooking": "Looking for EDIABAS, INPA or ISTA files on this computer...",
   "garage.ediabasNone": "No EDIABAS files found. Klemme15 will use its own built-in connection; choose a folder if you have them elsewhere.",
   "garage.cableHintKLine": "Set the cable switch to K-line. Ignition on (key position 2).",

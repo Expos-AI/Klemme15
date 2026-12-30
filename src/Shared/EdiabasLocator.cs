@@ -76,6 +76,15 @@ public static class EdiabasLocator
         catch (Exception) { return 0; }
     }
 
+    /// <summary>
+    /// The folder with the .prg files for a folder the owner chose: that one, or the fullest Ecu folder inside it when they
+    /// chose the main folder of ISTA, INPA or EDIABAS. The chosen folder itself when there is none.
+    /// </summary>
+    public static string EcuFolderIn(string chosen) =>
+        CountPrg(chosen) > 0 ? chosen
+        : EcuFoldersUnder(chosen, depth: 5).Select(p => (Path: p, Count: CountPrg(p))).Where(f => f.Count > 0)
+            .OrderByDescending(f => f.Count).Select(f => f.Path).FirstOrDefault() ?? chosen;
+
     private static IEnumerable<string> EcuFoldersUnder(string dir, int depth)
     {
         if (depth < 0) yield break;

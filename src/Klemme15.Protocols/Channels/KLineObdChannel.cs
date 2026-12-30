@@ -35,6 +35,7 @@ public sealed class KLineObdChannel(ITransport transport)
     private readonly Stopwatch _sinceAnswer = new();
     private int _unanswered;
     private bool _fastWorks;
+    private bool _slowWorks;
 
     public KLineObdProtocol Protocol { get; private set; }
     public bool IsConnected => Protocol != KLineObdProtocol.None && _sinceLastTx.Elapsed < TimeSpan.FromSeconds(4.5) && !Dropped;
@@ -55,13 +56,20 @@ public sealed class KLineObdChannel(ITransport transport)
         transport.SetDtr(false);
         transport.SetRts(false);
         Protocol = KLineObdProtocol.None;
-        var connected = FastInit(ct);
-        ct.ThrowIfCancellationRequested();
-        // One that took the fast wake-up before will again; the slow one costs six seconds.
-        if (connected) _fastWorks = true;
-        else connected = !_fastWorks && SlowInit(ct);
+        // One that took the slow wake-up before gets it straight away, and when it misses that, everything from the start:
+        // a single missed wake-up isn't a silent engine computer (issue #52).
+        var connected = _slowWorks && SlowInit(ct);
+        if (!connected)
+        {
+            connected = FastInit(ct);
+            ct.ThrowIfCancellationRequested();
+            // One that took the fast wake-up before will again; the slow one costs six seconds.
+            if (connected) (_fastWorks, _slowWorks) = (true, false);
+            else connected = !_fastWorks && SlowInit(ct);
+        }
         if (connected)
         {
+            _slowWorks |= !_fastWorks;
             _unanswered = 0;
             _sinceAnswer.Restart();
         }
@@ -109,12 +117,18 @@ public sealed class KLineObdChannel(ITransport transport)
                 PreciseTime.Delay(200);
             }
         }
+        catch (OperationCanceledException) { transport.Note("Slow OBD-II wake-up stopped halfway"); throw; }
         finally { transport.SetBreak(false); }   // stopped halfway: don't leave the line held low
+        transport.Note("Slow OBD-II wake-up sent (address 33 at 5 baud)");
         transport.DiscardInput();
 
         var sync = BusReader.ReadUntil(transport, TimeSpan.FromMilliseconds(1500), b => b.Length >= 3 && b[^3] == 0x55, ct);
         var idx = Array.LastIndexOf(sync, (byte)0x55);
-        if (idx < 0 || idx + 2 >= sync.Length) return false;
+        if (idx < 0 || idx + 2 >= sync.Length)
+        {
+            transport.Note("No answer to the slow wake-up");
+            return false;
+        }
         var kb2 = sync[idx + 2];
         PreciseTime.Delay(35);                  // W4
         var inverted = new[] { (byte)~kb2 };

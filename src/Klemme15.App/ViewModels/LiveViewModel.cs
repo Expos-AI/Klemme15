@@ -534,6 +534,7 @@ public sealed partial class LiveViewModel : PageViewModel
 
         _cts = new CancellationTokenSource();
         IsRunning = true;
+        Rate = _session.Vehicle?.Cable == "KLine" && !_session.IsDemo ? Tr.Get("live.waking") : "";
         using var bus = _session.ClaimBus("Live data");
         var watch = new LinkWatch();
         watch.Start(DateTimeOffset.Now);
@@ -597,6 +598,7 @@ public sealed partial class LiveViewModel : PageViewModel
         finally
         {
             LinkProblem = null;
+            if (frames == 0) Rate = "";
             IsRunning = false;
             _cts.Cancel();   // a failed read ends here too: stop the link watch, or it shows a false warning later
             _cts.Dispose();

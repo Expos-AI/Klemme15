@@ -53,6 +53,7 @@
   "live.find.addedOne": "Added {0}. It's ticked below and recorded with the rest.",
   "live.find.addedMany": "Added {0} values from {1}.",
   "live.rate": "{0} updates/s",
+  "live.waking": "Waking up the engine computer. This can take up to 15 seconds.",
   "live.saveDialogTitle": "Save live data recording",
   "live.preset.loaded": "Loaded \"{0}\".",
   "live.preset.loadedMissing": "Loaded \"{0}\". {1} of its values aren't available on this connection.",

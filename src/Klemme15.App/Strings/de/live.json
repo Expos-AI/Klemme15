@@ -53,6 +53,7 @@
   "live.find.addedOne": "{0} hinzugefügt. Der Wert ist unten angehakt und wird mit den anderen aufgezeichnet.",
   "live.find.addedMany": "{0} Werte aus {1} hinzugefügt.",
   "live.rate": "{0} Abfragen/s",
+  "live.waking": "Das Motorsteuergerät wird geweckt. Das kann bis zu 15 Sekunden dauern.",
   "live.saveDialogTitle": "Live-Daten-Aufzeichnung speichern",
   "live.preset.loaded": "„{0}“ geladen.",
   "live.preset.loadedMissing": "„{0}“ geladen. {1} der Werte sind über diese Verbindung nicht verfügbar.",

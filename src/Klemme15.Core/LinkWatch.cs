@@ -22,24 +22,35 @@ public sealed class LinkWatch
     /// <summary>No finished update for this long counts as the car having gone quiet.</summary>
     public static readonly TimeSpan Quiet = TimeSpan.FromSeconds(4);
 
+    /// <summary>
+    /// The first answer may take longer: an engine computer on the K-line is woken up first, which takes about six seconds
+    /// (issue #52), and once more when it misses that.
+    /// </summary>
+    public static readonly TimeSpan FirstAnswer = TimeSpan.FromSeconds(15);
+
     /// <summary>This many updates in a row without a single value, after values had been arriving.</summary>
     public const int EmptyUpdates = 5;
 
     private DateTimeOffset _last;
     private int _empty;
     private bool _hadValues;
+    private bool _finished;
+
+    private TimeSpan Limit => _finished ? Quiet : FirstAnswer;
 
     public void Start(DateTimeOffset now)
     {
         _last = now;
         _empty = 0;
         _hadValues = false;
+        _finished = false;
     }
 
     /// <summary>An update finished with these values.</summary>
     public void Completed(IEnumerable<LiveValue> values, DateTimeOffset now)
     {
         _last = now;
+        _finished = true;
         if (values.Any(v => v.Value is not null))
         {
             _hadValues = true;
@@ -55,7 +66,7 @@ public sealed class LinkWatch
     public LinkTrouble? Check(DateTimeOffset now)
     {
         var quiet = now - _last;
-        if (quiet >= Quiet) return new LinkTrouble((int)quiet.TotalSeconds);
+        if (quiet >= Limit) return new LinkTrouble((int)quiet.TotalSeconds);
         if (_empty >= EmptyUpdates) return new LinkTrouble(null);
         return null;
     }
@@ -64,7 +75,7 @@ public sealed class LinkWatch
     public string? Problem(DateTimeOffset now)
     {
         var quiet = now - _last;
-        if (quiet >= Quiet)
+        if (quiet >= Limit)
             return CoreText.F($"The car hasn't answered for {(int)quiet.TotalSeconds} seconds. Check that the ignition is still on and that the cable is pushed in at both ends. If this keeps happening, the cable may be failing: try another one (the cable guide has more). Klemme15 keeps trying.");
         if (_empty >= EmptyUpdates)
             return CoreText.T("The car stopped sending values. Check that the ignition is still on and that the cable is pushed in at both ends. If this keeps happening, the cable may be failing: try another one (the cable guide has more). Klemme15 keeps trying.");

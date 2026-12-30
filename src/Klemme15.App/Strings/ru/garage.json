@@ -73,6 +73,7 @@
   "garage.extractingReadings": "Проверка и извлечение таблиц двигателя (это займет минуту)...",
   "garage.downloadStarting": "Загрузка начинается...",
   "garage.pickEcuFolder": "Выберите папку Ecu с файлами BMW (из ISTA, INPA или EDIABAS: та, где лежат файлы .prg)",
+  "garage.noPrgHere": "В папке {0} нет файлов .prg. Выберите папку с именем Ecu, например C:\\EDIABAS\\Ecu.",
   "garage.ediabasLooking": "Поиск файлов EDIABAS, INPA или ISTA на этом компьютере...",
   "garage.ediabasNone": "Файлы EDIABAS не найдены. Klemme15 будет использовать собственное встроенное подключение; если файлы лежат в другом месте, выберите папку.",
   "garage.cableHintKLine": "Поставьте переключатель кабеля в положение K-line. Зажигание включено (ключ в положении 2).",

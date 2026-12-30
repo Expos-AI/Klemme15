@@ -270,9 +270,12 @@ public sealed class GarageViewModel : PageViewModel
     {
         var folder = await _dialogs.PickFolderAsync(Tr.Get("garage.pickEcuFolder"));
         if (folder is null) return;
+        // The main ISTA or INPA folder is as good as the Ecu folder inside it (issue #53).
+        folder = await Task.Run(() => EdiabasLocator.EcuFolderIn(folder));
         _settings.EcuFolder = folder;
         _settings.Save();
         await RefreshFaultDataAsync();
+        if (EdiabasLocator.CountPrg(folder) == 0) FaultDataStatus += " " + Tr.F("garage.noPrgHere", folder);
     }
 
     /// <summary>What we know about the user's SGBD files, shown under the EDIABAS option.</summary>
@@ -816,7 +819,7 @@ public sealed class GarageViewModel : PageViewModel
     private async Task BrowseEdiabasAsync()
     {
         var folder = await _dialogs.PickFolderAsync(Tr.Get("garage.pickEdiabasFolder"));
-        if (folder is not null) EdiabasPath = folder;
+        if (folder is not null) EdiabasPath = await Task.Run(() => EdiabasLocator.EcuFolderIn(folder));
     }
 
     private async Task ConnectAsync(bool demo)

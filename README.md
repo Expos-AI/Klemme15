@@ -84,7 +84,7 @@ Names are only added with permission, so the list grows as people say yes. If yo
 
 ## Status
 
-It's a beta. It has been tested on a 2006 E90 325i over D-CAN: the quick test, reading and clearing faults (Shadow and Info memory included), the dash message history, live data, the fuel trim test and battery registration. In EDIABAS mode (with your own BMW files) the quick test with BMW's fault texts and the brake fluid, spark plug and vehicle check resets have been tested too. The rest is built from published research on each module and checked against simulated cars until someone tries it on a real one. Anything that drives a part or writes to a module, battery registration included, stays behind the experimental switch until it's been confirmed on a car.
+It's a beta. It has been tested on a 2006 E90 325i over D-CAN: the quick test, reading and clearing faults (Shadow and Info memory included), the dash message history, live data, the fuel trim test and battery registration. In EDIABAS mode (with your own BMW files) the quick test with BMW's fault texts and the brake fluid, spark plug and vehicle check resets have been tested too, and an owner's 2004 E60 520i has been read that way. The rest is built from published research on each module and checked against simulated cars until someone tries it on a real one. Anything that drives a part or writes to a module, battery registration included, stays behind the experimental switch until it's been confirmed on a car.
 
 Nobody has reported on an E39, E53, E85, E83, E38 or E36 yet. If you own one and a K+DCAN cable, one quick test and its log tell more than weeks of research, and the [tester guide](docs/BETA.md) says what to try.
 

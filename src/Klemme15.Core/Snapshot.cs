@@ -306,6 +306,7 @@ public static class SnapshotFile
                 text = text.Replace(spaced, "[VIN removed]", StringComparison.OrdinalIgnoreCase).Replace(hex, "[VIN removed]", StringComparison.OrdinalIgnoreCase);
             }
         }
+        text = ScrubReceived(text);
         // Raw bytes in the traffic log that spell a VIN, even when this car's VIN wasn't read (an E46 module's answer).
         text = SpacedHex.Replace(text, m => ScrubHexRun(m.Value, spaced: true));
         text = PlainHex.Replace(text, m => ScrubHexRun(m.Value, spaced: false));
@@ -318,6 +319,43 @@ public static class SnapshotFile
     /// <summary><see cref="Scrub"/> for words a person typed, where a VIN may be in small letters.</summary>
     private static string ScrubTyped(string text, string? vin) =>
         Scrub(TypedVin.Replace(text, m => m.Value.Any(char.IsLetter) && m.Value.Any(char.IsDigit) ? "[VIN removed]" : m.Value), vin);
+
+    private static readonly Regex ReceivedLine = new(@"^(?<head>\S+ RX )(?<hex>[0-9A-Fa-f]{2}(?: [0-9A-Fa-f]{2})*)(?=\s*$)", RegexOptions.Compiled);
+
+    /// <summary>
+    /// What the car sent, read across the lines of the traffic log. A VIN is often split there: the cable hands an answer
+    /// over in pieces, and over OBD-II an engine computer sends it four characters per message, so no single
+    /// line looks like one.
+    /// </summary>
+    private static string ScrubReceived(string text)
+    {
+        if (!text.Contains(" RX ", StringComparison.Ordinal)) return text;
+        var lines = text.Split('\n');
+        for (var i = 0; i < lines.Length; i++)
+        {
+            var run = new List<(int Line, Match Match, int Count)>();
+            var bytes = new List<byte>();
+            for (; i < lines.Length && ReceivedLine.Match(lines[i]) is { Success: true } m; i++)
+            {
+                var part = Convert.FromHexString(m.Groups["hex"].Value.Replace(" ", ""));
+                run.Add((i, m, part.Length));
+                bytes.AddRange(part);
+            }
+            if (run.Count == 0) continue;
+            i--;
+            var all = bytes.ToArray();
+            var removed = Telegram.RemoveObdVin(all) + Telegram.RemoveVins(all);
+            if (removed == 0) continue;
+            var at = 0;
+            foreach (var (line, match, count) in run)
+            {
+                var hex = string.Join(" ", all.Skip(at).Take(count).Select(b => b.ToString("X2")));
+                lines[line] = match.Groups["head"].Value + hex + lines[line][match.Length..];
+                at += count;
+            }
+        }
+        return string.Join('\n', lines);
+    }
 
     private static readonly Regex SpacedHex = new(@"\b[0-9A-Fa-f]{2}(?: [0-9A-Fa-f]{2}){6,}\b", RegexOptions.Compiled);
     private static readonly Regex PlainHex = new(@"\b(?:[0-9A-Fa-f]{2}){7,}\b", RegexOptions.Compiled);

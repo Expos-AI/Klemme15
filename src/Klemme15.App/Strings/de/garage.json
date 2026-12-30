@@ -73,6 +73,7 @@
   "garage.extractingReadings": "Motortabellen werden geprüft und entpackt (das dauert etwa eine Minute)...",
   "garage.downloadStarting": "Download startet...",
   "garage.pickEcuFolder": "Ihren BMW-Ecu-Ordner wählen (aus ISTA, INPA oder EDIABAS: der mit den .prg-Dateien)",
+  "garage.noPrgHere": "In {0} gibt es keine .prg-Dateien. Wählen Sie den Ordner namens Ecu, zum Beispiel C:\\EDIABAS\\Ecu.",
   "garage.ediabasLooking": "Suche nach EDIABAS-, INPA- oder ISTA-Dateien auf diesem Computer...",
   "garage.ediabasNone": "Keine EDIABAS-Dateien gefunden. Klemme15 nutzt seine eigene, eingebaute Verbindung; wählen Sie einen Ordner, falls die Dateien woanders liegen.",
   "garage.cableHintKLine": "Kabelschalter auf K-Line stellen. Zündung an (Schlüsselstellung 2).",

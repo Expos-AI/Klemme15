@@ -36,10 +36,46 @@ public class SecurityTests
     }
 
     [Fact]
+    public void A_vin_split_across_messages_and_lines_is_removed()
+    {
+        // How some E46 engine computers send it: four characters per OBD-II message, and the
+        // cable hands each message over in pieces.
+        var padded = "\0\0\0" + Vin;
+        var log = new StringBuilder("08:29:35.126 TX 68 6A F1 09 02 CE\n08:29:35.128 RX 68\n08:29:35.144 RX 6A F1 09 02 CE\n");
+        for (var n = 1; n <= 5; n++)
+        {
+            byte[] message = [0x48, 0x6B, 0x12, 0x49, 0x02, (byte)n, .. Encoding.ASCII.GetBytes(padded.Substring((n - 1) * 4, 4))];
+            message = [.. message, (byte)message.Sum(b => b)];
+            var cut = 6 + n % 4;
+            foreach (var part in new[] { message[..cut], message[cut..] })
+                log.Append($"08:29:35.{200 + n} RX {string.Join(" ", part.Select(b => b.ToString("X2")))}\r\n");
+        }
+        log.Append("08:30:01.700 -- Line 10400 baud, parity None");
+        var scrubbed = SnapshotFile.Scrub(log.ToString(), vin: null);
+
+        var left = string.Concat(scrubbed.Split('\n').Where(l => l.Contains(" RX ")).SelectMany(l => l.TrimEnd().Split(' ').Skip(2)).Select(h => (char)Convert.ToByte(h, 16)));
+        foreach (var piece in Enumerable.Range(0, 5).Select(i => padded.Substring(i * 4, 4))) Assert.DoesNotContain(piece, left);
+        Assert.Equal(log.ToString().Length, scrubbed.Length);   // only blanked: the shape of the answer still shows
+        Assert.Contains("TX 68 6A F1 09 02 CE", scrubbed);
+        Assert.EndsWith("Line 10400 baud, parity None", scrubbed);
+    }
+
+    [Fact]
+    public void A_vin_in_one_answer_that_arrived_in_pieces_is_removed()
+    {
+        var log = $"08:29:35.1 RX 12 1A 00 {Spaced(Vin[..9])}\n08:29:35.2 RX {Spaced(Vin[9..])} 0D";
+        var scrubbed = SnapshotFile.Scrub(log, vin: null);
+        Assert.DoesNotContain(Spaced(Vin[..4]), scrubbed);
+        Assert.DoesNotContain(Spaced(Vin[^4..]), scrubbed);
+    }
+
+    [Fact]
     public void Ordinary_traffic_is_left_as_it_was()
     {
         const string log = "-> 83 12 F1 22 F4 0C 9C\n<- 85 F1 12 62 F4 0C 0B B8 A3";
         Assert.Equal(log, SnapshotFile.Scrub(log, vin: null));
+        const string received = "08:29:07.807 RX B8 F1 12 1F 5A 80 00 00\r\n08:29:07.823 RX 07 56 13 82 00 00 00 11 31 43 20 04 12\r\n08:29:08.1 TX 12 04 00 16\r\n";
+        Assert.Equal(received, SnapshotFile.Scrub(received, vin: null));
     }
 }
 

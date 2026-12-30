@@ -392,7 +392,7 @@ public sealed class VehicleViewModel : PageViewModel
     /// <summary>Engine values read with the battery check, kept for the health snapshot.</summary>
     private IReadOnlyDictionary<string, double> _engineReadings = new Dictionary<string, double>();
 
-    private async Task<double?> CheckBatteryAsync(IDiagnosticBackend backend, VehicleFamily vehicle)
+    private async Task<double?> CheckBatteryAsync(IDiagnosticBackend backend, VehicleFamily vehicle, bool afterScan = false)
     {
         _engineReadings = new Dictionary<string, double>();
         var engine = vehicle.Modules.FirstOrDefault(m => m.IsEngine);
@@ -402,12 +402,12 @@ public sealed class VehicleViewModel : PageViewModel
             // The standard OBD value first; many BMW engine computers (MSV70 among them) don't answer it, so then
             // BMW's own battery voltage measurement. Engine speed, coolant and fuel trims ride along for the health history.
             var signals = new EngineSignals(backend, engine, _session.Measurements);
-            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(afterScan ? 15 : 5));
             var read = await signals.ReadAsync(["voltage"], cts.Token);
             var all = new Dictionary<string, double>(read);
             try
             {
-                using var more = new CancellationTokenSource(TimeSpan.FromSeconds(6));
+                using var more = new CancellationTokenSource(TimeSpan.FromSeconds(afterScan ? 15 : 6));
                 foreach (var kv in await signals.ReadAsync(["rpm", "coolant", "ltft1", "ltft2"], more.Token)) all[kv.Key] = kv.Value;
             }
             catch (Exception) { /* the extras are optional */ }
@@ -514,7 +514,11 @@ public sealed class VehicleViewModel : PageViewModel
         IsScanning = true;
         _cts = new CancellationTokenSource();
         ProgressText = Tr.Get("vehicle.progress.battery");
-        var battery = await CheckBatteryAsync(backend, vehicle);
+        // On DS2 cars the engine values come over OBD-II, whose slow wake-up takes six seconds and leaves the engine computer
+        // waiting for OBD-II requests. There the battery is read after the quick test, when it's already awake (issue #52).
+        var batteryLast = backend is not IJobRunner && vehicle.Modules.Any(m => m.Protocol == BusProtocol.Ds2);
+        _engineReadings = new Dictionary<string, double>();
+        var battery = batteryLast ? null : await CheckBatteryAsync(backend, vehicle);
         var progress = new UiProgress<ScanProgress>(p =>
         {
             Progress = p.Total == 0 ? 0 : 100.0 * p.Done / p.Total;
@@ -529,6 +533,12 @@ public sealed class VehicleViewModel : PageViewModel
                 vehicle.Modules, $"{vehicle.Id} {_session.Model?.Name}".Trim(), progress, _cts.Token);
             // The cable dropped or another car was chosen mid-scan: this result belongs to nothing on screen now.
             if (!ReferenceEquals(_session.Backend, backend)) { ProgressText = ""; return false; }
+            if (batteryLast && !scan.Cancelled && scan.Ecus.Any(r => r.Ecu.IsEngine && r.Status is EcuScanStatus.Ok or EcuScanStatus.Faults))
+            {
+                ProgressText = Tr.Get("vehicle.progress.battery");
+                battery = await CheckBatteryAsync(backend, vehicle, afterScan: true);
+                if (!ReferenceEquals(_session.Backend, backend)) { ProgressText = ""; return false; }
+            }
             Progress = 100;
             ProgressText = scan.Cancelled ? Tr.Get("vehicle.progress.stopped") : "";
             var final = scan with { BatteryVoltage = battery };

@@ -118,6 +118,26 @@ public static class Telegram
         return removed;
     }
 
+    /// <summary>
+    /// Zeroes the VIN in an engine computer's OBD-II answers on the K-line (service 09, value 02): five messages of four
+    /// characters each, numbered 1 to 5, each with a checksum that would give them away. Returns how many were cleared.
+    /// </summary>
+    public static int RemoveObdVin(byte[] bytes)
+    {
+        var removed = 0;
+        for (var i = 0; i + 3 < bytes.Length; i++)
+        {
+            if (bytes[i] != 0x49 || bytes[i + 1] != 0x02 || bytes[i + 2] is < 1 or > 5) continue;
+            // One message holding all of it (D-CAN) is left to RemoveVins, which knows where it ends.
+            if (bytes[i + 2] == 1 && bytes.Length >= i + 20 && bytes.AsSpan(i + 3, 17).IndexOfAnyExcept(VinChars) < 0) continue;
+            bytes.AsSpan(i + 3, Math.Min(5, bytes.Length - i - 3)).Clear();
+            removed++;
+        }
+        return removed;
+    }
+
+    private static readonly System.Buffers.SearchValues<byte> VinChars = System.Buffers.SearchValues.Create("0123456789ABCDEFGHJKLMNPRSTUVWXYZ"u8);
+
     private static int ZeroRuns(byte[] bytes, int length, Func<byte[], bool> looksLikeVin)
     {
         var removed = 0;

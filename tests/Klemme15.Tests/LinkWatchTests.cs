@@ -50,6 +50,16 @@ public class LinkWatchTests
     }
 
     [Fact]
+    public void Waking_the_engine_computer_first_is_not_reported_as_a_silent_car()
+    {
+        // The slow wake-up on the K-line takes about six seconds, and nothing is wrong meanwhile (issue #52).
+        var watch = new LinkWatch();
+        watch.Start(T0);
+        Assert.Null(watch.Check(T0.AddSeconds(14)));
+        Assert.NotNull(watch.Check(T0.AddSeconds(16)));
+    }
+
+    [Fact]
     public void Values_that_stop_arriving_are_reported()
     {
         var watch = new LinkWatch();

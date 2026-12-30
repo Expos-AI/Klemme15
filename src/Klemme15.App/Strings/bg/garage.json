@@ -73,6 +73,7 @@
   "garage.extractingReadings": "Проверка и извличане на таблиците за двигателите (отнема около минута)...",
   "garage.downloadStarting": "Изтеглянето започва...",
   "garage.pickEcuFolder": "Изберете папката Ecu на BMW (от ISTA, INPA или EDIABAS: тази с .prg файловете)",
+  "garage.noPrgHere": "В {0} няма .prg файлове. Изберете папката с име Ecu, например C:\\EDIABAS\\Ecu.",
   "garage.ediabasLooking": "Търсене на файлове от EDIABAS, INPA или ISTA на този компютър...",
   "garage.ediabasNone": "Няма намерени файлове на EDIABAS. Klemme15 ще използва собствената си вградена връзка; изберете папка, ако ги държите другаде.",
   "garage.cableHintKLine": "Поставете ключето на кабела на K-line. Контактът е включен (ключ на положение 2).",

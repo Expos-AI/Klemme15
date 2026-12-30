@@ -54,7 +54,7 @@ If another program has the port open (INPA, ISTA, NCS Expert, a terminal), close
 
 ## Everything but the engine answers
 
-This is the reverse of the next section: the cable reaches pin 8 but not pin 7. It's the likely reason when the body modules of an E46 answer and the engine doesn't ([#52](https://github.com/Expos-AI/Klemme15/issues/52)).
+This is the reverse of the next section: the cable reaches pin 8 but not pin 7. It's what a 2005 E46 330i showed: one switch position reached the body modules and the brakes, the other only the engine ([#52](https://github.com/Expos-AI/Klemme15/issues/52)).
 
 1. Unplug the cable, move the switch to the other position, plug it back in and run the quick test again.
 2. If the engine answers there, the cable connects only one of the two pins at a time. Use that position for the engine and the first one for the rest of the car.

@@ -20,7 +20,8 @@ namespace Klemme15.Serial;
 /// one break of the system's own length and waits for it, and clearing it does nothing. The engine computer's wake-up on
 /// K-line cars needs exactly 25 ms, or 200 ms per bit. In the traffic log of issue #40 (a Mac) the request after the
 /// wake-up went out 805 ms after the line was set up instead of 400, so the 25 ms pulse had lasted about 0.4 s.
-/// The TIOCSBRK and TIOCCBRK calls do what BreakState does on Windows. They still need confirming on a car.
+/// The TIOCSBRK and TIOCCBRK calls do what BreakState does on Windows. Confirmed on a Mac with a 2005 E46 330i, whose
+/// engine computer answered the 5-baud wake-up (issue #52).
 /// </summary>
 public static class UnixBreak
 {
