@@ -78,10 +78,11 @@ def cursor(canvas, x, y, ring=None):
 class Clip:
     """A stretch of one tutorial, cut to the part of the app that matters."""
 
-    def __init__(self, lesson, step, seconds, crop, speed=1.6, size=(960, 1060)):
+    def __init__(self, lesson, step, after, speed, seconds, crop, size=(960, 1060), anchor=(0.0, 0.66), push=0.80):
         with open(os.path.join(learn, lesson + ".json"), encoding="utf-8") as fh:
             self.info = json.load(fh)
-        at = self.info["steps"][step]["at"] - 0.6
+        at = self.info["steps"][step]["at"] + after
+        self.anchor, self.push, self.count, self.shown = anchor, push, seconds * FPS, 0
         at = max(0, min(at, self.info["seconds"] - seconds * speed - 0.2))
         x, y, w, h = crop
         self.size = size
@@ -94,7 +95,13 @@ class Clip:
         raw = self.pipe.stdout.read(self.size[0] * self.size[1] * 3)
         if len(raw) == self.size[0] * self.size[1] * 3:
             self.frame = Image.frombytes("RGB", self.size, raw)
-        return self.frame
+        # A slow push in, so the part that matters gets big enough for a phone.
+        k = min(1, self.shown / self.count)
+        z = 1 - (1 - self.push) * k * k * (3 - 2 * k)
+        self.shown += 1
+        w, h = self.size
+        x, y = (w - w * z) * self.anchor[0], (h - h * z) * self.anchor[1]
+        return self.frame.resize(self.size, Image.LANCZOS, box=(x, y, x + w * z, y + h * z))
 
     def close(self):
         self.pipe.stdout.close()
@@ -107,11 +114,26 @@ CROPS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 
 posters = sorted(glob.glob(os.path.join(learn, "*.jpg")))
 total = len(posters)
-tw, th, gap = 312, 176, 12
-wall = Image.new("RGB", (960, (total + 2) // 3 * (th + gap)), BG)
-for i, p in enumerate(posters):
-    pic = Image.open(p).convert("RGB").resize((tw, th), Image.LANCZOS)
-    wall.paste(pic, (i % 3 * (tw + gap), i // 3 * (th + gap)))
+# The opening wall: a picture and a title each, the kind of thing people search for first.
+FIRST = ["misfire", "no-start", "fuel-trims", "service-run", "vanos-test", "buying-check", "low-boost", "windows", "steering-angle", "battery-drain", "cooling-bleed",
+         "quick-codes", "transfer-case", "live-on-car", "abs-bleed", "retrofit", "catalyst", "ghost-hunter"]
+posters.sort(key=lambda p: FIRST.index(os.path.basename(p)[:-4]) if os.path.basename(p)[:-4] in FIRST else 99)
+tw, th, gap = 470, 286, 20
+wall = Image.new("RGB", (960, 15 * (th + gap)), BG)
+for i, p in enumerate(posters[:30]):
+    with open(p[:-4] + ".json", encoding="utf-8") as fh:
+        name = json.load(fh)["title"]
+    pic = Image.open(p).convert("RGB")
+    pic = pic.crop((int(pic.width * 0.5), 0, int(pic.width * 0.97), int(pic.height * 0.4))).resize((tw - 4, 206), Image.LANCZOS)
+    card = Image.new("RGB", (tw, th), CARD)
+    card.paste(pic, (2, 2))
+    d = ImageDraw.Draw(card)
+    d.rectangle((0, 0, tw - 1, th - 1), outline=LINE, width=2)
+    size = 40
+    while font(size, 600).getlength(name) > tw - 36:
+        size -= 1
+    d.text((18, 247), name, font=font(size, 600), fill=INK, anchor="lm")
+    wall.paste(card, (i % 2 * (tw + gap), i // 2 * (th + gap)))
 with open(os.path.join(pagedir, "page.json"), encoding="utf-8") as fh:
     page = json.load(fh)
 
@@ -128,7 +150,7 @@ def hook(canvas, f, s):
     y = int(s * 150 + 120 * ease(s / 1.5))
     h = 850
     k = ease((s - 0.1) / 0.6)
-    canvas.paste(Image.blend(Image.new("RGB", (960, h), BG), wall.crop((0, y, 960, y + h)), k * 0.92), (X, 640))
+    canvas.paste(Image.blend(Image.new("RGB", (960, h), BG), wall.crop((0, y, 960, y + h)), k), (X, 640))
 
 
 def heading(canvas, words, sub, s, sub_colour=MUTED):
@@ -175,9 +197,9 @@ def montage(clips, title, note):
         if state.get("clip") != (title, i):
             if "open" in state:
                 state["open"].close()
-            lesson, step, _ = clips[i]
+            lesson, step, after, speed, _ = clips[i]
             state["old"] = state.get("last")
-            state["open"] = Clip(lesson, step, BAR, CROPS.get(lesson, PANE))
+            state["open"] = Clip(lesson, step, after, speed, BAR, CROPS.get(lesson, PANE))
             state["clip"] = (title, i)
         here = s - i * BAR
         pic = state["open"].next()
@@ -188,7 +210,7 @@ def montage(clips, title, note):
         if i and k < 1 and state.get("old"):
             canvas.paste(state["old"], (int(X - k * 1040), TOP + 76))
         framed(canvas, pic, X + (1 - k) * 1040, TOP + 76)
-        text(canvas, (X + 24, TOP - 58), clips[i][2], font(56, 600), BLUE, (here + 0.02) / 0.25)
+        text(canvas, (X + 24, TOP - 58), clips[i][4], font(56, 600), BLUE, (here + 0.02) / 0.25)
         ImageDraw.Draw(canvas).rectangle((X, TOP - 50, X + 6, TOP + 14), fill=BLUE)
         for n in range(len(clips)):           # which one of the four this is
             x0 = X + n * 243
@@ -204,7 +226,7 @@ def demo(canvas, f, s):
     if state.get("clip") != "demo":
         if "open" in state:
             state["open"].close()
-        state["open"] = Clip("demo-car", 1, END - DEMO, CROPS["demo-car"], 2.6, (960, 720))
+        state["open"] = Clip("demo-car", 1, -0.4, 2.6, END - DEMO, CROPS["demo-car"], (960, 720), (0.9, 0.4), 0.82)
         state["clip"] = "demo"
     heading(canvas, "No car? Practice on the demo car", None, s)
     text(canvas, (X, 318), "Same buttons, nothing sent to a real car", font(40, 500), BLUE, (s - 0.12) / 0.3)

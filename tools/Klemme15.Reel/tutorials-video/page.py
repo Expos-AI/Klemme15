@@ -115,8 +115,14 @@ with sync_playwright() as p:
 
     steps = lesson.locator("li button")
     first = float(steps.nth(1).get_attribute("data-at"))
-    play(first, 62, 2.0)
-    last = steps.nth(steps.count() - 1)
+    play(first, 40, 2.0)
+    # Move down until the step to click is in the picture, with the video still showing.
+    start, goal = page.evaluate("scrollY"), last.evaluate("e => e.getBoundingClientRect().bottom + scrollY") - VH + 22
+    for k in range(1, 23):
+        page.evaluate("y => scrollTo(0, y)", start + max(0, goal - start) * smooth(k / 16))
+        video.evaluate(seek, first + (40 + k) * 2.0 / FPS)
+        shoot()
+    last = steps.nth(3)
     point("move", last)
     play(first + 62 * 2.0 / FPS, 20, 2.0)
     point("click", last)

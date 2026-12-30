@@ -8,8 +8,8 @@ BAR = 2.5
 LENGTH = 47.5
 HOOK, PAGE, TESTS, JOBS, DEMO, END = 0.0, 5.0, 15.0, 25.0, 35.0, 40.0
 
-# (lesson, seconds into its last steps, label on screen): from which step to start, then how fast to play it.
-TESTS_CLIPS = [("chain", 4, "Vacuum leaks"), ("vanos-test", -2, "VANOS"), ("low-boost", -1, "Low boost"), ("water-pump-health", -2, "The electric water pump")]
-JOBS_CLIPS = [("service-run", 3, "Register a new battery"), ("steering-angle", -3, "Calibrate the steering angle"),
-              ("windows", -2, "Get one-touch windows back"), ("transfer-case", -3, "Relearn the transfer case")]
+# (lesson, step to start at, seconds after it, speed, label on screen)
+TESTS_CLIPS = [("chain", 4, 0.4, 1.8, "Vacuum leaks"), ("vanos-test", 2, 2.6, 2.4, "VANOS"), ("low-boost", 6, 2.2, 1.6, "Low boost"), ("water-pump-health", 2, 1.5, 2.2, "The electric water pump")]
+JOBS_CLIPS = [("service-run", 4, -2.6, 3.0, "Register a new battery"), ("steering-angle", 4, -1.5, 2.2, "Calibrate the steering angle"),
+              ("windows", 5, -1.5, 2.2, "Get one-touch windows back"), ("transfer-case", 6, -2.5, 2.4, "Relearn the transfer case")]
 MISFIRE = "misfire"

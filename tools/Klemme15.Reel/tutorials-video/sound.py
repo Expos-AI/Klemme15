@@ -78,8 +78,8 @@ def hat(long=False):
     return high(rng.normal(size=len(x)), 7500, 4) * np.exp(-x * (22 if long else 75))
 
 
-# Am9, Fmaj7, C(add9), G6: open, unhurried, never fighting a voice in the middle.
-CHORDS = [(45, [57, 60, 64, 71]), (41, [57, 60, 64, 65]), (48, [55, 60, 62, 64]), (43, [55, 59, 62, 64])]
+# Am9, F(add9), C(add9), G6: open, unhurried, never fighting a voice in the middle.
+CHORDS = [(45, [57, 60, 64, 71]), (41, [53, 57, 60, 67]), (48, [55, 60, 62, 64]), (43, [55, 59, 62, 64])]
 ARP = [0, 2, 1, 3, 2, 1, 3, 2]
 drums, pads, bass, keys = (np.zeros((2, N)) for _ in range(4))
 K, C, H1, H2 = kick(), clap(), hat(), hat(True)
