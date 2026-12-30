@@ -74,6 +74,8 @@
             <Button Classes="quiet" Content="JSON" Command="{Binding ExportJsonCommand}" Padding="6,2" />
             <Button Classes="quiet" Content="{l:T vehicle.copyForum}" Command="{Binding CopyForumCommand}" Padding="6,2"
                     ToolTip.Tip="{l:T vehicle.copyForumTip}" />
+            <Button Classes="quiet" Content="{l:T vehicle.tellUs}" Command="{Binding TellUsCommand}" IsVisible="{Binding CanTellUs}" Padding="6,2"
+                    ToolTip.Tip="{l:T vehicle.tellUsTip}" />
             <TextBlock Classes="muted small" Text="{Binding CopiedText}" VerticalAlignment="Center" Margin="6,0,0,0" />
           </WrapPanel>
           <TextBlock Text="{Binding ProgressText}" Classes="muted" IsVisible="{Binding IsScanning}" />

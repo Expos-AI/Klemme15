@@ -29,6 +29,8 @@ Please **don't** run experimental service functions or coding on a car you depen
 
 ## How to report
 
+The short way: after the quick test, press **Tell us how it went** under its result. A form opens with your model, version and which modules answered filled in; say whether that's right for your car, and send it. You need a free GitHub account. If something didn't work, the steps below show us exactly what happened.
+
 1. On the Faults page, press **Share snapshot**, tick **the traffic log**, and save the `.k15` file. It contains your car's modules, faults, live data and the traffic between Klemme15 and the car. The VIN is removed; in the traffic log, a VIN split across two messages can slip through, so skim it if that matters to you.
 2. For a Ghost Hunter drive, the captures are in the Ghost Hunter page's list: open one and share it the same way, or attach the `.k15` files from the captures folder.
 3. Put the `.k15` files in a `.zip` (GitHub only accepts certain file types), open a [test report](https://github.com/Expos-AI/Klemme15/issues/new?template=beta-report.yml), fill it in and attach the zip. One report per car and session is perfect.
@@ -38,4 +40,4 @@ Something serious (Klemme15 wrote something it shouldn't have, or a car misbehav
 
 ## What happens with your reports
 
-Every report is read. Fixes go into the next release, and what your car confirms (a module, a test, a service function) is marked as confirmed for everyone with the same car.
+Every report is read. Fixes go into the next release, and what your car confirms (a module, a test, a service function) is marked as confirmed for everyone with the same car, on [the list of confirmed cars](https://expos-ai.github.io/Klemme15/confirmed/).

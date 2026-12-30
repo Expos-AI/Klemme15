@@ -1,8 +1,9 @@
 This is a beta. Quick test, faults, readings, live data, guided tests and experimental service functions.
 
-**New in 0.99.95:**
-- Video tutorials for nearly everything: 34 new ones make 101. Every guided test now has its own video, and so do the service functions people need most, such as the flat tyre monitor, the steering angle sensor, one-touch windows, the sunroof, bleeding the ABS unit and relearning the transfer case. There are also videos for a Bluetooth adapter, a cable over Wi-Fi, the E46, E39 and X5 E53, and the E36 beta. They're on the [tutorials page](https://expos-ai.github.io/Klemme15/learn/).
-- The demo car now does what a guided check asks, so you can try every one of them without a car. Before, the charging, warm-up, low boost and catalytic converter checks and the cooling bleed ended without a result there. Real cars were never affected.
+**New in 0.99.96:**
+- [Confirmed on real cars](https://expos-ai.github.io/Klemme15/confirmed/) is a new page that lists the BMWs owners have tested Klemme15 on, what works on each, what's still to be tried, and the report behind it. Seven cars so far. It also lists the families nobody has reported on yet.
+- **Tell us how it went**, under the result of a quick test, opens a test report on GitHub with your model, version and which modules answered already filled in. The form is shorter too. You see everything before you send it, and it never includes your VIN, fault codes or mileage.
+- Klemme15's name and logo now have [their own page](https://github.com/Expos-AI/Klemme15/blob/main/docs/NAME-AND-LOGO.md). You can still use, change and share the code under the GPL, but a changed version needs its own name and logo, so owners always know which download is the real one.
 
 **First start:** unzip and run Klemme15 (Klemme15.exe on Windows). Windows and macOS ask once whether you trust it ([what to click](https://github.com/Expos-AI/Klemme15#the-first-time-you-open-it)). The command-line tool is in the cli folder. EDIABAS mode (your own BMW files) is included in every build.
 

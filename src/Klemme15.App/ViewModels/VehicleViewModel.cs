@@ -54,6 +54,7 @@ public sealed class VehicleViewModel : PageViewModel
         ExportMarkdownCommand = new AsyncCommand(() => ExportAsync("md"), () => _session.LastScan is not null);
         CopyForumCommand = new AsyncCommand(CopyForumAsync, () => _session.LastScan is not null);
         ExportJsonCommand = new AsyncCommand(() => ExportAsync("json"), () => _session.LastScan is not null);
+        TellUsCommand = new AsyncCommand(TellUsAsync, () => CanTellUs);
 
         _session.PropertyChanged += (_, e) =>
         {
@@ -482,6 +483,7 @@ public sealed class VehicleViewModel : PageViewModel
     public AsyncCommand ExportHtmlCommand { get; }
     public AsyncCommand ExportMarkdownCommand { get; }
     public AsyncCommand ExportJsonCommand { get; }
+    public AsyncCommand TellUsCommand { get; }
 
     /// <summary>Live values pinned to the car drawing.</summary>
     public TopologyOverlayViewModel Topology { get; }
@@ -670,6 +672,8 @@ public sealed class VehicleViewModel : PageViewModel
         ExportMarkdownCommand.RaiseCanExecuteChanged();
         ExportJsonCommand.RaiseCanExecuteChanged();
         CopyForumCommand.RaiseCanExecuteChanged();
+        TellUsCommand.RaiseCanExecuteChanged();
+        Raise(nameof(CanTellUs));
         if (selectedId is not null && Markers.FirstOrDefault(m => m.Id == selectedId) is { } again) Select(again);
     }
 
@@ -689,6 +693,19 @@ public sealed class VehicleViewModel : PageViewModel
             CopiedText = Tr.Get("vehicle.copied");
         else
             await _dialogs.SaveTextAsync(Tr.Get("vehicle.saveForumTitle"), $"klemme15-forum-{scan.Started:yyyyMMdd-HHmm}.md", "md", text);
+    }
+
+    /// <summary>A quick test of a real car: a demo, a snapshot or a played-back recording proves nothing about a car.</summary>
+    public bool CanTellUs => _session.LastScan is { Cancelled: false } && _session is { IsDemo: false, IsSnapshot: false, IsReplay: false };
+
+    /// <summary>Opens the test report form in the browser with this quick test filled in. Nothing is sent until the owner sends it there.</summary>
+    private async Task TellUsAsync()
+    {
+        if (_session.LastScan is not { } scan) return;
+        var car = string.Join(" ", new[] { scan.Chassis ?? _session.Vehicle?.Id, _session.Model?.Name, _session.Model?.EngineCode }.Where(s => !string.IsNullOrEmpty(s)));
+        var computer = OperatingSystem.IsWindows() ? "Windows" : OperatingSystem.IsMacOS() ? "Mac" : "Linux";
+        var version = typeof(VehicleViewModel).Assembly.GetName().Version?.ToString(3) ?? "";
+        await _dialogs.OpenUrlAsync(CarReport.Url(scan, car, version, computer, _session.SupportsJobs, _session.TestResults));
     }
 
     private async Task ExportAsync(string ext)

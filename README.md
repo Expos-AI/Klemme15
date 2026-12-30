@@ -86,7 +86,7 @@ Names are only added with permission, so the list grows as people say yes. If yo
 
 It's a beta. It has been tested on a 2006 E90 325i over D-CAN: the quick test, reading and clearing faults (Shadow and Info memory included), the dash message history, live data, the fuel trim test and battery registration. In EDIABAS mode (with your own BMW files) the quick test with BMW's fault texts and the brake fluid, spark plug and vehicle check resets have been tested too, and an owner's 2004 E60 520i has been read both that way and without BMW files, with the same faults. The rest is built from published research on each module and checked against simulated cars until someone tries it on a real one. Anything that drives a part or writes to a module, battery registration included, stays behind the experimental switch until it's been confirmed on a car.
 
-Nobody has reported on an E39, E53, E85, E83, E38 or E36 yet. If you own one and a K+DCAN cable, one quick test and its log tell more than weeks of research, and the [tester guide](docs/BETA.md) says what to try.
+[Confirmed on real cars](https://expos-ai.github.io/Klemme15/confirmed/) lists seven BMWs owners have tested, what works on each and what's still to be tried. Nobody has reported on an E39, E53, E85, E83, E38 or E36 yet. If you own one and a K+DCAN cable, one quick test and its log tell more than weeks of research: press **Tell us how it went** after it, and the [tester guide](docs/BETA.md) says what else to try.
 
 ## Will it work on my car?
 
@@ -226,13 +226,13 @@ Klemme15 is an independent project, not affiliated with or endorsed by BMW AG. B
 
 Copyright (C) 2026 Kindric Castro. Created and led by Kindric Castro.
 
-GPL-3.0-or-later; see [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT). What owners share for the project, such as coding maps and baselines, goes out under the same license ([details](CONTRIBUTING.md#licensing)).
+GPL-3.0-or-later; see [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT). You can change and share the code, but a changed version needs its own name and logo ([the name and the logo](docs/NAME-AND-LOGO.md)). What owners share for the project, such as coding maps and baselines, goes out under the same license ([details](CONTRIBUTING.md#licensing)).
 
 ## Support Klemme15
 
 Klemme15 is free and will stay free, with nothing locked, no ads and no account. I build it in my own time because I think every owner should be able to find out what's wrong with their own car. Every report, star and kind word since the first release has kept it going, so thank you. If you'd like to help, here's what makes the biggest difference:
 
-- Tell me how it went on your car. A [test drive report](https://github.com/Expos-AI/Klemme15/issues/new?template=beta-report.yml) with your model, cable and what worked moves features from experimental to confirmed for every owner with the same car. Good news is just as useful as bad.
+- Tell me how it went on your car. After a quick test, **Tell us how it went** opens a [test drive report](https://github.com/Expos-AI/Klemme15/issues/new?template=beta-report.yml) with your model and results filled in. It moves features from experimental to confirmed for every owner with the same car. Good news is just as useful as bad.
 - Report what's wrong. A [bug report](https://github.com/Expos-AI/Klemme15/issues/new/choose) with a snapshot of your car is usually enough to fix it. One E46 owner's logs and shop report are how Klemme15 learned to read every module on that car and name its airbag faults correctly ([#40](https://github.com/Expos-AI/Klemme15/issues/40)).
 - Tell another owner about it, in a forum, a group or the comments, or star the repository so others can find it.
 - If it saved you a trip to the shop and you'd like to say thanks, you can leave a tip with [PayPal](https://paypal.me/KindricC) or through [GitHub Sponsors](https://github.com/sponsors/Expos-AI). Tips go toward test cables and hardware, and toward signing the app so Windows and macOS stop warning about the download (Apple's membership alone is 99 US dollars a year). It's never expected, and it means a lot when it happens. A tip doesn't buy support or features, Klemme15 isn't a charity so it isn't tax-deductible, and it doesn't change that Klemme15 comes with no warranty ([license](LICENSE)).

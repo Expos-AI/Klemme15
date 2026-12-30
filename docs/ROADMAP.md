@@ -12,6 +12,7 @@ What's done, what's next, and what Klemme15 will never do. The [release notes](h
 - Coding: backup, compare, restore; quick codes verified against NCS Expert, learned from another tool, or from shared coding maps; FRM3 protection.
 - Share: reports, forum posts without the VIN, snapshots (.k15) others open read-only, headless mode with a phone dashboard and MQTT, network cables.
 - Reasoning: community diagnostic chains (vacuum leaks, misfires, low boost on the N54 and N55, the catalytic converter, the crankcase vent valve, charging, warm-up), retrofit checker, pre-purchase check.
+- Proof: a page of the cars owners have confirmed ([docs/confirmed](confirmed/cars.json)), and a test report the app fills in after a quick test.
 - Trust: CodeQL on every change, Dependabot, release checksums and signed build provenance, a protected main branch.
 - Safety, legal and transparency: the whole page in the app and in docs/LEGAL.md, and a short "Before you start" notice confirmed once.
 - Polish for testers: a real Mac app with its icon, first-launch steps for Windows and Mac, the fault database offered on the Faults page when codes only have a general meaning.

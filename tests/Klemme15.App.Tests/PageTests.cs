@@ -361,6 +361,41 @@ public class PageTests : AppTest
         Assert.Single(Directory.GetFiles(TriggerViewModel.CapturesFolder, "*.k15"));
     });
 
+    // ---------------------------------------------------------------- telling us how it went
+
+    [Fact]
+    public Task TellingUsHowItWentFillsInTheFormWithoutTheVin() => OnUi(async () =>
+    {
+        var dialogs = new FakeDialogs();
+        var main = Main(dialogs);
+        await Connect(main, new FakeCar());
+        Assert.False(main.Vehicle.CanTellUs);   // nothing to tell before a quick test
+        var engine = E9x.Modules.First(m => m.IsEngine);
+        var other = E9x.Modules.First(m => !m.IsEngine);
+        const string vin = "WBA00000000000000";
+        main.Session.PublishScan(new VehicleScanResult
+        {
+            Started = DateTimeOffset.Now, Backend = "test", Vin = vin, Chassis = "E90", Elapsed = TimeSpan.FromSeconds(12),
+            Ecus =
+            [
+                new EcuScanResult { Ecu = engine, Status = EcuScanStatus.Faults, Identity = new EcuIdentity { PartNumber = "7565300", Raw = new Dictionary<string, string> { ["vin"] = vin } }, Faults = [new Fault { EcuId = engine.Id, Code = "2A82", Source = FaultSource.Bmw }] },
+                new EcuScanResult { Ecu = other, Status = EcuScanStatus.NoResponse },
+            ],
+        });
+        await Until(() => main.Vehicle.CanTellUs, "the button");
+        main.Vehicle.TellUsCommand.Execute(null);
+        await Until(() => dialogs.Opened is not null, "the form");
+        var form = Uri.UnescapeDataString(dialogs.Opened!);
+        Assert.Contains("template=beta-report.yml", form);
+        Assert.Contains("1 of 2 modules answered in 12 s.", form);
+        Assert.Contains($"Entries stored: {engine.Name} 1", form);
+        Assert.Contains("part 7565300", form);
+        Assert.Contains("EDIABAS mode off", form);
+        Assert.DoesNotContain(vin, form);
+        Assert.DoesNotContain(vin[^7..], form);
+        Assert.DoesNotContain("2A82", form);
+    });
+
     // ---------------------------------------------------------------- opening files
 
     [Theory]

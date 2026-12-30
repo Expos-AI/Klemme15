@@ -65,6 +65,8 @@ This is a plain summary of the rules Klemme15 is built around, for the United St
 
 BMW, ISTA, INPA, NCS Expert and EDIABAS are trademarks of BMW AG. Klemme15 is an independent project. It isn't affiliated with, endorsed by or supported by BMW AG, and BMW's names appear only to say which cars and tools Klemme15 works with.
 
+The name "Klemme15" and its logo belong to this project. The licence lets you change and share the code, but a changed version needs its own name and logo ([the name and the logo](NAME-AND-LOGO.md)).
+
 ## How good the information is
 
 Fault meanings, tips, guides and diagnostic chains come from public research by owners and mechanics, written in Klemme15's own words with their sources, and each says how confident it is. They can be wrong for your car. Treat them as a well-informed starting point, check the sources, and confirm a diagnosis before you buy parts. Test verdicts are clues based on Klemme15's own rules of thumb, not a guarantee.

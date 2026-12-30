@@ -1,0 +1,83 @@
+{
+  "about": "What owners have confirmed on their own cars. Add a line only when a report, log or snapshot shows it. scripts/build-confirmed-page.py writes docs/confirmed/index.html from this.",
+  "cars": [
+    {
+      "car": "2006 E90 325i", "engine": "N52", "engineComputer": "MSV70", "system": "D-CAN",
+      "confirmed": [
+        "Quick test, and reading and clearing faults, background entries included",
+        "Dash messages and their history",
+        "Live data and the engine computer's own readings",
+        "Fuel trim test",
+        "Battery registration: the engine computer accepted it",
+        "With BMW files: the quick test, and the brake fluid, spark plug and vehicle check resets"
+      ],
+      "waiting": [],
+      "by": "Kindric Castro", "link": ""
+    },
+    {
+      "car": "2006 E90 325xi", "engine": "", "engineComputer": "", "system": "D-CAN",
+      "confirmed": [
+        "Quick test with and without BMW files",
+        "Dash messages and their history",
+        "Engine computer readings"
+      ],
+      "waiting": ["The head unit's fault texts and the modules EDIABAS mode skipped, both changed in 0.99.94 after this report"],
+      "by": "jcallinan", "link": "https://github.com/jcallinan/bmw-e90-ccc-research/blob/main/docs/klemme15-results.md"
+    },
+    {
+      "car": "2007 E91 318i", "engine": "N46B20B", "engineComputer": "MEV9N46L", "system": "D-CAN, on Linux",
+      "confirmed": [
+        "Quick test and the engine computer's faults",
+        "Engine speed, coolant temperature and fuel trims",
+        "Recording the engine computer for a new map: 97 blocks, no reply missed"
+      ],
+      "waiting": ["The reading map made from those recordings, read back on the car"],
+      "by": "idearis", "link": "https://github.com/Expos-AI/Klemme15/issues/41"
+    },
+    {
+      "car": "2008 E82 135i", "engine": "N54", "engineComputer": "MSD80", "system": "D-CAN, on Linux",
+      "confirmed": ["Camshaft readings from the engine computer"],
+      "waiting": ["The VANOS test, corrected in 0.99.81 after this report"],
+      "by": "gitickle", "link": "https://github.com/Expos-AI/Klemme15/issues/50"
+    },
+    {
+      "car": "2004 E60 520i", "engine": "M54", "engineComputer": "", "system": "K-line, on Windows",
+      "confirmed": [
+        "Quick test without BMW files: the same 14 modules and the same 8 faults as with them, in 15 seconds",
+        "Quick test with BMW files",
+        "Dash messages"
+      ],
+      "waiting": ["Engine live data", "Clearing faults"],
+      "by": "daodevinc", "link": "https://github.com/Expos-AI/Klemme15/issues/53"
+    },
+    {
+      "car": "1999 E46 320i Coupe", "engine": "", "engineComputer": "MS42", "system": "K-line and the round 20-pin plug, on a Mac",
+      "confirmed": [
+        "Quick test: 12 modules answered",
+        "The early airbag module's fault meanings, which match a shop's report",
+        "The tailgate actuator and K-bus faults, which match the same report",
+        "Eight live values from the engine computer, shown but not compared with the gauges"
+      ],
+      "waiting": ["Standard OBD-II live data on a Mac, changed in 0.99.76"],
+      "by": "jakobleander-glitch", "link": "https://github.com/Expos-AI/Klemme15/issues/40"
+    },
+    {
+      "car": "2005 E46 330i", "engine": "M54", "engineComputer": "", "system": "K-line, on a Mac",
+      "confirmed": ["Quick test, including the brake and engine computers"],
+      "waiting": ["Engine live data, changed in 0.99.92 after this report"],
+      "by": "Tommyf", "link": "https://github.com/Expos-AI/Klemme15/issues/52"
+    }
+  ],
+  "wanted": [
+    { "family": "E60, E61, E63, E64 from March 2007", "system": "D-CAN" },
+    { "family": "E70 X5, E71 X6", "system": "D-CAN" },
+    { "family": "E84 X1", "system": "D-CAN" },
+    { "family": "E89 Z4", "system": "D-CAN" },
+    { "family": "E39 5 Series", "system": "K-line" },
+    { "family": "E53 X5", "system": "K-line" },
+    { "family": "E85, E86 Z4", "system": "K-line" },
+    { "family": "E83 X3", "system": "K-line" },
+    { "family": "E38 7 Series", "system": "K-line" },
+    { "family": "E36 3 Series, 1996 to 1999", "system": "K-line" }
+  ]
+}

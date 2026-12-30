@@ -13,6 +13,14 @@ warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Gen
 You should have received a copy of the GNU General Public License along with this program (the LICENSE file). If not,
 see <https://www.gnu.org/licenses/>.
 
+Additional terms under section 7 of the GPL, for the parts of Klemme15 whose copyright belongs to Kindric Castro:
+- Section 7(b): keep the copyright and author notices in the source files, and the author's name where the app's About
+  window shows it.
+- Section 7(c): don't misrepresent where Klemme15 comes from. A changed version must be marked, in a reasonable way, as
+  different from the original.
+- Section 7(e): this license gives no right to use the name "Klemme15" or its logo as the name or logo of a changed
+  version. docs/NAME-AND-LOGO.md says what is fine without asking.
+
 What owners share for the project (coding maps, baselines, captures, checks) goes out under the same license. Each
 person keeps the copyright in what they wrote (see CONTRIBUTING.md).
 
