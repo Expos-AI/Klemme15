@@ -2,6 +2,11 @@
 
 Every Klemme15 release, newest first. The downloads are on the [Releases page](https://github.com/Expos-AI/Klemme15/releases).
 
+## 0.99.95
+
+- Video tutorials for nearly everything: 34 new ones make 101. Every guided test now has its own video, and so do the service functions people need most, such as the flat tyre monitor, the steering angle sensor, one-touch windows, the sunroof, bleeding the ABS unit and relearning the transfer case. There are also videos for a Bluetooth adapter, a cable over Wi-Fi, the E46, E39 and X5 E53, and the E36 beta. They're on the [tutorials page](https://expos-ai.github.io/Klemme15/learn/).
+- The demo car now does what a guided check asks, so you can try every one of them without a car. Before, the charging, warm-up, low boost and catalytic converter checks and the cooling bleed ended without a result there. Real cars were never affected.
+
 ## 0.99.94
 
 - Fault texts for the right module version: Klemme15 now reads the whole version number a module sends, not half of it, and matches it to the downloaded BMW fault texts. A head unit (CCC) could get the text of a plain radio, which uses the same address and numbers its faults differently. On the 2004 E60 520i's logs the number matched the version BMW's own files named for all 14 modules.

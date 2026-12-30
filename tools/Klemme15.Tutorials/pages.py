@@ -145,7 +145,7 @@ page = f'''<!doctype html>
       <p class="none" hidden>No video about that yet. <a href="https://github.com/Expos-AI/Klemme15/discussions">Ask in the discussions</a> and it may become one.</p>
 {chr(10).join(rows)}
       <h2>What the videos don't cover</h2>
-      <p>The 78 service functions all run the same way, so there's one video for how to run them, and the app shows what each one needs. The same goes for the guided tests. Videos can't show your own car: follow the safety notes in the app, and use a battery charger for anything that writes to a module.</p>
+      <p>Every guided test has a video, and so do the service functions people need most. The other service functions, mostly restarting a module or testing a single part, run the same way as one of these, and the app shows what each one needs. Videos can't show your own car: follow the safety notes in the app, and use a battery charger for anything that writes to a module.</p>
     </div>
   </main>
 
@@ -211,6 +211,6 @@ for chapter, items in chapters.items():
     out.append(f"## {chapter}\n\n| Video | What it shows | Length |\n|---|---|---|")
     out += [f'| [{l["title"]}]({site}learn/#{l["id"]}) | {l["summary"]} | {clock(l["seconds"])} |' for l in items]
     out.append("")
-out.append(f"## Something missing?\n\nThe 78 service functions share one video, because they all run the same way, and so do the guided tests. If you got stuck somewhere no video covers, [say so in the discussions](https://github.com/Expos-AI/Klemme15/discussions). How the videos are made: [tools/Klemme15.Tutorials](../tools/Klemme15.Tutorials/README.md).\n")
+out.append(f"## Something missing?\n\nEvery guided test has a video, and so do the service functions people need most. The others, mostly restarting a module or testing a single part, run the same way as one of these. If you got stuck somewhere no video covers, [say so in the discussions](https://github.com/Expos-AI/Klemme15/discussions). How the videos are made: [tools/Klemme15.Tutorials](../tools/Klemme15.Tutorials/README.md).\n")
 (root / "docs/TUTORIALS.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
 print(f"{len(lessons)} lessons, {len(chapters)} chapters, {minutes} minutes")
