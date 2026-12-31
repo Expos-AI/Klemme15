@@ -81,7 +81,7 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
     }
 
     /// <summary>The PIDs each engine computer says it supports (PIDs 00, 20, 40), or null when it didn't say.</summary>
-    private readonly Dictionary<byte, HashSet<byte>?> _supportedPids = [];
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<byte, HashSet<byte>?> _supportedPids = [];   // the live data list looks at it while the bus is busy
 
     /// <summary>
     /// DS2 engine computers that didn't answer OBD-II on the K-line (the MS42 in issue #40). Each try costs about eight
@@ -519,8 +519,14 @@ public sealed class NativeBackend : IDiagnosticBackend, IModuleDiscovery, IPrese
         // DS2 values for an engine computer whose layout is known, or that hasn't identified itself yet (they then say so).
         ecu.IsEngine && ProtocolFor(ecu) == BusProtocol.Ds2
             && (!_ds2Parts.TryGetValue(ecu.Address, out var part) || part is not null && Ds2EngineValues.KnownParts.Contains(part))
-            ? [.. Obd2.AllParameters, .. Ds2EngineValues.Parameters]
-        : ecu.IsEngine || ecu.Protocol == BusProtocol.Obd2 ? Obd2.AllParameters : [];
+            ? [.. Reported(ecu), .. Ds2EngineValues.Parameters]
+        : ecu.IsEngine || ecu.Protocol == BusProtocol.Obd2 ? Reported(ecu) : [];
+
+    /// <summary>The OBD-II values, without the ones this engine computer has said it doesn't have.</summary>
+    private IReadOnlyList<LiveParameter> Reported(EcuDefinition ecu) =>
+        _supportedPids.TryGetValue(ecu.Address, out var supported) && supported is not null
+            ? [.. Obd2.AllParameters.Where(p => !Obd2.TryGetPid(p, out var pid) || supported.Contains(pid.Id))]
+            : Obd2.AllParameters;
 
     public Task<IReadOnlyList<LiveValue>> ReadLiveAsync(EcuDefinition ecu, IReadOnlyList<LiveParameter> parameters, CancellationToken ct = default) =>
         OnBus<IReadOnlyList<LiveValue>>(() =>

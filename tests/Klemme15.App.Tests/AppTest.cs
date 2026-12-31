@@ -111,7 +111,10 @@ public class FakeCar : IDiagnosticBackend, IConnectionWatch
     public Task<EcuIdentity?> IdentifyAsync(EcuDefinition ecu, CancellationToken ct = default) => Identify(ecu);
     public Task<IReadOnlyList<Fault>> ReadFaultsAsync(EcuDefinition ecu, CancellationToken ct = default) => Task.FromResult(Faults(ecu));
     public Task ClearFaultsAsync(EcuDefinition ecu, CancellationToken ct = default) => Task.CompletedTask;
-    public IReadOnlyList<LiveParameter> GetLiveParameters(EcuDefinition ecu) => [Rpm, Coolant, Voltage];
+    /// <summary>Values the engine computer turns out not to have: offered until it has been asked once.</summary>
+    public HashSet<string> NotReported { get; } = [];
+    public IReadOnlyList<LiveParameter> GetLiveParameters(EcuDefinition ecu) =>
+        [.. new[] { Rpm, Coolant, Voltage }.Where(p => LiveReads == 0 || !NotReported.Contains(p.Id))];
 
     public async Task<IReadOnlyList<LiveValue>> ReadLiveAsync(EcuDefinition ecu, IReadOnlyList<LiveParameter> parameters, CancellationToken ct = default)
     {

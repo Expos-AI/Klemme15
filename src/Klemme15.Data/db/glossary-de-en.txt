@@ -1689,3 +1689,23 @@ ueberspannungsfehler = overvoltage fault
 ueberspannungsfehlerr = overvoltage fault
 unterspannung = undervoltage
 startup = start-up
+
+# ---- lights, windows and the battery sensor (a 2004 E60 520i's texts, issue 53)
+batteriesensor = battery sensor
+signaluebertragung = signal transmission
+uebertragung = transmission
+begrenzungslicht = side light
+nebellicht = fog light
+zusatzfahrtrichtungsanzeiger = additional turn signal
+schlussl = tail light
+aussen = outer
+innen = inner
+extern = external
+kabelbruch = broken wire
+bewegungsfehler = movement fault
+temperaturfehler = temperature fault
+startwithoutnorming = started without initialisation
+verglichen = compared
+bestanden = passed
+plausibilitaets = plausibility
+halogen = halogen

@@ -41,13 +41,15 @@
       "by": "gitickle", "link": "https://github.com/Expos-AI/Klemme15/issues/50"
     },
     {
-      "car": "2004 E60 520i", "engine": "M54", "engineComputer": "", "system": "K-line, on Windows",
+      "car": "2004 E60 520i", "engine": "M54", "engineComputer": "MS45", "system": "K-line, on Windows",
       "confirmed": [
         "Quick test without BMW files: the same 14 modules and the same 8 faults as with them, in 15 seconds",
         "Quick test with BMW files",
-        "Dash messages"
+        "Dash messages",
+        "Engine live data without BMW files",
+        "Fuel trim test: ran through to a result for both banks"
       ],
-      "waiting": ["Engine live data", "Clearing faults"],
+      "waiting": ["Clearing faults"],
       "by": "daodevinc", "link": "https://github.com/Expos-AI/Klemme15/issues/53"
     },
     {

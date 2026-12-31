@@ -154,6 +154,14 @@ public class OfficialFaultTests
     [InlineData("Verbrennungsaussetzer, Zylinder 2: Einspritzabschaltung", "Misfire, cylinder 2: fuel cut-off")]
     [InlineData("Kurbelwellensensor, Signal", "Crankshaft sensor, signal")]
     [InlineData("FEHLER_EXTERNAL_WATCHDOG", "Fault external watchdog")]
+    [InlineData("Batteriesensor: Signalübertragung", "Battery sensor: signal transmission")]
+    [InlineData("Begrenzungslicht links (E60, E65), aussen (E60-Halogen), defekt", "Side light left (E60, E65), outer (E60-halogen), defective")]
+    [InlineData("Zusatzfahrtrichtungsanzeiger links defekt", "Additional turn signal left defective")]
+    [InlineData("AHM Nebellicht", "AHM fog light")]
+    [InlineData("Kabelbruch extern", "Broken wire external")]
+    [InlineData("FH_FTH_BEWEGUNGSFEHLER", "FH FTH movement fault")]
+    [InlineData("FH_FTH_CAN_TEMPERATURFEHLER", "FH FTH CAN temperature fault")]
+    [InlineData("STARTWITHOUTNORMING_FTH", "Started without initialisation FTH")]
     public void Glossary_translates_common_texts(string german, string english) =>
         Assert.Equal(english, GermanGlossary.Translate(german));
 

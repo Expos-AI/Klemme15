@@ -146,6 +146,9 @@ public class NativeBackendTests
         var oil = values.Single(v => v.Parameter.Id == "oiltemp");
         Assert.Null(oil.Value);
         Assert.Equal("not reported by this engine computer", oil.Text);
+        // From then on it isn't offered either, so it can't sit empty in the list.
+        Assert.DoesNotContain(backend.GetLiveParameters(dme), p => p.Id == "oiltemp");
+        Assert.Contains(backend.GetLiveParameters(dme), p => p.Id == "voltage");
     }
 
     [Fact]

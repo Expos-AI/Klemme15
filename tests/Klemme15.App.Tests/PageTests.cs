@@ -82,6 +82,23 @@ public class PageTests : AppTest
         foreach (var name in main.Live.PresetNames) main.Live.Preset = name;
     });
 
+    [Fact]
+    public Task AValueTheEngineComputerDoesNotHaveLeavesTheList() => OnUi(async () =>
+    {
+        var main = Main();
+        var car = new FakeCar();
+        car.NotReported.Add("voltage");
+        car.Values.Remove("voltage");   // not reported, so it stays empty
+        car.Values.Remove("coolant");   // empty for now, but the car does have it
+        await Connect(main, car);
+        Assert.Equal(3, main.Live.Parameters.Count);
+        main.Live.StartCommand.Execute(null);
+        await Until(() => main.Live.Parameters.Count == 2, "the empty value to leave the list");
+        Assert.Equal(["rpm", "coolant"], main.Live.Parameters.Select(p => p.Parameter.Id));
+        main.Live.Stop();
+        await Until(() => !main.Live.IsRunning, "live data to stop");
+    });
+
     // ---------------------------------------------------------------- traffic log
 
     [Fact]

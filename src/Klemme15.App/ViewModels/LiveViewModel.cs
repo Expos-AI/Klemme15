@@ -333,6 +333,27 @@ public sealed partial class LiveViewModel : PageViewModel
         StartCommand.RaiseCanExecuteChanged();
     }
 
+    /// <summary>
+    /// Takes values off the list that the engine computer turned out not to have, so none sits there empty. Which ones
+    /// it has is only known once it has been asked, after the list is first shown.
+    /// </summary>
+    private void DropUnreported(IDiagnosticBackend backend, EcuDefinition engine, IEnumerable<LiveParameterViewModel> read)
+    {
+        var empty = read.Where(p => p.Latest is null && !p.IsAdded && !ReadHere(p.Parameter.Source) && !PinnedReadings.IsReadingSource(p.Parameter.Source)).ToList();
+        if (empty.Count == 0) return;
+        var offered = backend.GetLiveParameters(engine).Select(p => p.Source).ToHashSet(StringComparer.Ordinal);
+        var gone = empty.Where(p => !offered.Contains(p.Parameter.Source)).ToList();
+        if (gone.Count == 0) return;
+        foreach (var p in gone)
+        {
+            p.PropertyChanged -= OnParameterChanged;
+            Parameters.Remove(p);
+        }
+        Raise(nameof(HasParameters));
+        Raise(nameof(Selected));
+        StartCommand.RaiseCanExecuteChanged();
+    }
+
     private void Track(LiveParameterViewModel vm, bool selected)
     {
         vm.Normal = Klemme15.Data.NormalValues.For(vm.Parameter, _session.Model?.EngineCode);
@@ -568,6 +589,7 @@ public sealed partial class LiveViewModel : PageViewModel
                 foreach (var v in values)
                     if (byId.TryGetValue(v.Parameter.Id, out var vm)) vm.Update(v);
                 watch.Completed(values, DateTimeOffset.Now);
+                DropUnreported(backend, engine, toRead);
                 // The wideband and the formulas last, so a formula sees this update's values.
                 foreach (var v in ReadWideband(selected.Concat(inputs)).ToList())
                     if (byId.TryGetValue(v.Parameter.Id, out var vm)) vm.Update(v);
