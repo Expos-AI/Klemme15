@@ -14,7 +14,7 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
-from plan import BAR, DEMO, END, FPS, HOOK, JOBS, JOBS_CLIPS, LENGTH, PAGE, TESTS, TESTS_CLIPS
+from plan import APP, BAR, DEMO, END, FPS, HOOK, JOBS, JOBS_CLIPS, LENGTH, PAGE, POINTS, TESTS, TESTS_CLIPS
 
 docs, pagedir, out = sys.argv[1:4]
 learn = os.path.join(docs, "media", "learn")
@@ -147,6 +147,7 @@ def hook(canvas, f, s):
     after = X + big.getlength(str(total)) + 26
     text(canvas, (after, 352), "free BMW", font(92), BLUE, (s - 0.15) / 0.4)
     text(canvas, (after, 446), "tutorials", font(92), BLUE, (s - 0.3) / 0.4)
+    text(canvas, (X, 570), "for Klemme15, the free BMW diagnostic app", font(48, 600), INK, (s - 0.5) / 0.4)
     y = int(s * 150 + 120 * ease(s / 1.5))
     h = 850
     k = ease((s - 0.1) / 0.6)
@@ -160,7 +161,28 @@ def heading(canvas, words, sub, s, sub_colour=MUTED):
         text(canvas, (X, 318), sub, font(40, 500), sub_colour, (s - 0.12) / 0.3)
 
 
+def app(canvas, f, s):
+    """What Klemme15 is, for someone who has never heard of it."""
+    if state.get("clip") != "app":
+        state["open"] = Clip("quick-test", 1, 0.6, 2.4, PAGE - APP, CROPS["demo-car"], (960, 720), (0.9, 0.4), 0.82)
+        state["clip"] = "app"
+    text(canvas, (X + 92, 150), "Klemme15", font(92), WHITE, (s + 0.1) / 0.3)
+    small = logo.resize((78, 78), Image.LANCZOS)
+    canvas.paste(small, (X, 166), small)
+    text(canvas, (X, 262), "A free app that diagnoses your BMW", font(62, 600), BLUE, (s - 0.12) / 0.3)
+    framed(canvas, state["open"].next(), X, TOP + (1 - ease(s / 0.35)) * 120)
+    for i, line in enumerate(("Reads the faults in every module that answers", "Tests parts before you buy new ones", "Works offline, on Windows, Mac and Linux")):
+        k = (s - POINTS[i]) / 0.3
+        if k > 0:
+            ImageDraw.Draw(canvas).rectangle((X, 1158 + i * 84, X + 6, 1158 + i * 84 + int(56 * ease(k))), fill=BLUE)
+            text(canvas, (X + 28, 1156 + i * 84), line, font(48, 600), INK, k)
+    text(canvas, (X, 1424), "Demo car shown, sped up", font(30, 500), MUTED, 1)
+
+
 def search(canvas, f, s):
+    if state.get("clip") == "app":
+        state.pop("open").close()
+        state["clip"] = None
     typed = next((e["f"] for e in page["events"] if e["t"] == "key"), 0)
     opened = [e["f"] for e in page["events"] if e["t"] == "click"]
     line = "Search your problem" if f < opened[1] else "Every step is written down" if f < opened[2] else "Click a step to jump to it"
@@ -235,7 +257,7 @@ def demo(canvas, f, s):
 
 def end(canvas, f, s):
     brand(canvas, s / 0.3, 380)
-    text(canvas, (X, 480), "Get it free", font(150), WHITE, (s - 0.1) / 0.35)
+    text(canvas, (X, 500), "Get Klemme15 free", font(118), WHITE, (s - 0.1) / 0.35)
     text(canvas, (X, 668), "expos-ai.github.io/Klemme15", font(62, 600), BLUE, (s - 0.35) / 0.35)
     text(canvas, (X, 772), f"The app and all {total} tutorials. Link in my bio.", font(42, 500), INK, (s - 0.6) / 0.35)
     text(canvas, (X, 836), "Windows, Mac and Linux, with a K+DCAN cable", font(38, 500), MUTED, (s - 0.8) / 0.35)
@@ -246,7 +268,7 @@ def end(canvas, f, s):
         text(canvas, (X + 32, 1086), "a video about next?", font(66), WHITE, k - 0.2)
 
 
-scenes = [(HOOK, hook), (PAGE, search), (TESTS, montage(TESTS_CLIPS, "One for every guided test", "Demo car shown, sped up")),
+scenes = [(HOOK, hook), (APP, app), (PAGE, search), (TESTS, montage(TESTS_CLIPS, "Every guided test in Klemme15", "Demo car shown, sped up")),
           (JOBS, montage(JOBS_CLIPS, "And the jobs people need most", "Demo car shown. Some are experimental or need your own BMW files.")), (DEMO, demo), (END, end)]
 encoder = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                             "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)

@@ -14,7 +14,7 @@ import wave
 import numpy as np
 from scipy.signal import butter, fftconvolve, sosfilt
 
-from plan import BAR, DEMO, END, FPS, HOOK, JOBS, LENGTH, PAGE, TESTS
+from plan import APP, BAR, DEMO, END, FPS, HOOK, JOBS, LENGTH, PAGE, POINTS, TESTS
 
 R = 48000
 N = int(LENGTH * R)
@@ -87,9 +87,9 @@ duck = np.ones(N)
 bars = int(LENGTH / BAR)
 for b in range(bars):
     at = b * BAR
-    root, notes = CHORDS[b % 4]
+    root, notes = CHORDS[(b + 2) % 4]  # so it ends on the home chord, C
     last = b == bars - 1
-    hook, demo, end = at < PAGE, DEMO <= at < END, at >= END
+    hook, demo, end = at < APP, DEMO <= at < END, at >= END
     x = t(BAR + 0.5)
     env = np.minimum(1, x / 0.5) * np.minimum(1, np.maximum(0, (BAR + 0.5 - x) / 0.5))
     for i, note in enumerate(notes):
@@ -186,9 +186,11 @@ for f in range(int(1.7 * FPS)):
         last = int(k * 25)
         add(fx, tick(), HOOK + 0.35 + f / FPS, 0.10)
 add(fx, chime((69, 76, 81)), HOOK + 2.1, 0.17)
-add(fx, riser(1.2), PAGE - 1.2, 0.13)
-add(fx, impact(), PAGE, 0.42)
-for at in (PAGE, TESTS, JOBS, DEMO, END):
+add(fx, riser(1.2), APP - 1.2, 0.13)
+add(fx, impact(), APP, 0.42)
+for at in POINTS:
+    add(fx, tick(), APP + at, 0.12)
+for at in (APP, PAGE, TESTS, JOBS, DEMO, END):
     add(fx, whoosh(), at - 0.27, 0.24)
 for start in (TESTS, JOBS):
     for i in range(4):

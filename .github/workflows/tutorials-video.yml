@@ -36,7 +36,7 @@ jobs:
           cut() { ffmpeg -y -v error -i "$work/silent.mp4" "${@:2}" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart "$out/$1"; }
           cut tutorials-music-and-effects.mp4 -i "$work/music.wav" -i "$work/effects.wav" -filter_complex "[1:a][2:a]amix=inputs=2:normalize=0,loudnorm=I=-19:TP=-2:LRA=9,aresample=48000[a]"
           cut tutorials-effects-only.mp4 -i "$work/effects.wav" -filter_complex "[1:a]alimiter=limit=0.8,aresample=48000[a]"
-          ffmpeg -y -v error -i "$work/silent.mp4" -vf "fps=1.2,scale=300:-2,tile=12x5" -frames:v 1 -q:v 3 "$out/sheet.jpg"
+          ffmpeg -y -v error -i "$work/silent.mp4" -vf "fps=1.2,scale=300:-2,tile=12x6" -frames:v 1 -q:v 3 "$out/sheet.jpg"
           ffmpeg -y -v error -i "$work/music.wav" -i "$work/effects.wav" -filter_complex "[0:a]showspectrumpic=s=1400x360:legend=0[m];[1:a]showspectrumpic=s=1400x360:legend=0[e];[m][e]vstack" "$out/sound.png"
           ffmpeg -i "$out/tutorials-music-and-effects.mp4" -af ebur128 -f null - 2>&1 | tail -12
           ls -la "$out"
