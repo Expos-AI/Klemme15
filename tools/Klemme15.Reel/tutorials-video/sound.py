@@ -87,7 +87,7 @@ duck = np.ones(N)
 bars = int(LENGTH / BAR)
 for b in range(bars):
     at = b * BAR
-    root, notes = CHORDS[(b + 2) % 4]  # so it ends on the home chord, C
+    root, notes = CHORDS[(b + 1) % 4]  # so it ends on the home chord, C
     last = b == bars - 1
     hook, demo, end = at < APP, DEMO <= at < END, at >= END
     x = t(BAR + 0.5)
@@ -208,6 +208,8 @@ with open(sys.argv[1], encoding="utf-8") as fh:
 add(fx, click(), DEMO + 1.0, 0.24)
 add(fx, impact(), END, 0.30)
 add(fx, chime((69, 76, 81, 88)), END + 0.35, 0.16)
+add(fx, chime(), END + 2.5, 0.09)
+add(fx, chime(), END + 5.625, 0.09)
 
 
 def save(name, x):

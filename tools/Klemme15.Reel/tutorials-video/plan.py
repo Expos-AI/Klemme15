@@ -5,7 +5,7 @@
 """When everything happens in the tutorials video. 96 beats a minute: a beat is 0.625 s, a bar 2.5 s, and every cut is on a bar."""
 FPS = 30
 BAR = 2.5
-LENGTH = 52.5
+LENGTH = 55.0
 HOOK, APP, PAGE, TESTS, JOBS, DEMO, END = 0.0, 5.0, 10.0, 20.0, 30.0, 40.0, 45.0
 POINTS = 1.4, 2.3, 3.2                       # when each line about the app appears, after APP
 

@@ -261,11 +261,12 @@ def end(canvas, f, s):
     text(canvas, (X, 668), "expos-ai.github.io/Klemme15", font(62, 600), BLUE, (s - 0.35) / 0.35)
     text(canvas, (X, 772), f"The app and all {total} tutorials. Link in my bio.", font(42, 500), INK, (s - 0.6) / 0.35)
     text(canvas, (X, 836), "Windows, Mac and Linux, with a K+DCAN cable", font(38, 500), MUTED, (s - 0.8) / 0.35)
-    k = (s - 2.4) / 0.35
-    if k > 0:
-        ImageDraw.Draw(canvas).rectangle((X, 1010, X + 6, 1010 + int(160 * ease(k))), fill=BLUE)
-        text(canvas, (X + 32, 1004), "What should I make", font(66), WHITE, k)
-        text(canvas, (X + 32, 1086), "a video about next?", font(66), WHITE, k - 0.2)
+    for at, y, colour, lines in ((2.4, 960, WHITE, ("As Klemme15 grows,", "the tutorials grow with it.")), (5.5, 1180, BLUE, ("What should I make", "a video about next?"))):
+        k = (s - at) / 0.35
+        if k > 0:
+            ImageDraw.Draw(canvas).rectangle((X, y + 6, X + 6, y + 6 + int(160 * ease(k))), fill=BLUE)
+            text(canvas, (X + 32, y), lines[0], font(66), colour, k)
+            text(canvas, (X + 32, y + 82), lines[1], font(66), colour, k - 0.2)
 
 
 scenes = [(HOOK, hook), (APP, app), (PAGE, search), (TESTS, montage(TESTS_CLIPS, "Every guided test in Klemme15", "Demo car shown, sped up")),
