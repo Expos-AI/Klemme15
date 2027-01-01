@@ -27,7 +27,10 @@ async function render(page, svgFile, outFile, w, h) {
     const m = fs.readFileSync(src, 'utf8').match(/viewBox="0 0 (\d+) (\d+)"/);
     await render(page, src, path.join(brand, `${name}.png`), +m[1] * 4, +m[2] * 4);
   }
-  await render(page, path.join(brand, 'klemme15-social.svg'), path.join(brand, 'klemme15-social.png'), 1280, 640);
+  await page.setViewportSize({ width: 1280, height: 640 });
+  await page.goto(require('url').pathToFileURL(path.join(__dirname, 'social.html')).href);
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: path.join(brand, 'klemme15-social.png') });
   await render(page, icon, path.join(brand, 'klemme15-icon.png'), 1024, 1024);
   await browser.close();
   console.log('PNGs written.');

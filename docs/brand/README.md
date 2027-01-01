@@ -6,7 +6,7 @@
 | `klemme15-icon-mono.svg` | Single-colour icon (no amber). |
 | `klemme15-lockup-dark.svg` / `.png` | Icon + wordmark for dark backgrounds. |
 | `klemme15-lockup-light.svg` / `.png` | Icon + wordmark for light backgrounds (inverted tile). |
-| `klemme15-social.png` | 1280 x 640 GitHub social preview. |
+| `klemme15-social.png` | 1280 x 640 preview shown when the repository or website is shared. Drawn in `tools/logo/social.html`. |
 
 Colours: ink `#0B0F14`, white `#FFFFFF`, amber `#F2A93B` (only the terminal's hole).
 Type: Barlow SemiBold (numerals) and Barlow Medium (wordmark), SIL Open Font License, converted to outlines.
@@ -19,4 +19,4 @@ node tools/logo/render.js      # PNG             (Playwright)
 python3 tools/logo/ico.py      # Windows .ico    (Pillow)
 ```
 
-Change the drawing in `tools/logo/gen.py`, never the outputs.
+Change the drawing in `tools/logo/gen.py` (or `tools/logo/social.html` for the preview), never the outputs.

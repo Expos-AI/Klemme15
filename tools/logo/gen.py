@@ -103,22 +103,6 @@ def lockup_svg(word_colour, inverted=False):
     return svg(w, T, f'<g>{tile_svg_body(tile_parts(T), inverted=inverted)}</g><path d="{d}" fill="{word_colour}"/>')
 
 
-def social_card():
-    """1280 x 640 GitHub social preview."""
-    W, H = 1280, 640
-    T, gap = 220, 52
-    cap = T * 0.42
-    _, ww = text_path(WORD_FONT, "Klemme15", cap, 0, 0, tracking=10)
-    x0 = (W - (T + gap + ww)) / 2
-    y0 = 200
-    d, _ = text_path(WORD_FONT, "Klemme15", cap, x0 + T + gap, y0 + (T + cap) / 2, tracking=10)
-    tag, tw = text_path(WORD_FONT, "Open-source BMW diagnostics", 30, 0, 0)
-    tag, _ = text_path(WORD_FONT, "Open-source BMW diagnostics", 30, (W - tw) / 2, y0 + T + 90)
-    return svg(W, H, f'<rect width="{W}" height="{H}" fill="#0D141B"/>'
-                     f'<g transform="translate({x0:.1f} {y0})">{tile_svg_body(tile_parts(T))}</g>'
-                     f'<path d="{d}" fill="{WHITE}"/><path d="{tag}" fill="#8796A5"/>')
-
-
 def xaml_control(t):
     cx, cy, cw, ch, cr = t["crimp"]
     hx, hy, hr = t["hole"]
@@ -163,7 +147,6 @@ def main():
     (BRAND / "klemme15-icon-mono.svg").write_text(svg(512, 512, tile_svg_body(t, colour=False)))
     (BRAND / "klemme15-lockup-dark.svg").write_text(lockup_svg(WHITE))
     (BRAND / "klemme15-lockup-light.svg").write_text(lockup_svg(INK, inverted=True))
-    (BRAND / "klemme15-social.svg").write_text(social_card())
     (ROOT / "src/Klemme15.App/Controls/LogoMark.axaml").write_text(xaml_control(t))
     (ROOT / "src/Klemme15.Core/Logo.cs").write_text(csharp_inline(t))
     print("SVG, XAML and C# written.")
