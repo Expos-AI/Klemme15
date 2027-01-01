@@ -353,6 +353,8 @@ for path in ("", "fault-codes/", "fault-codes/e46.html", "e46-mac.html"):
     alternates = "".join(f'    <xhtml:link rel="alternate" hreflang="{o}" href="{SITE}{T[o]["home"]}{path}"/>\n' for o in LANGUAGES)
     urls += "".join(f"  <url>\n    <loc>{SITE}{T[o]['home']}{path}</loc>\n{alternates}  </url>\n" for o in LANGUAGES)
 urls += f"  <url>\n    <loc>{SITE}confirmed/</loc>\n  </url>\n"   # the cars owners have confirmed, in English only
+for path in ("", *sorted(p.name for p in (DOCS / "help").glob("*.html") if p.name != "index.html")):   # the help pages, in English only
+    urls += f"  <url>\n    <loc>{SITE}help/{path}</loc>\n  </url>\n"
 urls += f"  <url>\n    <loc>{SITE}learn/</loc>\n  </url>\n"   # the video tutorials, in English only
 (DOCS / "sitemap.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

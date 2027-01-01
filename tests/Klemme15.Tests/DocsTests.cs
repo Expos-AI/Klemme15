@@ -176,7 +176,8 @@ public class DocsTests
     [Fact]
     public void Every_link_between_the_websites_pages_leads_somewhere()
     {
-        var pages = SiteLanguages.SelectMany(l => new[] { Site(l, "index.html"), Site(l, "e46-mac.html"), Site(l, "fault-codes", "index.html"), Site(l, "fault-codes", "e46.html") });
+        var pages = SiteLanguages.SelectMany(l => new[] { Site(l, "index.html"), Site(l, "e46-mac.html"), Site(l, "fault-codes", "index.html"), Site(l, "fault-codes", "e46.html") })
+            .Concat(Directory.GetFiles(Path.Combine(Root(), "docs", "help"), "*.html").Select(f => Path.GetRelativePath(Root(), f)));
         var dead = new List<string>();
         foreach (var page in pages)
             foreach (Match link in Regex.Matches(Read(page), @"(?:href|src|poster)=""(?!https?:|mailto:)([^""#]*)(?:#([^""]*))?"""))
@@ -187,6 +188,25 @@ public class DocsTests
                     dead.Add($"{page}: {link.Value}");
             }
         Assert.True(dead.Count == 0, string.Join(Environment.NewLine, dead));
+    }
+
+    [Fact]
+    public void The_websites_help_pages_say_what_the_app_says_and_can_be_found()
+    {
+        var meanings = Json("bmw-codes.json").GetProperty("modules").EnumerateObject().SelectMany(m => m.Value.EnumerateObject())
+            .SelectMany(c => (c.Value.ValueKind == JsonValueKind.Array ? c.Value.EnumerateArray().ToArray() : [c.Value]).Select(x => c.Name + " " + x.GetProperty("text").GetString())).ToHashSet();
+        var sitemap = Read(Path.Combine("docs", "sitemap.xml"));
+        var home = Read(Site("en", "index.html"));
+        var files = Directory.GetFiles(Path.Combine(Root(), "docs", "help"), "*.html").Select(f => Path.GetFileName(f)!).ToList();
+        Assert.Contains("index.html", files);
+        foreach (var file in files)
+        {
+            var html = Read(Path.Combine("docs", "help", file));
+            foreach (Match row in Regex.Matches(html, @"<tr><th scope=""row"">([^<]+)</th><td>(.*?)</td></tr>"))
+                Assert.True(meanings.Contains(System.Net.WebUtility.HtmlDecode($"{row.Groups[1].Value} {row.Groups[2].Value}")), $"docs/help/{file} is out of date, run python3 scripts/build-help-pages.py: {row.Value}");
+            Assert.Contains($"/help/{(file == "index.html" ? "" : file)}</loc>", sitemap);
+            if (file != "index.html") Assert.Contains($"help/{file}\"", home);
+        }
     }
 
     [Fact]

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Written by scripts/build-help-pages.py. Change that, not this file. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BMW airbag light on: read the code yourself | Klemme15</title>
+  <meta name="description" content="How to read the airbag fault on a BMW E46 or E90 with your own laptop, free, what the common codes mean, what you can safely check yourself and what to leave to a workshop.">
+  <link rel="canonical" href="https://expos-ai.github.io/Klemme15/help/bmw-airbag-light.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://expos-ai.github.io/Klemme15/help/bmw-airbag-light.html">
+  <meta property="og:title" content="BMW airbag light on: read the code yourself">
+  <meta property="og:description" content="How to read the airbag fault on a BMW E46 or E90 with your own laptop, free, what the common codes mean, what you can safely check yourself and what to leave to a workshop.">
+  <meta property="og:image" content="https://expos-ai.github.io/Klemme15/brand/klemme15-social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#EDEFEA">
+  <link rel="icon" href="../brand/klemme15-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper: #EDEFEA; --paper-deep: #E1E5DD; --ink: #14233A; --ink-soft: #4B576A; --rule: #B9C0BC; --wire15: #1D7546;
+      --wide: "Archivo", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace; }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 150px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--wide); font-size: 18px; line-height: 1.55; }
+    a { color: var(--wire15); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--wire15); outline-offset: 3px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    h1, h2 { font-stretch: 125%; font-weight: 800; letter-spacing: -0.01em; line-height: 1.08; margin: 0; }
+    h1 { font-size: clamp(34px, 5vw, 60px); max-width: 18ch; }
+    h2 { font-size: clamp(23px, 2.6vw, 30px); }
+    h1, h2 { overflow-wrap: anywhere; }
+    @media (max-width: 560px) { h1, h2 { hyphens: auto; } }
+    p { margin: 0 0 1em; max-width: 70ch; }
+    .lede { font-size: 20px; color: var(--ink-soft); margin-top: 18px; }
+    .small { font-size: 15px; color: var(--ink-soft); }
+    header { border-bottom: 2px solid var(--ink); }
+    header .wrap { display: flex; align-items: center; gap: 10px 24px; min-height: 58px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-stretch: 125%; font-weight: 800; font-size: 20px; }
+    header nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 16px; }
+    header nav a { color: var(--ink); text-decoration: none; padding: 6px 0; }
+    header nav a.get { color: var(--wire15); font-weight: 700; }
+    .top { padding-top: 48px; padding-bottom: 26px; }
+    .read { margin-top: 56px; padding: 44px 0 34px; background: var(--paper-deep); border-top: 2px solid var(--ink); }
+    .read h2 { margin-bottom: 12px; }
+    .button { display: inline-block; padding: 12px 20px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 700; border-radius: 3px; margin-right: 18px; }
+    .button:hover { background: var(--wire15); }
+    .read h2 ~ h2 { margin-top: 40px; }
+    footer { border-top: 2px solid var(--ink); padding: 28px 0 44px; font-size: 15px; color: var(--ink-soft); }
+    main h2 { margin: 44px 0 12px; }
+    main ol, main ul { max-width: 70ch; padding-left: 24px; }
+    main li { margin-bottom: 10px; }
+    main img { max-width: 100%; height: auto; display: block; border: 2px solid var(--ink); border-radius: 3px; margin-top: 30px; }
+    .button { margin-top: 6px; }
+    main h3 { margin: 26px 0 6px; font-size: 19px; }
+    main video { max-width: 100%; height: auto; display: block; border: 2px solid var(--ink); border-radius: 3px; margin: 14px 0 8px; }
+    .button + a { display: inline-block; margin-top: 12px; }
+    main .note { border-left: 4px solid #B3261E; padding-left: 16px; }
+    main table { border-collapse: collapse; width: 100%; max-width: 860px; margin: 14px 0 18px; }
+    main th, main td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--rule); }
+    main tbody th { font-family: var(--mono); font-weight: 500; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../brand/klemme15-icon.svg" alt="" width="30" height="30">Klemme15</a>
+      <nav aria-label="Main"><a href="./">Help</a><a href="../fault-codes/">Fault codes</a><a href="../learn/">Tutorials</a><a class="get" href="../#download">Download</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="wrap top">
+      <h1>BMW airbag light on: read the code yourself</h1>
+      <p class="lede">Most cheap OBD readers only see the engine, so they find nothing when the airbag light is on. The fault is in the airbag module, and it names the circuit that has the problem.</p>
+      <p><a class="button" href="../#download">Download Klemme15, free</a> <a href="../fault-codes/">Look up a code</a></p>
+      <p class="note">While the light is on, an airbag or belt tensioner may not work in a crash. Reading the fault is safe. Before you unplug anything, switch the ignition off, disconnect the battery and wait a few minutes. Never measure an airbag circuit with a multimeter, because its current can set the airbag off.</p>
+      <h2>Codes on the E90 family</h2>
+      <table>
+        <thead><tr><th>Code</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">93A9</th><td>Airbag module reports a fault in the driver&#x27;s seat belt pretensioner igniter circuit.</td></tr>
+          <tr><th scope="row">93AB</th><td>The igniter circuit for stage 1 of the front passenger airbag has a fault.</td></tr>
+          <tr><th scope="row">93AC</th><td>The igniter circuit of the side airbag in the left front seat has a fault.</td></tr>
+          <tr><th scope="row">93AD</th><td>The igniter circuit of the side airbag in the right front seat has a fault.</td></tr>
+          <tr><th scope="row">93B2</th><td>The circuit of the safety battery terminal, which cuts the starter cable in a crash, has a fault.</td></tr>
+          <tr><th scope="row">93B3</th><td>The igniter circuit for stage 2 of the front passenger airbag has a fault.</td></tr>
+          <tr><th scope="row">93BB</th><td>The switch in the front passenger&#x27;s seat belt buckle gives a faulty signal.</td></tr>
+          <tr><th scope="row">93C1</th><td>Airbag module reports a fault with the passenger seat occupancy sensor.</td></tr>
+          <tr><th scope="row">93C2</th><td>Airbag module reports a fault with the passenger seat occupancy detection.</td></tr>
+        </tbody>
+      </table>
+      <p>The <a href="../fault-codes/">full list</a> has the rest.</p>
+      <h2>Codes on an early E46</h2>
+      <p>Early E46s have an airbag module called MRS3. Later ones have the MRS4, which numbers many faults differently, so a code list for the wrong one sends you to the wrong part. Klemme15 tells the two apart by part number. These are for the MRS3:</p>
+      <table>
+        <thead><tr><th>Code</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">05</th><td>Airbag module reports a fault in the circuit of the front left side airbag (in the front left door).</td></tr>
+          <tr><th scope="row">06</th><td>Airbag module reports a fault in the circuit of the front right side airbag (in the front right door).</td></tr>
+          <tr><th scope="row">11</th><td>Airbag module reports a problem with its own supply voltage. Check the battery and charging first, then the module&#x27;s power and ground.</td></tr>
+          <tr><th scope="row">12</th><td>Airbag module reports a fault in the circuit of the airbag warning light in the instrument cluster.</td></tr>
+          <tr><th scope="row">1A</th><td>Airbag module reports a fault with seat occupancy detection, sensor 1 (SBE 1, the seat&#x27;s occupancy mat).</td></tr>
+        </tbody>
+      </table>
+      <p>On one owner's 1999 E46, codes 05, 11, 12 and 1A matched a repair shop's report. Every code for both modules is on the <a href="../fault-codes/e46.html">E46 page</a>.</p>
+      <h2>What you can check yourself</h2>
+      <ul>
+        <li>A seat circuit: with the battery disconnected, look for a loose or corroded plug under the seat, above all if the seat has been moved or taken out.</li>
+        <li>Passenger seat occupancy: often the sensor mat in the seat, which is a known wear part. Check its plug first.</li>
+        <li>A front door's side airbag on an E46: the airbag's plug inside the door, especially if the door panel has been off. Its locking tab has to click home.</li>
+        <li>The supply voltage: a weak battery or an old jump start can leave this behind. Charge the battery, clear the fault and see if it comes back.</li>
+      </ul>
+      <p>Leave the rest to a workshop. An airbag can fire while someone works on its wiring.</p>
+      <h2>Turning the light off</h2>
+      <p>Clearing the fault only helps once the cause is fixed. Klemme15 reads the memory again straight after clearing and marks any fault that comes right back, so you know whether it's really gone.</p>
+      <h2>What you need</h2>
+      <ul>
+        <li>A laptop with Windows, macOS or Linux, and Klemme15, which is free.</li>
+        <li>A K+DCAN USB cable with an FTDI chip and a K-line / D-CAN switch. Set it to D-CAN for the E90 family and newer, and to K-line for the E46 and an E60 built before March 2007. The <a href="https://github.com/Expos-AI/Klemme15/blob/main/docs/CABLE.md">cable guide</a> lists the other models.</li>
+      </ul>
+      <h2>Step by step</h2>
+      <ol>
+        <li>Plug in the cable and turn the ignition on with the engine off.</li>
+        <li>Pick your car in the Garage, press Connect to my car and choose the cable's port.</li>
+        <li>Press Run quick test, then open the airbag module's faults.</li>
+      </ol>
+      <img src="https://raw.githubusercontent.com/Expos-AI/Klemme15/screenshots/49-faults-open.png" alt="The Faults page in Klemme15 with a fault opened, on a demo car" width="1440" height="900" loading="lazy">
+      <h2>More help</h2>
+      <p><a href="bmw-misfire-codes.html">Misfire codes</a>, <a href="bmw-battery-registration.html">Battery registration</a>, <a href="bmw-steering-lock-warning.html">Steering lock warning</a>, <a href="kdcan-cable-not-connecting.html">Cable won&#x27;t connect</a>, <a href="../e46-mac.html">E46 on a Mac</a>.</p>
+    </div>
+  </main>
+  <footer><div class="wrap"><p>Copyright © 2026 Kindric Castro. GPL-3.0. Klemme15 is a beta and comes with no warranty. It's an independent open-source project, not affiliated with or endorsed by BMW AG. BMW is a trademark of BMW AG.</p></div></footer>
+</body>
+</html>
